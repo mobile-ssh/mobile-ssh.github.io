@@ -56,6 +56,8 @@ L'importation de la clé privée est distincte du transfert de fichiers et utili
 
 Les envois suivent la route SSH du serveur sélectionné, y compris les bastions enregistrés. Sur Android, ils peuvent continuer après reconnexion ; utilisez les commandes de nouvelle tentative de la file de transferts s'ils échouent.
 
+Sur Android, si le serveur tarde à confirmer l’ouverture du canal d’envoi SFTP, Mobile SSH réessaie une fois sur la même connexion SSH avant d’écrire des données du fichier.
+
 ## Télécharger des fichiers
 
 1. Ouvrez le volet distant.
@@ -99,6 +101,8 @@ Les transferts sont classés par état : En attente / Échec / Réussite sur And
 
 Sur Android, les envois et téléchargements échoués proposent **Reprendre**, **Réessayer** ou **Recommencer**, avec **Tout réessayer** pour la liste des échecs. Avant de reprendre, l'app vérifie que le fichier partiel correspond toujours ; recommencez si elle ne peut pas poursuivre sans risque. Tirez une liste de fichiers vers le bas pour l'actualiser.
 
+Sur Android en mode paysage, touchez la flèche vers le haut du récapitulatif des transferts pour déplier la liste. En cas d’échec, les erreurs apparaissent en premier.
+
 Sur iOS, les transferts en attente conservent leur dossier d'origine même si vous naviguez ailleurs. Les téléchargements se terminent dans un espace temporaire avant remplacement ; annulation ou échec préserve le fichier existant. Si la destination a changé après l'accord d'écrasement, l'app s'arrête.
 
 ## Sortir des fichiers de l'app
@@ -113,6 +117,8 @@ Les deux plateformes acceptent les fichiers partagés par d'autres apps et propo
 Sur Android, le partage vise la session en cours. Sur iOS, le trombone propose **Photothèque** ou **Fichiers**. L'extension de partage iOS peut envoyer vers un serveur SSH enregistré même lorsque Mobile SSH est fermé ; les profils Eternal Terminal sont exclus. Vérifiez d'abord toute identité inconnue dans l'app principale.
 
 Sur Android, un indicateur d'envoi dans l'en-tête du terminal affiche la progression, la vitesse, l'état d'attente ou de blocage et **Arrêter**. Le partage vers une session ouverte utilise la fenêtre de terminal existante.
+
+Sur les réseaux lents, Android accorde plus de temps au démarrage de l’envoi des fichiers partagés. Si la connexion SSH se rétablit, l’envoi attend la fin de l’authentification.
 
 Après un envoi par l'extension iOS, les chemins sont copiés au presse-papiers et attendent un volet connecté à ce serveur pour être insérés. Ils ne sont jamais insérés dans un volet connecté à un autre hôte.
 

@@ -20,6 +20,8 @@ Check:
 
 If the same host works from another device, compare the exact host, port, username, key, and network path.
 
+On Android, if SSH stops retrying after a network or VPN change, check your connection, then switch away from Mobile SSH and back to the open terminal to try again. If the pane header offers a retry, tap it.
+
 ## Server identity needs attention
 
 Both platforms check SSH server identity before sending credentials. On iOS, a new host key requires fingerprint confirmation and **Trust and reconnect**. On Android, **Settings → General → Security → Automatically accept new SSH identities** is on by default: the first raw key is saved automatically, and later connections must match it. Turn it off to review new fingerprints before connecting.
@@ -139,6 +141,8 @@ Check:
 - For SOCKS5, configure the client with the loopback address, port, password and remote DNS. A running proxy does not automatically redirect every app.
 - For WireGuard, check the peer handshake, keys, `AllowedIPs` and DNS. For Shadowsocks, match the server's cipher/password and confirm UDP relay for DNS.
 - For OpenVPN, use a supported self-contained profile, verify its CA/server identity and credentials, and provide VPN DNS for a full tunnel. Correct authentication or certificate errors, then stop and start the profile again.
+
+You may see **Waiting for a WireGuard handshake** until you send traffic through the tunnel. Try connecting to a host covered by `AllowedIPs`. The tunnel shows as active after the first handshake. Mobile SSH refreshes the WireGuard connection when you switch networks.
 
 SSH VPN, Shadowsocks and OpenVPN can keep captured traffic blocked during reconnects instead of falling back to a direct connection. Stopping ends that protection. A VPN cannot bypass internet restrictions imposed on its server by its provider or administrator.
 

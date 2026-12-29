@@ -20,9 +20,13 @@ Terminal Mobile SSH dibuat untuk operasi di ponsel dan tablet. Ia menggabungkan 
 
 Mobile SSH dapat menjalankan hingga delapan sesi SSH sekaligus. Setiap sesi tampil sebagai panel di kisi terminal. Ketuk panel untuk memilihnya, atau gunakan **+ Add Session** untuk memulai koneksi lain.
 
+Di Android dalam mode lanskap, ketuk nama server untuk beralih sesi. Jika dua terminal tampil berdampingan, ketuk judul panel tempat Anda ingin mengetik. Saat papan ketik terbuka, terminal itu mendapat lebih banyak ruang. Sembunyikan papan ketik untuk melihat kedua terminal lagi.
+
 Header panel menyebutkan di mana Anda berada. Di Android ia menampilkan direktori kerja sebenarnya dari panel itu, ditanyakan ke tmux atau dilaporkan shell melalui OSC 7 dan disegarkan selama aplikasi terbuka; di iOS ia menampilkan judul yang disetel sisi jarak jauh, dengan cadangan `user@host:port`.
 
 Menutup panel memutus sesi SSH itu. Kembali ke beranda tetap menyediakan koneksi melalui **Sesi aktif**. Header menandai koneksi macet; Pengaturan menawarkan laju transfer serta peredupan atau getaran opsional saat koneksi tidak merespons.
+
+Di Android, **Pengaturan → Umum → Gangguan jaringan → Mode koneksi lambat** aktif secara bawaan. Mode ini membatasi keluaran terminal yang mengantre untuk mengurangi jeda saat mengetik pada koneksi lambat. Keluaran yang panjang mungkin membutuhkan waktu lebih lama untuk tampil. Sambungkan kembali SSH setelah mengubah pengaturan ini.
 
 ## Eternal Terminal (ET)
 
@@ -140,6 +144,8 @@ tmux new -A -s work
 
 Saat koneksi terputus, aplikasi mengingat sesi tmux dan soketnya untuk kembali ke tujuan yang sama. Setiap panel pada host yang sama mempertahankan lampirannya sendiri. Jika sesi sudah hilang, shell tetap tersedia.
 
+Di Android, jika hanya satu panel tmux terlihat dalam mode potret, ukuran kisi di server tetap sama saat papan ketik dibuka. Tampilan di ponsel mengikuti kursor sehingga tmux tidak perlu menggambar ulang seluruh layar.
+
 Di iOS, pergantian soket membaca prefiks tmux saat ini, bukan menganggap Ctrl+B. Prefiks tak didukung atau pencarian gagal menghentikan proses dengan pesan. Mengetik, menutup panel atau memutus koneksi membatalkan langkah pelampiran tertunda; program layar penuh yang belum dikenal tidak menerima perintah pelampiran.
 
 ## Pengelola tmux
@@ -156,6 +162,8 @@ Dari pengelola ini Anda dapat:
 - **Create** sesi atau jendela baru, dan **rename** keduanya.
 - **Split** sebuah panel secara horizontal atau vertikal, **zoom** sebuah panel, dan **kill** sesi, jendela, atau panel.
 - **Urutkan** sesi menurut Terbaru (bawaan), nama atau tanggal pembuatan.
+
+Di Android, ketuk **Tambahkan label** di samping nama sesi untuk menjelaskan tugas tanpa mengganti nama sesi. Cari berdasarkan nama atau label. Gunakan **Edit label** untuk mengubah atau menghapus label.
 
 Ikon 🔔 menandai setiap sesi yang agennya sedang menunggu input, sehingga Anda dapat langsung melihat proses Claude Code atau Codex yang berhenti dan meng-attach ke sana. Ini melengkapi petunjuk reattach di atas: logika reattach memulihkan sesi terakhir Anda secara otomatis saat tersambung ulang, sementara pengelola memberi Anda kendali manual penuh.
 
@@ -177,6 +185,8 @@ Setiap server memiliki **Lampirkan saat terhubung**: **Otomatis (deteksi)**, **T
 ## Chat agen pemrograman di Android
 
 Chat membaca percakapan Claude Code atau Codex yang sudah berjalan di server Anda. Balasannya mencakup teks berformat, blok kode yang dapat disalin, tabel, dan tautan. Prompt Anda disorot, dengan kontrol untuk berpindah ke prompt sebelumnya, berikutnya, atau pesan terbaru.
+
+Seret bilah gulir untuk menelusuri percakapan panjang atau ketuk penanda untuk kembali ke perintah sebelumnya. Anda juga bisa memilih dan menyalin teks dalam tabel.
 
 1. Hubungkan ke server dan buka **Chat** dari bilah alat terminal.
 2. Chat mengikuti panel tmux saat ini jika memungkinkan. Jika tidak, buka pemilih sesinya dan pilih atau cari percakapan berdasarkan judul.

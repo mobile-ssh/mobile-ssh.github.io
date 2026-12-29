@@ -20,9 +20,13 @@ O terminal do Mobile SSH foi feito para operação em telefone e tablet. Ele com
 
 O Mobile SSH pode executar até oito sessões SSH ao mesmo tempo. Cada sessão aparece como um painel na grade de terminais. Toque em um painel para selecioná-lo, ou use **+ Add Session** para iniciar outra conexão.
 
+No Android, com a tela na horizontal, toque no nome de um servidor para trocar de sessão. Com dois terminais lado a lado, toque no título do painel em que deseja digitar. Ao abrir o teclado, esse terminal ganha mais espaço. Oculte o teclado para ver os dois terminais de novo.
+
 O cabeçalho do painel diz onde você está. No Android, ele mostra o diretório de trabalho real do painel, obtido do tmux ou informado pelo shell via OSC 7 e atualizado enquanto o app está aberto; no iOS, ele mostra o título definido pelo lado remoto, com `user@host:port` como alternativa.
 
 Fechar um painel desconecta sua sessão SSH. Voltar ao início mantém as conexões em **Sessões ativas**. O cabeçalho indica conexões sem resposta; Configurações oferece taxas de transferência e escurecimento ou vibração opcionais quando a conexão para de responder.
+
+No Android, a opção **Configurações → Geral → Falhas de rede → Modo de conexão lenta** vem ativada. Ela limita o volume de saída do terminal na fila para reduzir o atraso ao digitar em redes lentas. Saídas grandes podem demorar mais para aparecer. Reconecte-se via SSH depois de alterar essa opção.
 
 ## Eternal Terminal (ET)
 
@@ -140,6 +144,8 @@ tmux new -A -s work
 
 Se a conexão cair, o app lembra a sessão tmux e seu socket para retornar ao mesmo destino. Cada painel no mesmo host conserva seu próprio vínculo. Se a sessão sumiu, o shell continua disponível.
 
+No Android, com a tela na vertical e apenas um painel do tmux visível, a grade remota mantém o tamanho ao abrir o teclado. A tela do celular acompanha o cursor para que o tmux não precise redesenhar tudo.
+
 No iOS, trocar de socket consulta o prefixo atual do tmux em vez de presumir Ctrl+B. Prefixos incompatíveis ou consultas malsucedidas param com uma mensagem. Digitar, fechar o painel ou desconectar cancela etapas pendentes; programas de tela cheia não identificados não recebem comandos de anexação.
 
 ## Gerenciador de tmux
@@ -156,6 +162,8 @@ A partir do gerenciador, você pode:
 - **Criar** uma nova sessão ou janela e **renomeá-las**.
 - **Dividir** um painel horizontal ou verticalmente, **ampliar** um painel e **encerrar** sessões, janelas ou painéis.
 - **Ordenar** sessões por Recentes (padrão), nome ou data de criação.
+
+No Android, toque em **Adicionar rótulo** ao lado do nome da sessão para descrever a tarefa sem renomear a sessão. Pesquise por nome ou rótulo. Use **Editar rótulo** para alterar ou remover o rótulo.
 
 Um 🔔 marca qualquer sessão cujo agente esteja aguardando entrada, para que você possa identificar de relance uma execução pausada do Claude Code ou do Codex e anexar a ela. Isso complementa as dicas de reanexação acima: a lógica de reanexação restaura automaticamente a sua última sessão ao reconectar, enquanto o gerenciador oferece controle manual completo.
 
@@ -177,6 +185,8 @@ Cada servidor tem **Anexar ao conectar**: **Auto (detectar)**, **Nada**, **tmux*
 ## Chat com agentes de programação no Android
 
 O Chat lê uma conversa do Claude Code ou Codex já em execução no seu servidor. As respostas incluem texto formatado, blocos de código que pode copiar, tabelas e ligações. Os seus prompts são destacados, com controlos para ir ao anterior, ao seguinte ou à mensagem mais recente.
+
+Arraste a barra de rolagem para percorrer uma conversa longa ou toque em uma marca para voltar a um prompt anterior. Você também pode selecionar e copiar texto de uma tabela.
 
 1. Ligue-se ao servidor e abra **Chat** na barra do terminal.
 2. O Chat acompanha o painel atual do tmux sempre que possível. Caso contrário, abra o seletor de sessões e selecione ou pesquise a conversa pelo título.

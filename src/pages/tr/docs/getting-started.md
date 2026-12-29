@@ -48,6 +48,26 @@ Bir sunucu eklerken veya düzenlerken **Transport** seçicisi Mobile SSH'nin nas
 
 Android ayrıca deneysel **Teleport** proxy bağlantıları sunar. Bastion yolları SSH ister, Eternal Terminal ile birleşmez.
 
+## Doğrudan bağlantılar (Android)
+
+**Ayarlar → Genel → Doğrudan bağlantılar**
+
+İstediğiniz terminalleri etkinleştirip ana ekrandan birini açın. Varsayılan olarak hepsi kapalıdır. Terminalden çıktığınızda veya uygulamayı arka plana aldığınızda bağlantı kapanır. USB seri port ve USB HID için telefonun USB ana bilgisayar modunu desteklemesi gerekir.
+
+- **USB seri port / UART** (FTDI, CH340/CH341, CP210x, PL2303, CDC-ACM) — Bir veri kablosu veya OTG adaptörü ile USB seri port adaptörünü bağlayın. Bağlantı noktasını seçip baud hızını, veri bitlerini, eşliği ve durdurma bitlerini cihaza göre ayarlayın. Varsayılan ayar `115200 8N1`’dir. İstendiğinde USB erişimine izin verin.
+- **Bluetooth seri port (SPP)** — Önce Bluetooth ayarlarında Bluetooth Classic seri port cihazını eşleştirin. Eşleştirilmiş Bluetooth cihazlarını görmek için yakındaki cihazlara erişim izni verin.
+- **Telnet** — Sunucuyu ve bağlantı noktasını (varsayılan `23`) girin. Kayıtlı SSH kimlik bilgileri ayrı tutulur. **Telnet, parolaları ve verileri şifrelemeden gönderir. Yalnızca güvendiğiniz ağlarda kullanın.**
+
+Her iki seri bağlantıda da Enter için CR, LF veya CRLF seçin. Parola yazmadan önce yerel yankıyı kapatın.
+
+### USB HID
+
+**Ayarlar → Genel → USB HID → USB HID’yi etkinleştir**
+
+Cihaz raporlarını görüntülemek ve göndermek için ana ekranda USB HID’yi göster. USB güvenlik anahtarları bu ayardan bağımsız çalışır. HID raporlarını onaltılık biçimde görmek için bir USB cihazı seçin. Klavyeler, fareler ve güvenlik anahtarları kapsam dışıdır. Arayüzü seçin, **Bağlan** düğmesine dokunun ve USB erişimine izin verin.
+
+Gönder yalnızca çıkış raporu destekleniyorsa görünür. Kılavuzda belirtilen onaltılık baytları girin. Cihaz rapor kimliği kullanıyorsa onu da ekleyin.
+
 ## Sunucuları kaydetme
 
 Kayıtlı sunucular, bağlantı hedefini ve isteğe bağlı tünel yapılandırmasını saklar. Kayıtlı bir sunucu şunları içerebilir:
@@ -123,6 +143,8 @@ Kimlikler, etkin oturumlar, sistem izinleri ve klasör erişimi geri yüklenmez.
 
 Android yedekleri ayrıca istem şablonlarını ve düzenleyici taslaklarını, indirilen modelleri, ses sunucusu ayarlarını, VPN Setup bulut kimlik bilgilerini ve Sohbet veya istem çalıştırma önbelleklerini içermez. Bunları yeni telefonda yeniden yapılandırın; yedekleme, sunucuda zaten kurulu zamanlamaları taşımaz veya kaldırmaz.
 
+Yavaş bağlantı modu ve USB HID ayarları ilk cihazda kalır ve Android yedeklerine dahil edilmez.
+
 ## Etkin oturumlar
 
 Oturumlar çalışırken **Etkin Oturumlar** sayıyı gösterir ve terminal ızgarasını açar. Android kalıcı bildirimi hostları da listeler ve bağlantı kontrollerini açar.
@@ -151,6 +173,8 @@ Sesli asistan deneyseldir ve varsayılan olarak kapalıdır. Desteklenen 64 bit 
 3. Kontrol etmek istediğiniz terminal için sesli konuşma başlatın. Kaydetmek, incelemek ve göndermek için **Mesajlar**'ı; eller serbest konuşma ve sesli yanıtlar için **Canlı**'yı seçin. Özel bir ses sunucusu adresi Canlı modu kullanır.
 4. Önerilen komutları onaylamadan önce inceleyin. Gemma, kısa bir salt okunur kontrol listesini onaysız çalıştırabilir; bu listenin dışındaki komutlar ve Claude Code veya Codex'e gönderilen istemler onayınızı ya da **Gönder**'i gerektirir.
 
+Terminal bağlıyken Gemma bölmeye bir şey yazmadan ekrandaki çıktıyı sesli okuyabilir. Bir tmux oturumunu veya soketini bulmak için adının bir kısmını söylemeniz yeterlidir.
+
 Telefon modelleri, yalnızca İndir'e dokunduktan sonra Hugging Face'ten yaklaşık 2.6–3.7 GB indirir. Tarifeli bağlantıdan indirme onay ister; Wi-Fi'da başlatılan indirme, bağlantı tarifeli hâle gelirse duraklar. Gemma ile konuşma telefonda kalır; sunucu seçeneği sesi yapılandırdığınız ses hizmetine gönderir. Mikrofon izni, ses özelliği kullanıldığında istenir. Çevrimdışı sentez sesi eksikse uygulama, telefonun konuşma motoru üzerinden indirmeyi önerir.
 
 Başka bir uygulama ses odağını alırsa veya kulaklık Durdur gönderirse konuşma, modu ve bağlamı korunarak duraklar. Ses sayfasında veya bildirimde **Konuşmaya devam et**'i kullanın ya da kulaklıkta Oynat'a basın. Başka uygulamanın sesi nedeniyle oluşan duraklama, o ses sona erdiğinde biter.
@@ -171,7 +195,7 @@ Başka bir uygulama ses odağını alırsa veya kulaklık Durdur gönderirse kon
 
 Eklentiler, Mobile SSH'yi ek iş akışlarıyla genişletir. Başlangıç ekranından **Plugins** sayfasını açarak şunları yapabilirsiniz:
 
-- Kataloğu kategoriye göre gezin ve eklenti arayın.
+- Kataloğu kategoriye göre gezin ve eklenti arayın. Android’de arama terimlerini boşlukla ayırın. Biri adda, diğeri kategoride geçse bile eklenti tüm terimlerle eşleşmelidir.
 - İstediklerinizi yükleyin — her eklenti istek üzerine indirilir ve SHA-256 sağlama toplamıyla doğrulanarak uygulamanın özel depolama alanına yerleştirilir.
 - Yüklü eklentileri aynı ekrandan çalıştırın.
 

@@ -1,3 +1,5 @@
+import type { agentApps, otherTerminals, serialTerminals, terminalApps } from "../data/comparison-sources";
+
 export interface FeatureRow {
   title: string;
   text: string;
@@ -8,11 +10,12 @@ export interface FeatureGroup {
   items: string[];
 }
 
-export interface CompareRow {
+type TerminalKey = typeof terminalApps[number]["key"];
+type AgentKey = typeof agentApps[number]["key"];
+
+export interface CompareRow extends Record<Exclude<TerminalKey, "mobile">, string> {
   need: string;
   mobileSsh: string;
-  termux: string;
-  termius: string;
 }
 
 export interface CompareCard {
@@ -184,16 +187,19 @@ export interface Dict {
     eyebrow: string;
     h1: string;
     intro: string;
-    columns: {
-      need: string;
-      mobileSsh: string;
-      termux: string;
-      termius: string;
-    };
+    need: string;
+    compareWith: string;
+    allApps: string;
     rows: CompareRow[];
     cards: CompareCard[];
+    alternativesHeading: string;
+    hardwareHeading: string;
+    alternatives: Record<typeof otherTerminals[number]["key"] | typeof serialTerminals[number]["key"], string>;
+    sources: string;
+    yes: string;
+    no: string;
     featureHeading: string;
-    featureRows: { category: string; feature: string; mobile: string; termux: string; termius: string }[];
+    featureRows: ({ category: string; feature: string } & Record<TerminalKey, string>)[];
     // Second comparison: Mobile SSH vs apps built to run coding agents (Claude
     // Code / Codex) from your phone — both third-party clients and companions
     // and the native vendor apps (OpenAI's ChatGPT app runs Codex; Anthropic's
@@ -201,7 +207,7 @@ export interface Dict {
     // component; values are yes/no/short text.
     agentAppsHeading: string;
     agentAppsIntro: string;
-    agentAppsRows: { feature: string; mobile: string; onepilot: string; happy: string; omnara: string; moshi: string; orca: string; t3code: string; paseo: string; chatgpt: string; claude: string }[];
+    agentAppsRows: ({ feature: string } & Record<AgentKey, string>)[];
     agentAppsNote: string;
     agentAppsSourcesNote: string;
   };

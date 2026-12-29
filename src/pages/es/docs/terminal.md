@@ -20,9 +20,13 @@ La terminal de Mobile SSH está pensada para usarse en teléfono y tableta. Comb
 
 Mobile SSH puede ejecutar hasta ocho sesiones SSH al mismo tiempo. Cada sesión aparece como un panel en la cuadrícula de terminales. Toca un panel para seleccionarlo, o usa **+ Add Session** para iniciar otra conexión.
 
+En Android, con la pantalla en horizontal, toca el nombre de un servidor para cambiar de sesión. Si ves dos terminales en paralelo, toca el título del panel en el que quieras escribir. Al abrir el teclado, esa terminal gana espacio. Ocúltalo para volver a ver ambas terminales.
+
 El encabezado del panel indica dónde estás. En Android muestra el directorio de trabajo real del panel, consultado a tmux o comunicado por el shell mediante OSC 7 y actualizado mientras la app está abierta; en iOS muestra el título que fija el equipo remoto, y si no hay ninguno recurre a `user@host:port`.
 
 Cerrar un panel desconecta esa sesión SSH. Al volver al inicio, las conexiones siguen disponibles en **Sesiones activas**. La cabecera indica conexiones bloqueadas; Ajustes permite mostrar velocidades y atenuar o vibrar cuando el enlace deja de responder.
+
+En Android, **Ajustes → General → Cortes de red → Modo de conexión lenta** está activado de forma predeterminada. Limita la salida pendiente del terminal para reducir el retraso al escribir en redes lentas. Si la salida es muy larga, puede tardar más en mostrarse. Vuelve a conectarte por SSH después de cambiar este ajuste.
 
 ## Eternal Terminal (ET)
 
@@ -140,6 +144,8 @@ tmux new -A -s work
 
 Si se corta la conexión, la app recuerda la sesión tmux y su socket para volver al mismo destino. Cada panel del mismo host conserva su propia sesión. Si ya no existe, el shell sigue disponible.
 
+En Android, si solo hay un panel de tmux en pantalla en vertical, la cuadrícula remota mantiene su tamaño al abrir el teclado. La vista sigue el cursor en el teléfono y tmux evita redibujar toda la pantalla.
+
 En iOS, al cambiar de socket se consulta el prefijo actual de tmux sin suponer Ctrl+B. Un prefijo incompatible o una consulta fallida detiene la operación con un mensaje. Escribir, cerrar el panel o desconectarse cancela los pasos de conexión pendientes; no se envían comandos de conexión a un programa de pantalla completa no identificado.
 
 ## Gestor de tmux
@@ -156,6 +162,8 @@ Desde el gestor puedes:
 - **Crear** una sesión o una ventana nuevas, y **renombrarlas**.
 - **Dividir** un panel en horizontal o en vertical, **ampliar** un panel y **cerrar** sesiones, ventanas o paneles.
 - **Ordenar** sesiones por Recientes (predeterminado), nombre o fecha de creación.
+
+En Android, toca **Añadir etiqueta** junto al nombre de una sesión para describir la tarea sin cambiar el nombre. Busca por nombre o etiqueta. Usa **Editar etiqueta** para cambiar o quitar la etiqueta.
 
 Un 🔔 marca cualquier sesión cuyo agente esté esperando entrada, así que puedes ver de un vistazo una ejecución de Claude Code o de Codex en pausa y adjuntarte a ella. Esto complementa las pistas para volver a adjuntarse de más arriba: esa lógica restaura tu última sesión automáticamente al reconectar, mientras que el gestor te da el control manual completo.
 
@@ -177,6 +185,8 @@ Cada servidor tiene **Adjuntar al conectar**: **Auto (detectar)**, **Nada**, **t
 ## Chat con agentes de programación en Android
 
 Chat lee una conversación de Claude Code o Codex que ya se ejecuta en tu servidor. Las respuestas incluyen texto formateado, bloques de código que puedes copiar, tablas y enlaces. Tus propias instrucciones aparecen resaltadas, con controles para ir a la anterior, la siguiente o el mensaje más reciente.
+
+Arrastra la barra de desplazamiento para recorrer una conversación larga o toca una marca para volver a una petición anterior. También puedes seleccionar y copiar texto de una tabla.
 
 1. Conéctate al servidor y abre **Chat** desde la barra de la terminal.
 2. Chat sigue el panel actual de tmux cuando es posible. Si no, abre su selector de sesiones y selecciona o busca la conversación por su título.

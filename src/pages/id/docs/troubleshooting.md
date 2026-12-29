@@ -20,6 +20,8 @@ Periksa:
 
 Jika host yang sama berfungsi dari perangkat lain, bandingkan secara persis host, port, nama pengguna, kunci, dan jalur jaringan.
 
+Di Android, jika SSH berhenti mencoba menyambung kembali setelah jaringan atau VPN berubah, periksa koneksi Anda. Beralihlah ke aplikasi lain lalu kembali ke terminal yang masih terbuka di Mobile SSH untuk mencoba lagi. Jika tajuk panel menawarkan percobaan ulang, ketuk tajuk itu.
+
 ## Identitas server memerlukan perhatian
 
 Kedua platform memeriksa identitas SSH sebelum mengirim kredensial. Di iOS, kunci asing perlu konfirmasi sidik jari dan **Percayai dan hubungkan ulang**. Di Android, **Pengaturan → Umum → Keamanan → Terima identitas SSH baru secara otomatis** aktif secara bawaan: kunci mentah pertama disimpan, koneksi berikutnya harus cocok. Matikan untuk memeriksa sidik jari baru sebelum menyambung.
@@ -139,6 +141,8 @@ Periksa:
 - Untuk SOCKS5, atur alamat lokal, port, sandi dan DNS jarak jauh pada klien. Proxy aktif tidak mengalihkan semua aplikasi.
 - Untuk WireGuard, periksa jabat tangan, kunci, `AllowedIPs` dan DNS. Untuk Shadowsocks, cocokkan cipher/sandi dan relai UDP untuk DNS.
 - Untuk OpenVPN, gunakan profil mandiri kompatibel, verifikasi CA/identitas serta kredensial, sediakan DNS VPN bagi terowongan penuh. Perbaiki kesalahan autentikasi/sertifikat lalu mulai ulang profil.
+
+Status **Menunggu jabat tangan WireGuard** bisa muncul saat belum ada lalu lintas. Coba hubungi host dengan alamat dalam cakupan `AllowedIPs`. Terowongan ditampilkan sebagai aktif setelah jabat tangan pertama. Mobile SSH memperbarui koneksi WireGuard saat Anda berganti jaringan.
 
 SSH VPN, Shadowsocks dan OpenVPN dapat menahan trafik selama menyambung ulang tanpa beralih langsung. Menghentikan mengakhiri perlindungan. VPN tidak melewati batas internet dari penyedia atau administrator server.
 

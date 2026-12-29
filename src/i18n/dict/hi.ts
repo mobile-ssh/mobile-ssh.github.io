@@ -32,7 +32,7 @@ export const hi: Dict = {
     eyebrow: "Android और iOS के लिए SSH क्लाइंट",
     h1: "Mobile SSH",
     intro:
-      "फ़ोन और टैबलेट के लिए SSH टर्मिनल, tmux, herdr और Zellij प्रबंधक, SFTP, VNC डेस्कटॉप, जंप होस्ट और स्थानीय टनल। Eternal Terminal रुकावटों के बीच रिमोट शेल को चालू रखता है। Android में कोडिंग एजेंट चैट, वैकल्पिक वॉइस और प्रॉम्प्ट शेड्यूल, क्लाउड VPN सेटअप और USB/NFC सुरक्षा कुंजियाँ भी हैं।",
+      "फ़ोन या टैबलेट से SSH, SFTP, VNC और tmux के साथ सर्वर संभालें। Android पर लेबल से सत्र खोजें, चैट में Claude Code या Codex का काम देखें, अपना VPN सेट करें या USB या Bluetooth Classic से कंसोल से जुड़ें।",
     versionLine: "{count} भाषाएँ · Android स्रोत {version} · iOS {iosVersion} बीटा",
     ctaDocs: "दस्तावेज़ पढ़ें",
     ctaPlay: "Google Play पर पाएं",
@@ -57,6 +57,7 @@ export const hi: Dict = {
       "Mobile SSH सामान्य प्रशासन मार्ग को छोटा रखता है: सर्वर सहेजें, जुड़ें, सेशन सक्रिय रखें, ज़रूरत पड़ने पर फ़ाइलें स्थानांतरित करें और सक्रिय टर्मिनल पर तेज़ी से वापस लौटें।",
     features: [
       { title: "SSH टर्मिनल", text: "xterm-256color टर्मिनल: 24-bit ट्रू कलर, इटैलिक, टर्मिनल में खोज, OSC 133 शेल इंटीग्रेशन और पिंच-टू-ज़ूम टेक्स्ट आकार — साथ ही Android और iOS पर समायोज्य फ़ॉन्ट व रंग योजना और Nerd Font powerline/आइकन ग्लिफ़।" },
+      { title: "सीधे कनेक्शन (Android)", text: "USB/UART या पेयर किए गए Bluetooth Classic डिवाइस से कंसोल से जुड़ें या USB HID रिपोर्ट देखें। Telnet सिर्फ़ भरोसेमंद नेटवर्क पर इस्तेमाल करें। ये सभी विकल्प शुरू में बंद रहते हैं।" },
       { title: "मल्टी-सेशन ग्रिड", text: "आठ तक SSH सेशन एक आकार बदलने योग्य ग्रिड में — पैन टैप करके फ़ोकस करें, फ़ुल-स्क्रीन के लिए डबल-टैप, टेक्स्ट बदलने के लिए पिंच करें।" },
       { title: "क्लिक करने योग्य लिंक", text: "टर्मिनल आउटपुट में URLs को रेखांकित किया जाता है और एक टैप से ब्राउज़र में खुलते हैं — कॉपी करने या ऐप बदलने की ज़रूरत नहीं।" },
       { title: "सर्वर फ़ोल्डर और नाम", text: "सहेजे गए सर्वरों को संकुचनीय समूहों में व्यवस्थित करें, और किसी सर्वर को ऐसा नाम दें जो उसके पते की जगह दिखे। जब भी नाम अस्पष्ट पड़ सकता हो, पता अपने आप लौट आता है, इसलिए पंक्तियाँ कभी आपस में गड्डमड्ड नहीं होतीं।" },
@@ -200,11 +201,11 @@ export const hi: Dict = {
       "iPhone पर एजेंट अलर्ट सेटिंग्स: वाइब्रेशन, आवाज़ और केवल-हेडफ़ोन टॉगल।",
       "iPhone पर Mobile SSH होम स्क्रीन, सक्रिय सेशन की पट्टी और लाइव सेशन में लौटने हेतु «जारी रखें» पंक्ति, और उनके नीचे सर्वर, क्रेडेंशियल, लॉग, सेटिंग्स, जानकारी और प्लगइन टाइलें।"
     ],
-    compareHead: "Termux और Termius के साथ इसका स्थान",
+    compareHead: "मोबाइल SSH क्लाइंट की तुलना",
     compareIntro:
-      "Mobile SSH जान-बूझकर सीमित है: यह न तो पूर्ण Linux पर्यावरण है और न ही क्रॉस-प्लेटफ़ॉर्म टीम वॉल्ट। यह Android और iOS के लिए एक लोकल SSH/SFTP उपकरण है जो मोबाइल उपयोगकर्ताओं के लिए सबसे ज़रूरी सेशन नियंत्रण तक तेज़ पहुँच देता है।",
+      "SSH क्लाइंट, स्थानीय शेल और कोडिंग एजेंट ऐप की तुलना करें। देखें कि आपके हार्डवेयर के साथ कौन से कनेक्शन काम करते हैं, एजेंट कहाँ चलता है और किन सुविधाओं के लिए सदस्यता चाहिए।",
     compareGuideTitle: "तुलना मार्गदर्शिका",
-    compareGuideText: "अपने फ़ोन या टैबलेट पर Mobile SSH, Termux या Termius में से कब क्या चुनें।",
+    compareGuideText: "Mobile SSH की तुलना Termius, ConnectBot, ServerBox, Blink Shell और Termux से करें। फ़ोन पर सीरियल टर्मिनल और कोडिंग एजेंट के विकल्प भी देखें।",
     privacyTitle: "गोपनीयता नीति",
     privacyText: "देखें कि कौन-सी कनेक्शन जानकारी डिवाइस पर रहती है और क्या आपके सर्वरों को भेजी जाती है।",
     vpnHead: "आपके अपने क्लाउड खाते में VPN",
@@ -264,6 +265,17 @@ export const hi: Dict = {
         ]
       },
       {
+        title: "सीधे कनेक्शन (Android)",
+        items: [
+          "सेटिंग्स → सामान्य → सीधे कनेक्शन — ज़रूरी टर्मिनल चालू करके होम स्क्रीन से खोलें। शुरू में सभी बंद रहते हैं। टर्मिनल से बाहर निकलने या ऐप को बैकग्राउंड में भेजने पर कनेक्शन बंद हो जाता है।",
+          "USB सीरियल और USB HID के लिए फ़ोन में USB होस्ट मोड होना चाहिए।",
+          "USB सीरियल / UART (FTDI, CH340/CH341, CP210x, PL2303, CDC-ACM) — पोर्ट चुनें और डिवाइस के मुताबिक बॉड दर, डेटा बिट, पैरिटी और स्टॉप बिट सेट करें। डिफ़ॉल्ट सेटिंग 115200 8N1 है। पूछे जाने पर USB ऐक्सेस दें।",
+          "ब्लूटूथ सीरियल (SPP) — पहले ब्लूटूथ सेटिंग में Bluetooth Classic सीरियल डिवाइस पेयर करें।",
+          "Telnet, पासवर्ड और डेटा बिना एन्क्रिप्शन के भेजता है। इसका इस्तेमाल सिर्फ़ भरोसेमंद नेटवर्क पर करें। होस्ट और पोर्ट (डिफ़ॉल्ट 23) डालें। सेव किए गए SSH क्रेडेंशियल इस्तेमाल नहीं होते।",
+          "सेटिंग्स → सामान्य → USB HID — डिवाइस की रिपोर्ट देखने और भेजने के लिए होम स्क्रीन पर USB HID दिखाएँ। यह सेटिंग बंद होने पर भी USB सुरक्षा कुंजियाँ काम करती हैं।"
+        ]
+      },
+      {
         title: "टर्मिनल",
         items: [
           "24-bit ट्रू कलर और इटैलिक के साथ VT100/xterm-256color शैली का टर्मिनल व्यवहार — शेल को TERM=xterm-256color और COLORTERM=truecolor बताया जाता है",
@@ -279,6 +291,7 @@ export const hi: Dict = {
           "टैप-टू-फ़ोकस, वैकल्पिक «टैप पर कीबोर्ड दिखाएँ», कॉपी और सब-कॉपी क्रियाएँ",
           "पिंच ज़ूम से टेक्स्ट आकार बदलें और रिमोट टर्मिनल आकार बदलें",
           "डबल-टैप से पैन फ़ुल-स्क्रीन",
+          "Android पर फ़ोन आड़ा करके सर्वर के नाम पर टैप करें और सत्र बदलें या दो सत्र साथ-साथ देखें। कीबोर्ड खुलने पर सक्रिय टर्मिनल को ज़्यादा जगह मिलती है",
           "टर्मिनल पाठ चुनने के लिए देर तक दबाएँ, फिर कॉपी, पेस्ट, साझा करें या सभी चुनें। Android पेन का आकार बदले बिना चयन टूलबार में कॉपी और पेस्ट दिखाता है; संकरी स्क्रीन पर आइकन दिखते हैं",
           "OSC 52 क्लिपबोर्ड — रिमोट tmux या vim सेशन से टेक्स्ट सीधे फ़ोन क्लिपबोर्ड पर कॉपी करें (Android और iOS)",
           "दोनों प्लेटफ़ॉर्म पर हार्डवेयर कीबोर्ड और आवाज़ से लिखना; iOS में स्वतः सुधार सहित डिक्टेशन और सुझाव डिफ़ॉल्ट चालू है। सीधे टर्मिनल इनपुट के लिए बंद करें",
@@ -289,6 +302,7 @@ export const hi: Dict = {
           "समायोज्य टर्मिनल फ़ॉन्ट (सिस्टम मोनोस्पेस, JetBrains Mono या Source Code Pro) और ANSI रंग योजना (Solarized, Gruvbox, Dracula, Nord) Android और iOS पर, खुले पैन पर लाइव लागू",
           "सेटिंग में या पिंच करके टर्मिनल पाठ का आकार बदलें। Android में टर्मिनल के रंग डिफ़ॉल्ट रूप से ऐप की थीम अपनाते हैं; निश्चित रंग योजना रखने के लिए टर्मिनल को ऐप की थीम से मिलाएँ बंद करें",
           "कनेक्शन दर और रुके लिंक के संकेत व्यस्त कमांड व जवाब न देने वाले कनेक्शन में अंतर बताते हैं; वैकल्पिक मंद स्क्रीन और कंपन",
+          "टाइप करने में देरी कम करने के लिए Android पर धीमे कनेक्शन का मोड डिफ़ॉल्ट रूप से चालू रहता है। बड़ा आउटपुट दिखने में ज़्यादा समय लग सकता है। सेटिंग बदलने के बाद फिर से कनेक्ट करें",
           "रिमोट सूचनाएँ, कमांड-समाप्ति अलर्ट और रिमोट क्लिपबोर्ड पढ़ने की अनुमतियाँ सेटिंग्स में हैं; डिफ़ॉल्ट बंद हैं",
           "Android और iOS पर टर्मिनल गेम में दिशा के अनुसार स्वाइप करके तीर कुंजियाँ भेजने की सुविधा चालू की जा सकती है; सामान्य स्क्रॉलिंग डिफ़ॉल्ट रहती है",
           "Android पर ऊपरी आइकन में टूलबार कार्रवाइयों का क्रम बदलें, उन्हें छिपाएँ या इंस्टॉल किए प्लगइन के शॉर्टकट जोड़ें। खोज और रिमोट डेस्कटॉप डिफ़ॉल्ट रूप से छिपे हैं। पूर्ण स्क्रीन में टूलबार छिपता है और अतिरिक्त कुंजियाँ दिखती रहती हैं; दोनों को अलग-अलग सेट करें"
@@ -310,6 +324,7 @@ export const hi: Dict = {
           "एजेंट एकीकरण आपके सर्वर पर चलता है। Android चैट Claude Code या Codex के जीवनचक्र हुक इंस्टॉल करने का विकल्प देती है; iOS में एजेंट अलर्ट सेटिंग में एजेंट हुक इंस्टॉल करें है",
           "नेटवर्क टूटने, स्लीप और IP बदलाव में भी बचे रहने वाले सेशनों के लिए Eternal Terminal (ET) ट्रांसपोर्ट, SSH के ज़रिए वैकल्पिक स्वचालित etserver सेटअप के साथ",
           "Tmux मैनेजर: सेशन, विंडो और पैन सूचीबद्ध करें और स्विच करें — attach, नाम बदलें, बनाएँ, विभाजित करें, ज़ूम करें या समाप्त करें; नाम/तिथि से छँटाई और इनपुट की प्रतीक्षा कर रहे एजेंट के लिए 🔔",
+          "Android पर tmux सत्र का नाम बदले बिना उसे लेबल दें और नाम या लेबल से खोजें",
           "एक मल्टिप्लेक्सर बटन tmux, herdr और Zellij मैनेजर खोलता है; Herdr में पैन पूर्वावलोकन, फ़ोकस और उत्तर तथा Zellij में चालू और समाप्त सेशन समर्थित हैं",
           "लोड किए गए tmux, herdr और Zellij सेशन, सॉकेट, विंडो/टैब और पेन में खोजें; मेल खाते नतीजे अपनी मूल शाखा के संदर्भ में दिखते हैं। बिना खोली गई रिमोट शाखाओं में खोज नहीं होती",
           "Android पर tmux सफ़ाई बंद सर्वर के बचे सॉकेट हटाती है और उन सहेजे सॉकेट को भूलती है जिनकी फ़ाइलें नहीं रहीं; सुन रहे tmux सर्वर के सॉकेट बनाए रखे जाते हैं"
@@ -320,6 +335,7 @@ export const hi: Dict = {
         items: [
           "लोकल और रिमोट फ़ाइलों के लिए दो-पैन SFTP ब्राउज़र, साथ में एक ट्रांसफ़र लॉग जो हर ट्रांसफ़र दिखाता है और स्क्रॉल होता है",
           "अपलोड और डाउनलोड कतार में लगाएँ और फ़ाइलें Mobile SSH में साझा करें। Android खुले टर्मिनल का इस्तेमाल करता है और दोबारा जुड़ने पर अपलोड जारी रख सकता है; iOS Share Extension का अपलोड आख़िरी सफलतापूर्वक जुड़े सर्वर पर जाता है",
+          "Android पर अगर SFTP अपलोड चैनल खुलने की समय सीमा बीत जाती है, तो ऐप कोई डेटा लिखने से पहले एक बार फिर कोशिश करता है",
           "फ़ोन और रिमोट होस्ट के बीच फ़ोल्डर का पुनरावर्ती (रिकर्सिव) अपलोड और डाउनलोड",
           "रिमोट नाम बदलें, हटाएँ, बनाएँ, संपादित करें, .tar.gz में संपीड़ित करें, अनुमतियाँ बदलें (chmod/chown) और विवरण देखें",
           "डाउनलोड की गई फ़ाइल को दोनों प्लेटफ़ॉर्म पर किसी अन्य ऐप में खोलें — iOS पर डाउनलोड Files ऐप में «On My iPhone» के नीचे भी दिखते हैं",
@@ -365,6 +381,7 @@ export const hi: Dict = {
         title: "प्लगइन",
         items: [
           "कैटलॉग प्लगइन खोजें, इंस्टॉल करें और चलाएँ। Android मूल कैटलॉग में नया संगत संस्करण उपलब्ध होने पर अपडेट करें दिखाता है और प्लगइन की सेटिंग व डेटा सुरक्षित रखता है",
+          "Android पर खोज का हर शब्द प्लगइन के नाम, विवरण, श्रेणी या छोटे ID में होना चाहिए। आप पूरा ID भी ज्यों का त्यों दर्ज कर सकते हैं",
           "प्लगइन सार्वजनिक कैटलॉग से माँग पर डाउनलोड होते हैं और SHA-256 सत्यापन के साथ ऐप-निजी स्टोरेज में रखे जाते हैं",
           "प्लगइन खुद बताता है कि उसे क्या चाहिए — SSH कमांड, कोई टनल, स्टोरेज — और ऐप वह सब मना कर देता है जो उसने माँगा नहीं था",
           "सर्वर पर बदलाव चलने से पहले जाँचें और मंज़ूर करें। Android के निर्देशित वर्कफ़्लो में नाम वाले समीक्षा खंड और मूल विवरण देखने का विकल्प है; इन्हें रोककर बाद में जारी कर सकते हैं",
@@ -414,6 +431,8 @@ export const hi: Dict = {
         items: [
           "डिफ़ॉल्ट रूप से बंद; सेटिंग्स में चालू करें। Gemma 4 सीधे फ़ोन पर चल सकता है: Hugging Face से एक बार मॉडल डाउनलोड करें और बोली डिवाइस पर ही रहती है, बिना वॉइस सर्वर के",
           "सर्वर या स्क्रीन के बारे में पूछें, सर्वर और सेशन खोलें, कोडिंग एजेंट का जवाब सुनें, या उसके लिए प्रॉम्प्ट बोलकर लिखवाएँ; केवल-पढ़ने वाली जाँचों की छोटी सूची के अलावा कमांड के लिए आपकी हाँ ज़रूरी है",
+          "टर्मिनल खोले बिना Gemma से बात करें। कनेक्ट होने पर नाम के किसी हिस्से से tmux सत्र या सॉकेट खोजें या Gemma से टर्मिनल में कुछ टाइप किए बिना स्क्रीन पढ़कर सुनाने को कहें",
+          "जवाब सुनते समय रोकने, जारी रखने, दोहराने और आगे बढ़ने के बटन तभी दिखते हैं जब वह काम किया जा सकता है",
           "या आवाज़ को अपने Linux SSH सर्वर पर चलाएँ, संदेश या लाइव बातचीत और सर्वर सहायक, Codex या Claude के साथ; टर्मिनल इनपुट और मल्टिप्लेक्सर में बदलाव के लिए अलग से अनुमति चालू करनी होती है",
           "Gemma के लिए समर्थित 64-बिट फ़ोन और लगभग 2.6–3.7 GB का अलग मॉडल डाउनलोड चाहिए। मीटर्ड डाउनलोड पर पुष्टि चाहिए, और Wi-Fi डाउनलोड मीटर्ड कनेक्शन पर जाने से रुक जाता है",
           "रुकी बातचीत वॉइस पेज, सूचना या हेडसेट के प्ले से जारी करें। दूसरे ऐप के ऑडियो लेने से रुकी बातचीत उसका ऑडियो समाप्त होने पर फिर चलती है"
@@ -424,6 +443,7 @@ export const hi: Dict = {
         "items": [
           "सर्वर पर पहले से चल रही Claude Code या Codex बातचीत के लिए चैट खोलें; वर्तमान tmux पेन अपनाएँ या शीर्षक से बातचीत खोजकर चुनें",
           "स्वरूपित उत्तरों में कॉपी किया जा सकने वाला कोड, तालिकाएँ, कार्य सूचियाँ और लिंक हैं। आपके प्रॉम्प्ट उभारे जाते हैं और पिछला/अगला नेविगेशन मिलता है",
+          "पिछले प्रॉम्प्ट पर लौटने के लिए स्क्रॉलबार खींचें या किसी निशान पर टैप करें। तालिका से टेक्स्ट चुनकर कॉपी करें",
           "चैट और टर्मिनल इनपुट एक ड्राफ़्ट साझा करते हैं। सुझाए एजेंट हुक इंस्टॉल करके प्रॉम्प्ट भेजें और फ़ाइलें जोड़ें; प्रदाता का भरोसा स्वीकार करना या फिर लोड करना अभी भी आवश्यक हो सकता है",
           "चैट सर्वर पर छोटा सहायक इंस्टॉल करती है और उसे Python 3.8 या नया चाहिए। वह कोडिंग एजेंट को कभी शुरू या फिर शुरू नहीं करती"
         ]
@@ -443,61 +463,79 @@ export const hi: Dict = {
       "सुरक्षा नोट: वर्तमान ऐप सहेजी गई सर्वर और क्रेडेंशियल जानकारी डिवाइस पर ही रखता है (iOS पर गोपनीय जानकारी सिस्टम Keychain में रहती है)। कोई क्लाउड सिंक नहीं है। मज़बूत स्क्रीन लॉक से डिवाइस सुरक्षित रखें और साझा डिवाइस पर क्रेडेंशियल सहेजने से बचें।"
   },
   compare: {
-    metaTitle: "मोबाइल पर Mobile SSH बनाम Termux बनाम Termius",
+    metaTitle: "मोबाइल SSH क्लाइंट की तुलना | Mobile SSH",
     metaDescription:
-      "Android और iOS पर SSH वर्कफ़्लो के लिए Mobile SSH, Termux और Termius की संतुलित तुलना।",
+      "Mobile SSH की तुलना Termius, ConnectBot, ServerBox, Blink Shell और Termux से करें। फ़ोन पर सीरियल टर्मिनल और कोडिंग एजेंट के विकल्प भी देखें।",
     eyebrow: "मोबाइल SSH विकल्प",
-    h1: "Mobile SSH बनाम Termux बनाम Termius",
+    h1: "मोबाइल SSH क्लाइंट की तुलना",
     intro:
-      "Mobile SSH Android और iOS पर SSH, SFTP, VNC और मल्टिप्लेक्सर मैनेजर जोड़ता है; Android में VPN क्लाइंट और सुरक्षा-कुंजी प्रमाणीकरण भी हैं। Termux Android का Linux वातावरण है और Termius खाते पर आधारित उत्पादकता सुविधाओं वाला बहु-प्लेटफ़ॉर्म SSH क्लाइंट है।",
-    columns: {
-      need: "ज़रूरत",
-      mobileSsh: "Mobile SSH",
-      termux: "Termux",
-      termius: "Termius"
-    },
+      "Android पर ConnectBot और iOS पर Blink Shell, दोनों SSH और Mosh का समर्थन करते हैं। ServerBox से सर्वर की निगरानी करें, Termius से टीम के साथ होस्ट साझा करें और Termux से Android पर Linux टूल चलाएँ। हर ऐप की तुलना Mobile SSH से करें।",
+    need: "ज़रूरत",
+    compareWith: "Mobile SSH की तुलना किससे करें?",
+    allApps: "सभी ऐप",
     rows: [
       {
         need: "मुख्य उद्देश्य",
-        mobileSsh: "SSH, SFTP, VNC, जंप होस्ट और मल्टीप्लेक्सर प्रबंधक; Android में कोडिंग एजेंट चैट, निर्देशित क्लाउड VPN सेटअप, सुरक्षा कुंजियाँ और वैकल्पिक वॉइस व प्रॉम्प्ट शेड्यूल भी हैं।",
+        mobileSsh: "Android और iOS पर SSH, SFTP, VNC और tmux। Android पर कोडिंग एजेंट से चैट और सीरियल कंसोल भी उपलब्ध हैं।",
         termux: "APT पैकेज वाला Android टर्मिनल अनुकरणकर्ता और Linux पर्यावरण।",
-        termius: "Android, iOS, डेस्कटॉप और वेब-केंद्रित टीम वर्कफ़्लो के लिए आधुनिक SSH क्लाइंट।"
+        termius: "फ़ोन और कंप्यूटर पर SSH, SFTP, Mosh और Telnet। Mosh के लिए संगत सर्वर चाहिए।",
+        connectbot: "Android के लिए ओपन सोर्स SSH और Mosh क्लाइंट।",
+        serverbox: "SSH और Mosh टर्मिनल के साथ सर्वर की निगरानी।",
+        blink: "iPhone और iPad पर SSH, Mosh और स्थानीय Unix टूल।"
       },
       {
         need: "सेटअप शैली",
         mobileSsh: "सर्वर और पहचान विवरण सहेजें, चाहें तो जंप होस्ट चुनें, फिर प्रमाणीकरण से पहले सर्वर पहचान जाँचकर जुड़ें।",
         termux: "OpenSSH जैसे पैकेज स्थापित करें, शेल उपकरण कॉन्फ़िगर करें और Linux-जैसी कमांड लाइन से काम करें।",
-        termius: "Termius ऐप/खाता मॉडल के माध्यम से होस्ट, कुंजियाँ, स्निपेट और वॉल्ट बनाएँ या सिंक करें।"
+        termius: "Starter आपके कनेक्शन मुफ़्त में स्थानीय वॉल्ट में रखता है। Pro से डिवाइसों के बीच सिंक कर सकते हैं और Team में साझा वॉल्ट मिलता है।",
+        connectbot: "होस्ट सेव करें और उसकी कुंजी की पुष्टि करें।",
+        serverbox: "SSH से सर्वर जोड़ें या ServerBox Monitor इस्तेमाल करें।",
+        blink: "होस्ट सेव करें या सीधे ssh कमांड चलाएँ।"
       },
       {
         need: "मोबाइल टर्मिनल नियंत्रण",
         mobileSsh: "अतिरिक्त कुंजियाँ, ग्रिड, पूर्ण स्क्रीन, पिंच ज़ूम, क्लिपबोर्ड नियंत्रण और बाहरी कीबोर्ड। Android पूर्ण स्क्रीन में अतिरिक्त कुंजियाँ डिफ़ॉल्ट रूप से दिखाता है। सीधे इनपुट के लिए iOS में श्रुतलेखन और सुझाव बंद कर सकते हैं।",
         termux: "शक्तिशाली टर्मिनल पर्यावरण; व्यवहार स्थापित उपकरणों और विन्यास पर निर्भर है।",
-        termius: "मोबाइल कीबोर्ड ऐडऑन, इशारे, टैब, स्वतः-पूर्ण, स्निपेट और परिष्कृत टर्मिनल UX।"
+        termius: "मोबाइल कीबोर्ड ऐडऑन, इशारे, टैब, स्वतः-पूर्ण, स्निपेट और परिष्कृत टर्मिनल UX।",
+        connectbot: "Ctrl, Esc और तीर वाली कुंजियाँ स्क्रीन पर रखें।",
+        serverbox: "स्क्रीन पर कुंजियाँ और tmux के कंट्रोल।",
+        blink: "कुंजियों के काम और शॉर्टकट अपने हिसाब से बदलें।"
       },
       {
         need: "फ़ाइल ट्रांसफ़र",
         mobileSsh: "दोनों प्लेटफ़ॉर्म पर दो-पैन SFTP, tmux-संबंधित फ़ोल्डर इतिहास, रिमोट फ़ाइल साझा और आने वाली साझा फ़ाइलें; iOS बाहरी Files फ़ोल्डर याद रखता है।",
         termux: "scp, sftp, rsync जैसी कमांड-लाइन या स्थापित फ़ाइल उपयोगिताओं का प्रयोग।",
-        termius: "अंतर्निहित SFTP तथा होस्ट व कुंजी का प्रबंधन।"
+        termius: "अंतर्निहित SFTP तथा होस्ट व कुंजी का प्रबंधन।",
+        connectbot: "SSH पर ZMODEM से फ़ाइलें भेजें और पाएँ।",
+        serverbox: "SFTP या SCP से फ़ाइलें देखें और उनमें बदलाव करें।",
+        blink: "Files ऐप में SFTP इस्तेमाल करें या scp चलाएँ।"
       },
       {
         need: "मल्टी-सेशन कार्य",
-        mobileSsh: "ग्रिड में एक साथ आठ SSH सेशन तक।",
+        mobileSsh: "एक ग्रिड में आठ तक SSH सत्र। Android पर फ़ोन को आड़ा करके सर्वर के नाम पर टैप करें और सत्र बदलें या दो सत्र साथ-साथ देखें। नाम या लेबल से tmux सत्र खोजें।",
         termux: "Termux के भीतर या रिमोट शेल में tmux जैसे मल्टीप्लेक्सर का उपयोग।",
-        termius: "प्लेटफ़ॉर्म और प्लान के अनुसार टैब और स्प्लिट-व्यू वर्कफ़्लो।"
+        termius: "प्लेटफ़ॉर्म और प्लान के अनुसार टैब और स्प्लिट-व्यू वर्कफ़्लो।",
+        connectbot: "खुले टर्मिनलों के बीच स्विच करें।",
+        serverbox: "स्क्रीन बाँटकर कई पैन में एक साथ टाइप करें।",
+        blink: "iPad पर टैब और कई विंडो इस्तेमाल करें।"
       },
       {
         need: "डेटा मॉडल",
         mobileSsh: "डिवाइस पर प्रोफ़ाइल, पहचान विवरण, होस्ट भरोसा और सेटिंग्स; इन्वेंटरी व सेटिंग्स का वैकल्पिक स्थानांतरण योग्य बैकअप। Android बैकअप में VPN प्रोफ़ाइल भी हैं; SSH भरोसा हर डिवाइस पर रहता है।",
         termux: "Termux ऐप पर्यावरण के भीतर Linux-जैसी फ़ाइल सिस्टम और पैकेज।",
-        termius: "होस्ट, कुंजियाँ, स्निपेट, फ़ॉरवर्डिंग नियम, known hosts और टीम साझाकरण हेतु एन्क्रिप्टेड वॉल्ट।"
+        termius: "होस्ट, कुंजियाँ, स्निपेट, फ़ॉरवर्डिंग नियम, known hosts और टीम साझाकरण हेतु एन्क्रिप्टेड वॉल्ट।",
+        connectbot: "डिवाइस पर सेव होस्ट की सेटिंग Android बैकअप में शामिल हो सकती हैं।",
+        serverbox: "एन्क्रिप्ट किए गए बैकअप और WebDAV या iCloud से सिंक।",
+        blink: "सेव किए गए होस्ट को iCloud से सिंक करने का विकल्प।"
       },
       {
         need: "सबसे उपयुक्त",
         mobileSsh: "सर्वरों से जुड़ने, फ़ाइलें स्थानांतरित करने और सेशन सक्रिय रखने हेतु Android या iOS पर सरल ऐप चाहिए।",
         termux: "Android पर पूर्ण कमांड-लाइन पर्यावरण चाहिए और पैकेज स्थापित/कॉन्फ़िगर करने में सहज हैं।",
-        termius: "क्रॉस-डिवाइस सिंक, परिष्कृत उत्पादकता विशेषताएँ, वॉल्ट और सहयोग चाहिए।"
+        termius: "क्रॉस-डिवाइस सिंक, परिष्कृत उत्पादकता विशेषताएँ, वॉल्ट और सहयोग चाहिए।",
+        connectbot: "Android पर सर्वर की तुरंत जाँच और SSH टनल खोलना।",
+        serverbox: "संसाधनों के इस्तेमाल पर नज़र रखना और कंटेनर सँभालना।",
+        blink: "बाहरी कीबोर्ड से iPad पर कोड लिखना।"
       }
     ],
     cards: [
@@ -514,97 +552,115 @@ export const hi: Dict = {
         body: "एन्क्रिप्टेड वॉल्ट सिंक, टीम साझाकरण, कुंजी-प्रबंधन, स्निपेट और कई डिवाइसों पर एक जैसा ऐप वाली व्यावसायिक, क्रॉस-प्लेटफ़ॉर्म SSH कार्यस्थली चाहिए।"
       }
     ],
+    alternativesHeading: "आपके काम के लिए कौन सा टर्मिनल सही है?",
+    hardwareHeading: "Android के लिए सीरियल टर्मिनल",
+    alternatives: {
+      connectbot: "Android पर नेटवर्क बदलते समय सत्र चालू रखने के लिए ConnectBot में Mosh और Mobile SSH में Eternal Terminal है। दोनों के लिए सर्वर पर अलग-अलग सॉफ़्टवेयर चाहिए।",
+      serverbox: "ServerBox में CPU और मेमोरी के ग्राफ़, Docker लॉग, SSH और SFTP एक साथ मिलते हैं। Mobile SSH में आप चालू टर्मिनल के बीच स्विच कर सकते हैं और Android पर लेबल से tmux सत्र खोज सकते हैं।",
+      blink: "iPhone और iPad पर Blink Shell में SSH, Mosh, स्थानीय Unix टूल और Files में SFTP मिलते हैं। Mobile SSH में दो पैनल वाला SFTP ब्राउज़र है।",
+      serialUsb: "USB से जुड़े माइक्रोकंट्रोलर के लिए Serial USB Terminal में लाइन दर लाइन काम करने वाला कंसोल है। Android पर Mobile SSH भी USB/UART के लिए बॉड दर, पैरिटी और स्टॉप बिट सेट करने देता है।",
+      serialBluetooth: "Mobile SSH, Android पर पेयर किए गए Bluetooth Classic SPP डिवाइस से जुड़ता है। BLE UART के लिए देखें कि Serial Bluetooth Terminal आपके अडैप्टर को सपोर्ट करता है या नहीं।"
+    },
+    sources: "स्रोत",
+    yes: "हाँ",
+    no: "नहीं",
     featureHeading: "फ़ीचर दर फ़ीचर",
     featureRows: [
-      { category: "कनेक्शन", feature: "Android और iOS पर चलता है",                mobile: "yes",    termux: "केवल Android", termius: "yes" },
-      { category: "कनेक्शन", feature: "सहेजी गई सर्वर प्रोफ़ाइलें",               mobile: "yes",    termux: "ssh config के ज़रिए", termius: "yes" },
-      { category: "कनेक्शन", feature: "सहेजे गए सर्वर खोजें",                     mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "कनेक्शन", feature: "सर्वर फ़ोल्डर / समूह",                     mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "कनेक्शन", feature: "खोज-पहले नया सेशन चयनकर्ता",               mobile: "Android", termux: "no",          termius: "no" },
-      { category: "कनेक्शन", feature: "प्रति सर्वर कई पते (LAN/VPN रोमिंग)",     mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "कनेक्शन", feature: "पुन: उपयोग योग्य क्रेडेंशियल रिकॉर्ड",    mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "कनेक्शन", feature: "होम स्क्रीन बताती है कि किस काम पर लौटें",  mobile: "yes",    termux: "no",           termius: "आंशिक" },
-      { category: "कनेक्शन", feature: "ऑफ़लाइन tmux सेशन सूची (कनेक्शन की ज़रूरत नहीं)", mobile: "yes", termux: "no",     termius: "no" },
-      { category: "कनेक्शन", feature: "पते के बजाय दिखने वाले नामित सर्वर",       mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "कनेक्शन", feature: "लॉगिन लॉग",                                mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "कनेक्शन", feature: "Teleport प्रॉक्सी ट्रांसपोर्ट (प्रयोगात्मक)", mobile: "Android", termux: "no",       termius: "no" },
-      { category: "कनेक्शन", feature: "IPv6 होस्ट और फ़ॉरवर्ड गंतव्य",            mobile: "yes",    termux: "yes",          termius: "आंशिक" },
-      { category: "टर्मिनल", feature: "SSH टर्मिनल",                               mobile: "yes",    termux: "OpenSSH के ज़रिए",  termius: "yes" },
-      { category: "टर्मिनल", feature: "xterm-256color अनुकरण",                     mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "टर्मिनल", feature: "समायोज्य स्क्रॉलबैक (1k–50k पंक्तियाँ)",   mobile: "yes",    termux: "कॉन्फ़िगर करने योग्य", termius: "आंशिक" },
-      { category: "टर्मिनल", feature: "टर्मिनल में खोज (स्क्रॉलबैक)",             mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "टर्मिनल", feature: "अतिरिक्त कुंजी पंक्ति (ESC/TAB/CTRL/…)",  mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "टर्मिनल", feature: "पिंच-टू-ज़ूम टेक्स्ट आकार",               mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "टर्मिनल", feature: "डबल-टैप से पैन फ़ुल-स्क्रीन",              mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "टर्मिनल", feature: "टर्मिनल आउटपुट में टैप करने योग्य URLs",   mobile: "yes",    termux: "आंशिक",      termius: "yes" },
-      { category: "टर्मिनल", feature: "टेक्स्ट चयन: कॉपी / साझा / सब चुनें",     mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "टर्मिनल", feature: "हार्डवेयर / Bluetooth कीबोर्ड समर्थन",     mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "टर्मिनल", feature: "शेल इंटीग्रेशन (OSC 133)",                 mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "टर्मिनल", feature: "इनलाइन छवियाँ (Kitty ग्राफ़िक्स)",         mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "टर्मिनल", feature: "ऐप द्वारा खींचे गए मोज़ेक ग्लिफ़ (chafa, ANSI कला)", mobile: "yes", termux: "फ़ॉन्ट पर निर्भर", termius: "no" },
-      { category: "टर्मिनल", feature: "माउस-मोड TUI में टैप क्लिक की तरह काम करता है", mobile: "yes", termux: "yes",   termius: "no" },
-      { category: "टर्मिनल", feature: "Nerd Font / powerline ग्लिफ़ रेंडरिंग",    mobile: "yes",     termux: "कॉन्फ़िगर करने योग्य", termius: "आंशिक" },
-      { category: "सेशन",    feature: "एक साथ कई SSH सेशन",                        mobile: "अधिकतम 8", termux: "अधिकतम 8",   termius: "yes" },
-      { category: "सेशन",    feature: "ग्रिड पैन लेआउट",                           mobile: "yes",    termux: "tmux के ज़रिए",  termius: "टैब" },
-      { category: "सेशन",    feature: "tmux-समर्थित स्क्रॉलिंग",                   mobile: "yes",    termux: "yes",          termius: "no" },
-      { category: "सेशन",    feature: "रिकनेक्ट पर tmux reattach संकेत",           mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "सेशन",    feature: "एजेंट अलर्ट (Claude Code / Codex)",         mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "सेशन",    feature: "सेशन सूची के साथ चल रही नोटिफ़िकेशन",      mobile: "Android", termux: "आंशिक",     termius: "no" },
-      { category: "सेशन",    feature: "फ़ोरग्राउंड सेवा और वेक लॉक",              mobile: "Android", termux: "yes",         termius: "आंशिक" },
-      { category: "सेशन",    feature: "बैकऑफ़ के साथ ऑटो-रिकनेक्ट",              mobile: "yes",    termux: "autossh के ज़रिए", termius: "yes" },
-      { category: "फ़ाइलें", feature: "अंतर्निहित SFTP फ़ाइल ट्रांसफ़र UI",       mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "फ़ाइलें", feature: "लोकल + रिमोट दो-पैन ब्राउज़र",             mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "फ़ाइलें", feature: "अपलोड / डाउनलोड कतार",                     mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "फ़ाइलें", feature: "रिमोट नाम बदलें / हटाएँ / बनाएँ",          mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "फ़ाइलें", feature: "रिमोट फ़ाइल अनुमति दृश्य",                 mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "फ़ाइलें", feature: "प्रति-होस्ट नाम या तिथि से छाँटें",        mobile: "yes",    termux: "no",           termius: "आंशिक" },
-      { category: "टनल",     feature: "लोकल पोर्ट फ़ॉरवर्डिंग",                   mobile: "yes",    termux: "CLI के ज़रिए",      termius: "yes" },
-      { category: "टनल",     feature: "सर्वर प्रोफ़ाइल के साथ सहेजी गई टनल",     mobile: "yes",    termux: "ssh config के ज़रिए", termius: "yes" },
-      { category: "टनल",     feature: "रनटाइम टनल जोड़ें / हटाएँ",               mobile: "no",     termux: "no",           termius: "yes" },
-      { category: "कुंजियाँ", feature: "पासवर्ड प्रमाणीकरण",                      mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "कुंजियाँ", feature: "निजी-कुंजी प्रमाणीकरण",                   mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "कुंजियाँ", feature: "डिवाइस पर कुंजी जनरेशन",                  mobile: "yes",    termux: "ssh-keygen के ज़रिए", termius: "yes" },
-      { category: "कुंजियाँ", feature: "जनरेट की गई सार्वजनिक कुंजी साझा / सहेजें", mobile: "yes", termux: "yes",          termius: "yes" },
-      { category: "बैकअप",   feature: "सर्वर बैकअप निर्यात / आयात",               mobile: "yes",    termux: "termux-backup के ज़रिए", termius: "Pro क्लाउड वॉल्ट" },
-      { category: "बैकअप",   feature: "एन्क्रिप्टेड लोकल बैकअप फ़ाइल",            mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "बैकअप",   feature: "कोई खाता आवश्यक नहीं",                     mobile: "yes",    termux: "yes",          termius: "आंशिक" },
-      { category: "गोपनीयता और लागत", feature: "कोई Pro पेवॉल नहीं",              mobile: "yes",    termux: "yes",          termius: "आंशिक" },
-      { category: "गोपनीयता और लागत", feature: "कोई विज्ञापन नहीं",               mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "गोपनीयता और लागत", feature: "विश्लेषण ऑप्ट-आउट",              mobile: "yes", termux: "कोई विश्लेषण नहीं", termius: "no" },
-      { category: "गोपनीयता और लागत", feature: "केवल लोकल डेटा (कोई क्लाउड सिंक नहीं)",    mobile: "yes", termux: "yes", termius: "आंशिक" },
-      { category: "गोपनीयता और लागत", feature: "Secure screen (स्क्रीन कैप्चर रोकें)", mobile: "yes",  termux: "no",         termius: "no" },
-      { category: "सेशन",    feature: "Eternal Terminal (लचीले सेशन)",             mobile: "yes",    termux: "CLI के ज़रिए",   termius: "no" },
-      { category: "सेशन",    feature: "SSH पर etserver की स्वतः स्थापना",          mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "सेशन",    feature: "tmux सेशन मैनेजर",                           mobile: "yes",    termux: "CLI के ज़रिए",   termius: "no" },
-      { category: "सेशन",    feature: "herdr और Zellij सेशन मैनेजर",               mobile: "yes"    , termux: "CLI के ज़रिए",  termius: "no" },
-      { category: "सेशन",    feature: "अटके हुए एजेंट को एक-टैप जवाब",             mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "प्लगइन",  feature: "प्लगइन समर्थन",                            mobile: "yes",    termux: "पैकेजों के ज़रिए", termius: "no" },
-      { category: "प्लगइन",  feature: "माँग पर स्थापित होने वाला प्लगइन कैटलॉग",   mobile: "yes",    termux: "no",           termius: "no" }
+      { category: "कनेक्शन", feature: "Android और iOS पर चलता है",                mobile: "yes",    termux: "केवल Android", termius: "yes", connectbot: "केवल Android", serverbox: "yes", blink: "iOS / iPadOS" },
+      { category: "कनेक्शन", feature: "सहेजी गई सर्वर प्रोफ़ाइलें",               mobile: "yes",    termux: "ssh config के ज़रिए", termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "कनेक्शन", feature: "सहेजे गए सर्वर खोजें",                     mobile: "yes",    termux: "no",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "कनेक्शन", feature: "सर्वर फ़ोल्डर / समूह",                     mobile: "yes",    termux: "no",           termius: "yes", connectbot: "दस्तावेज़ों में उल्लेख नहीं", serverbox: "टैग", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "कनेक्शन", feature: "खोज-पहले नया सेशन चयनकर्ता",               mobile: "Android", termux: "no",          termius: "no", connectbot: "दस्तावेज़ों में उल्लेख नहीं", serverbox: "yes", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "कनेक्शन", feature: "प्रति सर्वर कई पते (LAN/VPN रोमिंग)",     mobile: "yes",    termux: "no",           termius: "no", connectbot: "दस्तावेज़ों में उल्लेख नहीं", serverbox: "yes", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "कनेक्शन", feature: "पुन: उपयोग योग्य क्रेडेंशियल रिकॉर्ड",    mobile: "yes",    termux: "no",           termius: "yes", connectbot: "SSH कुंजियाँ", serverbox: "yes", blink: "SSH कुंजियाँ" },
+      { category: "कनेक्शन", feature: "होम स्क्रीन बताती है कि किस काम पर लौटें",  mobile: "yes",    termux: "no",           termius: "आंशिक", connectbot: "आंशिक", serverbox: "कार्यस्थान", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "कनेक्शन", feature: "ऑफ़लाइन tmux सेशन सूची (कनेक्शन की ज़रूरत नहीं)", mobile: "yes", termux: "no",     termius: "no", connectbot: "दस्तावेज़ों में उल्लेख नहीं", serverbox: "दस्तावेज़ों में उल्लेख नहीं", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "कनेक्शन", feature: "पते के बजाय दिखने वाले नामित सर्वर",       mobile: "yes",    termux: "ssh config के ज़रिए",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "कनेक्शन", feature: "लॉगिन लॉग",                                mobile: "yes",    termux: "no",           termius: "Pro", connectbot: "दस्तावेज़ों में उल्लेख नहीं", serverbox: "yes", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "कनेक्शन", feature: "Teleport प्रॉक्सी ट्रांसपोर्ट (प्रयोगात्मक)", mobile: "Android", termux: "no",       termius: "no", connectbot: "दस्तावेज़ों में उल्लेख नहीं", serverbox: "दस्तावेज़ों में उल्लेख नहीं", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "कनेक्शन", feature: "IPv6 होस्ट और फ़ॉरवर्ड गंतव्य",            mobile: "yes",    termux: "yes",          termius: "आंशिक", connectbot: "आंशिक", serverbox: "दस्तावेज़ों में उल्लेख नहीं", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "कनेक्शन", feature: "सीरियल टर्मिनल", mobile: "Android · USB/UART", termux: "termux-usb + अतिरिक्त टूल", termius: "Android", connectbot: "दस्तावेज़ों में उल्लेख नहीं", serverbox: "Proxmox VE / libvirt", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "कनेक्शन", feature: "Bluetooth Classic सीरियल (पेयर किए गए डिवाइस, SPP)", mobile: "Android", termux: "दस्तावेज़ों में उल्लेख नहीं", termius: "दस्तावेज़ों में उल्लेख नहीं", connectbot: "दस्तावेज़ों में उल्लेख नहीं", serverbox: "दस्तावेज़ों में उल्लेख नहीं", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "कनेक्शन", feature: "Telnet (बिना एन्क्रिप्शन)", mobile: "Android", termux: "BusyBox", termius: "yes", connectbot: "yes", serverbox: "दस्तावेज़ों में उल्लेख नहीं", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "कनेक्शन", feature: "हेक्साडेसिमल में USB HID रिपोर्ट", mobile: "Android", termux: "termux-usb + अतिरिक्त टूल", termius: "दस्तावेज़ों में उल्लेख नहीं", connectbot: "दस्तावेज़ों में उल्लेख नहीं", serverbox: "दस्तावेज़ों में उल्लेख नहीं", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "कनेक्शन", feature: "धीमे कनेक्शन के लिए विकल्प", mobile: "धीमे कनेक्शन का मोड (Android पर डिफ़ॉल्ट रूप से चालू)", termux: "ssh -C / Mosh", termius: "Mosh", connectbot: "Mosh", serverbox: "Mosh", blink: "Mosh" },
+      { category: "टर्मिनल", feature: "SSH टर्मिनल",                               mobile: "yes",    termux: "OpenSSH के ज़रिए",  termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "टर्मिनल", feature: "xterm-256color अनुकरण",                     mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "xterm_plus", blink: "yes" },
+      { category: "टर्मिनल", feature: "समायोज्य स्क्रॉलबैक (1k–50k पंक्तियाँ)",   mobile: "yes",    termux: "कॉन्फ़िगर करने योग्य", termius: "आंशिक", connectbot: "कॉन्फ़िगर करने योग्य", serverbox: "दस्तावेज़ों में उल्लेख नहीं", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "टर्मिनल", feature: "टर्मिनल में खोज (स्क्रॉलबैक)",             mobile: "yes",    termux: "no",           termius: "no", connectbot: "आंशिक", serverbox: "दस्तावेज़ों में उल्लेख नहीं", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "टर्मिनल", feature: "अतिरिक्त कुंजी पंक्ति (ESC/TAB/CTRL/…)",  mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "टर्मिनल", feature: "पिंच-टू-ज़ूम टेक्स्ट आकार",               mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "दस्तावेज़ों में उल्लेख नहीं", blink: "yes" },
+      { category: "टर्मिनल", feature: "डबल-टैप से पैन फ़ुल-स्क्रीन",              mobile: "yes",    termux: "no",           termius: "no", connectbot: "दस्तावेज़ों में उल्लेख नहीं", serverbox: "आंशिक", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "टर्मिनल", feature: "टर्मिनल आउटपुट में टैप करने योग्य URLs",   mobile: "yes",    termux: "आंशिक",      termius: "yes", connectbot: "yes", serverbox: "दस्तावेज़ों में उल्लेख नहीं", blink: "आंशिक" },
+      { category: "टर्मिनल", feature: "टेक्स्ट चयन: कॉपी / साझा / सब चुनें",     mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "आंशिक", serverbox: "आंशिक", blink: "आंशिक" },
+      { category: "टर्मिनल", feature: "हार्डवेयर / Bluetooth कीबोर्ड समर्थन",     mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "टर्मिनल", feature: "शेल इंटीग्रेशन (OSC 133)",                 mobile: "yes",    termux: "no",           termius: "no", connectbot: "दस्तावेज़ों में उल्लेख नहीं", serverbox: "yes", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "टर्मिनल", feature: "इनलाइन छवियाँ (Kitty ग्राफ़िक्स)",         mobile: "yes",    termux: "no",           termius: "no", connectbot: "yes", serverbox: "दस्तावेज़ों में उल्लेख नहीं", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "टर्मिनल", feature: "ऐप द्वारा खींचे गए मोज़ेक ग्लिफ़ (chafa, ANSI कला)", mobile: "yes", termux: "फ़ॉन्ट पर निर्भर", termius: "no", connectbot: "दस्तावेज़ों में उल्लेख नहीं", serverbox: "दस्तावेज़ों में उल्लेख नहीं", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "टर्मिनल", feature: "माउस-मोड TUI में टैप क्लिक की तरह काम करता है", mobile: "yes", termux: "yes",   termius: "no", connectbot: "आंशिक", serverbox: "दस्तावेज़ों में उल्लेख नहीं", blink: "आंशिक" },
+      { category: "टर्मिनल", feature: "Nerd Font / powerline ग्लिफ़ रेंडरिंग",    mobile: "yes",     termux: "कॉन्फ़िगर करने योग्य", termius: "आंशिक", connectbot: "कॉन्फ़िगर करने योग्य", serverbox: "कॉन्फ़िगर करने योग्य", blink: "कॉन्फ़िगर करने योग्य" },
+      { category: "सेशन",    feature: "एक साथ कई SSH सेशन",                        mobile: "अधिकतम 8", termux: "yes",   termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "सेशन",    feature: "ग्रिड पैन लेआउट",                           mobile: "yes",    termux: "tmux के ज़रिए",  termius: "टैब और स्प्लिट व्यू", connectbot: "दस्तावेज़ों में उल्लेख नहीं", serverbox: "yes", blink: "iPadOS Split View" },
+      { category: "सेशन",    feature: "tmux-समर्थित स्क्रॉलिंग",                   mobile: "yes",    termux: "yes",          termius: "no", connectbot: "दस्तावेज़ों में उल्लेख नहीं", serverbox: "आंशिक", blink: "tmux (mouse on)" },
+      { category: "सेशन",    feature: "रिकनेक्ट पर tmux reattach संकेत",           mobile: "yes",    termux: "no",           termius: "no", connectbot: "दस्तावेज़ों में उल्लेख नहीं", serverbox: "अपने आप सत्र से जुड़ना", blink: "tmux attach" },
+      { category: "सेशन",    feature: "एजेंट अलर्ट (Claude Code / Codex)",         mobile: "yes",    termux: "no",           termius: "no", connectbot: "दस्तावेज़ों में उल्लेख नहीं", serverbox: "OSC 7501", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "सेशन",    feature: "सेशन सूची के साथ चल रही नोटिफ़िकेशन",      mobile: "Android", termux: "आंशिक",     termius: "no", connectbot: "Android", serverbox: "Android", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "सेशन",    feature: "फ़ोरग्राउंड सेवा और वेक लॉक",              mobile: "Android", termux: "yes",         termius: "आंशिक", connectbot: "Android", serverbox: "Android", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "सेशन",    feature: "बैकऑफ़ के साथ ऑटो-रिकनेक्ट",              mobile: "yes",    termux: "autossh के ज़रिए", termius: "yes", connectbot: "अपने आप फिर जुड़ना", serverbox: "अपने आप फिर जुड़ना", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "फ़ाइलें", feature: "अंतर्निहित SFTP फ़ाइल ट्रांसफ़र UI",       mobile: "yes",    termux: "no",           termius: "yes", connectbot: "Z-Modem (SFTP नहीं)", serverbox: "yes", blink: "Files.app" },
+      { category: "फ़ाइलें", feature: "लोकल + रिमोट दो-पैन ब्राउज़र",             mobile: "yes",    termux: "no",           termius: "yes", connectbot: "दस्तावेज़ों में उल्लेख नहीं", serverbox: "आंशिक", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "फ़ाइलें", feature: "अपलोड / डाउनलोड कतार",                     mobile: "yes",    termux: "no",           termius: "yes", connectbot: "दस्तावेज़ों में उल्लेख नहीं", serverbox: "आंशिक", blink: "Files.app" },
+      { category: "फ़ाइलें", feature: "रिमोट नाम बदलें / हटाएँ / बनाएँ",          mobile: "yes",    termux: "sftp",           termius: "yes", connectbot: "CLI के ज़रिए", serverbox: "yes", blink: "Files.app" },
+      { category: "फ़ाइलें", feature: "रिमोट फ़ाइल अनुमति दृश्य",                 mobile: "yes",    termux: "sftp (ls -l)",           termius: "दस्तावेज़ों में उल्लेख नहीं", connectbot: "CLI के ज़रिए", serverbox: "yes", blink: "CLI के ज़रिए" },
+      { category: "फ़ाइलें", feature: "प्रति-होस्ट नाम या तिथि से छाँटें",        mobile: "yes",    termux: "no",           termius: "आंशिक", connectbot: "दस्तावेज़ों में उल्लेख नहीं", serverbox: "दस्तावेज़ों में उल्लेख नहीं", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "टनल",     feature: "लोकल पोर्ट फ़ॉरवर्डिंग",                   mobile: "yes",    termux: "CLI के ज़रिए",      termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "टनल",     feature: "सर्वर प्रोफ़ाइल के साथ सहेजी गई टनल",     mobile: "yes",    termux: "ssh config के ज़रिए", termius: "yes", connectbot: "yes", serverbox: "yes", blink: "LocalForward" },
+      { category: "टनल",     feature: "रनटाइम टनल जोड़ें / हटाएँ",               mobile: "yes",     termux: "OpenSSH (ssh -O)",           termius: "yes", connectbot: "yes", serverbox: "दस्तावेज़ों में उल्लेख नहीं", blink: "ControlMaster" },
+      { category: "कुंजियाँ", feature: "पासवर्ड प्रमाणीकरण",                      mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "कुंजियाँ", feature: "निजी-कुंजी प्रमाणीकरण",                   mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "कुंजियाँ", feature: "डिवाइस पर कुंजी जनरेशन",                  mobile: "yes",    termux: "ssh-keygen के ज़रिए", termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "कुंजियाँ", feature: "जनरेट की गई सार्वजनिक कुंजी साझा / सहेजें", mobile: "yes", termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "दस्तावेज़ों में उल्लेख नहीं", blink: "ssh-copy-id" },
+      { category: "बैकअप",   feature: "सर्वर बैकअप निर्यात / आयात",               mobile: "yes",    termux: "termux-backup के ज़रिए", termius: "Pro क्लाउड वॉल्ट", connectbot: "JSON", serverbox: "yes", blink: "iCloud (वैकल्पिक सिंक)" },
+      { category: "बैकअप",   feature: "एन्क्रिप्टेड लोकल बैकअप फ़ाइल",            mobile: "yes",    termux: "no",           termius: "no", connectbot: "दस्तावेज़ों में उल्लेख नहीं", serverbox: "yes", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "बैकअप",   feature: "कोई खाता आवश्यक नहीं",                     mobile: "yes",    termux: "yes",          termius: "आंशिक", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "गोपनीयता और लागत", feature: "मुफ़्त SSH, SFTP और स्थानीय पोर्ट फ़ॉरवर्डिंग",              mobile: "yes",    termux: "OpenSSH",          termius: "Starter", connectbot: "SSH + टनल", serverbox: "yes", blink: "मुफ़्त ट्रायल" },
+      { category: "गोपनीयता और लागत", feature: "कोई विज्ञापन नहीं",               mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "गोपनीयता और लागत", feature: "विश्लेषण ऑप्ट-आउट",              mobile: "yes", termux: "कोई विश्लेषण नहीं", termius: "आंशिक", connectbot: "कोई विश्लेषण नहीं", serverbox: "yes", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "गोपनीयता और लागत", feature: "केवल लोकल डेटा (कोई क्लाउड सिंक नहीं)",    mobile: "yes", termux: "yes", termius: "Starter", connectbot: "yes", serverbox: "वैकल्पिक सिंक", blink: "वैकल्पिक सिंक" },
+      { category: "गोपनीयता और लागत", feature: "Secure screen (स्क्रीन कैप्चर रोकें)", mobile: "yes",  termux: "no",         termius: "no", connectbot: "दस्तावेज़ों में उल्लेख नहीं", serverbox: "दस्तावेज़ों में उल्लेख नहीं", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "सेशन",    feature: "Eternal Terminal (लचीले सेशन)",             mobile: "yes",    termux: "CLI के ज़रिए",   termius: "no", connectbot: "दस्तावेज़ों में उल्लेख नहीं", serverbox: "दस्तावेज़ों में उल्लेख नहीं", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "सेशन",    feature: "SSH पर etserver की स्वतः स्थापना",          mobile: "yes",    termux: "no",           termius: "no", connectbot: "दस्तावेज़ों में उल्लेख नहीं", serverbox: "दस्तावेज़ों में उल्लेख नहीं", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "सेशन",    feature: "tmux सेशन मैनेजर",                           mobile: "yes",    termux: "CLI के ज़रिए",   termius: "no", connectbot: "CLI के ज़रिए", serverbox: "yes", blink: "CLI के ज़रिए" },
+      { category: "सेशन", feature: "लेबल से tmux सत्र खोजें", mobile: "Android", termux: "दस्तावेज़ों में उल्लेख नहीं", termius: "दस्तावेज़ों में उल्लेख नहीं", connectbot: "दस्तावेज़ों में उल्लेख नहीं", serverbox: "दस्तावेज़ों में उल्लेख नहीं", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "सेशन",    feature: "herdr और Zellij सेशन मैनेजर",               mobile: "yes"    , termux: "CLI के ज़रिए",  termius: "no", connectbot: "CLI के ज़रिए", serverbox: "CLI के ज़रिए", blink: "CLI के ज़रिए" },
+      { category: "सेशन",    feature: "अटके हुए एजेंट को एक-टैप जवाब",             mobile: "yes",    termux: "no",           termius: "no", connectbot: "दस्तावेज़ों में उल्लेख नहीं", serverbox: "दस्तावेज़ों में उल्लेख नहीं", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "प्लगइन",  feature: "प्लगइन समर्थन",                            mobile: "yes",    termux: "पैकेजों के ज़रिए", termius: "no", connectbot: "दस्तावेज़ों में उल्लेख नहीं", serverbox: "yes", blink: "दस्तावेज़ों में उल्लेख नहीं" },
+      { category: "प्लगइन",  feature: "माँग पर स्थापित होने वाला प्लगइन कैटलॉग",   mobile: "yes",    termux: "no",           termius: "no", connectbot: "दस्तावेज़ों में उल्लेख नहीं", serverbox: "yes", blink: "दस्तावेज़ों में उल्लेख नहीं" }
     ],
     agentAppsHeading: "Mobile SSH बनाम AI कोडिंग-एजेंट ऐप्स",
     agentAppsIntro:
-      "ऐप्स की एक तेज़ी से बढ़ती श्रेणी सिर्फ़ इसलिए मौजूद है कि आप अपने फ़ोन से कोडिंग एजेंट — Claude Code, Codex और उनके जैसे — चला सकें। इनमें से कुछ तृतीय-पक्ष SSH या रिले ऐप्स हैं (Onepilot, Happy, Omnara, Moshi, Orca, T3 Code, Paseo); अब OpenAI और Anthropic भी इसे मूल रूप से पेश करते हैं — ChatGPT ऐप के अंदर Codex और Claude ऐप के अंदर Claude Code, दोनों वेंडर के अपने क्लाउड में चलते हैं। Mobile SSH इन सभी से मिलता-जुलता है — आप उन एजेंट को SSH पर चला सकते हैं और जब उन्हें आपकी ज़रूरत हो तब अलर्ट पा सकते हैं — पर यह काम को दूसरी ओर से देखता है: यह पहले एक सामान्य, प्रत्यक्ष SSH क्लाइंट है और दूसरे नंबर पर एक एजेंट साथी।",
+      "Mobile SSH सीधे SSH के ज़रिए आपके सर्वर से जुड़ता है। Android पर Chat में स्क्रॉलबार खींचकर Claude Code या Codex को भेजे गए पुराने प्रॉम्प्ट पर लौटें। तालिका से टेक्स्ट कॉपी करने के लिए उसे चुनें। tmux मैनेजर में नाम या लेबल से सेशन खोजें।",
     agentAppsRows: [
-      { feature: "आपके फ़ोन से कोडिंग एजेंट चलाता है",              mobile: "yes", onepilot: "yes",      happy: "yes",         omnara: "yes", moshi: "yes", orca: "yes",     t3code: "yes", paseo: "yes", chatgpt: "yes",        claude: "yes" },
-      { feature: "किसी भी कोडिंग एजेंट के साथ काम करता है (किसी एक वेंडर तक सीमित नहीं)", mobile: "yes", onepilot: "yes", happy: "Claude Code", omnara: "yes", moshi: "yes", orca: "yes", t3code: "समर्थित प्रदाता", paseo: "समर्थित प्रदाता + ACP", chatgpt: "केवल Codex", claude: "केवल Claude Code" },
-      { feature: "आपकी अपनी मशीन पर चलता है (वेंडर क्लाउड पर नहीं)", mobile: "yes", onepilot: "yes",      happy: "yes",         omnara: "yes", moshi: "yes", orca: "yes",     t3code: "yes", paseo: "yes", chatgpt: "no",         claude: "आंशिक" },
-      { feature: "प्रत्यक्ष SSH — कोई क्लाउड रिले नहीं",             mobile: "yes", onepilot: "yes",      happy: "no",          omnara: "no", moshi: "yes", orca: "no",      t3code: "केवल डेस्कटॉप पर", paseo: "केवल डेस्कटॉप/CLI पर", chatgpt: "no",         claude: "no" },
-      { feature: "सामान्य SSH टर्मिनल (कोई भी कमांड चलाएँ)",         mobile: "yes", onepilot: "yes",      happy: "no",          omnara: "आंशिक", moshi: "yes", orca: "जुड़े डेस्कटॉप का टर्मिनल",   t3code: "जुड़े होस्ट का टर्मिनल", paseo: "डेमन के ज़रिए टर्मिनल", chatgpt: "no",         claude: "no" },
-      { feature: "SFTP फ़ाइल ट्रांसफ़र",                             mobile: "yes", onepilot: "आंशिक",    happy: "no",          omnara: "no", moshi: "दस्तावेज़ों में विरोधाभास", orca: "केवल डेस्कटॉप पर",      t3code: "दस्तावेज़ों में जानकारी नहीं", paseo: "दस्तावेज़ों में जानकारी नहीं", chatgpt: "no",         claude: "no" },
-      { feature: "लोकल पोर्ट फ़ॉरवर्डिंग",                           mobile: "yes", onepilot: "yes",      happy: "no",          omnara: "no", moshi: "डेवलपमेंट पूर्वावलोकन (Pro)", orca: "केवल डेस्कटॉप पर",      t3code: "दस्तावेज़ों में जानकारी नहीं", paseo: "HTTP सेवाओं का पूर्वावलोकन", chatgpt: "no",         claude: "no" },
-      { feature: "tmux सेशन मैनेजर",                                 mobile: "yes", onepilot: "आंशिक",    happy: "no",          omnara: "no", moshi: "Pro", orca: "दस्तावेज़ों में जानकारी नहीं",      t3code: "दस्तावेज़ों में जानकारी नहीं", paseo: "दस्तावेज़ों में जानकारी नहीं", chatgpt: "no",         claude: "no" },
-      { feature: "ऐसे एजेंट के साथ काम करता है जिसे आपने खुद स्थापित किया हो", mobile: "yes", onepilot: "yes", happy: "yes",   omnara: "yes", moshi: "yes", orca: "yes",     t3code: "yes", paseo: "yes", chatgpt: "no",         claude: "no" },
-      { feature: "एजेंट अलर्ट (जब जुड़े एजेंट को आपके इनपुट की ज़रूरत हो)",    mobile: "yes", onepilot: "yes",      happy: "yes",         omnara: "yes", moshi: "yes", orca: "yes",     t3code: "T3 Connect खाता", paseo: "yes", chatgpt: "yes",        claude: "yes" },
-      { feature: "एजेंट प्रॉम्प्ट्स को एक-टैप स्वीकृत/अस्वीकृत करना", mobile: "yes", onepilot: "yes",      happy: "yes",         omnara: "yes", moshi: "परीक्षण के बाद Pro", orca: "समर्थित एजेंट",     t3code: "yes", paseo: "समर्थित एजेंट", chatgpt: "yes",        claude: "yes" },
-      { feature: "कोई सर्वर या SSH सेटअप नहीं",                     mobile: "no",  onepilot: "no",       happy: "आंशिक",       omnara: "आंशिक", moshi: "no", orca: "डेस्कटॉप से पेयरिंग",   t3code: "सर्वर + पेयरिंग", paseo: "डेमन + पेयरिंग", chatgpt: "yes",        claude: "yes" },
-      { feature: "Android और iOS",                                   mobile: "yes", onepilot: "केवल iOS", happy: "yes",         omnara: "yes", moshi: "yes", orca: "yes",     t3code: "yes", paseo: "yes", chatgpt: "yes",        claude: "yes" },
-      { feature: "कोई खाता आवश्यक नहीं",                             mobile: "yes", onepilot: "yes",      happy: "yes",         omnara: "no", moshi: "yes", orca: "LAN/Tailscale; Relay के लिए खाता ज़रूरी",      t3code: "LAN/Tailscale; T3 Connect के लिए खाता ज़रूरी", paseo: "yes", chatgpt: "no",         claude: "no" },
-      { feature: "कोई Pro पेवॉल नहीं (सभी फ़ीचर मुफ़्त)",           mobile: "yes", onepilot: "no",       happy: "no",          omnara: "no", moshi: "no", orca: "yes",      t3code: "yes", paseo: "yes", chatgpt: "मुफ़्त टियर", claude: "no" },
-      { feature: "ओपन सोर्स",                                        mobile: "Apache 2.0",  onepilot: "no",       happy: "MIT",         omnara: "Apache", moshi: "no", orca: "MIT",  t3code: "MIT", paseo: "Apache 2.0", chatgpt: "no",         claude: "no" }
+      { feature: "एजेंट से चैट या बातचीत का लाइव रिकॉर्ड", mobile: "Android · Claude Code, Codex", cursor: "yes", copilot: "yes", chatgpt: "yes", claude: "yes", onepilot: "yes", happy: "yes", moshi: "Pro", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "कई कोडिंग एजेंट का समर्थन", mobile: "yes", cursor: "Grok Build", copilot: "Copilot, Claude, Codex", chatgpt: "केवल Codex", claude: "केवल Claude Code", onepilot: "yes", happy: "Claude Code, Codex, Gemini, Grok + ACP", moshi: "yes", orca: "yes", t3code: "समर्थित प्रदाता", paseo: "समर्थित प्रदाता + ACP" },
+      { feature: "आपकी अपनी मशीन पर चलता है (वेंडर क्लाउड पर नहीं)", mobile: "yes", cursor: "Grok Build TUI", copilot: "Copilot CLI", chatgpt: "Codex Remote", claude: "Remote Control", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "प्रत्यक्ष SSH — कोई क्लाउड रिले नहीं", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "yes", orca: "no", t3code: "केवल डेस्कटॉप पर", paseo: "केवल डेस्कटॉप/CLI पर" },
+      { feature: "सामान्य SSH टर्मिनल (कोई भी कमांड चलाएँ)", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "yes", orca: "जुड़े डेस्कटॉप का टर्मिनल", t3code: "जुड़े होस्ट का टर्मिनल", paseo: "डेमन के ज़रिए टर्मिनल" },
+      { feature: "SFTP फ़ाइल ट्रांसफ़र", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "दस्तावेज़ों में जानकारी नहीं", happy: "no", moshi: "दस्तावेज़ों में विरोधाभास", orca: "केवल डेस्कटॉप पर", t3code: "दस्तावेज़ों में जानकारी नहीं", paseo: "दस्तावेज़ों में जानकारी नहीं" },
+      { feature: "लोकल पोर्ट फ़ॉरवर्डिंग", mobile: "yes", cursor: "दस्तावेज़ों में जानकारी नहीं", copilot: "दस्तावेज़ों में जानकारी नहीं", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "डेवलपमेंट पूर्वावलोकन (Pro)", orca: "केवल डेस्कटॉप पर", t3code: "केवल डेस्कटॉप पर", paseo: "HTTP सेवाओं का पूर्वावलोकन" },
+      { feature: "tmux सेशन मैनेजर", mobile: "yes", cursor: "दस्तावेज़ों में जानकारी नहीं", copilot: "दस्तावेज़ों में जानकारी नहीं", chatgpt: "no", claude: "no", onepilot: "दस्तावेज़ों में जानकारी नहीं", happy: "no", moshi: "Pro", orca: "दस्तावेज़ों में जानकारी नहीं", t3code: "दस्तावेज़ों में जानकारी नहीं", paseo: "दस्तावेज़ों में जानकारी नहीं" },
+      { feature: "ऐसे एजेंट के साथ काम करता है जिसे आपने खुद स्थापित किया हो", mobile: "yes", cursor: "Grok Build", copilot: "Copilot CLI", chatgpt: "Codex", claude: "Claude Code", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "एजेंट अलर्ट (जब जुड़े एजेंट को आपके इनपुट की ज़रूरत हो)", mobile: "yes", cursor: "yes", copilot: "दस्तावेज़ों में जानकारी नहीं", chatgpt: "yes", claude: "yes", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "T3 Connect खाता", paseo: "yes" },
+      { feature: "एजेंट प्रॉम्प्ट्स को एक-टैप स्वीकृत/अस्वीकृत करना", mobile: "yes", cursor: "एक बार अनुमति दें (TUI)", copilot: "Copilot CLI", chatgpt: "yes", claude: "yes", onepilot: "Claude Code", happy: "yes", moshi: "परीक्षण के बाद Pro", orca: "समर्थित एजेंट", t3code: "yes", paseo: "समर्थित एजेंट" },
+      { feature: "कोई सर्वर या SSH सेटअप नहीं", mobile: "no", cursor: "Cloud Agents", copilot: "yes", chatgpt: "Codex Cloud", claude: "claude.ai/code", onepilot: "no", happy: "डेस्कटॉप से पेयरिंग", moshi: "no", orca: "डेस्कटॉप से पेयरिंग", t3code: "सर्वर + पेयरिंग", paseo: "डेमन + पेयरिंग" },
+      { feature: "Android और iOS", mobile: "yes", cursor: "yes", copilot: "yes", chatgpt: "yes", claude: "yes", onepilot: "केवल iOS", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "कोई खाता आवश्यक नहीं", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "yes", moshi: "yes", orca: "LAN/Tailscale; Relay के लिए खाता ज़रूरी", t3code: "LAN/Tailscale; T3 Connect के लिए खाता ज़रूरी", paseo: "yes" },
+      { feature: "कोई Pro पेवॉल नहीं (सभी फ़ीचर मुफ़्त)", mobile: "yes", cursor: "no", copilot: "Copilot Free · Chat", chatgpt: "मुफ़्त टियर", claude: "no", onepilot: "no", happy: "मुफ़्त टियर", moshi: "no", orca: "yes", t3code: "मुफ़्त टियर", paseo: "yes" },
+      { feature: "ओपन सोर्स", mobile: "Apache 2.0", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "no", happy: "MIT", moshi: "no", orca: "MIT", t3code: "MIT", paseo: "Apache 2.0" }
     ],
     agentAppsNote:
-      "मूल ChatGPT और Claude ऐप्स किसी एक वेंडर के एजेंट को शून्य सेटअप के साथ चलाने का सबसे सहज तरीका हैं — कोई सर्वर नहीं, बस एक खाता — और वे एक परिष्कृत एक-टैप स्वीकृत/अस्वीकृत स्क्रीन जोड़ते हैं। पर पेच यह है: वे केवल अपना ही मॉडल अपने ही क्लाउड में चलाते हैं, बिना किसी सामान्य टर्मिनल, बिना SFTP या टनल, और बिना अपनी-खुद-की-मशीन लाने की सुविधा के, और वे सशुल्क या खाता-आधारित हैं। Onepilot, Happy और Omnara एजेंट को आपके नियंत्रण वाले हार्डवेयर पर रखते हैं (Onepilot प्रत्यक्ष SSH के ज़रिए; Happy और Omnara एक क्लाउड रिले के ज़रिए, और Omnara को एक खाता चाहिए)। Mobile SSH बिना किसी खाते या वेंडर रिले के सीधे आपके अपने सर्वर से जुड़ता है, किसी भी एजेंट को एक पूर्ण टर्मिनल, SFTP और पोर्ट फ़ॉरवर्डिंग के साथ चलाता है, और इसका हर फ़ीचर मुफ़्त है। अब यह एजेंट प्रॉम्प्ट्स का जवाब भी उन्हीं की तरह देता है — एक Agents सूची जो हर कनेक्शन के हर एजेंट को दिखाती है, और हर विकल्प के लिए एक बटन — फ़र्क़ सिर्फ़ इतना है कि एजेंट आपकी अपनी मशीन पर चलता है और जवाब आपके अपने SSH कनेक्शन से जाता है। समझौता वही है जो हमेशा से रहा है: सर्वर आपको लाना है, और एजेंट का हुक उस पर एक बार स्थापित करना होता है।",
-    agentAppsSourcesNote: "2026-09-19 को जाँच की गई। Moshi का सीधे SSH से जुड़ने वाला टर्मिनल, एजेंट की घटनाओं और स्वीकृतियों के लिए उसके वैकल्पिक बैकएंड से अलग है। उसकी Android लिस्टिंग में SFTP का दावा है, लेकिन विस्तृत दस्तावेज़ SCP अपलोड और डेवलपमेंट सर्वर के पूर्वावलोकन बताते हैं; इसलिए तालिका में उन प्रविष्टियों के साथ यह सीमा स्पष्ट की गई है। Orca का मोबाइल ऐप कंप्यूटर पर चल रहे Orca से जुड़ता है: LAN/Tailscale बिना Orca खाते के काम कर सकते हैं, जबकि Relay के लिए खाता ज़रूरी है। केवल डेस्कटॉप पर उपलब्ध और दस्तावेज़ों में न बताई गई सुविधाएँ तालिका में चिह्नित हैं। T3 Code और Paseo की जाँच 2026-10-05 को की गई। दोनों एक सहयोगी सर्वर के ज़रिए एजेंट और टर्मिनल चलाते हैं; मोबाइल कनेक्शन के लिए निजी नेटवर्क या उनकी रिले सेवाओं का इस्तेमाल किया जा सकता है। SSH कनेक्शन केवल डेस्कटॉप पर उपलब्ध हैं (Paseo में CLI पर भी)। T3 Code के मोबाइल पुश अलर्ट के लिए T3 Connect खाता चाहिए; सीधे पेयरिंग करने के लिए नहीं। दोनों क्लाइंट मुफ़्त हैं; एजेंट प्रदाता के शुल्क फिर भी लागू होते हैं।",
+      "Chat के लिए सर्वर पर Python 3.8 या नया संस्करण चाहिए। संदेश या फ़ाइलें भेजने के लिए एजेंट हुक भी ज़रूरी हैं। Happy, Orca, T3 Code और Paseo एक सहायक प्रोग्राम से जुड़ते हैं। ChatGPT (Codex Remote) और Claude (Remote Control) से आप अपने कंप्यूटर पर चल रहे उनके संबंधित एजेंट को नियंत्रित कर सकते हैं।",
+    agentAppsSourcesNote: "Grok Build (Cursor) के लिए Cloud Agents वाला प्लान चाहिए। Remote Control आपके कंप्यूटर पर टूल चला सकता है। GitHub Mobile में आप स्थानीय Copilot CLI सेशन से आए अनुरोध मंज़ूर कर सकते हैं। संगठन की नीति के अनुसार Copilot के सशुल्क प्लान में क्लाउड पर काम, आपके सर्वर पर चलने वाले GitHub Actions रनर और Claude व Codex के प्रीव्यू उपलब्ध हैं। Moshi ने Google Play पर SFTP का ज़िक्र किया है और दस्तावेज़ों में SCP से अपलोड करने का तरीका बताया है। एजेंट प्रदाता अलग से शुल्क ले सकते हैं। 26 दिसंबर 2026 को जाँच की गई।",
   },
   privacy: {
     metaTitle: "गोपनीयता नीति | Mobile SSH",
@@ -623,6 +679,7 @@ export const hi: Dict = {
         heading: "नेटवर्क पर भेजी गई जानकारी",
         body: "पहचान जाँचने के बाद SSH प्रमाणीकरण आपके सर्वर और जंप होस्ट को जाता है। टर्मिनल, SFTP, VNC और फ़ॉरवर्ड ट्रैफ़िक आपके चुने गंतव्य लेते हैं। प्लगइन सूची और डाउनलोड अपने कॉन्फ़िगर स्रोतों से संपर्क करते हैं। Android VPN/प्रॉक्सी चुने मार्गों के अनुसार दूसरे ऐप का ट्रैफ़िक और DNS आपके SSH, WireGuard, Shadowsocks या OpenVPN सर्वर से भेज सकते हैं। यह ट्रैफ़िक Mobile SSH विश्लेषण या क्लाउड संग्रह में नहीं जाता। जब आप डिवाइस पर चलने वाले स्पीच मॉडल के लिए डाउनलोड करें पर टैप करते हैं, तो ऐप फ़ाइल Hugging Face से लाता है; Hugging Face को एक सामान्य डाउनलोड अनुरोध मिलता है, आपकी आवाज़, सर्वर या क्रेडेंशियल नहीं। वैकल्पिक VPN सेटअप प्लगइन के साथ ऐप आपके दर्ज किए क्लाउड क्रेडेंशियल से सर्वर बनाने, जाँचने या हटाने के अनुरोध फ़ोन से सीधे आपके चुने क्लाउड प्रदाता को भेजता है।"
       },
+      { heading: "सीधे कनेक्शन (Android)", body: "Telnet, पासवर्ड और डेटा बिना एन्क्रिप्शन के भेजता है। इसका इस्तेमाल सिर्फ़ भरोसेमंद नेटवर्क पर करें। सेव किए गए SSH क्रेडेंशियल इस्तेमाल नहीं होते।" },
       { heading: "Android पर वॉइस सहायक (प्रयोगात्मक)", body: "वॉइस सहायक प्रयोगात्मक है और डिफ़ॉल्ट रूप से बंद रहता है; जब तक आप इसे सेटिंग्स में चालू न करें, यह कुछ नहीं करता। माइक्रोफ़ोन केवल तब रिकॉर्ड करता है जब आपकी शुरू की हुई बातचीत चल रही हो, जब आप माइक्रोफ़ोन बटन दबाए रखें, या जब आप वॉइस प्रोफ़ाइल रिकॉर्ड करें; जब तक बातचीत सुन सकती है, Android एक नोटिफ़िकेशन दिखाता है। इस फ़ोन पर Gemma के साथ बोली डिवाइस पर ही पहचानी और जवाब दी जाती है: ऑडियो और ट्रांसक्रिप्ट Mobile SSH, किसी वॉइस सर्वर या Google को नहीं भेजे जाते। Gemma के सुझाए कमांड केवल उसी सर्वर पर चलते हैं जिसे बातचीत नियंत्रित करती है, और केवल आपकी पुष्टि के बाद, सिवाय केवल-पढ़ने वाली जाँचों की एक छोटी सूची के। Claude Code या Codex के लिए आपका बोलकर लिखवाया प्रॉम्प्ट आपके सर्वर पर उस एजेंट में तभी टाइप किया जाता है जब आप उसकी पुष्टि करें या भेजें पर टैप करें; फिर एजेंट उसे अपने टर्मिनल में टाइप किए प्रॉम्प्ट की तरह संभालता है और आपके खाते से अपने प्रदाता को भेजता है। जवाब आपके फ़ोन पर इंस्टॉल टेक्स्ट-टू-स्पीच आवाज़ों से बोले जाते हैं; अगर कोई आवाज़ न हो, तो ऐप आपके फ़ोन के स्पीच इंजन से उसे डाउनलोड करने को कह सकता है। आपके अपने वॉइस सर्वर के साथ ऑडियो, ट्रांसक्रिप्ट और जवाब उस सर्वर तक जाते हैं: अगर ऐप ने उसे आपके किसी सहेजे गए सर्वर पर सेट किया है तो आपके SSH कनेक्शन से, और अगर आप कस्टम वॉइस सर्वर का पता डालते हैं तो एन्क्रिप्टेड (wss) कनेक्शन से। वह सर्वर उन्हें वहाँ कॉन्फ़िगर किए स्पीच या AI प्रदाताओं को उनकी शर्तों के तहत भेज सकता है। अगर आप ElevenLabs स्पीच इस्तेमाल करते हैं, तो फ़ोन ElevenLabs प्लगइन में सहेजी API कुंजी से ElevenLabs से एक बार इस्तेमाल होने वाला टोकन लेता है और केवल वही टोकन आपके वॉइस सर्वर को देता है, जो जवाब का टेक्स्ट बोलने के लिए ElevenLabs को भेजता है। Android की स्पीच पहचान और कीबोर्ड की वॉइस टाइपिंग आपके फ़ोन का स्पीच प्रदाता संभालता है, जो ऑनलाइन सेवाओं का उपयोग कर सकता है। आवाज़ मिलान के लिए वॉइस प्रोफ़ाइल केवल आपके वॉइस सर्वर को भेजी और वहीं सहेजी जाती है। वॉइस ऑडियो कभी विश्लेषण को नहीं भेजा जाता; डीबग रिकॉर्डिंग में यह तभी शामिल होता है जब आप इसे अलग से चालू करें।" },
       { heading: "Android पर प्रॉम्प्ट टेम्पलेट (प्रयोगात्मक)", body: "प्रॉम्प्ट टेम्पलेट एक प्रयोगात्मक सुविधा है जो तब तक बंद रहती है जब तक आप इसे सेटिंग्स में चालू न करें। टेम्पलेट फ़ोन पर एन्क्रिप्ट होकर सहेजे जाते हैं और बैकअप में शामिल नहीं होते। जब किसी सहेजे सर्वर के टेम्पलेट हों, तो ऐप उस सर्वर पर आपके होम फ़ोल्डर में एक छोटा सहायक प्रोग्राम इंस्टॉल करता है और आपके यूज़र crontab में एक चिह्नित पंक्ति जोड़ता है, जो सहायक को हर मिनट चलाती है। सहायक सर्वर पर टेम्पलेट और उनके रन नतीजों की प्रतियाँ रखता है और उन्हें वहाँ पहले से इंस्टॉल और साइन-इन Claude Code या Codex कमांड-लाइन टूल से चलाता है; वह टूल प्रॉम्प्ट और अपनी पढ़ी फ़ाइलें आपके खाते से और उस प्रदाता की शर्तों के तहत अपने प्रदाता को भेजता है। रन केवल-पढ़ने वाले होते हैं। कनेक्ट होने पर फ़ोन SSH से टेम्पलेट सिंक करता और नतीजे पढ़ता है, और नतीजे 30 दिन तक एन्क्रिप्ट करके रखता है। Gemma से टेम्पलेट लिखना या सुधारना फ़ोन पर ही होता है। सर्वर से हटाएं सहायक और उसकी crontab पंक्ति हटाता है, और सर्वर पर रखे टेम्पलेट और रन इतिहास भी हटा सकता है। Mobile SSH को आपके टेम्पलेट, प्रॉम्प्ट या नतीजे नहीं मिलते।" },
       { heading: "Android पर कोडिंग एजेंट चैट", body: "Claude Code या Codex की बातचीत दिखाने के लिए ऐप आपके सर्वर पर एक छोटा सहायक प्रोग्राम अपलोड करता है और वहाँ SSH से एजेंटों की सेशन फ़ाइलें पढ़ता है। सहायक बातचीत के पेज आपके होम फ़ोल्डर में कैश कर सकता है, और फ़ोन हाल के पेज ऐप के निजी स्टोरेज में 30 दिन तक रखता है, बैकअप से बाहर। अगर आप एजेंट हुक इंस्टॉल करते हैं, तो सहायक उस सर्वर पर एजेंटों की हुक सेटिंग्स में Mobile SSH प्रविष्टियाँ जोड़ता है। चैट से भेजा गया टेक्स्ट आपके सर्वर पर उसी एजेंट तक पहुँचता है, जो उसे अपने टर्मिनल में टाइप किए प्रॉम्प्ट की तरह संभालता है।" },
@@ -638,7 +695,7 @@ export const hi: Dict = {
       { heading: "उपयोग विश्लेषण", body: "चालू होने पर, ऐप को बेहतर बनाने के लिए Mobile SSH सुविधा इंटरैक्शन (VPN/प्रॉक्सी उपयोग और टर्मिनल मल्टीप्लेक्सर के प्रकार सहित), कनेक्शन डायग्नोस्टिक्स, ऐप/OS वर्शन, डिवाइस मॉडल, भाषा और अस्थायी सेशन आईडी HTTPS पर Aptabase को भेजता है। Aptabase देश या क्षेत्र और दैनिक छद्मनाम पहचानकर्ता निर्धारित करने के लिए अनुरोध का IP पता और User-Agent प्रोसेस करता है; मूल IP पता या User-Agent विश्लेषण के साथ संग्रहीत नहीं करता। इवेंट में ब्राउज़िंग ट्रैफ़िक, DNS क्वेरी, सर्वर के पते, उपयोगकर्ता नाम, क्रेडेंशियल, कमांड, फ़ाइल की सामग्री, वॉइस ऑडियो, ट्रांसक्रिप्ट, प्रॉम्प्ट और टेम्पलेट शामिल नहीं होते। विश्लेषण सहमति प्रॉम्प्ट वाले Android बिल्ड में स्पष्ट अनुमति आवश्यक है; पुराने Android बिल्ड और iOS में विश्लेषण डिफ़ॉल्ट रूप से चालू है। विश्लेषण के बिना भी सभी सुविधाएँ काम करती हैं। सेटिंग में संग्रह बंद कर सकते हैं; iOS पर पहले से कतार में लगे इवेंट बाद में भी भेजे जा सकते हैं। Android की सहमति उसी डिवाइस पर रहती है और बैकअप से बहाल नहीं होती। [Aptabase का डेटा प्रोसेसिंग समझौता](https://aptabase.com/legal/dpa) देखें।" },
       {
         "heading": "आपके निर्यात किए बैकअप",
-        "body": "पूरे बैकअप में इन्वेंटरी और ऐप सेटिंग्स तथा Android पर VPN/प्रॉक्सी प्रोफ़ाइल हैं। पासफ़्रेज़ से फ़ाइल एन्क्रिप्ट होती है; बिना उसके पासवर्ड और निजी कुंजियाँ साधारण टेक्स्ट में होती हैं। सहेजने या साझा करने की जगह आप चुनते हैं। SSH होस्ट भरोसा, सक्रिय सेशन और सिस्टम फ़ोल्डर अनुमतियाँ शामिल नहीं हैं। आयात पूर्वावलोकन लागू होने वाले भाग और सुरक्षा सेटिंग्स दिखाता है। प्रॉम्प्ट टेम्पलेट, डाउनलोड किए स्पीच मॉडल, वॉइस होस्ट सेटिंग्स, VPN सेटअप के क्रेडेंशियल और कैश की गई चैट या रन इतिहास शामिल नहीं होते।"
+        "body": "पूरे बैकअप में इन्वेंटरी और ऐप सेटिंग्स तथा Android पर VPN/प्रॉक्सी प्रोफ़ाइल हैं। पासफ़्रेज़ से फ़ाइल एन्क्रिप्ट होती है; बिना उसके पासवर्ड और निजी कुंजियाँ साधारण टेक्स्ट में होती हैं। सहेजने या साझा करने की जगह आप चुनते हैं। SSH होस्ट भरोसा, सक्रिय सेशन और सिस्टम फ़ोल्डर अनुमतियाँ शामिल नहीं हैं। आयात पूर्वावलोकन लागू होने वाले भाग और सुरक्षा सेटिंग्स दिखाता है। प्रॉम्प्ट टेम्पलेट, डाउनलोड किए स्पीच मॉडल, वॉइस होस्ट सेटिंग्स, VPN सेटअप के क्रेडेंशियल और कैश की गई चैट या रन इतिहास शामिल नहीं होते। धीमे कनेक्शन के मोड और USB HID की सेटिंग मूल डिवाइस पर रहती हैं और Android बैकअप में शामिल नहीं होतीं।"
       },
       {
         "heading": "Android पर VPN रूटिंग",
@@ -659,6 +716,8 @@ export const hi: Dict = {
         "label": "USB और NFC (Android)",
         "body": "भौतिक FIDO2 सुरक्षा कुंजी के पंजीकरण या SSH हस्ताक्षर के लिए संपर्क; आवश्यक USB अनुमति और स्पर्श/PIN पुष्टि के साथ।"
       },
+      { label: "USB सीरियल / UART · USB HID (Android)", body: "Android हर USB अडैप्टर या HID डिवाइस के लिए अलग अनुमति माँगता है। ऐप HID रिपोर्ट फ़ोन पर ही प्रोसेस करता है और कनेक्शन टूटने पर स्क्रीन का इतिहास मिटा देता है।" },
+      { label: "Bluetooth (Android)", body: "आस-पास के डिवाइस की अनुमति से आप पेयर किया हुआ Bluetooth Classic SPP डिवाइस चुनकर उससे जुड़ सकते हैं। ऐप स्कैन नहीं करता और आपकी लोकेशन नहीं माँगता।" },
       { label: "माइक्रोफ़ोन (Android)", body: "केवल आपकी शुरू की हुई वॉइस बातचीत और पुश-टू-टॉक के लिए, और वॉइस प्रोफ़ाइल रिकॉर्ड करने के लिए उपयोग होता है। जब तक बातचीत सुन सकती है, एक नोटिफ़िकेशन दिखता है।" },
       { label: "ऑडियो सेटिंग्स (Android)", body: "सहायक को फ़ोन, स्पीकर, हेडसेट या कार ऑडियो से चलाने के लिए उपयोग होती हैं।" },
       { label: "डिफ़ॉल्ट सहायक (Android, वैकल्पिक)", body: "अगर आप Mobile SSH को फ़ोन का सहायक चुनते हैं, तो हेडसेट पर लंबा दबाना बातचीत शुरू या फिर से शुरू कर सकता है, फ़ोन लॉक होने पर भी; बातचीत का टेक्स्ट अनलॉक करने तक छिपा रहता है।" },
@@ -714,6 +773,7 @@ export const hi: Dict = {
     noticesIntro: "Mobile SSH निम्नलिखित ओपन-सोर्स लाइब्रेरीज़ और तृतीय-पक्ष घटकों पर बना है। प्रत्येक का उपयोग उसके संबंधित लाइसेंस के अंतर्गत होता है।",
     notices: [
       { name: "JSch (mwiede fork) — Android",        license: "BSD 3-clause", url: "https://github.com/mwiede/jsch", licenseUrl: "/licenses/android-third-party-notices.txt" },
+      { name: "usb-serial-for-android — Android", license: "MIT", url: "https://github.com/mik3y/usb-serial-for-android", licenseUrl: "/licenses/usb-serial-for-android-MIT.txt" },
       { name: "JZlib (bundled in JSch) — Android",   license: "BSD 3-clause", licenseUrl: "/licenses/android-third-party-notices.txt" },
       { name: "jBCrypt (bundled in JSch) — Android", license: "ISC", licenseUrl: "/licenses/android-third-party-notices.txt" },
       { name: "Ed25519 / Ed448 Java — Android",      license: "CC0 (public domain)", url: "https://github.com/str4d/ed25519-java", licenseUrl: "/licenses/android-third-party-notices.txt" },

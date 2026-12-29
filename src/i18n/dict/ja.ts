@@ -32,7 +32,7 @@ export const ja: Dict = {
     eyebrow: "Android・iOS 用 SSH クライアント",
     h1: "Mobile SSH",
     intro:
-      "スマートフォンとタブレット向けの SSH ターミナル、tmux・herdr・Zellij 管理、SFTP、VNC デスクトップ、踏み台ホスト、ローカルトンネル。Eternal Terminal は接続が中断してもリモートシェルを維持します。Android にはコーディングエージェントのチャット、任意の音声とプロンプト定期実行、クラウド VPN 設定、USB/NFC セキュリティキーもあります。",
+      "スマートフォンやタブレットから SSH、SFTP、VNC、tmux でサーバーを管理できます。Android ではラベルでセッションを探したり、チャットで Claude Code や Codex の作業を確認したり、自分の VPN を構築したり、USB や Bluetooth Classic でコンソールに接続したりできます。",
     versionLine: "{count} 言語 · Android ソース {version} · iOS {iosVersion} ベータ",
     ctaDocs: "ドキュメントを読む",
     ctaPlay: "Google Play で手に入れよう",
@@ -57,6 +57,7 @@ export const ja: Dict = {
       "Mobile SSH は管理者の定番ルートを短くします。サーバーを保存し、つなぎ、セッションを維持し、必要なときにファイルを動かし、すばやくアクティブなターミナルに戻れます。",
     features: [
       { title: "SSH ターミナル", text: "xterm-256color ターミナル。24-bit トゥルーカラー、イタリック、ターミナル内検索、OSC 133 シェル統合、ピンチで文字サイズ変更に対応。加えて Android と iOS では、設定可能なフォントとカラースキーム、Nerd Font の powerline／アイコン グリフに対応。" },
+      { title: "直接接続 (Android)", text: "USB/UART やペア設定済みの Bluetooth Classic 機器でコンソールに接続したり、USB HID レポートを確認したりできます。Telnet は信頼できるネットワークでのみ使用してください。いずれも初期設定ではオフです。" },
       { title: "マルチセッション グリッド", text: "リサイズ可能なグリッドで最大 8 つの SSH セッション。ペインをタップしてフォーカス、ダブルタップでフルスクリーン、ピンチで文字サイズ変更。" },
       { title: "タップ可能なリンク", text: "ターミナル出力内の URL に下線が引かれ、タップするだけでブラウザで開きます。コピーやアプリ切替は不要。" },
       { title: "サーバーのフォルダーと名前", text: "保存済みサーバーを折りたたみ可能なグループに整理でき、アドレスの代わりに表示される名前も付けられます。名前だけでは区別がつかないときはアドレスが戻るので、行が紛らわしくなりません。" },
@@ -200,11 +201,11 @@ export const ja: Dict = {
       "iPhone 上のエージェント アラート設定。バイブレーション、音、イヤホンのみの各トグルを表示。",
       "iPhone 上の Mobile SSH ホーム画面。「アクティブなセッション」バナーと、実行中のセッションに戻れる「続きから」の行が、サーバー、認証情報、ログ、設定、バージョン情報、プラグインのタイルの上に表示されている。"
     ],
-    compareHead: "Termux や Termius の中での立ち位置",
+    compareHead: "モバイル SSH クライアントの比較",
     compareIntro:
-      "Mobile SSH は意図的に狭い範囲に絞られています。完全な Linux 環境でも、クロスプラットフォームのチーム用ボルトでもありません。モバイル ユーザーが最もよく使うセッション操作にすばやくアクセスできる、Android と iOS 向けのローカルな SSH／SFTP ツールです。",
+      "SSH クライアント、ローカルシェル、コーディングエージェント用アプリを比較できます。お使いの機器に合う接続方法、エージェントの実行場所、サブスクリプションが必要な機能をご確認ください。",
     compareGuideTitle: "比較ガイド",
-    compareGuideText: "スマートフォンやタブレットで Mobile SSH、Termux、Termius のどれを選ぶか。",
+    compareGuideText: "Mobile SSH を Termius、ConnectBot、ServerBox、Blink Shell、Termux と比較します。スマートフォンで使えるシリアル端末やコーディングエージェントも紹介します。",
     privacyTitle: "プライバシーポリシー",
     privacyText: "接続データのうちどれが端末にローカル保存され、何がサーバーに送られるかを確認します。",
     vpnHead: "自分のクラウドアカウントで VPN を運用",
@@ -264,6 +265,17 @@ export const ja: Dict = {
         ]
       },
       {
+        title: "直接接続 (Android)",
+        items: [
+          "設定 → 一般 → 直接接続 — 使う端末を有効にしてホーム画面から開きます。初期設定ではすべてオフです。端末画面を離れたり、アプリをバックグラウンドに移したりすると切断されます。",
+          "USB シリアルと USB HID には、USB ホストモード対応のスマートフォンが必要です。",
+          "USB シリアル / UART (FTDI, CH340/CH341, CP210x, PL2303, CDC-ACM) — ポートを選び、機器に合わせてボーレート、データビット、パリティ、ストップビットを設定します。初期値は 115200 8N1 です。確認画面で USB へのアクセスを許可してください。",
+          "Bluetooth シリアル (SPP) — まず Bluetooth 設定で Bluetooth Classic シリアルデバイスをペア設定してください。",
+          "Telnet はパスワードとデータを暗号化せずに送信します。信頼できるネットワークでのみ使用してください。ホストとポート（既定値 23）を入力します。保存した SSH 認証情報は使われません。",
+          "設定 → 一般 → USB HID — ホーム画面に USB HID を表示し、デバイスのレポートを確認・送信できるようにします。USB セキュリティ キーはこの設定に関係なく使えます。"
+        ]
+      },
+      {
         title: "ターミナル",
         items: [
           "VT100/xterm-256color 風のターミナル動作。24-bit トゥルーカラーとイタリックに対応し、シェルには TERM=xterm-256color と COLORTERM=truecolor を通知",
@@ -279,6 +291,7 @@ export const ja: Dict = {
           "タップでフォーカス、任意で「タップでキーボードを表示」、コピー／全コピー",
           "ピンチで文字サイズ変更（リモート ターミナルのリサイズ付き）",
           "ペインのダブルタップでフルスクリーン",
+          "Android の横向き表示ではサーバー名をタップしてセッションを切り替えたり、2 つ並べて比較したりできます。キーボードを開くと操作中の端末の表示領域が広がります",
           "長押しでターミナルの文字を選択し、コピー、貼り付け、共有、すべて選択。Android はペインのサイズを変えず、選択ツールバーにコピーと貼り付けを常時表示します。幅の狭い画面ではアイコンを使います",
           "OSC 52 クリップボード — リモートの tmux や vim セッションからテキストをスマートフォンのクリップボードへ直接コピー（Android と iOS）",
           "両プラットフォームでハードウェアキーボードと音声入力に対応。iOS は自動修正を含む「音声入力と候補表示」が初期状態で有効です。直接入力したい場合は無効にしてください",
@@ -289,6 +302,7 @@ export const ja: Dict = {
           "設定可能なターミナル フォント（システム等幅、JetBrains Mono、Source Code Pro）と ANSI カラースキーム（Solarized、Gruvbox、Dracula、Nord）を Android と iOS で提供し、開いているペインに即時反映",
           "設定またはピンチ操作でターミナルの文字サイズを調整。Android は初期設定でアプリのテーマにターミナルの色を合わせます。固定の配色を使うには「ターミナルをアプリのテーマに合わせる」を無効にします",
           "転送速度と無応答の表示で、処理中のリモートコマンドと応答しない接続を見分けられます。画面を暗くする動作と振動は任意です",
+          "Android では入力の遅延を抑える低速回線モードが既定で有効です。大量の出力は表示に時間がかかることがあります。設定を変更したら再接続してください",
           "リモート通知、コマンド完了通知、リモートからのクリップボード読み取りを設定で管理します。これらの許可は初期状態では無効です",
           "Android と iOS のターミナルゲームは、方向に沿ったスワイプを矢印キーに変換する操作を明示的に有効にできます。既定では通常のスクロールです",
           "Android の「上部アイコン」でツールバーの並べ替え・非表示や、インストール済みプラグインのショートカット追加が可能です。検索とリモートデスクトップは初期状態で非表示。全画面ではツールバーが初期状態で隠れ、追加キーは表示されます。それぞれ個別に設定できます"
@@ -310,6 +324,7 @@ export const ja: Dict = {
           "エージェント連携は自分のサーバー上で動作します。Android のチャットは Claude Code または Codex のライフサイクルフックのインストールを案内し、iOS は「エージェント通知」設定に「エージェントフックをインストール」を用意しています",
           "Eternal Terminal (ET) トランスポート：ネットワーク切断、スリープ、IP 変更を乗り越えるセッションを実現。SSH 経由のオプション自動 etserver セットアップ付き",
           "Tmux マネージャー：セッション、ウィンドウ、ペインを一覧表示して切り替え — アタッチ、名前変更、作成、分割、ズーム、強制終了が可能。名前または日付でソートでき、入力待ちのエージェントには 🔔 が付く",
+          "Android では tmux セッションの名前を変えずにラベルを付け、名前やラベルで検索できます",
           "1 つのマルチプレクサーボタンから tmux・herdr・Zellij の管理画面を開けます。Herdr はペインのプレビュー、フォーカス、返信に、Zellij は実行中と終了済みのセッションに対応します",
           "読み込み済みの tmux、herdr、Zellij のセッション、ソケット、ウィンドウ／タブ、ペインを検索できます。一致する結果には親階層の情報も残り、未展開のリモート階層は検索しません",
           "Android の tmux 整理は停止済みサーバーの残存ソケットを削除し、ファイルがなくなった保存済みソケットを忘れます。待ち受け中の tmux サーバーが使うソケットは保持します"
@@ -320,6 +335,7 @@ export const ja: Dict = {
         items: [
           "ローカルとリモートのデュアルペイン SFTP ブラウザ。すべての転送を表示してスクロールできる転送ログ付き",
           "アップロードとダウンロードをキューに追加し、ファイルを Mobile SSH に共有。Android は開いているターミナルを使い、再接続後にアップロードを続行できます。iOS の共有拡張は最後に接続に成功したサーバーへアップロードします",
+          "Android で SFTP のアップロード用チャネルを開く際にタイムアウトすると、データを書き込む前に一度だけ再試行します",
           "スマートフォンとリモートホスト間でのフォルダーの再帰的なアップロードとダウンロード",
           "リモートの名前変更、削除、作成、編集、.tar.gz への圧縮、権限変更（chmod／chown）、詳細表示",
           "ダウンロードしたファイルは両プラットフォームで別のアプリで開ける — iOS ではダウンロードがファイル アプリの「この iPhone 内」にも表示される",
@@ -365,6 +381,7 @@ export const ja: Dict = {
         title: "プラグイン",
         items: [
           "カタログのプラグインを参照、検索、インストール、実行。元のカタログに新しい互換バージョンがあると Android は「更新先」を表示し、プラグインの設定とデータを保持します",
+          "Android のプラグイン検索では、各検索語が名前、説明、カテゴリ、短縮 ID のいずれかに含まれる必要があります。完全な ID での一致検索も可能です",
           "プラグインは公開カタログからオンデマンドでダウンロードされ、SHA-256 で検証されてアプリ専用ストレージに保存される",
           "プラグインは必要なもの（SSH コマンド、トンネル、ストレージ）を宣言し、宣言していない操作はアプリが拒否する",
           "サーバーへの変更は実行前に確認して承認します。Android の設定ウィザードはラベル付きの確認欄と元の詳細を表示し、一時停止・再開できます",
@@ -414,6 +431,8 @@ export const ja: Dict = {
         items: [
           "既定ではオフです。設定で有効にします。Gemma 4 はスマートフォン上で動作できます。Hugging Face からモデルを一度ダウンロードすれば、音声は端末内にとどまり、音声サーバーは不要です",
           "サーバーや画面について質問し、サーバーやセッションを開き、コーディングエージェントの返答を聞き、プロンプトを口述できます。読み取り専用の短いチェック一覧以外のコマンドには承認が必要です",
+          "端末を開かずに Gemma と会話できます。接続中は名前の一部で tmux セッションやソケットを探したり、端末に何も入力せずに画面を読み上げるよう Gemma に頼んだりできます",
+          "回答の読み上げでは、停止、再開、繰り返し、スキップの各ボタンが操作できるときだけ表示されます",
           "または自分の Linux SSH サーバーで音声機能を動かし、メッセージまたはライブの会話でサーバーのアシスタント、Codex、Claude を使えます。ターミナルへの入力とマルチプレクサーの変更には別途有効化が必要です",
           "Gemma には対応する 64 ビット端末と約 2.6–3.7 GB の別途モデルダウンロードが必要です。従量制回線でのダウンロードには確認が必要で、Wi-Fi から従量制接続に切り替わると一時停止します",
           "音声ページ、通知、ヘッドセットの再生ボタンから中断した会話を再開できます。他のアプリの音声により中断した場合は、その音声が終わると再開します"
@@ -424,6 +443,7 @@ export const ja: Dict = {
         "items": [
           "サーバーで既に動作中の Claude Code または Codex の会話をチャットで開きます。現在の tmux ペインを追うか、タイトルで検索して会話を選べます",
           "整形された返信にはコピー可能なコード、表、タスクリスト、リンクが含まれます。自分のプロンプトは強調表示され、前後へ移動できます",
+          "スクロールバーをドラッグするか目印をタップして以前のプロンプトに戻れます。表の中のテキストも選択してコピーできます",
           "チャットとターミナル入力は下書きを共有します。案内されるエージェントフックをインストールしてからプロンプト送信やファイル添付ができます。提供元での信頼確認や再読み込みが必要な場合もあります",
           "チャットはサーバーに小さな補助プログラムをインストールし、Python 3.8 以降を必要とします。コーディングエージェントを起動・再起動することはありません"
         ]
@@ -443,61 +463,79 @@ export const ja: Dict = {
       "セキュリティ注記：現行のアプリは保存済みのサーバーと認証情報を端末にローカル保存します（iOS ではシークレットはシステムの Keychain に保管）。クラウド同期は提供しません。強固な画面ロックで端末を保護し、共有端末では認証情報を保存しないでください。"
   },
   compare: {
-    metaTitle: "モバイルの Mobile SSH／Termux／Termius",
+    metaTitle: "モバイル SSH クライアントの比較 | Mobile SSH",
     metaDescription:
-      "Android と iOS の SSH ワークフローにおける Mobile SSH、Termux、Termius のバランスの取れた比較。",
+      "Mobile SSH を Termius、ConnectBot、ServerBox、Blink Shell、Termux と比較します。スマートフォンで使えるシリアル端末やコーディングエージェントも紹介します。",
     eyebrow: "モバイルの SSH 選択肢",
-    h1: "Mobile SSH／Termux／Termius",
+    h1: "モバイル SSH クライアントの比較",
     intro:
-      "Mobile SSH は Android・iOS で SSH、SFTP、VNC、マルチプレクサー管理をまとめて提供し、Android では VPN クライアントとセキュリティキー認証も利用できます。Termux は Android の Linux 環境、Termius はアカウントに基づく生産性機能を備えたクロスプラットフォーム SSH クライアントです。",
-    columns: {
-      need: "目的",
-      mobileSsh: "Mobile SSH",
-      termux: "Termux",
-      termius: "Termius"
-    },
+      "Android の ConnectBot と iOS の Blink Shell は、どちらも SSH と Mosh に対応しています。ServerBox ではサーバーを監視でき、Termius ではチームでホスト設定を共有できます。Termux は Android で Linux ツールを実行できます。各アプリを Mobile SSH と比較してみましょう。",
+    need: "目的",
+    compareWith: "Mobile SSH との比較対象",
+    allApps: "すべてのアプリ",
     rows: [
       {
         need: "主な用途",
-        mobileSsh: "SSH、SFTP、VNC、踏み台ホスト、マルチプレクサー管理。Android はコーディングエージェントのチャット、クラウド VPN 設定、セキュリティキー、任意の音声とプロンプト定期実行にも対応。",
+        mobileSsh: "Android と iOS で SSH、SFTP、VNC、tmux に対応。Android ではコーディングエージェントとのチャットやシリアルコンソールも使えます。",
         termux: "APT パッケージを使う Android のターミナル エミュレーター兼 Linux 環境。",
-        termius: "Android、iOS、デスクトップ、Web 寄りのチーム作業に対応する最新の SSH クライアント。"
+        termius: "スマートフォンとパソコンで SSH、SFTP、Mosh、Telnet に対応。Mosh には対応サーバーが必要です。",
+        connectbot: "Android 用のオープンソース SSH・Mosh クライアント。",
+        serverbox: "SSH・Mosh ターミナルを備えたサーバー監視ツール。",
+        blink: "iPhone・iPad で SSH、Mosh、ローカルの Unix ツールを利用。"
       },
       {
         need: "セットアップの形",
         mobileSsh: "サーバーと認証情報を保存し、必要なら踏み台ホストを選択します。接続時には認証前にサーバーの身元を確認します。",
         termux: "OpenSSH などのパッケージを入れ、シェルを設定し、Linux ライクなコマンドラインで作業。",
-        termius: "Termius のアプリ／アカウントモデルでホスト、鍵、スニペット、ボルト項目を作成または同期。"
+        termius: "Starter では端末内の保管庫に接続先を無料で保存できます。Pro では端末間の同期、Team では共有保管庫も利用できます。",
+        connectbot: "ホストを保存し、ホスト鍵を確認。",
+        serverbox: "SSH でサーバーを追加するか、ServerBox Monitor を利用。",
+        blink: "ホストを保存するか、ssh コマンドを直接実行。"
       },
       {
         need: "モバイルのターミナル操作",
         mobileSsh: "追加キー、グリッド、全画面、ピンチズーム、クリップボード操作、外付けキーボード。Android は全画面でも初期設定で追加キーを表示します。iOS は「音声入力と候補」を無効にして直接入力できます。",
         termux: "強力なターミナル環境。動作は入れたツールと設定次第。",
-        termius: "モバイル キーボード アドオン、ジェスチャー、タブ、自動補完、スニペット、洗練されたターミナル UX。"
+        termius: "モバイル キーボード アドオン、ジェスチャー、タブ、自動補完、スニペット、洗練されたターミナル UX。",
+        connectbot: "Ctrl、Esc、矢印キーを常時表示。",
+        serverbox: "画面上のキーと tmux の操作ボタン。",
+        blink: "キーの割り当てやショートカットを変更。"
       },
       {
         need: "ファイル転送",
         mobileSsh: "両プラットフォームで 2 ペイン SFTP、tmux に応じたフォルダ履歴、リモートファイル共有、共有ファイル受信に対応。iOS は「ファイル」の外部フォルダも記憶できます。",
         termux: "scp、sftp、rsync などのコマンドや入れたファイル ユーティリティを使用。",
-        termius: "内蔵の SFTP とホスト／鍵管理機能。"
+        termius: "内蔵の SFTP とホスト／鍵管理機能。",
+        connectbot: "SSH 上で ZMODEM を使ってファイルを送受信。",
+        serverbox: "SFTP や SCP でファイルを閲覧・編集。",
+        blink: "「ファイル」アプリで SFTP を使うか、scp コマンドを実行。"
       },
       {
         need: "マルチセッション",
-        mobileSsh: "グリッドで同時最大 8 つの SSH セッション。",
+        mobileSsh: "最大 8 つの SSH セッションをグリッドで表示。Android では横向きでサーバー名をタップすると、セッションを切り替えたり、2 つ並べて比較したりできます。tmux セッションは名前やラベルで検索できます。",
         termux: "Termux 内またはリモート シェルで tmux などのマルチプレクサーを使用。",
-        termius: "プラットフォームとプランに応じてタブやスプリットビューが利用可能。"
+        termius: "プラットフォームとプランに応じてタブやスプリットビューが利用可能。",
+        connectbot: "開いているターミナルを切り替え。",
+        serverbox: "画面を分割し、複数のペインに同時入力。",
+        blink: "iPad でタブと複数のウインドウを利用。"
       },
       {
         need: "データモデル",
         mobileSsh: "プロファイル、認証情報、ホストの信頼情報、設定を端末に保存。保存情報と設定のバックアップを任意で移行できます。Android は VPN プロファイルも含みますが、SSH の信頼情報は各端末に残ります。",
         termux: "Termux のアプリ環境内の Linux ライクなファイルシステムとパッケージ。",
-        termius: "ホスト、鍵、スニペット、ポートフォワーディングのルール、known hosts、チーム共有のための暗号化ボルト。"
+        termius: "ホスト、鍵、スニペット、ポートフォワーディングのルール、known hosts、チーム共有のための暗号化ボルト。",
+        connectbot: "端末内のホスト設定は Android のバックアップ対象にできます。",
+        serverbox: "暗号化バックアップと WebDAV または iCloud での同期。",
+        blink: "必要に応じて保存済みホストを iCloud で同期。"
       },
       {
         need: "向いている場面",
         mobileSsh: "Android または iOS でサーバーに接続し、ファイルを転送し、セッションを生かし続けたいときの軽量アプリ。",
         termux: "Android 上で本格的なコマンドライン環境が必要で、パッケージの導入や設定に慣れている人向け。",
-        termius: "端末をまたいだ同期、洗練された生産性機能、ボルト、コラボレーションが必要な人向け。"
+        termius: "端末をまたいだ同期、洗練された生産性機能、ボルト、コラボレーションが必要な人向け。",
+        connectbot: "Android でのサーバーの確認や SSH トンネルの作成。",
+        serverbox: "リソース使用量の監視とコンテナ管理。",
+        blink: "外付けキーボードを使った iPad での開発。"
       }
     ],
     cards: [
@@ -514,97 +552,115 @@ export const ja: Dict = {
         body: "暗号化ボルトの同期、チーム共有、キーチェーン管理、スニペット、複数端末で一貫したアプリを備えた商用のクロスプラットフォーム SSH ワークスペースが必要な場合。"
       }
     ],
+    alternativesHeading: "用途に合う端末アプリは？",
+    hardwareHeading: "Android 向けシリアル端末",
+    alternatives: {
+      connectbot: "Android でネットワークを切り替えてもセッションを維持するために、ConnectBot は Mosh、Mobile SSH は Eternal Terminal を利用できます。それぞれ専用のサーバーソフトが必要です。",
+      serverbox: "ServerBox では CPU とメモリの使用状況をグラフで確認でき、Docker のログや SSH、SFTP も使えます。Mobile SSH では接続中の端末を切り替えられ、Android ではラベルで tmux セッションを探せます。",
+      blink: "iPhone と iPad で Blink Shell は SSH、Mosh、ローカルの Unix ツールを提供し、SFTP を「ファイル」に統合しています。Mobile SSH には 2 ペインの SFTP ブラウザがあります。",
+      serialUsb: "Serial USB Terminal は USB 接続のマイコンと行単位でやり取りできるコンソールです。Android 版 Mobile SSH も USB/UART に対応し、ボーレート、パリティ、ストップビットを設定できます。",
+      serialBluetooth: "Android 版 Mobile SSH はペア設定済みの Bluetooth Classic SPP 機器に接続します。BLE UART を使う場合は、Serial Bluetooth Terminal がお使いのアダプターに対応するか確認してください。"
+    },
+    sources: "出典",
+    yes: "はい",
+    no: "いいえ",
     featureHeading: "機能の比較",
     featureRows: [
-      { category: "接続", feature: "Android と iOS で動作",                       mobile: "yes",    termux: "Android のみ", termius: "yes" },
-      { category: "接続", feature: "保存済みサーバープロファイル",               mobile: "yes",    termux: "ssh config 経由", termius: "yes" },
-      { category: "接続", feature: "保存済みサーバーの検索",                     mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "接続", feature: "サーバー フォルダー／グループ",              mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "接続", feature: "検索優先の「セッション追加」ピッカー",       mobile: "Android", termux: "no",          termius: "no" },
-      { category: "接続", feature: "サーバーごとに複数アドレス（LAN/VPN ローミング）", mobile: "yes", termux: "no",           termius: "no" },
-      { category: "接続", feature: "再利用可能な認証情報レコード",               mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "接続", feature: "ホーム画面に再開先を一覧表示",               mobile: "yes",    termux: "no",           termius: "一部対応" },
-      { category: "接続", feature: "オフラインでの tmux セッション一覧（接続不要）", mobile: "yes", termux: "no",         termius: "no" },
-      { category: "接続", feature: "アドレスの代わりに表示されるサーバー名",     mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "接続", feature: "ログイン履歴",                               mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "接続", feature: "Teleport プロキシ トランスポート（実験的）", mobile: "Android", termux: "no",          termius: "no" },
-      { category: "接続", feature: "IPv6 のホストと転送先",                      mobile: "yes",    termux: "yes",          termius: "一部対応" },
-      { category: "ターミナル", feature: "SSH ターミナル",                       mobile: "yes",    termux: "OpenSSH 経由",  termius: "yes" },
-      { category: "ターミナル", feature: "xterm-256color エミュレーション",      mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "ターミナル", feature: "スクロールバックを設定可能（1,000〜50,000 行）", mobile: "yes", termux: "設定可能", termius: "一部対応" },
-      { category: "ターミナル", feature: "ターミナル内検索（スクロールバック）", mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "ターミナル", feature: "追加キーの行（ESC/TAB/CTRL/…）",      mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "ターミナル", feature: "ピンチで文字サイズ変更",               mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "ターミナル", feature: "ペインをダブルタップでフルスクリーン", mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "ターミナル", feature: "ターミナル出力内のタップ可能な URL",         mobile: "yes",    termux: "一部対応",      termius: "yes" },
-      { category: "ターミナル", feature: "テキスト選択：コピー／共有／全選択",   mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "ターミナル", feature: "ハードウェア／Bluetooth キーボード対応", mobile: "yes",   termux: "yes",          termius: "yes" },
-      { category: "ターミナル", feature: "シェル統合（OSC 133）",                 mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "ターミナル", feature: "インライン画像（Kitty グラフィックス）", mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "ターミナル", feature: "アプリが描画するモザイク グリフ（chafa、ANSI アート）", mobile: "yes", termux: "フォント依存", termius: "no" },
-      { category: "ターミナル", feature: "マウス モードの TUI でタップがクリックになる", mobile: "yes", termux: "yes",     termius: "no" },
-      { category: "ターミナル", feature: "Nerd Font／powerline グリフの描画",     mobile: "yes",     termux: "設定可能",     termius: "一部対応" },
-      { category: "セッション", feature: "複数の SSH 同時セッション",            mobile: "最大 8", termux: "最大 8",      termius: "yes" },
-      { category: "セッション", feature: "グリッド ペイン レイアウト",           mobile: "yes",    termux: "tmux 経由",     termius: "タブ" },
-      { category: "セッション", feature: "tmux に配慮したスクロール",            mobile: "yes",    termux: "yes",          termius: "no" },
-      { category: "セッション", feature: "再接続時の tmux の再アタッチのヒント",     mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "セッション", feature: "エージェント アラート（Claude Code／Codex）", mobile: "yes", termux: "no",      termius: "no" },
-      { category: "セッション", feature: "セッション一覧を表示する進行中の通知", mobile: "Android", termux: "一部対応",     termius: "no" },
-      { category: "セッション", feature: "フォアグラウンド サービスとウェイクロック", mobile: "Android", termux: "yes",     termius: "一部対応" },
-      { category: "セッション", feature: "バックオフ付き自動再接続",             mobile: "yes",    termux: "autossh 経由",  termius: "yes" },
-      { category: "ファイル", feature: "内蔵 SFTP ファイル転送 UI",             mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "ファイル", feature: "ローカル＋リモートのデュアルペイン ブラウザ",      mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "ファイル", feature: "アップロード／ダウンロード キュー",      mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "ファイル", feature: "リモート名前変更／削除／作成",           mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "ファイル", feature: "リモート ファイル権限の表示",            mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "ファイル", feature: "ホスト単位で記憶する名前／日付並べ替え", mobile: "yes",    termux: "no",           termius: "一部対応" },
-      { category: "トンネル", feature: "ローカル ポートフォワーディング",              mobile: "yes",    termux: "CLI 経由",      termius: "yes" },
-      { category: "トンネル", feature: "サーバープロファイルに保存するトンネル", mobile: "yes",    termux: "ssh config 経由", termius: "yes" },
-      { category: "トンネル", feature: "ランタイム トンネル追加／削除",          mobile: "no",     termux: "no",           termius: "yes" },
-      { category: "鍵", feature: "パスワード認証",                              mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "鍵", feature: "秘密鍵認証",                                  mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "鍵", feature: "端末上での鍵の生成",                          mobile: "yes",    termux: "ssh-keygen 経由", termius: "yes" },
-      { category: "鍵", feature: "生成した公開鍵の共有／保存",                  mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "バックアップ", feature: "サーバー バックアップのエクスポート／インポート", mobile: "yes", termux: "termux-backup 経由", termius: "Pro のクラウド ボルト" },
-      { category: "バックアップ", feature: "暗号化ローカル バックアップ ファイル", mobile: "yes",  termux: "no",           termius: "no" },
-      { category: "バックアップ", feature: "アカウント不要",                     mobile: "yes",    termux: "yes",          termius: "一部対応" },
-      { category: "プライバシーとコスト", feature: "Pro ペイウォールなし",       mobile: "yes",    termux: "yes",          termius: "一部対応" },
-      { category: "プライバシーとコスト", feature: "広告なし",                   mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "プライバシーとコスト", feature: "分析のオプトアウト",         mobile: "yes", termux: "分析なし",     termius: "no" },
-      { category: "プライバシーとコスト", feature: "ローカルのみのデータ（クラウド同期なし）", mobile: "yes", termux: "yes", termius: "一部対応" },
-      { category: "プライバシーとコスト", feature: "セキュア スクリーン（画面キャプチャをブロック）", mobile: "yes",  termux: "no", termius: "no" },
-      { category: "セッション", feature: "Eternal Terminal（耐障害性セッション）",    mobile: "yes",    termux: "CLI 経由",      termius: "no" },
-      { category: "セッション", feature: "SSH 経由の etserver 自動インストール",      mobile: "yes",    termux: "no",            termius: "no" },
-      { category: "セッション", feature: "tmux セッション マネージャー",              mobile: "yes",    termux: "CLI 経由",      termius: "no" },
-      { category: "セッション", feature: "herdr と Zellij のセッション マネージャー",  mobile: "yes"    , termux: "CLI 経由",     termius: "no" },
-      { category: "セッション", feature: "停止中のエージェントへワンタップで応答",     mobile: "yes",    termux: "no",            termius: "no" },
-      { category: "プラグイン", feature: "プラグイン サポート",                     mobile: "yes",    termux: "パッケージ経由", termius: "no" },
-      { category: "プラグイン", feature: "オンデマンド インストールのプラグイン カタログ", mobile: "yes", termux: "no",           termius: "no" }
+      { category: "接続", feature: "Android と iOS で動作",                       mobile: "yes",    termux: "Android のみ", termius: "yes", connectbot: "Android のみ", serverbox: "yes", blink: "iOS / iPadOS" },
+      { category: "接続", feature: "保存済みサーバープロファイル",               mobile: "yes",    termux: "ssh config 経由", termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "接続", feature: "保存済みサーバーの検索",                     mobile: "yes",    termux: "no",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "記載なし" },
+      { category: "接続", feature: "サーバー フォルダー／グループ",              mobile: "yes",    termux: "no",           termius: "yes", connectbot: "記載なし", serverbox: "タグ", blink: "記載なし" },
+      { category: "接続", feature: "検索優先の「セッション追加」ピッカー",       mobile: "Android", termux: "no",          termius: "no", connectbot: "記載なし", serverbox: "yes", blink: "記載なし" },
+      { category: "接続", feature: "サーバーごとに複数アドレス（LAN/VPN ローミング）", mobile: "yes", termux: "no",           termius: "no", connectbot: "記載なし", serverbox: "yes", blink: "記載なし" },
+      { category: "接続", feature: "再利用可能な認証情報レコード",               mobile: "yes",    termux: "no",           termius: "yes", connectbot: "SSH 鍵", serverbox: "yes", blink: "SSH 鍵" },
+      { category: "接続", feature: "ホーム画面に再開先を一覧表示",               mobile: "yes",    termux: "no",           termius: "一部対応", connectbot: "一部対応", serverbox: "ワークスペース", blink: "記載なし" },
+      { category: "接続", feature: "オフラインでの tmux セッション一覧（接続不要）", mobile: "yes", termux: "no",         termius: "no", connectbot: "記載なし", serverbox: "記載なし", blink: "記載なし" },
+      { category: "接続", feature: "アドレスの代わりに表示されるサーバー名",     mobile: "yes",    termux: "ssh config 経由",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "接続", feature: "ログイン履歴",                               mobile: "yes",    termux: "no",           termius: "Pro", connectbot: "記載なし", serverbox: "yes", blink: "記載なし" },
+      { category: "接続", feature: "Teleport プロキシ トランスポート（実験的）", mobile: "Android", termux: "no",          termius: "no", connectbot: "記載なし", serverbox: "記載なし", blink: "記載なし" },
+      { category: "接続", feature: "IPv6 のホストと転送先",                      mobile: "yes",    termux: "yes",          termius: "一部対応", connectbot: "一部対応", serverbox: "記載なし", blink: "記載なし" },
+      { category: "接続", feature: "シリアル端末", mobile: "Android · USB/UART", termux: "termux-usb + 追加ツール", termius: "Android", connectbot: "記載なし", serverbox: "Proxmox VE / libvirt", blink: "記載なし" },
+      { category: "接続", feature: "Bluetooth Classic シリアル（ペアリング済み機器、SPP）", mobile: "Android", termux: "記載なし", termius: "記載なし", connectbot: "記載なし", serverbox: "記載なし", blink: "記載なし" },
+      { category: "接続", feature: "Telnet（暗号化なし）", mobile: "Android", termux: "BusyBox", termius: "yes", connectbot: "yes", serverbox: "記載なし", blink: "記載なし" },
+      { category: "接続", feature: "USB HID レポートの 16 進表示", mobile: "Android", termux: "termux-usb + 追加ツール", termius: "記載なし", connectbot: "記載なし", serverbox: "記載なし", blink: "記載なし" },
+      { category: "接続", feature: "低速回線向けの機能", mobile: "低速回線モード（Android で既定で有効）", termux: "ssh -C / Mosh", termius: "Mosh", connectbot: "Mosh", serverbox: "Mosh", blink: "Mosh" },
+      { category: "ターミナル", feature: "SSH ターミナル",                       mobile: "yes",    termux: "OpenSSH 経由",  termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "ターミナル", feature: "xterm-256color エミュレーション",      mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "xterm_plus", blink: "yes" },
+      { category: "ターミナル", feature: "スクロールバックを設定可能（1,000〜50,000 行）", mobile: "yes", termux: "設定可能", termius: "一部対応", connectbot: "設定可能", serverbox: "記載なし", blink: "記載なし" },
+      { category: "ターミナル", feature: "ターミナル内検索（スクロールバック）", mobile: "yes",    termux: "no",           termius: "no", connectbot: "一部対応", serverbox: "記載なし", blink: "記載なし" },
+      { category: "ターミナル", feature: "追加キーの行（ESC/TAB/CTRL/…）",      mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "ターミナル", feature: "ピンチで文字サイズ変更",               mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "記載なし", blink: "yes" },
+      { category: "ターミナル", feature: "ペインをダブルタップでフルスクリーン", mobile: "yes",    termux: "no",           termius: "no", connectbot: "記載なし", serverbox: "一部対応", blink: "記載なし" },
+      { category: "ターミナル", feature: "ターミナル出力内のタップ可能な URL",         mobile: "yes",    termux: "一部対応",      termius: "yes", connectbot: "yes", serverbox: "記載なし", blink: "一部対応" },
+      { category: "ターミナル", feature: "テキスト選択：コピー／共有／全選択",   mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "一部対応", serverbox: "一部対応", blink: "一部対応" },
+      { category: "ターミナル", feature: "ハードウェア／Bluetooth キーボード対応", mobile: "yes",   termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "ターミナル", feature: "シェル統合（OSC 133）",                 mobile: "yes",    termux: "no",           termius: "no", connectbot: "記載なし", serverbox: "yes", blink: "記載なし" },
+      { category: "ターミナル", feature: "インライン画像（Kitty グラフィックス）", mobile: "yes",    termux: "no",           termius: "no", connectbot: "yes", serverbox: "記載なし", blink: "記載なし" },
+      { category: "ターミナル", feature: "アプリが描画するモザイク グリフ（chafa、ANSI アート）", mobile: "yes", termux: "フォント依存", termius: "no", connectbot: "記載なし", serverbox: "記載なし", blink: "記載なし" },
+      { category: "ターミナル", feature: "マウス モードの TUI でタップがクリックになる", mobile: "yes", termux: "yes",     termius: "no", connectbot: "一部対応", serverbox: "記載なし", blink: "一部対応" },
+      { category: "ターミナル", feature: "Nerd Font／powerline グリフの描画",     mobile: "yes",     termux: "設定可能",     termius: "一部対応", connectbot: "設定可能", serverbox: "設定可能", blink: "設定可能" },
+      { category: "セッション", feature: "複数の SSH 同時セッション",            mobile: "最大 8", termux: "yes",      termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "セッション", feature: "グリッド ペイン レイアウト",           mobile: "yes",    termux: "tmux 経由",     termius: "タブと分割表示", connectbot: "記載なし", serverbox: "yes", blink: "iPadOS Split View" },
+      { category: "セッション", feature: "tmux に配慮したスクロール",            mobile: "yes",    termux: "yes",          termius: "no", connectbot: "記載なし", serverbox: "一部対応", blink: "tmux (mouse on)" },
+      { category: "セッション", feature: "再接続時の tmux の再アタッチのヒント",     mobile: "yes",    termux: "no",           termius: "no", connectbot: "記載なし", serverbox: "自動アタッチ", blink: "tmux attach" },
+      { category: "セッション", feature: "エージェント アラート（Claude Code／Codex）", mobile: "yes", termux: "no",      termius: "no", connectbot: "記載なし", serverbox: "OSC 7501", blink: "記載なし" },
+      { category: "セッション", feature: "セッション一覧を表示する進行中の通知", mobile: "Android", termux: "一部対応",     termius: "no", connectbot: "Android", serverbox: "Android", blink: "記載なし" },
+      { category: "セッション", feature: "フォアグラウンド サービスとウェイクロック", mobile: "Android", termux: "yes",     termius: "一部対応", connectbot: "Android", serverbox: "Android", blink: "記載なし" },
+      { category: "セッション", feature: "バックオフ付き自動再接続",             mobile: "yes",    termux: "autossh 経由",  termius: "yes", connectbot: "自動再接続", serverbox: "自動再接続", blink: "記載なし" },
+      { category: "ファイル", feature: "内蔵 SFTP ファイル転送 UI",             mobile: "yes",    termux: "no",           termius: "yes", connectbot: "Z-Modem（SFTP 非対応）", serverbox: "yes", blink: "Files.app" },
+      { category: "ファイル", feature: "ローカル＋リモートのデュアルペイン ブラウザ",      mobile: "yes",    termux: "no",           termius: "yes", connectbot: "記載なし", serverbox: "一部対応", blink: "記載なし" },
+      { category: "ファイル", feature: "アップロード／ダウンロード キュー",      mobile: "yes",    termux: "no",           termius: "yes", connectbot: "記載なし", serverbox: "一部対応", blink: "Files.app" },
+      { category: "ファイル", feature: "リモート名前変更／削除／作成",           mobile: "yes",    termux: "sftp",           termius: "yes", connectbot: "CLI 経由", serverbox: "yes", blink: "Files.app" },
+      { category: "ファイル", feature: "リモート ファイル権限の表示",            mobile: "yes",    termux: "sftp (ls -l)",           termius: "記載なし", connectbot: "CLI 経由", serverbox: "yes", blink: "CLI 経由" },
+      { category: "ファイル", feature: "ホスト単位で記憶する名前／日付並べ替え", mobile: "yes",    termux: "no",           termius: "一部対応", connectbot: "記載なし", serverbox: "記載なし", blink: "記載なし" },
+      { category: "トンネル", feature: "ローカル ポートフォワーディング",              mobile: "yes",    termux: "CLI 経由",      termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "トンネル", feature: "サーバープロファイルに保存するトンネル", mobile: "yes",    termux: "ssh config 経由", termius: "yes", connectbot: "yes", serverbox: "yes", blink: "LocalForward" },
+      { category: "トンネル", feature: "ランタイム トンネル追加／削除",          mobile: "yes",     termux: "OpenSSH (ssh -O)",           termius: "yes", connectbot: "yes", serverbox: "記載なし", blink: "ControlMaster" },
+      { category: "鍵", feature: "パスワード認証",                              mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "鍵", feature: "秘密鍵認証",                                  mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "鍵", feature: "端末上での鍵の生成",                          mobile: "yes",    termux: "ssh-keygen 経由", termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "鍵", feature: "生成した公開鍵の共有／保存",                  mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "記載なし", blink: "ssh-copy-id" },
+      { category: "バックアップ", feature: "サーバー バックアップのエクスポート／インポート", mobile: "yes", termux: "termux-backup 経由", termius: "Pro のクラウド ボルト", connectbot: "JSON", serverbox: "yes", blink: "iCloud (同期は任意)" },
+      { category: "バックアップ", feature: "暗号化ローカル バックアップ ファイル", mobile: "yes",  termux: "no",           termius: "no", connectbot: "記載なし", serverbox: "yes", blink: "記載なし" },
+      { category: "バックアップ", feature: "アカウント不要",                     mobile: "yes",    termux: "yes",          termius: "一部対応", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "プライバシーとコスト", feature: "SSH、SFTP、ローカルポート転送を無料で利用",       mobile: "yes",    termux: "OpenSSH",          termius: "Starter", connectbot: "SSH + トンネル", serverbox: "yes", blink: "無料体験" },
+      { category: "プライバシーとコスト", feature: "広告なし",                   mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "記載なし" },
+      { category: "プライバシーとコスト", feature: "分析のオプトアウト",         mobile: "yes", termux: "分析なし",     termius: "一部対応", connectbot: "分析なし", serverbox: "yes", blink: "記載なし" },
+      { category: "プライバシーとコスト", feature: "ローカルのみのデータ（クラウド同期なし）", mobile: "yes", termux: "yes", termius: "Starter", connectbot: "yes", serverbox: "同期は任意", blink: "同期は任意" },
+      { category: "プライバシーとコスト", feature: "セキュア スクリーン（画面キャプチャをブロック）", mobile: "yes",  termux: "no", termius: "no", connectbot: "記載なし", serverbox: "記載なし", blink: "記載なし" },
+      { category: "セッション", feature: "Eternal Terminal（耐障害性セッション）",    mobile: "yes",    termux: "CLI 経由",      termius: "no", connectbot: "記載なし", serverbox: "記載なし", blink: "記載なし" },
+      { category: "セッション", feature: "SSH 経由の etserver 自動インストール",      mobile: "yes",    termux: "no",            termius: "no", connectbot: "記載なし", serverbox: "記載なし", blink: "記載なし" },
+      { category: "セッション", feature: "tmux セッション マネージャー",              mobile: "yes",    termux: "CLI 経由",      termius: "no", connectbot: "CLI 経由", serverbox: "yes", blink: "CLI 経由" },
+      { category: "セッション", feature: "tmux セッションのラベル検索", mobile: "Android", termux: "記載なし", termius: "記載なし", connectbot: "記載なし", serverbox: "記載なし", blink: "記載なし" },
+      { category: "セッション", feature: "herdr と Zellij のセッション マネージャー",  mobile: "yes"    , termux: "CLI 経由",     termius: "no", connectbot: "CLI 経由", serverbox: "CLI 経由", blink: "CLI 経由" },
+      { category: "セッション", feature: "停止中のエージェントへワンタップで応答",     mobile: "yes",    termux: "no",            termius: "no", connectbot: "記載なし", serverbox: "記載なし", blink: "記載なし" },
+      { category: "プラグイン", feature: "プラグイン サポート",                     mobile: "yes",    termux: "パッケージ経由", termius: "no", connectbot: "記載なし", serverbox: "yes", blink: "記載なし" },
+      { category: "プラグイン", feature: "オンデマンド インストールのプラグイン カタログ", mobile: "yes", termux: "no",           termius: "no", connectbot: "記載なし", serverbox: "yes", blink: "記載なし" }
     ],
     agentAppsHeading: "Mobile SSH と AI コーディング エージェント アプリの比較",
     agentAppsIntro:
-      "スマートフォンからコーディング エージェント — Claude Code、Codex、そして類似のもの — を操作することだけを目的とした、急成長中のカテゴリーのアプリが登場しています。一部はサードパーティの SSH または中継アプリ（Onepilot、Happy、Omnara、Moshi、Orca、T3 Code、Paseo）です。OpenAI と Anthropic も現在はこれをネイティブに提供しており、Codex は ChatGPT アプリ内で、Claude Code は Claude アプリ内で動作し、いずれもベンダー自身のクラウドで実行されます。Mobile SSH はそれらすべてと重なる部分があり — SSH 経由でそうしたエージェントを実行し、対応が必要になったときに通知を受け取れます — が、逆の側からこの課題に取り組みます。まず汎用の直接 SSH クライアントであり、エージェントのコンパニオンはその次です。",
+      "Mobile SSH は SSH でサーバーに直接接続します。Android では、チャットのスクロールバーをドラッグして Claude Code や Codex に送ったプロンプトに戻れます。表の中のテキストも選択してコピーできます。tmux マネージャーでは名前やラベルでセッションを検索できます。",
     agentAppsRows: [
-      { feature: "スマートフォンからコーディング エージェントを実行",             mobile: "yes", onepilot: "yes",      happy: "yes",        omnara: "yes", moshi: "yes", orca: "yes",     t3code: "yes", paseo: "yes", chatgpt: "yes",          claude: "yes" },
-      { feature: "任意のコーディング エージェントに対応（単一ベンダーに限らない）", mobile: "yes", onepilot: "yes", happy: "Claude Code", omnara: "yes", moshi: "yes", orca: "yes",     t3code: "対応プロバイダー", paseo: "対応プロバイダー + ACP", chatgpt: "Codex のみ",    claude: "Claude Code のみ" },
-      { feature: "自分のマシンで実行（ベンダーのクラウドではない）",       mobile: "yes", onepilot: "yes",      happy: "yes",        omnara: "yes", moshi: "yes", orca: "yes",     t3code: "yes", paseo: "yes", chatgpt: "no",           claude: "一部対応" },
-      { feature: "ダイレクト SSH — クラウド中継なし",                     mobile: "yes", onepilot: "yes",      happy: "no",         omnara: "no", moshi: "yes", orca: "no",      t3code: "デスクトップ版のみ", paseo: "デスクトップ版・CLI のみ", chatgpt: "no",           claude: "no" },
-      { feature: "汎用 SSH ターミナル（任意のコマンドを実行）",           mobile: "yes", onepilot: "yes",      happy: "no",         omnara: "一部対応", moshi: "yes", orca: "ペアリングしたパソコンの端末", t3code: "ペアリングしたホストの端末", paseo: "デーモン経由の端末", chatgpt: "no",           claude: "no" },
-      { feature: "SFTP ファイル転送",                                     mobile: "yes", onepilot: "一部対応",  happy: "no",         omnara: "no", moshi: "公式情報に食い違いあり", orca: "デスクトップ版のみ",      t3code: "ドキュメントに記載なし", paseo: "ドキュメントに記載なし", chatgpt: "no",           claude: "no" },
-      { feature: "ローカル ポートフォワーディング",                             mobile: "yes", onepilot: "yes",      happy: "no",         omnara: "no", moshi: "開発用プレビュー（Pro）", orca: "デスクトップ版のみ",      t3code: "ドキュメントに記載なし", paseo: "HTTP サービスのプレビュー", chatgpt: "no",           claude: "no" },
-      { feature: "tmux セッション マネージャー",                          mobile: "yes", onepilot: "一部対応",  happy: "no",         omnara: "no", moshi: "Pro", orca: "ドキュメントに記載なし",      t3code: "ドキュメントに記載なし", paseo: "ドキュメントに記載なし", chatgpt: "no",           claude: "no" },
-      { feature: "自分で入れたエージェントで動作",                        mobile: "yes", onepilot: "yes",      happy: "yes",        omnara: "yes", moshi: "yes", orca: "yes",     t3code: "yes", paseo: "yes", chatgpt: "no",           claude: "no" },
-      { feature: "エージェント通知（接続中のエージェントが入力を必要とするとき）", mobile: "yes", onepilot: "yes", happy: "yes", omnara: "yes", moshi: "yes", orca: "yes", t3code: "T3 Connect アカウント", paseo: "yes", chatgpt: "yes", claude: "yes" },
-      { feature: "エージェントのプロンプトをワンタップで承認／拒否",       mobile: "yes", onepilot: "yes",      happy: "yes",        omnara: "yes", moshi: "試用後は Pro", orca: "対応エージェント",     t3code: "yes", paseo: "対応エージェント", chatgpt: "yes",          claude: "yes" },
-      { feature: "サーバーや SSH のセットアップ不要",                     mobile: "no",  onepilot: "no",       happy: "一部対応",    omnara: "一部対応", moshi: "no", orca: "パソコンとのペアリングが必要", t3code: "サーバーとペアリング", paseo: "デーモンとペアリング", chatgpt: "yes",          claude: "yes" },
-      { feature: "Android と iOS",                                        mobile: "yes", onepilot: "iOS のみ", happy: "yes",        omnara: "yes", moshi: "yes", orca: "yes",     t3code: "yes", paseo: "yes", chatgpt: "yes",          claude: "yes" },
-      { feature: "アカウント不要",                                        mobile: "yes", onepilot: "yes",      happy: "yes",        omnara: "no", moshi: "yes", orca: "LAN/Tailscale。Relay はアカウントが必要",      t3code: "LAN/Tailscale。T3 Connect はアカウント必須", paseo: "yes", chatgpt: "no",           claude: "no" },
-      { feature: "Pro ペイウォールなし（全機能無料）",                    mobile: "yes", onepilot: "no",       happy: "no",         omnara: "no", moshi: "no", orca: "yes",      t3code: "yes", paseo: "yes", chatgpt: "無料プランあり", claude: "no" },
-      { feature: "オープンソース",                                        mobile: "Apache 2.0",  onepilot: "no",       happy: "MIT",        omnara: "Apache", moshi: "no", orca: "MIT",  t3code: "MIT", paseo: "Apache 2.0", chatgpt: "no",           claude: "no" }
+      { feature: "エージェントとのチャットやリアルタイムの会話表示", mobile: "Android · Claude Code, Codex", cursor: "yes", copilot: "yes", chatgpt: "yes", claude: "yes", onepilot: "yes", happy: "yes", moshi: "Pro", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "複数のコーディングエージェントに対応", mobile: "yes", cursor: "Grok Build", copilot: "Copilot, Claude, Codex", chatgpt: "Codex のみ", claude: "Claude Code のみ", onepilot: "yes", happy: "Claude Code, Codex, Gemini, Grok + ACP", moshi: "yes", orca: "yes", t3code: "対応プロバイダー", paseo: "対応プロバイダー + ACP" },
+      { feature: "自分のマシンで実行（ベンダーのクラウドではない）", mobile: "yes", cursor: "Grok Build TUI", copilot: "Copilot CLI", chatgpt: "Codex Remote", claude: "Remote Control", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "ダイレクト SSH — クラウド中継なし", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "yes", orca: "no", t3code: "デスクトップ版のみ", paseo: "デスクトップ版・CLI のみ" },
+      { feature: "汎用 SSH ターミナル（任意のコマンドを実行）", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "yes", orca: "ペアリングしたパソコンの端末", t3code: "ペアリングしたホストの端末", paseo: "デーモン経由の端末" },
+      { feature: "SFTP ファイル転送", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "ドキュメントに記載なし", happy: "no", moshi: "公式情報に食い違いあり", orca: "デスクトップ版のみ", t3code: "ドキュメントに記載なし", paseo: "ドキュメントに記載なし" },
+      { feature: "ローカル ポートフォワーディング", mobile: "yes", cursor: "ドキュメントに記載なし", copilot: "ドキュメントに記載なし", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "開発用プレビュー（Pro）", orca: "デスクトップ版のみ", t3code: "デスクトップ版のみ", paseo: "HTTP サービスのプレビュー" },
+      { feature: "tmux セッション マネージャー", mobile: "yes", cursor: "ドキュメントに記載なし", copilot: "ドキュメントに記載なし", chatgpt: "no", claude: "no", onepilot: "ドキュメントに記載なし", happy: "no", moshi: "Pro", orca: "ドキュメントに記載なし", t3code: "ドキュメントに記載なし", paseo: "ドキュメントに記載なし" },
+      { feature: "自分で入れたエージェントで動作", mobile: "yes", cursor: "Grok Build", copilot: "Copilot CLI", chatgpt: "Codex", claude: "Claude Code", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "エージェント通知（接続中のエージェントが入力を必要とするとき）", mobile: "yes", cursor: "yes", copilot: "ドキュメントに記載なし", chatgpt: "yes", claude: "yes", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "T3 Connect アカウント", paseo: "yes" },
+      { feature: "エージェントのプロンプトをワンタップで承認／拒否", mobile: "yes", cursor: "一度だけ許可（TUI）", copilot: "Copilot CLI", chatgpt: "yes", claude: "yes", onepilot: "Claude Code", happy: "yes", moshi: "試用後は Pro", orca: "対応エージェント", t3code: "yes", paseo: "対応エージェント" },
+      { feature: "サーバーや SSH のセットアップ不要", mobile: "no", cursor: "Cloud Agents", copilot: "yes", chatgpt: "Codex Cloud", claude: "claude.ai/code", onepilot: "no", happy: "パソコンとのペアリングが必要", moshi: "no", orca: "パソコンとのペアリングが必要", t3code: "サーバーとペアリング", paseo: "デーモンとペアリング" },
+      { feature: "Android と iOS", mobile: "yes", cursor: "yes", copilot: "yes", chatgpt: "yes", claude: "yes", onepilot: "iOS のみ", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "アカウント不要", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "yes", moshi: "yes", orca: "LAN/Tailscale。Relay はアカウントが必要", t3code: "LAN/Tailscale。T3 Connect はアカウント必須", paseo: "yes" },
+      { feature: "Pro ペイウォールなし（全機能無料）", mobile: "yes", cursor: "no", copilot: "Copilot Free · Chat", chatgpt: "無料プランあり", claude: "no", onepilot: "no", happy: "無料プランあり", moshi: "no", orca: "yes", t3code: "無料プランあり", paseo: "yes" },
+      { feature: "オープンソース", mobile: "Apache 2.0", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "no", happy: "MIT", moshi: "no", orca: "MIT", t3code: "MIT", paseo: "Apache 2.0" }
     ],
     agentAppsNote:
-      "ネイティブの ChatGPT アプリと Claude アプリは、セットアップ不要で単一ベンダーのエージェントを実行する最もスムーズな方法です — サーバーは不要で、アカウントだけで済みます — さらに洗練されたワンタップの承認／拒否画面も備えています。ただし難点として、これらは自社のモデルを自社のクラウドでのみ実行し、汎用ターミナルも、SFTP やトンネルも、自分のマシンの持ち込みもできず、有料またはアカウント必須です。Onepilot、Happy、Omnara は、あなたが管理するハードウェア上にエージェントを置きます（Onepilot はダイレクト SSH 経由、Happy と Omnara はクラウド中継経由で、Omnara はアカウントが必要）。Mobile SSH はアカウントやベンダーの中継なしで自分のサーバーに直接接続し、完全なターミナル、SFTP、ポートフォワーディングとともに任意のエージェントを実行でき、すべての機能が無料です。エージェントのプロンプトへの応答も、いまでは他のアプリと同じ方式になりました — すべての接続を横断してエージェントを並べる「エージェント」一覧があり、選択肢ごとにボタンが並びます — 違うのは、エージェントが動くのはあなたのマシンで、返答はあなた自身の SSH 接続を通って届くという点です。トレードオフは以前から変わりません。サーバーは自分で用意する必要があり、エージェント フックを一度そこにインストールしておく必要があります。",
-    agentAppsSourcesNote: "確認日：2026-09-19。Moshi の直接接続 SSH 端末と、エージェントのイベントや承認を処理する任意のバックエンドは別です。Android のストア掲載情報では SFTP 対応をうたっていますが、詳細なドキュメントでは SCP によるアップロードと開発サーバーのプレビューを説明しているため、該当する表の項目には条件を明記しています。Orca のモバイルアプリはパソコン上の Orca とペアリングします。LAN/Tailscale では Orca アカウントなしで利用できますが、Relay にはアカウントが必要です。デスクトップ版限定の機能や、ドキュメントに記載のない機能は表内に明記しています。 T3 Code と Paseo は 2026-10-05 に確認しました。どちらも専用のサーバーを介してエージェントと端末を実行し、モバイル端末からはプライベートネットワークまたは各サービスの中継機能で接続できます。SSH 接続はデスクトップ版のみです（Paseo は CLI からも接続できます）。T3 Code のモバイルプッシュ通知には T3 Connect アカウントが必要ですが、直接ペアリングには不要です。両クライアントとも無料ですが、エージェント提供元の利用料金は別途かかります。",
+      "チャットにはサーバー側に Python 3.8 以降が必要です。メッセージやファイルを送るにはエージェントのフックも必要です。Happy、Orca、T3 Code、Paseo は連携用ソフトに接続します。ChatGPT（Codex Remote）と Claude（Remote Control）では、それぞれのエージェントを自分のパソコンで実行し、スマートフォンから操作できます。",
+    agentAppsSourcesNote: "Grok Build（Cursor）には Cloud Agents を含むプランが必要です。Remote Control で自分のパソコン上のツールを実行できます。GitHub Mobile ではローカルの Copilot CLI セッションからのリクエストを承認できます。Copilot の有料プランでは、組織のポリシーに応じて、クラウドでのタスク実行、GitHub Actions のセルフホステッドランナー、プレビュー版の Claude と Codex を利用できます。Moshi は Google Play で SFTP に言及し、ドキュメントでは SCP によるアップロードを説明しています。エージェントの利用料が別途かかる場合があります。2026年12月26日確認。",
   },
   privacy: {
     metaTitle: "プライバシーポリシー | Mobile SSH",
@@ -623,6 +679,7 @@ export const ja: Dict = {
         heading: "ネットワーク経由で送信される情報",
         body: "SSH 認証は、身元確認後に設定済みサーバーや踏み台ホストに送られます。ターミナル、SFTP、VNC、転送通信は選択した宛先に送信されます。プラグインのカタログ取得とダウンロードは設定済みの取得元に接続します。Android の VPN・プロキシは選択した経路に従い、他のアプリの通信や DNS を SSH・WireGuard・Shadowsocks・OpenVPN サーバーに送ることがあります。この通信を Mobile SSH の分析やクラウド保存先に送ることはありません。端末上で動く音声モデルの「ダウンロード」をタップすると、アプリは Hugging Face からファイルを取得します。Hugging Face が受け取るのは通常のダウンロード要求で、音声、サーバー、認証情報は含まれません。任意の「VPN の設定」プラグインを使う場合、アプリは入力されたクラウド認証情報を使い、サーバーの作成・確認・削除の要求をスマートフォンから選択したクラウドプロバイダーへ直接送信します。"
       },
+      { heading: "直接接続 (Android)", body: "Telnet はパスワードとデータを暗号化せずに送信します。信頼できるネットワークでのみ使用してください。保存した SSH 認証情報は使われません。" },
       { heading: "Android の音声アシスタント（試験的機能）", body: "音声アシスタントは試験的機能で、既定ではオフです。設定で有効にするまで何も動作しません。マイクが録音するのは、ご自身で開始した会話の進行中、マイクボタンを押している間、または音声プロファイルの録音中だけです。会話が聞き取り可能な間、Android は通知を表示します。このスマートフォン上の Gemma を使う場合、音声の認識と応答は端末上で行われ、音声と文字起こしは Mobile SSH、音声サーバー、Google のいずれにも送信されません。Gemma が提案するコマンドは、会話が操作しているサーバー上でのみ、確認後にだけ実行されます。ただし読み取り専用の短いチェック一覧は例外です。Claude Code や Codex 向けに音声で入力したプロンプトは、確認するか送信ボタンをタップした後にだけ、サーバー上のそのエージェントに入力されます。その後エージェントはターミナルで入力されたプロンプトと同様に扱い、ご自身のアカウントでプロバイダーへ送信します。応答はスマートフォンにインストールされた音声合成の音声で読み上げられます。音声が足りない場合、アプリはスマートフォンの音声エンジンにダウンロードを依頼できます。ご自身で運用する音声サーバーを使う場合、音声、文字起こし、応答はそのサーバーに送られます。アプリが保存済みサーバーに設定した音声サーバーなら SSH 接続を通じて、ご自身で入力したカスタム音声サーバーのアドレスなら暗号化された接続（wss）を通じて送られます。サーバーはそこで設定された音声・AI プロバイダーへ各社の規約に従って送信することがあります。ElevenLabs の音声を使う場合、スマートフォンは ElevenLabs プラグインに保存された API キーで ElevenLabs から使い捨てトークンを取得し、そのトークンだけを音声サーバーに渡します。サーバーは読み上げのために応答テキストを ElevenLabs に送信します。Android の音声認識とキーボードの音声入力はスマートフォンの音声プロバイダーが処理し、オンラインサービスを使う場合があります。声の照合に使う音声プロファイルは音声サーバーにだけ送られ、そこに保存されます。音声データが分析に送られることはありません。デバッグ記録に含まれるのは、別途オンにした場合だけです。" },
       { heading: "Android のプロンプトテンプレート（試験的機能）", body: "プロンプトテンプレートは試験的機能で、設定でオンにするまでオフのままです。テンプレートはスマートフォン上に暗号化して保存され、バックアップには含まれません。保存済みサーバーにテンプレートがあると、アプリはそのサーバーのホームフォルダーに小さなヘルパーをインストールし、ユーザーの crontab に目印付きの行を 1 行追加して、ヘルパーを毎分実行します。ヘルパーはテンプレートと実行結果のコピーをサーバー上に保持し、そこにインストール済みでサインイン済みの Claude Code または Codex のコマンドラインツールで実行します。このツールはプロンプトと読み込んだファイルを、ご自身のアカウントで、そのプロバイダーの規約に従ってプロバイダーへ送信します。実行は読み取り専用です。スマートフォンは接続時に SSH でテンプレートを同期して結果を読み込み、結果を最長 30 日間暗号化して保持します。Gemma によるテンプレートの作成や修正はスマートフォン上で行われます。「サーバーから削除」はヘルパーとその crontab の行を削除し、サーバーに保存されたテンプレートと実行履歴も削除できます。Mobile SSH がテンプレート、プロンプト、結果を受け取ることはありません。" },
       { heading: "Android のコーディングエージェントのチャット", body: "Claude Code や Codex の会話を表示するため、アプリはサーバーに小さなヘルパーをアップロードし、SSH 経由でエージェントのセッションファイルを読み込みます。ヘルパーは会話ページをホームフォルダーにキャッシュすることがあり、スマートフォンは最近のページをアプリの非公開ストレージに最長 30 日間、バックアップ対象外で保持します。エージェントのフックをインストールすると、ヘルパーはそのサーバー上のエージェントのフック設定に Mobile SSH の項目を追加します。チャットから送信したテキストはサーバー上のそのエージェントに届き、ターミナルで入力されたプロンプトと同様に扱われます。" },
@@ -638,7 +695,7 @@ export const ja: Dict = {
       { heading: "利用状況分析", body: "分析が有効な場合、Mobile SSHはアプリの改善のため、機能の操作（VPN・プロキシの利用やターミナルマルチプレクサーの種類を含む）、接続診断、アプリとOSのバージョン、デバイスのモデル、言語、一時的なセッションIDをHTTPS経由でAptabaseに送信します。AptabaseはリクエストのIPアドレスとUser-Agentを処理し、国や地域、日単位の仮名識別子を生成します。元のIPアドレスやUser-Agentは分析データとともに保存されません。イベントには、閲覧時の通信、DNSクエリ、サーバーアドレス、ユーザー名、認証情報、コマンド、ファイルの内容、音声データ、文字起こし、プロンプト、テンプレートは含まれません。分析への同意画面があるAndroidビルドでは明示的な同意が必要です。以前のAndroidビルドとiOSでは、分析が初期状態で有効です。分析を無効にしてもすべての機能を使用できます。設定から収集を停止できますが、iOSではすでにキューに入っているイベントが後から送信される場合があります。Androidの同意はそのデバイスのみに保存され、バックアップからは復元されません。[Aptabaseのデータ処理契約](https://aptabase.com/legal/dpa)をご覧ください。" },
       {
         "heading": "書き出すバックアップ",
-        "body": "完全バックアップには保存済み情報とアプリ設定が含まれ、Android は VPN・プロキシも含みます。パスフレーズを使えば暗号化され、使わない場合はパスワードと秘密鍵が平文で入ります。保存先や共有先は利用者が選びます。SSH ホストの信頼情報、実行中セッション、システムのフォルダアクセス許可は含みません。読み込み前に適用される項目とセキュリティ設定を確認できます。プロンプトテンプレート、ダウンロードした音声モデル、音声ホストの設定、「VPN の設定」の認証情報、キャッシュされたチャットや実行の履歴は含まれません。"
+        "body": "完全バックアップには保存済み情報とアプリ設定が含まれ、Android は VPN・プロキシも含みます。パスフレーズを使えば暗号化され、使わない場合はパスワードと秘密鍵が平文で入ります。保存先や共有先は利用者が選びます。SSH ホストの信頼情報、実行中セッション、システムのフォルダアクセス許可は含みません。読み込み前に適用される項目とセキュリティ設定を確認できます。プロンプトテンプレート、ダウンロードした音声モデル、音声ホストの設定、「VPN の設定」の認証情報、キャッシュされたチャットや実行の履歴は含まれません。低速回線モードと USB HID の設定は元の端末に残り、Android のバックアップには含まれません。"
       },
       {
         "heading": "Android の VPN ルーティング",
@@ -659,6 +716,8 @@ export const ja: Dict = {
         "label": "USB と NFC（Android）",
         "body": "物理 FIDO2 キーとの登録・SSH 署名の通信に使います。必要に応じて USB アクセス許可、タッチ、PIN による確認を行います。"
       },
+      { label: "USB シリアル / UART · USB HID (Android)", body: "Android は USB アダプターや HID 機器ごとにアクセス許可を求めます。HID レポートは端末上で処理され、切断すると表示履歴が消えます。" },
+      { label: "Bluetooth (Android)", body: "「付近のデバイス」権限でペア設定済みの Bluetooth Classic SPP 機器を選んで接続します。機器のスキャンや位置情報の要求は行いません。" },
       { label: "マイク（Android）", body: "ご自身で開始した音声会話とプッシュトゥトーク、音声プロファイルの録音にだけ使用します。会話が聞き取り可能な間は通知を表示します。" },
       { label: "オーディオ設定（Android）", body: "アシスタントの音声をスマートフォン、スピーカー、ヘッドセット、車のオーディオで再生するために使用します。" },
       { label: "デフォルトのアシスタント（Android、任意）", body: "Mobile SSH をスマートフォンのアシスタントに選ぶと、ヘッドセットの長押しで会話を開始または再開できます。ロック中も可能ですが、会話のテキストはロック解除まで表示されません。" },
@@ -718,6 +777,7 @@ export const ja: Dict = {
     noticesIntro: "Mobile SSH は次のオープンソース ライブラリとサードパーティ コンポーネントを使用しています。それぞれのライセンスに従って利用しています。",
     notices: [
       { name: "JSch (mwiede fork) — Android",        license: "BSD 3-clause", url: "https://github.com/mwiede/jsch", licenseUrl: "/licenses/android-third-party-notices.txt" },
+      { name: "usb-serial-for-android — Android", license: "MIT", url: "https://github.com/mik3y/usb-serial-for-android", licenseUrl: "/licenses/usb-serial-for-android-MIT.txt" },
       { name: "JZlib (bundled in JSch) — Android",   license: "BSD 3-clause", licenseUrl: "/licenses/android-third-party-notices.txt" },
       { name: "jBCrypt (bundled in JSch) — Android", license: "ISC", licenseUrl: "/licenses/android-third-party-notices.txt" },
       { name: "Ed25519 / Ed448 Java — Android",      license: "CC0 (public domain)", url: "https://github.com/str4d/ed25519-java", licenseUrl: "/licenses/android-third-party-notices.txt" },

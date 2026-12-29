@@ -20,9 +20,13 @@ The Mobile SSH terminal is built for phone and tablet operation. It combines a t
 
 Mobile SSH can run up to eight SSH sessions at the same time. Each session appears as a pane in the terminal grid. Tap a pane to select it, or use **+ Add Session** to start another connection.
 
+On Android in landscape, tap a server name to switch sessions. With two terminals side by side, tap a pane’s title to choose where to type. Opening the keyboard gives that terminal more room. Hide the keyboard to see both terminals again.
+
 The pane header names where you are. On Android it shows the pane's real working directory, asked from tmux or reported by the shell over OSC 7 and refreshed while the app is open; on iOS it shows the title the remote sets, falling back to `user@host:port`.
 
 Closing a pane disconnects that SSH session. Returning to the start screen keeps live sessions available through **Active Sessions**. The header reports stalled connections; Settings offers transfer rates and optional dimming or vibration when the link stops answering.
+
+Android enables **Settings → General → Network stalls → Slow connection mode** by default. This limits queued terminal output to reduce typing lag on slow links. Large outputs may take longer to display. Reconnect over SSH after changing this setting.
 
 ## Eternal Terminal (ET)
 
@@ -140,6 +144,8 @@ tmux new -A -s work
 
 When a connection drops, the app remembers the attached tmux session and socket so reconnecting can return the terminal to that target. Separate panes on the same host retain their own attachment. If the session no longer exists, the shell remains available.
 
+On Android, when a single tmux pane fills the portrait view, opening the keyboard keeps the remote grid the same size. The view follows the cursor locally so tmux can skip a full redraw.
+
 On iOS, changing sockets reads the current tmux prefix rather than assuming Ctrl+B. Unsupported prefixes or failed lookups stop with a message. Typing, closing the pane, or disconnecting cancels pending attachment steps; an unidentified full-screen program is not sent attach commands.
 
 ## Tmux manager
@@ -156,6 +162,8 @@ From the manager you can:
 - **Create** a new session or window, and **rename** them.
 - **Split** a pane horizontally or vertically, **zoom** a pane, and **kill** sessions, windows, or panes.
 - **Sort** sessions by Recent (the default), name, or creation date.
+
+On Android, tap **Add label** next to a session name to describe the task without renaming the session. Search by name or label. Use **Edit label** to change or remove the label.
 
 A 🔔 marks any session whose agent is awaiting input, so you can spot a paused Claude Code or Codex run at a glance and attach to it. This complements the reattach hints above: the reattach logic restores your last session automatically on reconnect, while the manager gives you full manual control.
 
@@ -177,6 +185,8 @@ Each saved server has an **Attach on connect** setting: **Auto (detect)**, **Not
 ## Coding-agent Chat on Android
 
 Chat reads a Claude Code or Codex conversation already running on your server. Replies include formatted text, copyable code blocks, tables and links. Your own prompts are highlighted, with controls to move to the previous or next prompt or the newest message.
+
+Drag the scrollbar to browse a long conversation or tap a marker to jump to an earlier prompt. You can also select and copy text in a table.
 
 1. Connect to the server and open **Chat** from the terminal toolbar.
 2. Chat follows the current tmux pane when possible. Otherwise, open its session picker and select or search for the conversation by title.

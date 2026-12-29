@@ -1,0 +1,21 @@
+---
+import type { Dict } from "../i18n/types";
+
+interface Props {
+  value: string;
+  labels: Pick<Dict["compare"], "yes" | "no">;
+}
+
+const { value, labels } = Astro.props;
+---
+{value === "yes" || value === "no" ? (
+  <span class={value} role="img" aria-label={labels[value]}>{value === "yes" ? "✓" : "✗"}</span>
+) : (
+  <span class="detail">{value}</span>
+)}
+
+<style>
+  .yes { color: #086746; font-weight: 700; }
+  .no { color: #b63427; font-weight: 700; }
+  .detail { color: #805300; font-size: 0.88rem; }
+</style>

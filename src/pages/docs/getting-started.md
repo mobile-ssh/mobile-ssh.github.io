@@ -48,6 +48,26 @@ When adding or editing a server, the **Transport** selector chooses how Mobile S
 
 Android also offers experimental **Teleport** proxy connections. Saved SSH jump-host routes require SSH transport; they cannot be combined with Eternal Terminal.
 
+## Direct connections (Android)
+
+**Settings → General → Direct connections**
+
+Turn on the terminals you need and open one from Home. They’re off by default. Leaving a direct terminal or putting the app in the background disconnects it. USB serial and USB HID require a phone with USB host support.
+
+- **USB serial / UART** (FTDI, CH340/CH341, CP210x, PL2303, CDC-ACM) — Connect a USB serial adapter with a data cable or OTG adapter. Select the port and match the baud rate, data bits, parity and stop bits to your device. The default is `115200 8N1`. Allow USB access when prompted.
+- **Bluetooth serial (SPP)** — Pair a Bluetooth Classic serial device in Bluetooth settings first. Allow access to nearby devices to see paired Bluetooth devices.
+- **Telnet** — Enter the host and port (default `23`). Saved SSH credentials stay separate. **Telnet sends passwords and data without encryption. Use it only on a trusted network.**
+
+For either serial connection, set Enter to CR, LF or CRLF. Turn off local echo before typing a password.
+
+### USB HID
+
+**Settings → General → USB HID → Enable USB HID**
+
+Show USB HID on the home screen to view and send device reports. USB security keys work independently. Choose a USB device to see its HID reports in hex. Keyboards, mice and security keys are excluded. Select the interface, tap **Connect** and allow USB access.
+
+**Send** appears only if the interface supports output reports. Enter the hex bytes from the device manual, including the report ID if the device uses one.
+
 ## Save servers
 
 Saved servers keep the connection target and optional tunnel configuration. A saved server can include:
@@ -123,6 +143,8 @@ Host identities, active sessions, system permissions and selected-folder access 
 
 Android backups also exclude prompt templates and their editor drafts, downloaded models, voice-host settings, VPN Setup cloud credentials, and Chat or prompt-run caches. Configure these again on a new phone; a backup does not move or remove schedules already installed on a server.
 
+Android backups leave slow connection mode and USB HID settings on the original device.
+
 ## Active sessions
 
 When sessions are running, the start screen shows **Active Sessions** with a count. Tap it to return to the terminal grid. On Android, an ongoing notification also lists active hosts and opens the active connection controls.
@@ -151,6 +173,8 @@ The voice assistant is experimental and off by default. It can use Gemma 4 on a 
 3. Start a voice conversation for the terminal you want to control. Choose **Messages** to record, review and send, or **Live** for hands-free conversation with spoken replies. A custom voice-server address uses Live mode.
 4. Review proposed commands before confirming them. Gemma can run a short list of read-only checks without confirmation; commands beyond that list and prompts sent to Claude Code or Codex need your confirmation or **Send**.
 
+With a terminal connected, Gemma can read the visible output aloud without typing into the pane. You can also find a tmux session or socket by saying part of its name.
+
 Phone models download about 2.6–3.7 GB from Hugging Face only after you tap Download. Metered downloads need confirmation, and a download started on Wi-Fi pauses if the connection becomes metered. Speech stays on the phone with Gemma; the server option sends audio to your configured voice service. Microphone permission is requested when you use a voice feature. If an offline speech voice is missing, the app offers to download one through your phone's speech engine.
 
 If another app takes audio focus or a headset sends Stop, the conversation pauses with its mode and context preserved. Use **Continue conversation** on the Voice page or notification, or press headset Play. A pause caused by another app's audio resumes when that audio ends.
@@ -171,7 +195,7 @@ Templates and editor drafts are encrypted on the phone and excluded from backups
 
 Plugins extend Mobile SSH with extra workflows. Open **Plugins** from the start screen to:
 
-- Browse by category and search a catalog of available plugins.
+- Browse by category and search a catalog of available plugins. On Android, separate search terms with spaces. A plugin must match every term, even if one matches the name and another the category.
 - Install the ones you want -- each plugin is downloaded on demand and verified by SHA-256 checksum into the app's private storage.
 - Run installed plugins from the same screen.
 

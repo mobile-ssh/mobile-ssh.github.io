@@ -48,6 +48,26 @@ Saat menambah atau mengedit server, pemilih **Transport** menentukan cara Mobile
 
 Android juga menawarkan koneksi proxy **Teleport** eksperimental. Rute host perantara memerlukan SSH dan tidak dapat digabung Eternal Terminal.
 
+## Koneksi langsung (Android)
+
+**Pengaturan → Umum → Koneksi langsung**
+
+Aktifkan terminal yang diperlukan dan buka salah satunya dari layar utama. Semuanya nonaktif secara default. Keluar dari terminal atau memindahkan aplikasi ke latar belakang akan menutup koneksi. Serial USB dan USB HID memerlukan ponsel yang mendukung mode host USB.
+
+- **Serial USB / UART** (FTDI, CH340/CH341, CP210x, PL2303, CDC-ACM) — Hubungkan adaptor serial USB dengan kabel data atau adaptor OTG. Pilih port dan sesuaikan laju baud, bit data, paritas, serta bit stop dengan perangkat. Setelan awalnya `115200 8N1`. Izinkan akses USB saat diminta.
+- **Serial Bluetooth (SPP)** — Sandingkan perangkat serial Bluetooth Classic terlebih dahulu di setelan Bluetooth. Izinkan akses ke perangkat di sekitar untuk melihat perangkat Bluetooth yang disandingkan.
+- **Telnet** — Masukkan host dan port (default `23`). Kredensial SSH tersimpan tetap terpisah. **Telnet mengirim sandi dan data tanpa enkripsi. Gunakan hanya di jaringan tepercaya.**
+
+Untuk kedua koneksi serial, pilih CR, LF atau CRLF untuk Enter. Matikan gema lokal sebelum mengetik sandi.
+
+### USB HID
+
+**Pengaturan → Umum → USB HID → Aktifkan USB HID**
+
+Tampilkan USB HID di layar utama untuk melihat dan mengirim laporan perangkat. Kunci keamanan USB tetap berfungsi meski setelan ini dinonaktifkan. Pilih perangkat USB untuk melihat laporan HID dalam format heksadesimal. Keyboard, mouse, dan kunci keamanan dikecualikan. Pilih antarmuka, ketuk **Hubungkan**, lalu izinkan akses USB.
+
+Kirim hanya muncul jika antarmuka mendukung laporan keluaran. Masukkan bita heksadesimal sesuai panduan perangkat, termasuk ID laporan jika digunakan.
+
 ## Menyimpan server
 
 Server tersimpan menyimpan tujuan koneksi dan konfigurasi tunnel opsional. Server tersimpan dapat mencakup:
@@ -123,6 +143,8 @@ Identitas, sesi aktif, izin sistem dan akses folder tidak dipulihkan. Verifikasi
 
 Cadangan Android juga tidak menyertakan templat prompt beserta draf editornya, model yang diunduh, setelan host suara, kredensial cloud VPN Setup, serta cache Chat atau eksekusi prompt. Atur kembali semua ini di ponsel baru; cadangan tidak memindahkan atau menghapus jadwal yang sudah dipasang di server.
 
+Setelan mode koneksi lambat dan USB HID tetap di perangkat asal dan tidak masuk dalam cadangan Android.
+
 ## Sesi aktif
 
 Saat sesi berjalan, **Sesi aktif** menampilkan jumlah dan membuka kisi terminal. Di Android, notifikasi tetap juga mencantumkan host dan membuka kontrol koneksi.
@@ -151,6 +173,8 @@ Asisten suara bersifat eksperimental dan nonaktif secara bawaan. Asisten dapat m
 3. Mulai percakapan suara untuk terminal yang ingin dikendalikan. Pilih **Pesan** untuk merekam, meninjau, dan mengirim, atau **Langsung** untuk percakapan tanpa menggunakan tangan dengan balasan bersuara. Alamat server suara khusus menggunakan mode Langsung.
 4. Tinjau perintah yang diusulkan sebelum mengonfirmasi. Gemma dapat menjalankan daftar singkat pemeriksaan hanya-baca tanpa konfirmasi; perintah di luar daftar tersebut serta prompt untuk Claude Code atau Codex memerlukan konfirmasi atau **Kirim**.
 
+Saat terminal terhubung, minta Gemma membacakan keluaran yang terlihat tanpa mengetik apa pun di panel. Anda juga dapat menemukan sesi atau soket tmux dengan menyebutkan sebagian namanya.
+
 Model ponsel mengunduh sekitar 2.6–3.7 GB dari Hugging Face hanya setelah Anda mengetuk Unduh. Unduhan melalui koneksi berkuota memerlukan konfirmasi, dan unduhan yang dimulai lewat Wi-Fi dijeda jika koneksi menjadi berkuota. Dengan Gemma, ucapan tetap di ponsel; opsi server mengirim audio ke layanan suara yang dikonfigurasi. Izin mikrofon diminta saat Anda menggunakan fitur suara. Jika suara sintesis offline belum tersedia, aplikasi menawarkan pengunduhannya melalui mesin suara ponsel.
 
 Jika aplikasi lain mengambil alih fokus audio atau headset mengirim Hentikan, percakapan dijeda dengan mode dan konteks tetap tersimpan. Gunakan **Lanjutkan percakapan** di halaman Suara atau notifikasi, atau tekan Putar pada headset. Jeda yang disebabkan audio aplikasi lain berakhir saat audio tersebut selesai.
@@ -171,7 +195,7 @@ Templat dan draf editor dienkripsi di ponsel dan tidak disertakan dalam cadangan
 
 Plugin memperluas Mobile SSH dengan alur kerja tambahan. Buka **Plugins** dari layar beranda untuk:
 
-- Jelajahi katalog menurut kategori dan cari plugin.
+- Jelajahi katalog menurut kategori dan cari plugin. Di Android, pisahkan kata pencarian dengan spasi. Plugin harus cocok dengan semua kata, meskipun satu kata ada di nama dan yang lain di kategori.
 - Memasang yang Anda inginkan -- setiap plugin diunduh sesuai kebutuhan dan diverifikasi dengan checksum SHA-256 ke penyimpanan privat aplikasi.
 - Menjalankan plugin terpasang dari layar yang sama.
 

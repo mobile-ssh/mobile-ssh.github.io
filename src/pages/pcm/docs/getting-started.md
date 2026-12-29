@@ -48,6 +48,26 @@ Wen you dey add or edit server, di **Transport** selector na im dey decide how M
 
 Android still get experimental **Teleport** proxy connections. Saved SSH jump-host routes need SSH transport; you no fit combine dem with Eternal Terminal.
 
+## Direct connection dem (Android)
+
+**Settings → General → Direct connection dem**
+
+Turn on di terminals wey you need and open one from Home. All of dem dey off at first. If you comot for di terminal or put di app for background, di connection go close. USB serial and USB HID need phone wey support USB host mode.
+
+- **USB serial / UART** (FTDI, CH340/CH341, CP210x, PL2303, CDC-ACM) — Use data cable or OTG adapter connect USB serial adapter. Choose port and set baud rate, data bits, parity and stop bits to match your device. Di default na `115200 8N1`. Allow USB access when e ask.
+- **Bluetooth serial (SPP)** — First pair one Bluetooth Classic serial device for Bluetooth settings. Allow access to devices wey dey near you so you fit see di Bluetooth devices wey you don pair.
+- **Telnet** — Enter host and port (default na `23`). Di app no go use SSH login details wey you save. **Telnet dey send password and data without encryption. Use am only for network wey you trust.**
+
+For both serial connections, choose CR, LF or CRLF for Enter. Turn local echo off before you type password.
+
+### USB HID
+
+**Settings → General → USB HID → Turn on USB HID**
+
+Show USB HID for home screen so you fit see and send device report dem. USB security key dem still dey work even if you turn this setting off. Choose USB device to see im HID report dem for hex. Keyboard, mouse and security key no dey among. Choose interface, tap **Konekt** and allow USB access.
+
+Send go show only if di interface support output report. Enter di hex bytes wey dey for di device manual. If di device dey use report ID, put am too.
+
 ## Save servers
 
 Saved servers dey keep di connection target and optional tunnel configuration. One saved server fit include:
@@ -123,6 +143,8 @@ Host identities, active sessions, system permissions and selected-folder access 
 
 Android backups still exclude prompt templates and their editor drafts, downloaded models, voice-host settings, VPN Setup cloud login details, and Chat or prompt-run caches. Set these ones again for new phone; backup no dey move or remove schedules wey already dey server.
 
+Settings for slow connection mode and USB HID dey stay for di first phone. Android backup no carry dem.
+
 ## Active sessions
 
 When sessions dey run, di start screen shows **Active Sessions** with count. Tap am to return to terminal grid. For Android, ongoing notification still lists active hosts and opens di active connection controls.
@@ -151,6 +173,8 @@ Voice assistant na experimental feature wey dey off by default. E fit use Gemma 
 3. Start voice conversation for di terminal wey you wan control. Choose **Messages** to record, review and send, or **Live** for hands-free conversation with spoken replies. Custom voice-server address dey use Live mode.
 4. Review proposed commands before you confirm dem. Gemma fit run short list of read-only checks without confirmation; commands outside that list and prompts to Claude Code or Codex need your confirmation or **Send**.
 
+Once terminal don connect, ask Gemma make e read wetin dey show for screen without typing anything for the pane. You fit still find tmux session or socket if you talk part of the name.
+
 Phone models dey download about 2.6–3.7 GB from Hugging Face only after you tap Download. Metered downloads need confirmation, and download wey start for Wi-Fi dey pause if connection turn metered. With Gemma, speech dey stay for phone; server option dey send audio to di voice service wey you configure. App dey ask microphone permission when you use voice feature. If offline speech voice no dey, app go offer to download one through your phone speech engine.
 
 If another app take audio focus or headset send Stop, conversation dey pause and keep im mode and context. Use **Continue conversation** for Voice page or notification, or press headset Play. Pause wey another app audio cause go end when that audio finish.
@@ -171,7 +195,7 @@ Templates and editor drafts dey encrypted for phone and dem no enter backups. Ge
 
 Plugins dey add extra workflow give Mobile SSH. Open **Plugins** from di start screen make you:
 
-- Browse by category and search catalog of plugins wey dey available.
+- Browse by category and search catalog of plugins wey dey available. For Android, put space between the words wey you dey search for. Every word must match the plugin, even if one dey the name and another one dey the category.
 - Install di ones wey you want -- each plugin dey download as you need am and dem dey verify am wit SHA-256 checksum enter di app private storage.
 - Run plugins wey you don install from di same screen.
 

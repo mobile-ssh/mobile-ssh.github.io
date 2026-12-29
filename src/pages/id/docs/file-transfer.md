@@ -56,6 +56,8 @@ Impor kunci privat terpisah dari transfer berkas dan menggunakan pemilih berkas 
 
 Unggahan mengikuti rute SSH server terpilih, termasuk host perantara yang tersimpan. Di Android, unggahan dapat berlanjut setelah tersambung kembali; gunakan kontrol coba lagi pada antrean transfer jika gagal.
 
+Di Android, jika server terlalu lama mengonfirmasi pembukaan kanal unggah SFTP, Mobile SSH mencoba sekali lagi melalui koneksi SSH yang sama sebelum menulis data berkas.
+
 ## Mengunduh berkas
 
 1. Buka panel jarak jauh.
@@ -99,6 +101,8 @@ Transfer ditampilkan menurut status: Antrean / Gagal / Berhasil di Android dan A
 
 Di Android, unggahan dan unduhan yang gagal menawarkan **Lanjutkan**, **Coba lagi**, atau **Mulai ulang**, serta **Coba semua lagi** untuk daftar kegagalan. Sebelum melanjutkan, aplikasi memeriksa apakah file parsial masih cocok; mulai ulang jika tidak dapat dilanjutkan dengan aman. Tarik daftar file ke bawah untuk menyegarkannya.
 
+Di Android dalam mode lanskap, ketuk panah ke atas di ringkasan transfer untuk membuka daftar. Jika ada transfer yang gagal, pesan kesalahannya muncul lebih dulu.
+
 Di iOS, antrean tetap memakai folder awal walaupun Anda berpindah. Unduhan selesai di penyimpanan sementara sebelum mengganti tujuan; pembatalan atau kegagalan mempertahankan berkas lama. Jika tujuan berubah setelah izin penimpaan, aplikasi berhenti.
 
 ## Mengeluarkan berkas dari aplikasi
@@ -113,6 +117,8 @@ Kedua platform menerima berkas yang dibagikan aplikasi lain dan menawarkan 📎 
 Di Android, berbagi menuju sesi berjalan. Di iOS, klip menawarkan **Perpustakaan Foto** atau **Files**. Ekstensi Berbagi iOS juga mengunggah ke server SSH tersimpan ketika Mobile SSH ditutup; profil Eternal Terminal tidak ditawarkan. Verifikasi identitas asing di aplikasi utama dahulu.
 
 Di Android, indikator unggahan pada header terminal menunjukkan progres, kecepatan, status menunggu atau macet, serta **Hentikan**. Berbagi ke sesi terbuka menggunakan jendela terminal yang sudah ada.
+
+Pada koneksi lambat, Android memberi waktu lebih lama untuk memulai unggahan berkas yang dibagikan. Jika SSH sedang menyambung kembali, unggahan menunggu hingga autentikasi selesai.
 
 Setelah unggahan lewat ekstensi iOS, jalur disalin ke papan klip dan menunggu panel yang terhubung ke server itu. Jalur tidak dimasukkan ke panel host lain.
 

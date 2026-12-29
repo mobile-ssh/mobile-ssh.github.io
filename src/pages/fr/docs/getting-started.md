@@ -48,6 +48,26 @@ Lors de l'ajout ou de la modification d'un serveur, le sélecteur **Transport** 
 
 Android propose aussi des connexions expérimentales par proxy **Teleport**. Les routes par bastions nécessitent SSH et ne se combinent pas avec Eternal Terminal.
 
+## Connexions directes (Android)
+
+**Paramètres → Général → Connexions directes**
+
+Activez les terminaux voulus et ouvrez-en un depuis l’accueil. Ils sont désactivés par défaut. Quitter le terminal ou passer l’application en arrière-plan coupe la connexion. Les connexions USB série et USB HID nécessitent un téléphone compatible avec le mode hôte USB.
+
+- **USB série / UART** (FTDI, CH340/CH341, CP210x, PL2303, CDC-ACM) — Branchez un adaptateur USB vers série avec un câble de données ou un adaptateur OTG. Choisissez le port et réglez le débit, les bits de données, la parité et les bits d’arrêt selon votre appareil. Le réglage par défaut est `115200 8N1`. Autorisez l’accès USB à la demande.
+- **Bluetooth série (SPP)** — Associez d’abord un appareil série Bluetooth Classic dans les paramètres Bluetooth. Autorisez l’accès aux appareils à proximité pour voir les appareils Bluetooth associés.
+- **Telnet** — Saisissez l’hôte et le port (`23` par défaut). Les identifiants SSH enregistrés restent séparés. **Telnet transmet les mots de passe et les données sans chiffrement. Utilisez-le uniquement sur un réseau de confiance.**
+
+Pour les deux liaisons série, choisissez CR, LF ou CRLF pour Entrée. Désactivez l’écho local avant de saisir un mot de passe.
+
+### USB HID
+
+**Paramètres → Général → USB HID → Activer USB HID**
+
+Affichez USB HID sur l’écran d’accueil pour consulter et envoyer les rapports du périphérique. Les clés de sécurité USB fonctionnent indépendamment de ce réglage. Choisissez un périphérique USB pour afficher ses rapports HID en hexadécimal. Les claviers, souris et clés de sécurité sont exclus. Choisissez l’interface, appuyez sur **Connecter** et autorisez l’accès USB.
+
+Le bouton d’envoi apparaît uniquement si l’interface accepte les rapports de sortie. Saisissez les octets hexadécimaux indiqués dans le manuel, avec l’identifiant de rapport si l’appareil en utilise un.
+
 ## Enregistrer des serveurs
 
 Les serveurs enregistrés conservent la cible de connexion et la configuration de tunnels facultative. Un serveur enregistré peut inclure :
@@ -123,6 +143,8 @@ Identités, sessions actives, permissions système et accès aux dossiers ne son
 
 Les sauvegardes Android excluent aussi les modèles de prompts et leurs brouillons, les modèles téléchargés, les réglages de l'hôte vocal, les identifiants cloud de VPN Setup et les caches de Chat ou d'exécutions de prompts. Configurez-les à nouveau sur un autre téléphone ; une sauvegarde ne déplace ni ne supprime les planifications déjà installées sur un serveur.
 
+Les réglages du mode connexion lente et de l’USB HID restent sur l’appareil d’origine et sont exclus des sauvegardes Android.
+
 ## Sessions actives
 
 Lorsque des sessions tournent, **Sessions actives** affiche leur nombre et ouvre la grille. Sur Android, une notification persistante liste aussi les hôtes et ouvre les commandes de connexion.
@@ -151,6 +173,8 @@ L'assistant vocal est expérimental et désactivé par défaut. Il peut utiliser
 3. Lancez une conversation vocale pour le terminal à contrôler. Choisissez **Messages** pour enregistrer, vérifier et envoyer, ou **En direct** pour converser les mains libres avec des réponses parlées. Une adresse personnalisée de serveur vocal utilise le mode En direct.
 4. Vérifiez les commandes proposées avant de les confirmer. Gemma peut effectuer une courte liste de vérifications en lecture seule sans confirmation ; les autres commandes et les prompts envoyés à Claude Code ou Codex nécessitent votre confirmation ou **Envoyer**.
 
+Une fois le terminal connecté, demandez à Gemma de lire à voix haute le résultat affiché sans rien saisir dans le volet. Vous pouvez aussi retrouver une session ou un socket tmux en prononçant une partie de son nom.
+
 Les modèles pour téléphone téléchargent environ 2.6–3.7 GB depuis Hugging Face uniquement après avoir touché Télécharger. Les téléchargements sur connexion limitée nécessitent une confirmation ; un téléchargement commencé en Wi-Fi se met en pause si la connexion devient limitée. Avec Gemma, la parole reste sur le téléphone ; l'option serveur transmet l'audio à votre service vocal configuré. L'autorisation du microphone est demandée lors de l'utilisation d'une fonction vocale. Si une voix de synthèse hors ligne manque, l'app propose de la télécharger via le moteur vocal du téléphone.
 
 Si une autre app prend le contrôle de l'audio ou qu'un casque envoie Arrêter, la conversation se met en pause en conservant mode et contexte. Utilisez **Continuer la conversation** sur la page Voix ou la notification, ou appuyez sur Lecture au casque. Une pause due à l'audio d'une autre app se termine lorsque cet audio s'arrête.
@@ -171,7 +195,7 @@ Les modèles et leurs brouillons sont chiffrés sur le téléphone et exclus des
 
 Les plugins étendent Mobile SSH avec des flux de travail supplémentaires. Ouvrez **Plugins** depuis l'écran d'accueil pour :
 
-- Parcourez le catalogue par catégorie et recherchez des plugins.
+- Parcourez le catalogue par catégorie et recherchez des plugins. Sur Android, séparez les termes par des espaces. Chaque terme doit correspondre au plugin, par exemple l’un à son nom et l’autre à sa catégorie.
 - Installer ceux que vous voulez — chaque plugin est téléchargé à la demande et vérifié par somme de contrôle SHA-256 dans le stockage privé de l'app.
 - Exécuter les plugins installés depuis le même écran.
 

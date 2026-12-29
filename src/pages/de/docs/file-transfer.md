@@ -56,6 +56,8 @@ Der Import des privaten Schlüssels ist von der Dateiübertragung getrennt und n
 
 Uploads folgen der SSH-Route des ausgewählten Servers einschließlich gespeicherter Sprungserver. Unter Android können Uploads nach erneuter Verbindung fortgesetzt werden; nutze bei Fehlern die Wiederholungsfunktionen der Übertragungswarteschlange.
 
+Wenn der Server das Öffnen des SFTP-Uploadkanals zu spät bestätigt, versucht Mobile SSH es unter Android einmal über dieselbe SSH-Verbindung erneut, bevor es Dateidaten schreibt.
+
 ## Dateien herunterladen
 
 1. Öffne den entfernten Bereich.
@@ -99,6 +101,8 @@ Transfers sind nach Status sortiert: Wartend / Fehlgeschlagen / Erfolgreich unte
 
 Unter Android bieten fehlgeschlagene Uploads und Downloads **Fortsetzen**, **Erneut versuchen** oder **Neu starten** sowie **Alle erneut versuchen** für die Fehlerliste. Vor dem Fortsetzen prüft die App, ob die Teildatei noch übereinstimmt; starte neu, wenn eine sichere Fortsetzung nicht möglich ist. Ziehe eine Dateiliste zum Aktualisieren nach unten.
 
+Tippe unter Android im Querformat in der Übertragungsübersicht auf den Pfeil nach oben, um die Liste aufzuklappen. Bei fehlgeschlagenen Übertragungen siehst du zuerst die Fehler.
+
 Unter iOS behalten vorgemerkte Transfers ihren ursprünglichen Ordner auch beim Weiterblättern. Downloads werden erst temporär abgeschlossen, dann am Ziel ersetzt; Abbruch oder Fehler erhält die vorhandene Datei. Hat sich das Ziel nach der Überschreibfreigabe geändert, stoppt die App.
 
 ## Dateien aus der App herausbekommen
@@ -113,6 +117,8 @@ Beide Plattformen empfangen Dateien anderer Apps und bieten 📎 **Datei anhäng
 Unter Android zielt Teilen auf die laufende Sitzung. Unter iOS bietet die Büroklammer **Fotomediathek** oder **Dateien**. Die iOS-Teilen-Erweiterung lädt auch bei geschlossener App auf gespeicherte SSH-Server hoch; Eternal-Terminal-Profile werden nicht angeboten. Unbekannte Identitäten zuerst in der Hauptapp prüfen.
 
 Unter Android zeigt eine Upload-Anzeige in der Terminal-Kopfzeile Fortschritt, Geschwindigkeit, Warte- oder Stillstandsstatus und **Stopp**. Das Teilen mit einer offenen Sitzung verwendet das vorhandene Terminalfenster.
+
+Bei langsamen Verbindungen lässt Android mehr Zeit für den Start des Uploads geteilter Dateien. Während SSH die Verbindung wiederherstellt, wartet der Upload auf den Abschluss der Authentifizierung.
 
 Nach dem Upload über die iOS-Erweiterung kommen Pfade in die Zwischenablage und warten auf ein verbundenes Pane für diesen Server. In Panes anderer Hosts werden sie nicht eingefügt.
 

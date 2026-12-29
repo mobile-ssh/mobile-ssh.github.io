@@ -56,6 +56,8 @@ Private key import dey separate from file transfer and e dey use di system file 
 
 Uploads dey follow di selected server SSH route, including any saved jump hosts. For Android, uploads fit continue after reconnect; use transfer queue retry controls if dem fail.
 
+For Android, if server take too long to confirm say SFTP upload channel don open, Mobile SSH go try one more time for the same SSH connection before e write any file data.
+
 ## Download files
 
 1. Open di remote pane.
@@ -99,6 +101,8 @@ Transfers dey queue by status: Queued / Failed / Successful for Android, Active 
 
 For Android, failed uploads and downloads get **Resume**, **Retry** or **Restart**, with **Retry all** for failed list. Before resuming, app dey check whether partial file still match; restart if e no fit continue safely. Pull file list down to refresh.
 
+For Android, turn your phone sideways and tap the up arrow for transfer summary to open the list. If any transfer fail, na the errors you go see first.
+
 For iOS, queued transfers keep their original folder even if you browse elsewhere. Downloads finish for temporary storage before dem replace destination; cancel or failure preserve old file. If destination change after you approve overwrite, app stop.
 
 ## How to comot file from di app
@@ -113,6 +117,8 @@ Both platforms accept files wey other apps share and get 📎 **Attach a file** 
 For Android, sharing target di running session. For iOS, paperclip offer **Photo Library** or **Files**. iOS Share Extension fit upload to saved SSH server even when Mobile SSH close; Eternal Terminal profiles no dey. Verify unknown server identity for main app first.
 
 For Android, upload chip for terminal header dey show progress, speed, waiting or stalled status, and **Stop**. Sharing into open session dey use di existing terminal window.
+
+If network slow, Android go give files wey you share more time to start upload. If SSH dey connect again, upload go wait make SSH finish to verify your login.
 
 After iOS Share Extension upload, paths enter clipboard and wait to insert when pane wey connect to dat server dey available. Dem no enter pane wey connect to another host.
 

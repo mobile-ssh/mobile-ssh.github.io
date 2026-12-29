@@ -1,0 +1,71 @@
+---
+import { agentApps, terminalApps } from "../data/comparison-sources";
+import type { Dict } from "../i18n/types";
+
+interface Props {
+  group: "terminal" | "agent";
+  labels: Pick<Dict["compare"], "compareWith" | "allApps">;
+}
+
+const { group, labels } = Astro.props;
+const apps = group === "agent" ? agentApps : terminalApps;
+---
+
+<label class="picker" hidden>
+  {labels.compareWith}
+  <select data-compare={group}>
+    <option value="">{labels.allApps}</option>
+    {apps.filter(app => app.key !== "mobile").map(app => (
+      <option value={app.key}>{app.name}</option>
+    ))}
+  </select>
+</label>
+
+<script>
+  // Leave all columns available without JavaScript. Both SSH tables follow
+  // the same selection, independently of the coding-agent table.
+  for (const group of ["terminal", "agent"]) {
+    const pickers = document.querySelectorAll<HTMLSelectElement>(`select[data-compare="${group}"]`);
+    const tables = document.querySelectorAll<HTMLTableElement>(`table[data-compare="${group}"]`);
+    function compareWith(key: string) {
+      for (const picker of pickers) picker.value = key;
+      for (const table of tables) {
+        table.classList.toggle("paired", Boolean(key));
+        for (const cell of table.querySelectorAll<HTMLElement>("[data-app]")) {
+          cell.hidden = Boolean(key) && cell.dataset.app !== "mobile" && cell.dataset.app !== key;
+        }
+        for (const heading of table.querySelectorAll<HTMLTableCellElement>('th[scope="rowgroup"]')) {
+          heading.colSpan = key ? 3 : table.rows[0].cells.length;
+        }
+        table.parentElement?.scrollTo({ left: 0 });
+      }
+    }
+    for (const picker of pickers) {
+      picker.closest("label")!.hidden = false;
+      picker.addEventListener("change", () => compareWith(picker.value));
+    }
+    if (pickers[0]?.value) compareWith(pickers[0].value);
+  }
+</script>
+
+<style>
+  .picker:not([hidden]) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-block-end: 1rem;
+    font-size: 0.95rem;
+    font-weight: 650;
+  }
+  select {
+    padding: 0.55rem 0.75rem;
+    max-inline-size: 100%;
+    font: inherit;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid #99abb4;
+    border-radius: var(--radius);
+  }
+</style>

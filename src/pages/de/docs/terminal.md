@@ -20,9 +20,13 @@ Das Terminal von Mobile SSH ist für die Bedienung auf Telefon und Tablet gemach
 
 Mobile SSH kann bis zu acht SSH-Sitzungen gleichzeitig ausführen. Jede Sitzung erscheint als Bereich im Terminalraster. Tippe auf einen Bereich, um ihn auszuwählen, oder nutze **+ Add Session**, um eine weitere Verbindung zu starten.
 
+Unter Android im Querformat tippst du auf einen Servernamen, um die Sitzung zu wechseln. Bei zwei Terminals nebeneinander tippst du auf den Titel des Bereichs, in dem du schreiben willst. Wenn du die Tastatur öffnest, bekommt dieses Terminal mehr Platz. Blende sie aus, um wieder beide Terminals zu sehen.
+
 Die Bereichskopfzeile nennt, wo du gerade bist. Auf Android zeigt sie das tatsächliche Arbeitsverzeichnis des Bereichs, bei tmux erfragt oder von der Shell über OSC 7 gemeldet und aktualisiert, solange die App offen ist; auf iOS zeigt sie den Titel, den die Gegenstelle setzt, und fällt sonst auf `user@host:port` zurück.
 
 Ein geschlossenes Pane trennt seine SSH-Sitzung. Auf der Startseite bleiben laufende Verbindungen über **Aktive Sitzungen** erreichbar. Die Kopfzeile zeigt hängende Verbindungen; Einstellungen bieten Übertragungsraten sowie optionales Abdunkeln oder Vibrieren, wenn die Verbindung nicht antwortet.
+
+Unter Android ist **Einstellungen → Allgemein → Netzwerk-Aussetzer → Modus für langsame Verbindungen** standardmäßig aktiviert. Er begrenzt die Menge der ausstehenden Terminalausgaben, damit du deine Eingaben bei langsamer Verbindung schneller siehst. Große Ausgaben können dadurch länger dauern. Stelle nach einer Änderung die SSH-Verbindung neu her.
 
 ## Eternal Terminal (ET)
 
@@ -140,6 +144,8 @@ tmux new -A -s work
 
 Nach einem Verbindungsabbruch merkt sich die App tmux-Sitzung und Socket für die Wiederverbindung. Jedes Pane auf demselben Host behält seine eigene Zuordnung. Existiert die Sitzung nicht mehr, bleibt die Shell verfügbar.
 
+Wenn unter Android im Hochformat nur ein tmux-Bereich zu sehen ist, bleibt die Größe des entfernten Rasters beim Öffnen der Tastatur gleich. Die Ansicht auf dem Telefon folgt dem Cursor, sodass tmux nicht den ganzen Bildschirm neu zeichnen muss.
+
 Unter iOS liest ein Socketwechsel das aktuelle tmux-Präfix, statt Ctrl+B anzunehmen. Nicht unterstützte Präfixe oder fehlgeschlagene Abfragen stoppen mit einer Meldung. Tippen, Schließen oder Trennen verwirft ausstehende Attach-Schritte; unbekannte Vollbildprogramme erhalten keine Attach-Befehle.
 
 ## Tmux-Manager
@@ -156,6 +162,8 @@ Aus dem Manager heraus kannst du:
 - Eine neue Sitzung oder ein neues Fenster **erstellen** und beide **umbenennen**.
 - Einen Bereich waagerecht oder senkrecht **teilen**, einen Bereich **zoomen** und Sitzungen, Fenster oder Bereiche **beenden**.
 - Sitzungen nach Zuletzt verwendet (Standard), Name oder Erstellungsdatum **sortieren**.
+
+Tippe unter Android neben dem Sitzungsnamen auf **Bezeichnung hinzufügen**, um die Aufgabe zu beschreiben, ohne die Sitzung umzubenennen. Du kannst nach Namen oder Bezeichnung suchen. Mit **Bezeichnung bearbeiten** änderst oder entfernst du die Bezeichnung.
 
 Ein 🔔 markiert jede Sitzung, deren Agent auf Eingabe wartet, sodass du einen pausierten Lauf von Claude Code oder Codex auf einen Blick erkennst und dich daran hängen kannst. Das ergänzt die Reattach-Hinweise weiter oben: Die Reattach-Logik stellt deine letzte Sitzung beim Wiederverbinden automatisch wieder her, während dir der Manager die volle manuelle Kontrolle gibt.
 
@@ -177,6 +185,8 @@ Jeder Server bietet **Beim Verbinden anhängen**: **Auto (erkennen)**, **Nichts*
 ## Chat mit Programmieragenten unter Android
 
 Chat liest eine bereits auf deinem Server laufende Claude Code- oder Codex-Unterhaltung. Antworten enthalten formatierten Text, kopierbare Codeblöcke, Tabellen und Links. Deine eigenen Prompts sind hervorgehoben; mit Bedienelementen erreichst du den vorherigen oder nächsten Prompt oder die neueste Nachricht.
+
+Ziehe die Bildlaufleiste durch eine lange Unterhaltung oder tippe auf eine Markierung, um zu einer früheren Eingabe zu springen. Auch Text in Tabellen kannst du auswählen und kopieren.
 
 1. Verbinde dich mit dem Server und öffne **Chat** über die Terminal-Werkzeugleiste.
 2. Chat folgt nach Möglichkeit dem aktuellen tmux-Bereich. Andernfalls öffnest du die Sitzungsauswahl und wählst oder suchst die Unterhaltung anhand ihres Titels.

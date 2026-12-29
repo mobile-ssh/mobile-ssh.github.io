@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { en } from "../i18n/dict/en";
 import { nonDefaultLocales, type LocaleCode } from "../i18n/locales";
 import { getDict } from "../i18n";
+import { agentApps, otherTerminals, serialTerminals, terminalApps } from "../data/comparison-sources";
 
 const DOCS = [
   "getting-started",
@@ -137,6 +138,32 @@ describe("locale dicts – structure", () => {
       expect(t.compare.featureRows).toHaveLength(en.compare.featureRows.length);
     });
 
+    it(`${locale}: comparison labels and alternative descriptions are localized`, () => {
+      const { compare } = getDict(locale);
+      for (const key of ["need", "compareWith", "allApps", "alternativesHeading", "hardwareHeading", "sources", "yes", "no"] as const) {
+        expect(compare[key].trim(), key).not.toBe("");
+      }
+      expect(compare.yes).not.toBe(compare.no);
+      for (const { key: app } of [...otherTerminals, ...serialTerminals]) {
+        const copy = compare.alternatives[app];
+        expect(copy.trim(), app).not.toBe("");
+        expect(copy, app).not.toBe(en.compare.alternatives[app]);
+      }
+    });
+
+    it(`${locale}: both comparison tables preserve yes/no answers and qualified cells`, () => {
+      const { compare } = getDict(locale);
+      for (const table of ["featureRows", "agentAppsRows"] as const) {
+        // Only yes/no are structural tokens. Other cells must contain text.
+        const answers = (rows: typeof compare[typeof table]) => rows.map(row =>
+          Object.fromEntries(Object.entries(row).map(([key, value]) =>
+            [key, value === "yes" || value === "no" ? value : Boolean(value.trim())]
+          ))
+        );
+        expect(answers(compare[table]), table).toEqual(answers(en.compare[table]));
+      }
+    });
+
     it(`${locale}: featureHeading is set`, () => {
       const t = getDict(locale);
       expect(t.compare.featureHeading).toBeTruthy();
@@ -153,15 +180,6 @@ describe("locale dicts – structure", () => {
       expect(t.compare.agentAppsIntro).toBeTruthy();
       expect(t.compare.agentAppsNote).toBeTruthy();
       expect(t.compare.agentAppsSourcesNote).toBeTruthy();
-    });
-
-    it(`${locale}: every agentAppsRow has all app columns filled`, () => {
-      const t = getDict(locale);
-      for (const row of t.compare.agentAppsRows) {
-        for (const col of ["mobile", "onepilot", "happy", "omnara", "moshi", "orca", "t3code", "paseo", "chatgpt", "claude"] as const) {
-          expect(row[col], `${locale} agentAppsRow "${row.feature}" missing ${col}`).toBeTruthy();
-        }
-      }
     });
 
     it(`${locale}: compare rows has ${en.compare.rows.length} rows`, () => {
@@ -295,6 +313,50 @@ describe("doc files – all locales have all docs", () => {
         expect(existsSync(path), `Missing: src/pages/${locale}/docs/${doc}.md`).toBe(true);
       });
     }
+  }
+});
+
+describe("comparison table columns", () => {
+  const ssh = terminalApps.map(app => app.key);
+  const agents = agentApps.map(app => app.key);
+  const overview = ssh.map(key => key === "mobile" ? "mobileSsh" : key);
+
+  for (const locale of ["en", ...nonDefaultLocales] as const) {
+    it(`${locale}: each row has exactly the displayed app columns and nonempty values`, () => {
+      const { compare } = getDict(locale);
+      for (const [rows, columns] of [
+        [compare.rows, ["need", ...overview]],
+        [compare.featureRows, ["category", "feature", ...ssh]],
+        [compare.agentAppsRows, ["feature", ...agents]],
+      ] as const) {
+        const expected = [...columns].sort();
+        for (const row of rows) {
+          const label = "need" in row ? row.need : row.feature;
+          expect(Object.keys(row).sort(), label).toEqual(expected);
+          expect(Object.values(row).every(value => value.trim()), label).toBe(true);
+        }
+      }
+    });
+  }
+});
+
+describe("Android direct connections", () => {
+  for (const locale of ["en", ...nonDefaultLocales] as const) {
+    it(`${locale}: setup, features and privacy cover the same connections`, () => {
+      const { features, privacy } = getDict(locale);
+      const path = join(PAGES_DIR, locale === "en" ? "" : locale, "docs", "getting-started.md");
+      const guide = readFileSync(path, "utf8");
+      const direct = features.groups.find(group => group.items.some(item => item.includes("Telnet")));
+      for (const term of ["USB HID", "UART", "115200 8N1", "SPP", "Telnet"]) {
+        expect(guide).toContain(term);
+        expect(direct?.items.join(" ")).toContain(term);
+      }
+      expect(guide).toContain("`23`");
+      expect(privacy.sections.some(section => section.body.includes("Telnet"))).toBe(true);
+      for (const term of ["USB HID", "Bluetooth"]) {
+        expect(privacy.permissions.some(p => p.label.includes(term)), term).toBe(true);
+      }
+    });
   }
 });
 

@@ -20,6 +20,8 @@ Check:
 
 If di same host dey work from anoda device, compare di exact host, port, username, key, and network path.
 
+For Android, if SSH stop to try connect again after you change network or VPN, check your connection. Switch go another app, then come back to the terminal wey still dey open for Mobile SSH make e try again. If the pane heading say make you tap to retry, tap am.
+
 ## Server identity need your attention
 
 Both platforms check SSH identity before dem send credentials. For iOS, unknown key need fingerprint confirmation and **Trust and reconnect**. For Android, **Settings → General → Security → Automatically accept new SSH identities** dey on by default: e save di first raw key and later connections must match am. Turn am off to check new fingerprints before connect.
@@ -139,6 +141,8 @@ Check:
 - For SOCKS5, configure local address, port, password and remote DNS for client. Running proxy no redirect every app automatically.
 - For WireGuard, check handshake, keys, `AllowedIPs` and DNS. For Shadowsocks, match cipher/password and check UDP relay for DNS.
 - For OpenVPN, use supported self-contained profile, verify CA/identity and credentials, provide VPN DNS for full tunnel. Fix authentication/certificate errors, then stop and start profile again.
+
+You fit see **Dey wait for WireGuard handshake** if data never pass through the tunnel. Try connect to one server wey im address dey inside `AllowedIPs`. After the first handshake, the tunnel go show say e dey work. Mobile SSH go refresh the WireGuard connection when you change network.
 
 SSH VPN, Shadowsocks and OpenVPN fit keep captured traffic blocked during reconnect instead of direct fallback. Stopping end protection. VPN no bypass internet restrictions wey provider or administrator put on server.
 

@@ -32,7 +32,7 @@ export const arz: Dict = {
     eyebrow: "برنامج SSH لـ Android وiOS",
     h1: "Mobile SSH",
     intro:
-      "طرفيات SSH ومديرين tmux وherdr وZellij وSFTP وأسطح مكتب VNC وهوستات وسيطة وأنفاق محلية، معمولين للموبايل والتابلت. Eternal Terminal بيخلّي الشِل البعيد شغال لما الاتصال يتقطع. Android بيضيف شات وكلاء البرمجة، وصوت وجدولة برومبتات اختياريين، وإعداد VPN سحابي، ومفاتيح أمان USB/NFC.",
+      "اتحكّم في سيرفراتك من الموبايل أو التابلت باستخدام SSH وSFTP وVNC وtmux. على Android تقدر تلاقي الجلسات بالتسمية، وتتابع Claude Code أو Codex في الدردشة، وتظبط VPN خاص بيك أو تتصل بالكونسول عن طريق USB أو Bluetooth Classic.",
     versionLine: "{count} لغة · سورس Android ‏{version} · iOS ‏{iosVersion} تجريبي",
     ctaDocs: "اقرأ التوثيق",
     ctaPlay: "متاح على Google Play",
@@ -57,6 +57,7 @@ export const arz: Dict = {
       "Mobile SSH بيقصّر الطريق المعتاد للإدارة: احفظ السيرفر، اتصل، خلي الجلسات شغّالة، انقل ملفات لما تحتاج، وارجع بسرعة للترمنال الشغّال.",
     features: [
       { title: "ترمنال SSH", text: "ترمنال xterm-256color بألوان 24-bit حقيقية، وخط مائل، وبحث جوّه الترمنال، وتكامل الشِل عبر OSC 133، وتغيير حجم النص بالقرص — بالإضافة لخط ونظام ألوان قابلين للتظبيط ورموز powerline وأيقونات Nerd Font على Android وiOS." },
+      { title: "اتصالات مباشرة (Android)", text: "اتصل بالكونسول عن طريق USB/UART أو جهاز Bluetooth Classic عملتله اقتران، أو راجع تقارير USB HID. استخدم Telnet بس على شبكة بتثق فيها. كل الاختيارات دي مقفولة في الأول." },
       { title: "شبكة بكذا جلسة", text: "لحد تمن جلسات SSH في شبكة قابلة للتغيير — اضغط على البانل للتركيز، دبل تاب للشاشة الكاملة، اقرص لتغيير حجم النص." },
       { title: "روابط قابلة للنقر", text: "الـ URLs في الترمنال بتبقى مسطّرة وبتتفتح في المتصفح بضغطة — من غير ما تنسخ أو تبدّل تطبيق." },
       { title: "مجلدات وأسامي السيرفرات", text: "رتّب السيرفرات المحفوظة في مجموعات قابلة للطي، واِدّي السيرفر اسم يظهر بدل عنوانه. والعنوان بيرجع يبان في أي وقت الاسم يبقى فيه لبس، فالصفوف عمرها ما تتلخبط مع بعض." },
@@ -200,11 +201,11 @@ export const arz: Dict = {
       "إعدادات تنبيهات الوكيل على آيفون فيها مفاتيح تبديل للاهتزاز والصوت والسماعات بس.",
       "الشاشة الرئيسية لـ Mobile SSH على iPhone فيها شريط «الجلسات الشغالة» وصف «كمّل» علشان ترجع لجلسة شغالة، وتحتيهم مربعات: السيرفرات، الاعتماد، السجلات، الإعدادات، عن، الإضافات."
     ],
-    compareHead: "مكانه جنب Termux وTermius",
+    compareHead: "مقارنة تطبيقات SSH للموبايل",
     compareIntro:
-      "Mobile SSH مقصود يبقى محصور: مش بيئة Linux كاملة ومش خزنة فريق سحابية. هو أداة SSH/SFTP محلية لـ Android وiOS بتديك وصول سريع للتحكمات اللي مستخدم الموبايل بيحتاجها أكتر.",
+      "قارن بين تطبيقات SSH والشِل المحلي وتطبيقات وكلاء البرمجة. شوف أنهي اتصالات تنفع مع أجهزتك، والوكيل بيشتغل فين، وإيه المزايا اللي محتاجة اشتراك.",
     compareGuideTitle: "دليل المقارنة",
-    compareGuideText: "إمتى تختار Mobile SSH أو Termux أو Termius على موبايلك أو التابلت.",
+    compareGuideText: "قارن Mobile SSH مع Termius وConnectBot وServerBox وBlink Shell وTermux. شوف كمان الطرفيات التسلسلية ووكلاء البرمجة على الموبايل.",
     privacyTitle: "سياسة الخصوصية",
     privacyText: "شوف أنهي بيانات اتصال بتفضل محلية وأنهي بتتبعت لسيرفراتك.",
     vpnHead: "VPN في حساب السحابة بتاعك",
@@ -264,6 +265,17 @@ export const arz: Dict = {
         ]
       },
       {
+        title: "اتصالات مباشرة (Android)",
+        items: [
+          "الإعدادات ← عام ← اتصالات مباشرة — فعّل الطرفيات اللي محتاجها وافتح واحدة من الشاشة الرئيسية. كلها مقفولة في الأول. لو خرجت من الطرفية أو سيبت التطبيق في الخلفية، الاتصال بيتقفل.",
+          "عشان تستخدم USB التسلسلي وUSB HID، لازم الموبايل يدعم وضع USB Host.",
+          "USB تسلسلي / UART (FTDI, CH340/CH341, CP210x, PL2303, CDC-ACM) — اختار المنفذ واضبط سرعة البود وبتات البيانات والتكافؤ وبتات التوقف حسب جهازك. الإعداد المبدئي 115200 8N1. اسمح بالوصول لـ USB لما يطلب منك.",
+          "بلوتوث تسلسلي (SPP) — اعمل اقتران الأول بجهاز تسلسلي بيستخدم Bluetooth Classic من إعدادات البلوتوث.",
+          "Telnet بيبعت كلمات السر والبيانات من غير تشفير. استخدمه بس على شبكة بتثق فيها. اكتب عنوان المضيف والمنفذ (الافتراضي 23). التطبيق مش بيستخدم بيانات دخول SSH المحفوظة.",
+          "الإعدادات ← عام ← USB HID — اعرض USB HID على الشاشة الرئيسية عشان تشوف تقارير الجهاز وتبعتها. مفاتيح أمان USB بتشتغل حتى لو الإعداد ده مقفول."
+        ]
+      },
+      {
         title: "الترمنال",
         items: [
           "سلوك ترمنال على طريقة VT100/xterm-256color بألوان 24-bit حقيقية وخط مائل — والشِل بيتقاله TERM=xterm-256color و COLORTERM=truecolor",
@@ -279,6 +291,7 @@ export const arz: Dict = {
           "ضغطة للتركيز، اختياري «ضغطة تظهر الكيبورد»، أزرار نسخ ونسخ الكل",
           "تكبير النص بالقرص مع تغيير حجم الترمنال البعيد",
           "وضع شاشة كاملة بدبل تاب",
+          "على Android، لفّ الموبايل بالعرض واضغط على اسم السيرفر عشان تبدّل بين الجلسات أو تقارن جلستين جنب بعض. لما تفتح الكيبورد، الترمينال اللي شغّال عليه بياخد مساحة أكبر",
           "اضغط مطوّل عشان تحدد نص الطرفية، وبعدين انسخ أو الصق أو شارك أو حدد الكل. Android بيفضل مظهر النسخ واللصق في شريط التحديد من غير ما يغيّر حجم الأجزاء؛ الشاشات الضيقة بتستخدم أيقونات",
           "حافظة OSC 52 — انسخ نص من جلسة tmux أو vim بعيدة على طول لحافظة الموبايل (Android وiOS)",
           "كيبورد خارجي وإملاء صوتي على النظامين؛ iOS بيفتح الإملاء والاقتراحات والتصحيح تلقائيًا. اقفله للإدخال المباشر",
@@ -289,6 +302,7 @@ export const arz: Dict = {
           "خط ترمنال قابل للتظبيط (خط النظام أحادي المسافة، أو JetBrains Mono، أو Source Code Pro) ونظام ألوان ANSI ‏(Solarized، Gruvbox، Dracula، Nord) على Android وiOS، بيتطبّق مباشرة على البانلات المفتوحة",
           "ظبط حجم نص الطرفية من الإعدادات أو بالتكبير بصباعين. Android افتراضيًا بيخلّي ألوان الطرفية تتبع ثيم التطبيق؛ اقفل مطابقة الطرفية لثيم التطبيق لو عايز ألوان ثابتة",
           "سرعة الاتصال ومؤشرات الوقوف بتفرق بين أمر مشغول واتصال مش بيرد؛ تعتيم واهتزاز اختياريين",
+          "وضع الاتصال البطيء شغّال تلقائي على Android عشان يقلّل تأخير الكتابة. لو المخرجات كتير ممكن تاخد وقت أطول عشان تظهر. اتصل من جديد بعد ما تغيّر الإعداد ده",
           "الإعدادات بتتحكم في الإشعارات البعيدة وتنبيهات اكتمال الأوامر وقراءة الحافظة؛ أذوناتها مقفولة تلقائيًا",
           "ألعاب الترمنال تقدر تفعّل السحب في الاتجاهات عشان يبعت مفاتيح الأسهم على Android وiOS؛ التمرير العادي بيفضل هو الافتراضي",
           "على Android رتّب أو اخفي أزرار الشريط وضيف اختصارات الإضافات المتثبتة من «أيقونات فوق». البحث وسطح المكتب البعيد مستخبيين افتراضيًا. في الشاشة الكاملة الشريط بيستخبى افتراضيًا والمفاتيح الإضافية بتفضل ظاهرة؛ ظبط كل واحد لوحده"
@@ -310,6 +324,7 @@ export const arz: Dict = {
           "تكامل الوكيل بيشتغل على سيرفرك. شات Android بيعرض تثبيت خطافات دورة حياة Claude Code أو Codex؛ وiOS فيه «تثبيت خطاف الوكيل» في إعدادات تنبيهات الوكيل",
           "نقل Eternal Terminal ‏(ET) لجلسات بتفضل شغالة مع قطع الشبكة والنوم وتغيير الـ IP، مع إمكانية تجهيز etserver أوتوماتيكيًا عن طريق SSH",
           "مدير tmux: اعرض وبدّل بين الجلسات والنوافذ والبانلات — اربط، غيّر الاسم، اعمل جديد، قسّم، كبّر، أو اقتل، مع ترتيب بالاسم/التاريخ و🔔 للوكلاء اللي مستنيين مدخلات",
+          "على Android، حطّ وسم لجلسة tmux من غير ما تغيّر اسمها، ودوّر عليها بالاسم أو بالوسم",
           "زر معدد واحد بيفتح tmux وherdr وZellij؛ Herdr فيه معاينة وتركيز وردود، وZellij بيدعم الجلسات الشغالة والمنتهية",
           "دوّر في جلسات tmux وherdr وZellij والسوكِتات والشبابيك/التبويبات واللوحات اللي اتحمّلت، والنتايج بتفضل ظاهرة مع العناصر اللي بتتبعها؛ الفروع البعيدة اللي لسه ما اتفتحتش مش بتدخل في البحث",
           "تنضيف tmux على Android بيشيل الـ sockets المتبقية من السيرفرات المتوقفة، وبينسى الـ sockets المحفوظة اللي ملفاتها اختفت؛ وبيحافظ على اللي سيرفر tmux لسه بيستقبل اتصال عليها"
@@ -320,6 +335,7 @@ export const arz: Dict = {
         items: [
           "متصفّح SFTP ببانلين للملفات المحلية والبعيدة، مع سجل نقل بيعرض كل عملية نقل وبيتمرّر",
           "حط الرفع والتنزيل في طابور وشارك ملفات لـ Mobile SSH. Android بيستخدم الطرفية المفتوحة ويقدر يكمّل الرفع بعد إعادة الاتصال؛ إضافة المشاركة في iOS بترفع لآخر سيرفر الاتصال بيه نجح",
+          "على Android، لو فتح قناة رفع SFTP أخد وقت أطول من المهلة، التطبيق بيحاول مرة كمان قبل ما يكتب أي بيانات",
           "رفع وتنزيل المجلدات بالكامل (recursive) بين الموبايل والمضيف البعيد",
           "إعادة تسمية وحذف وإنشاء وتعديل وضغط لـ .tar.gz وصلاحيات (chmod/chown) وعرض تفاصيل عن بعد",
           "افتح ملف اتنزّل في تطبيق تاني على المنصتين — وعلى iOS الملفات المنزّلة بتظهر كمان في تطبيق Files تحت «On My iPhone»",
@@ -365,6 +381,7 @@ export const arz: Dict = {
         title: "الإضافات",
         items: [
           "اتصفح وابحث وثبّت وشغّل إضافات الكتالوج. Android بيعرض «التحديث إلى» لما يتوفر إصدار أحدث ومتوافق في الكتالوج الأصلي، مع الحفاظ على إعدادات الإضافة وبياناتها",
+          "على Android، كل كلمة بتدوّر عليها لازم تكون موجودة في اسم الإضافة أو وصفها أو تصنيفها أو المعرّف المختصر. ممكن كمان تكتب المعرّف الكامل زي ما هو",
           "الإضافات بتتنزّل وقت الحاجة من كتالوج عام وبتتفحّص بـ SHA-256 قبل ما تتخزن في تخزين خاص بالتطبيق",
           "الإضافة بتعلن هي محتاجة إيه — أوامر SSH، أو نفق، أو تخزين — والتطبيق بيرفض أي حاجة هي مطلبتهاش",
           "راجع تغييرات السيرفر ووافق عليها قبل التنفيذ. خطوات الإعداد الموجّهة على Android بتعرض أقسام مراجعة بعناوين مع إمكانية عرض التفاصيل الخام، وتقدر توقفها مؤقتًا وتكمّلها",
@@ -414,6 +431,8 @@ export const arz: Dict = {
         items: [
           "مقفول من الأول؛ فعّله من الإعدادات. Gemma 4 يقدر يشتغل على الموبايل نفسه: نزّل موديل مرة واحدة من Hugging Face والكلام يفضل على الجهاز، من غير سيرفر صوت",
           "اسأل عن السيرفر أو الشاشة، افتح السيرفرات والجلسات، اسمع رد وكيل البرمجة، أو قول له برومبت يكتبه؛ الأوامر اللي بره قايمة صغيرة من الفحوصات للقراية بس محتاجة موافقتك",
+          "تقدر تتكلم مع Gemma من غير ما تفتح ترمينال. بعد ما تتصل، دوّر على جلسة أو سوكِت tmux بجزء من الاسم، أو اطلب من Gemma تقرأ الشاشة من غير ما تكتب حاجة في الترمينال",
+          "وقت قراءة الرد، أزرار الوقف والتكملة والتكرار والتخطّي بتظهر بس لما تقدر تستخدمها",
           "أو شغّل الصوت على سيرفر SSH بنظام Linux بتاعك، بمحادثات الرسايل أو المباشر ومساعد السيرفر أو Codex أو Claude؛ إدخال أوامر في الترمنال وتغيير معددات الجلسات محتاجين تفعيل لوحدهم",
           "Gemma محتاج موبايل مدعوم 64 بت وتنزيل موديل منفصل حوالي 2.6–3.7 GB. التنزيل على اتصال محسوب محتاج تأكيد، وتنزيل Wi-Fi بيتوقف مؤقتًا لو اتحول لاتصال محسوب",
           "كمّل محادثة متوقفة من صفحة الصوت أو الإشعار أو زر تشغيل السماعة. الوقفة بسبب تطبيق تاني واخد الصوت بتنتهي وبتكمل المحادثة لما صوته يخلص"
@@ -424,6 +443,7 @@ export const arz: Dict = {
         "items": [
           "افتح الشات لمحادثة Claude Code أو Codex شغالة فعلًا على سيرفرك؛ تابع جزء tmux الحالي أو دور على محادثة واختارها بالعنوان",
           "الردود المنسقة فيها كود يتنسخ وجداول وقوايم مهام وروابط. البرومبتات بتاعتك بتكون مميزة، وتقدر تتنقل للسابق والتالي",
+          "اسحب شريط التمرير أو اضغط على علامة عشان ترجع لطلب قديم. تقدر تحدد كلام من الجداول وتنسخه",
           "الشات وإدخال الطرفية بيشاركوا مسودة واحدة. ابعت برومبتات وارفق ملفات بعد تثبيت خطافات الوكيل المعروضة؛ ممكن تفضل محتاج تأكيد الثقة عند المزود أو إعادة تحميل",
           "الشات بيثبّت مساعد صغير على السيرفر ومحتاج Python 3.8 أو أحدث. مش بيشغّل وكيل البرمجة أو يعيد تشغيله أبدًا"
         ]
@@ -443,61 +463,79 @@ export const arz: Dict = {
       "ملحوظة أمان: التطبيق الحالي بيحفظ بروفايلات السيرفرات وبيانات الاعتماد محليًا على الجهاز (الأسرار بتتحفظ في Keychain بتاع النظام على iOS)، ومفيش مزامنة سحابية. خلّي الجهاز محمي بقفل شاشة قوي ومتحفظش بيانات دخول على جهاز مشترك."
   },
   compare: {
-    metaTitle: "Mobile SSH ضد Termux ضد Termius على الموبايل",
+    metaTitle: "مقارنة تطبيقات SSH للموبايل | Mobile SSH",
     metaDescription:
-      "مقارنة متوازنة بين Mobile SSH وTermux وTermius لشغل SSH على Android وiOS.",
+      "قارن Mobile SSH مع Termius وConnectBot وServerBox وBlink Shell وTermux. شوف كمان الطرفيات التسلسلية ووكلاء البرمجة على الموبايل.",
     eyebrow: "خيارات SSH على الموبايل",
-    h1: "Mobile SSH ضد Termux ضد Termius",
+    h1: "مقارنة تطبيقات SSH للموبايل",
     intro:
-      "Mobile SSH بيجمع SSH وSFTP وVNC ومديري المعددات على Android وiOS، وبيضيف VPN ومفاتيح أمان على Android. Termux بيئة Linux لـ Android؛ وTermius عميل SSH للمنصات المختلفة فيه ميزات إنتاجية بحساب.",
-    columns: {
-      need: "اللي محتاجه",
-      mobileSsh: "Mobile SSH",
-      termux: "Termux",
-      termius: "Termius"
-    },
+      "ConnectBot على Android وBlink Shell على iOS بيدعموا SSH وMosh. مع ServerBox تقدر تتابع السيرفرات، ومع Termius تقدر تشارك بيانات السيرفرات مع فريقك، ومع Termux تشغّل أدوات Linux على Android. قارن كل تطبيق بـ Mobile SSH.",
+    need: "اللي محتاجه",
+    compareWith: "قارن Mobile SSH مع",
+    allApps: "كل التطبيقات",
     rows: [
       {
         need: "الغرض الرئيسي",
-        mobileSsh: "SSH وSFTP وVNC وهوستات وسيطة ومديرين لتعدد الجلسات؛ Android كمان فيه شات وكلاء البرمجة وإعداد VPN سحابي موجّه ومفاتيح أمان وصوت وجدولة برومبتات اختياريين.",
+        mobileSsh: "فيه SSH وSFTP وVNC وtmux على Android وiOS. على Android تقدر كمان تدردش مع وكلاء البرمجة وتستخدم كونسول سيريال.",
         termux: "محاكي ترمنال Android وبيئة Linux مع حزم APT.",
-        termius: "عميل SSH حديث على Android وiOS والديسكتوب وشغل فرق متوجه للويب."
+        termius: "SSH وSFTP وMosh وTelnet على الموبايل والكمبيوتر. عشان تستخدم Mosh لازم السيرفر يدعمه.",
+        connectbot: "تطبيق SSH وMosh مفتوح المصدر على Android.",
+        serverbox: "متابعة السيرفرات مع ترمنالات SSH وMosh.",
+        blink: "تشغيل SSH وMosh وأدوات Unix على الـ iPhone والـ iPad نفسه."
       },
       {
         need: "أسلوب الإعداد",
         mobileSsh: "احفظ السيرفر وبياناته، واختار وسطا لو محتاج، وبعد كده اتصل مع فحص الهوية قبل المصادقة.",
         termux: "ركّب حزم زي OpenSSH، اضبط أدوات shell، واشتغل من سطر أوامر شبه Linux.",
-        termius: "اعمل أو زامن مضيفات ومفاتيح وسنبات وخزن من خلال موديل تطبيق/حساب Termius."
+        termius: "خطة Starter بتحفظ اتصالاتك في خزنة على الجهاز ببلاش. خطة Pro بتضيف المزامنة بين الأجهزة، وخطة Team بتضيف خزنة مشتركة.",
+        connectbot: "احفظ السيرفر واتأكد من مفتاحه.",
+        serverbox: "ضيف سيرفر عن طريق SSH أو استخدم ServerBox Monitor.",
+        blink: "احفظ سيرفر أو شغّل أمر ssh على طول."
       },
       {
         need: "تحكمات الترمنال على الموبايل",
         mobileSsh: "مفاتيح إضافية وشبكات وشاشة كاملة وتكبير بصباعين وتحكم في الحافظة وكيبورد خارجي. Android بيفضل مظهر المفاتيح الإضافية في الشاشة الكاملة افتراضيًا. تقدر تقفل «الإملاء والاقتراحات» في iOS عشان الإدخال المباشر.",
         termux: "بيئة ترمنال قوية؛ السلوك بيعتمد على الأدوات والإعدادات اللي بتركّبها.",
-        termius: "إضافة كيبورد للموبايل، إيماءات، تابات، إكمال تلقائي، سنبات، وتجربة ترمنال متشطّفة."
+        termius: "إضافة كيبورد للموبايل، إيماءات، تابات، إكمال تلقائي، سنبات، وتجربة ترمنال متشطّفة.",
+        connectbot: "خلّي Ctrl وEsc والأسهم باينين على الشاشة.",
+        serverbox: "أزرار للكتابة على الشاشة وأدوات للتحكم في tmux.",
+        blink: "غيّر وظيفة المفاتيح وظبّط الاختصارات."
       },
       {
         need: "نقل الملفات",
         mobileSsh: "SFTP بلوحتين وتاريخ مجلدات tmux ومشاركة ملفات في الاتجاهين على النظامين؛ iOS بيفتكر مجلد Files خارجي.",
         termux: "استخدم أدوات سطر أوامر زي scp وsftp وrsync أو يوتيليتيز ملفات مركّبة.",
-        termius: "SFTP مدمج وإدارة المضيفات/المفاتيح."
+        termius: "SFTP مدمج وإدارة المضيفات/المفاتيح.",
+        connectbot: "ابعت واستقبل ملفات عن طريق SSH باستخدام ZMODEM.",
+        serverbox: "اتصفّح الملفات وعدّلها بـ SFTP أو SCP.",
+        blink: "استخدم SFTP في تطبيق «الملفات» أو شغّل أمر scp."
       },
       {
         need: "شغل بكذا جلسة",
-        mobileSsh: "لحد تمن جلسات SSH في نفس الوقت في شبكة.",
+        mobileSsh: "لحد تمن جلسات SSH في شبكة واحدة. على Android، لفّ الموبايل بالعرض واضغط على اسم السيرفر عشان تبدّل بين الجلسات أو تقارن جلستين جنب بعض. تقدر تدوّر على جلسات tmux بالاسم أو بالوسم.",
         termux: "استخدم مالتيبلكسر زي tmux جوا Termux أو في الشيلز البعيدة.",
-        termius: "تابات وعرض مقسوم على حسب النظام والباقة."
+        termius: "تابات وعرض مقسوم على حسب النظام والباقة.",
+        connectbot: "بدّل بين الترمنالات المفتوحة.",
+        serverbox: "قسّم الشاشة واكتب في كذا بانل في نفس الوقت.",
+        blink: "افتح تبويبات وأكتر من شباك على الـ iPad."
       },
       {
         need: "موديل البيانات",
         mobileSsh: "ملفات وبيانات دخول وثقة وإعدادات على جهازك، مع نسخ مخزون وإعدادات قابلة للنقل. Android بيضيف VPN؛ ثقة SSH بتفضل على كل جهاز.",
         termux: "نظام ملفات شبه Linux وحزم جوا بيئة تطبيق Termux.",
-        termius: "خزن مشفّر للمضيفات والمفاتيح والسنبات وقواعد التحويل وknown hosts ومشاركة الفرق."
+        termius: "خزن مشفّر للمضيفات والمفاتيح والسنبات وقواعد التحويل وknown hosts ومشاركة الفرق.",
+        connectbot: "إعدادات السيرفرات المحفوظة على الجهاز ممكن تدخل في نسخة Android الاحتياطية.",
+        serverbox: "نسخ احتياطية مشفّرة ومزامنة عن طريق WebDAV أو iCloud.",
+        blink: "تقدر تزامن السيرفرات المحفوظة عن طريق iCloud لو حابب."
       },
       {
         need: "أنسب استخدام",
         mobileSsh: "عايز تطبيق بسيط على Android أو iOS يوصلك للسيرفرات، ينقل ملفات، ويخلي الجلسات شغّالة.",
         termux: "عايز بيئة سطر أوامر كاملة على Android ومرتاح إنك تركّب وتعدّل الحزم.",
-        termius: "عايز مزامنة بين الأجهزة ومميزات إنتاجية متشطّفة وخزن وتعاون."
+        termius: "عايز مزامنة بين الأجهزة ومميزات إنتاجية متشطّفة وخزن وتعاون.",
+        connectbot: "تطمن على السيرفرات بسرعة وتفتح أنفاق SSH على Android.",
+        serverbox: "تتابع استهلاك الموارد وتدير الحاويات.",
+        blink: "تكتب كود على الـ iPad بكيبورد خارجي."
       }
     ],
     cards: [
@@ -514,97 +552,115 @@ export const arz: Dict = {
         body: "عايز مساحة شغل SSH تجارية متعددة الأنظمة بخزن مشفّر متزامن ومشاركة فرق وإدارة keychain وسنبات وتطبيق متّسق على كذا جهاز."
       }
     ],
+    alternativesHeading: "أنهي طرفية تناسب شغلك؟",
+    hardwareHeading: "طرفيات تسلسلية على Android",
+    alternatives: {
+      connectbot: "عشان الجلسة تفضل شغّالة لما تغيّر الشبكة على Android، عندك Mosh في ConnectBot وEternal Terminal في Mobile SSH. كل واحد محتاج برنامجه على السيرفر.",
+      serverbox: "في ServerBox هتلاقي رسوم استخدام المعالج والذاكرة وسجلّات Docker مع SSH وSFTP. في Mobile SSH تقدر تتنقّل بين الطرفيات الشغّالة وتلاقي جلسة tmux بالتسمية على Android.",
+      blink: "على iPhone وiPad، فيه SSH وMosh وأدوات Unix محلية في Blink Shell، وكمان SFTP في تطبيق الملفات. Mobile SSH فيه متصفّح SFTP بلوحتين.",
+      serialUsb: "Serial USB Terminal فيه كونسول بيشتغل سطر بسطر للميكروكنترولر اللي موصّله بـ USB. Mobile SSH كمان بيدعم USB/UART على Android وتقدر تظبط سرعة البود والتكافؤ وبتات التوقف.",
+      serialBluetooth: "Mobile SSH بيتصل بأجهزة Bluetooth Classic SPP اللي عملتلها اقتران على Android. لو بتستخدم UART عن طريق BLE، شوف إذا كان Serial Bluetooth Terminal بيدعم المحوّل بتاعك."
+    },
+    sources: "المصادر",
+    yes: "أيوه",
+    no: "لأ",
     featureHeading: "مقارنة ميزة بميزة",
     featureRows: [
-      { category: "الاتصال", feature: "بيشتغل على Android و iOS",             mobile: "yes",    termux: "Android بس",   termius: "yes" },
-      { category: "الاتصال", feature: "بروفايلات سيرفر محفوظة",               mobile: "yes",    termux: "عن طريق ssh config", termius: "yes" },
-      { category: "الاتصال", feature: "بحث في السيرفرات المحفوظة",             mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "الاتصال", feature: "مجلدات/مجموعات السيرفرات",             mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "الاتصال", feature: "منتقي «إضافة جلسة» بالبحث أولاً",     mobile: "Android", termux: "no",          termius: "no" },
-      { category: "الاتصال", feature: "عناوين متعددة لكل سيرفر (تنقّل LAN/VPN)", mobile: "yes", termux: "no",           termius: "no" },
-      { category: "الاتصال", feature: "سجلات اعتماد قابلة لإعادة الاستخدام", mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "الاتصال", feature: "الشاشة الرئيسية بتعرض ترجع لإيه",        mobile: "yes",    termux: "no",           termius: "جزئي" },
-      { category: "الاتصال", feature: "قايمة جلسات tmux من غير اتصال",       mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "الاتصال", feature: "أسامي السيرفرات بتظهر بدل العنوان",   mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "الاتصال", feature: "سجل تسجيل الدخول",                    mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "الاتصال", feature: "نقل Teleport proxy (تجريبي)",         mobile: "Android", termux: "no",          termius: "no" },
-      { category: "الاتصال", feature: "مضيفات IPv6 ووجهات تحويل IPv6",       mobile: "yes",    termux: "yes",          termius: "جزئي" },
-      { category: "الترمنال", feature: "ترمنال SSH",                          mobile: "yes",    termux: "عن طريق OpenSSH",  termius: "yes" },
-      { category: "الترمنال", feature: "محاكاة xterm-256color",               mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "الترمنال", feature: "scrollback قابل للتظبيط (1k–50k سطر)", mobile: "yes",  termux: "قابل للتظبيط", termius: "جزئي" },
-      { category: "الترمنال", feature: "بحث جوّه الترمنال (scrollback)",       mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "الترمنال", feature: "صف أزرار إضافي (ESC/TAB/CTRL/…)",    mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "الترمنال", feature: "تغيير حجم النص بالقرص",              mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "الترمنال", feature: "دبل تاب للبانل لشاشة كاملة",         mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "الترمنال", feature: "روابط قابلة للنقر في مخرجات الترمنال", mobile: "yes",  termux: "جزئي",         termius: "yes" },
-      { category: "الترمنال", feature: "تحديد النص: نسخ / مشاركة / تحديد الكل", mobile: "yes", termux: "yes",         termius: "yes" },
-      { category: "الترمنال", feature: "دعم كيبورد الهاردوير / Bluetooth",   mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "الترمنال", feature: "تكامل الشِل (OSC 133)",              mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "الترمنال", feature: "صور جوّه الترمنال (رسوميات Kitty)",  mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "الترمنال", feature: "رموز موزاييك بيرسمها التطبيق (chafa، فن ANSI)", mobile: "yes", termux: "حسب الخط", termius: "no" },
-      { category: "الترمنال", feature: "الضغطة بتتحسب كليك في TUI بوضع الماوس", mobile: "yes", termux: "yes",      termius: "no" },
-      { category: "الترمنال", feature: "عرض رموز Nerd Font / powerline",      mobile: "yes",     termux: "قابل للتظبيط", termius: "جزئي" },
-      { category: "الجلسات", feature: "جلسات SSH متعددة في نفس الوقت",       mobile: "لغاية 8", termux: "لغاية 8",    termius: "yes" },
-      { category: "الجلسات", feature: "تخطيط شبكة بانلات",                   mobile: "yes",    termux: "عن طريق tmux", termius: "تابات" },
-      { category: "الجلسات", feature: "تمرير متوافق مع tmux",                mobile: "yes",    termux: "yes",          termius: "no" },
-      { category: "الجلسات", feature: "تلميحات reattach لـ tmux عند إعادة الاتصال", mobile: "yes", termux: "no",      termius: "no" },
-      { category: "الجلسات", feature: "تنبيهات الوكيل (Claude Code / Codex)", mobile: "yes",   termux: "no",           termius: "no" },
-      { category: "الجلسات", feature: "إشعار مستمر بقائمة الجلسات",          mobile: "Android", termux: "جزئي",        termius: "no" },
-      { category: "الجلسات", feature: "خدمة مقدمة و wake lock",              mobile: "Android", termux: "yes",         termius: "جزئي" },
-      { category: "الجلسات", feature: "إعادة اتصال تلقائية مع تأخير أُسي",  mobile: "yes",    termux: "عن طريق autossh", termius: "yes" },
-      { category: "الملفات", feature: "واجهة نقل ملفات SFTP مدمجة",          mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "الملفات", feature: "متصفح ببانلين محلي + بعيد",           mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "الملفات", feature: "طابور رفع / تنزيل",                   mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "الملفات", feature: "إعادة تسمية / حذف / إنشاء عن بعد",   mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "الملفات", feature: "عرض صلاحيات الملفات البعيدة",         mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "الملفات", feature: "ترتيب بالاسم أو التاريخ لكل سيرفر",  mobile: "yes",    termux: "no",           termius: "جزئي" },
-      { category: "الأنفاق", feature: "تحويل بورتات محلي",                   mobile: "yes",    termux: "عن طريق CLI",      termius: "yes" },
-      { category: "الأنفاق", feature: "أنفاق محفوظة مع بروفايل السيرفر",    mobile: "yes",    termux: "عن طريق ssh config", termius: "yes" },
-      { category: "الأنفاق", feature: "إضافة / حذف أنفاق أثناء التشغيل",    mobile: "no",     termux: "no",           termius: "yes" },
-      { category: "المفاتيح", feature: "تسجيل الدخول بكلمة سر",              mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "المفاتيح", feature: "تسجيل الدخول بمفتاح خاص",            mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "المفاتيح", feature: "توليد مفاتيح على الجهاز",             mobile: "yes",    termux: "عن طريق ssh-keygen", termius: "yes" },
-      { category: "المفاتيح", feature: "مشاركة / حفظ المفتاح العام المولّد", mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "النسخ الاحتياطي", feature: "تصدير / استيراد نسخة احتياطية للسيرفرات", mobile: "yes", termux: "عن طريق termux-backup", termius: "خزنة سحابية Pro" },
-      { category: "النسخ الاحتياطي", feature: "ملف نسخة احتياطية محلية مشفّرة", mobile: "yes", termux: "no",          termius: "no" },
-      { category: "النسخ الاحتياطي", feature: "لا يحتاج حساب",               mobile: "yes",    termux: "yes",          termius: "جزئي" },
-      { category: "الخصوصية والتكلفة", feature: "بدون جدار دفع Pro",          mobile: "yes",    termux: "yes",          termius: "جزئي" },
-      { category: "الخصوصية والتكلفة", feature: "بدون إعلانات",               mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "الخصوصية والتكلفة", feature: "إلغاء اشتراك التحليلات",     mobile: "yes", termux: "بدون تحليلات", termius: "no" },
-      { category: "الخصوصية والتكلفة", feature: "بيانات محلية فقط (بدون مزامنة سحابية)", mobile: "yes", termux: "yes", termius: "جزئي" },
-      { category: "الخصوصية والتكلفة", feature: "الشاشة الآمنة (منع التقاط الشاشة)", mobile: "yes",  termux: "no",         termius: "no" },
-      { category: "الجلسات", feature: "Eternal Terminal (جلسات بتقاوم القطع)",  mobile: "yes",    termux: "عن طريق CLI",      termius: "no" },
-      { category: "الجلسات", feature: "تثبيت etserver أوتوماتيكيًا عن طريق SSH", mobile: "yes",   termux: "no",           termius: "no" },
-      { category: "الجلسات", feature: "مدير جلسات tmux",                        mobile: "yes",    termux: "عن طريق CLI",      termius: "no" },
-      { category: "الجلسات", feature: "مديرو جلسات herdr وZellij",              mobile: "yes"    , termux: "عن طريق CLI",     termius: "no" },
-      { category: "الجلسات", feature: "رد بضغطة واحدة على وكيل واقف مستني",     mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "الإضافات", feature: "دعم الإضافات",                        mobile: "yes",    termux: "عن طريق الحزم",    termius: "no" },
-      { category: "الإضافات", feature: "كتالوج إضافات بيتثبت وقت الحاجة",      mobile: "yes",    termux: "no",           termius: "no" }
+      { category: "الاتصال", feature: "بيشتغل على Android و iOS",             mobile: "yes",    termux: "Android بس",   termius: "yes", connectbot: "Android بس", serverbox: "yes", blink: "iOS / iPadOS" },
+      { category: "الاتصال", feature: "بروفايلات سيرفر محفوظة",               mobile: "yes",    termux: "عن طريق ssh config", termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "الاتصال", feature: "بحث في السيرفرات المحفوظة",             mobile: "yes",    termux: "no",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "مش مذكور في التوثيق" },
+      { category: "الاتصال", feature: "مجلدات/مجموعات السيرفرات",             mobile: "yes",    termux: "no",           termius: "yes", connectbot: "مش مذكور في التوثيق", serverbox: "وسوم", blink: "مش مذكور في التوثيق" },
+      { category: "الاتصال", feature: "منتقي «إضافة جلسة» بالبحث أولاً",     mobile: "Android", termux: "no",          termius: "no", connectbot: "مش مذكور في التوثيق", serverbox: "yes", blink: "مش مذكور في التوثيق" },
+      { category: "الاتصال", feature: "عناوين متعددة لكل سيرفر (تنقّل LAN/VPN)", mobile: "yes", termux: "no",           termius: "no", connectbot: "مش مذكور في التوثيق", serverbox: "yes", blink: "مش مذكور في التوثيق" },
+      { category: "الاتصال", feature: "سجلات اعتماد قابلة لإعادة الاستخدام", mobile: "yes",    termux: "no",           termius: "yes", connectbot: "مفاتيح SSH", serverbox: "yes", blink: "مفاتيح SSH" },
+      { category: "الاتصال", feature: "الشاشة الرئيسية بتعرض ترجع لإيه",        mobile: "yes",    termux: "no",           termius: "جزئي", connectbot: "جزئي", serverbox: "مساحات شغل", blink: "مش مذكور في التوثيق" },
+      { category: "الاتصال", feature: "قايمة جلسات tmux من غير اتصال",       mobile: "yes",    termux: "no",           termius: "no", connectbot: "مش مذكور في التوثيق", serverbox: "مش مذكور في التوثيق", blink: "مش مذكور في التوثيق" },
+      { category: "الاتصال", feature: "أسامي السيرفرات بتظهر بدل العنوان",   mobile: "yes",    termux: "عن طريق ssh config",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "الاتصال", feature: "سجل تسجيل الدخول",                    mobile: "yes",    termux: "no",           termius: "Pro", connectbot: "مش مذكور في التوثيق", serverbox: "yes", blink: "مش مذكور في التوثيق" },
+      { category: "الاتصال", feature: "نقل Teleport proxy (تجريبي)",         mobile: "Android", termux: "no",          termius: "no", connectbot: "مش مذكور في التوثيق", serverbox: "مش مذكور في التوثيق", blink: "مش مذكور في التوثيق" },
+      { category: "الاتصال", feature: "مضيفات IPv6 ووجهات تحويل IPv6",       mobile: "yes",    termux: "yes",          termius: "جزئي", connectbot: "جزئي", serverbox: "مش مذكور في التوثيق", blink: "مش مذكور في التوثيق" },
+      { category: "الاتصال", feature: "ترمينال للاتصال التسلسلي", mobile: "Android · USB/UART", termux: "termux-usb + أدوات إضافية", termius: "Android", connectbot: "مش مذكور في التوثيق", serverbox: "Proxmox VE / libvirt", blink: "مش مذكور في التوثيق" },
+      { category: "الاتصال", feature: "اتصال تسلسلي عن طريق Bluetooth Classic (أجهزة مقترنة، SPP)", mobile: "Android", termux: "مش مذكور في التوثيق", termius: "مش مذكور في التوثيق", connectbot: "مش مذكور في التوثيق", serverbox: "مش مذكور في التوثيق", blink: "مش مذكور في التوثيق" },
+      { category: "الاتصال", feature: "Telnet (من غير تشفير)", mobile: "Android", termux: "BusyBox", termius: "yes", connectbot: "yes", serverbox: "مش مذكور في التوثيق", blink: "مش مذكور في التوثيق" },
+      { category: "الاتصال", feature: "تقارير USB HID بالنظام الست عشري", mobile: "Android", termux: "termux-usb + أدوات إضافية", termius: "مش مذكور في التوثيق", connectbot: "مش مذكور في التوثيق", serverbox: "مش مذكور في التوثيق", blink: "مش مذكور في التوثيق" },
+      { category: "الاتصال", feature: "اختيارات لو الاتصال بطيء", mobile: "وضع الاتصال البطيء (شغّال تلقائي على Android)", termux: "ssh -C / Mosh", termius: "Mosh", connectbot: "Mosh", serverbox: "Mosh", blink: "Mosh" },
+      { category: "الترمنال", feature: "ترمنال SSH",                          mobile: "yes",    termux: "عن طريق OpenSSH",  termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "الترمنال", feature: "محاكاة xterm-256color",               mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "xterm_plus", blink: "yes" },
+      { category: "الترمنال", feature: "scrollback قابل للتظبيط (1k–50k سطر)", mobile: "yes",  termux: "قابل للتظبيط", termius: "جزئي", connectbot: "قابل للتظبيط", serverbox: "مش مذكور في التوثيق", blink: "مش مذكور في التوثيق" },
+      { category: "الترمنال", feature: "بحث جوّه الترمنال (scrollback)",       mobile: "yes",    termux: "no",           termius: "no", connectbot: "جزئي", serverbox: "مش مذكور في التوثيق", blink: "مش مذكور في التوثيق" },
+      { category: "الترمنال", feature: "صف أزرار إضافي (ESC/TAB/CTRL/…)",    mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "الترمنال", feature: "تغيير حجم النص بالقرص",              mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "مش مذكور في التوثيق", blink: "yes" },
+      { category: "الترمنال", feature: "دبل تاب للبانل لشاشة كاملة",         mobile: "yes",    termux: "no",           termius: "no", connectbot: "مش مذكور في التوثيق", serverbox: "جزئي", blink: "مش مذكور في التوثيق" },
+      { category: "الترمنال", feature: "روابط قابلة للنقر في مخرجات الترمنال", mobile: "yes",  termux: "جزئي",         termius: "yes", connectbot: "yes", serverbox: "مش مذكور في التوثيق", blink: "جزئي" },
+      { category: "الترمنال", feature: "تحديد النص: نسخ / مشاركة / تحديد الكل", mobile: "yes", termux: "yes",         termius: "yes", connectbot: "جزئي", serverbox: "جزئي", blink: "جزئي" },
+      { category: "الترمنال", feature: "دعم كيبورد الهاردوير / Bluetooth",   mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "الترمنال", feature: "تكامل الشِل (OSC 133)",              mobile: "yes",    termux: "no",           termius: "no", connectbot: "مش مذكور في التوثيق", serverbox: "yes", blink: "مش مذكور في التوثيق" },
+      { category: "الترمنال", feature: "صور جوّه الترمنال (رسوميات Kitty)",  mobile: "yes",    termux: "no",           termius: "no", connectbot: "yes", serverbox: "مش مذكور في التوثيق", blink: "مش مذكور في التوثيق" },
+      { category: "الترمنال", feature: "رموز موزاييك بيرسمها التطبيق (chafa، فن ANSI)", mobile: "yes", termux: "حسب الخط", termius: "no", connectbot: "مش مذكور في التوثيق", serverbox: "مش مذكور في التوثيق", blink: "مش مذكور في التوثيق" },
+      { category: "الترمنال", feature: "الضغطة بتتحسب كليك في TUI بوضع الماوس", mobile: "yes", termux: "yes",      termius: "no", connectbot: "جزئي", serverbox: "مش مذكور في التوثيق", blink: "جزئي" },
+      { category: "الترمنال", feature: "عرض رموز Nerd Font / powerline",      mobile: "yes",     termux: "قابل للتظبيط", termius: "جزئي", connectbot: "قابل للتظبيط", serverbox: "قابل للتظبيط", blink: "قابل للتظبيط" },
+      { category: "الجلسات", feature: "جلسات SSH متعددة في نفس الوقت",       mobile: "لغاية 8", termux: "yes",    termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "الجلسات", feature: "تخطيط شبكة بانلات",                   mobile: "yes",    termux: "عن طريق tmux", termius: "تبويبات وشاشة مقسومة", connectbot: "مش مذكور في التوثيق", serverbox: "yes", blink: "iPadOS Split View" },
+      { category: "الجلسات", feature: "تمرير متوافق مع tmux",                mobile: "yes",    termux: "yes",          termius: "no", connectbot: "مش مذكور في التوثيق", serverbox: "جزئي", blink: "tmux (mouse on)" },
+      { category: "الجلسات", feature: "تلميحات reattach لـ tmux عند إعادة الاتصال", mobile: "yes", termux: "no",      termius: "no", connectbot: "مش مذكور في التوثيق", serverbox: "إرفاق تلقائي", blink: "tmux attach" },
+      { category: "الجلسات", feature: "تنبيهات الوكيل (Claude Code / Codex)", mobile: "yes",   termux: "no",           termius: "no", connectbot: "مش مذكور في التوثيق", serverbox: "OSC 7501", blink: "مش مذكور في التوثيق" },
+      { category: "الجلسات", feature: "إشعار مستمر بقائمة الجلسات",          mobile: "Android", termux: "جزئي",        termius: "no", connectbot: "Android", serverbox: "Android", blink: "مش مذكور في التوثيق" },
+      { category: "الجلسات", feature: "خدمة مقدمة و wake lock",              mobile: "Android", termux: "yes",         termius: "جزئي", connectbot: "Android", serverbox: "Android", blink: "مش مذكور في التوثيق" },
+      { category: "الجلسات", feature: "إعادة اتصال تلقائية مع تأخير أُسي",  mobile: "yes",    termux: "عن طريق autossh", termius: "yes", connectbot: "بيرجع يتصل تلقائي", serverbox: "بيرجع يتصل تلقائي", blink: "مش مذكور في التوثيق" },
+      { category: "الملفات", feature: "واجهة نقل ملفات SFTP مدمجة",          mobile: "yes",    termux: "no",           termius: "yes", connectbot: "Z-Modem (من غير SFTP)", serverbox: "yes", blink: "Files.app" },
+      { category: "الملفات", feature: "متصفح ببانلين محلي + بعيد",           mobile: "yes",    termux: "no",           termius: "yes", connectbot: "مش مذكور في التوثيق", serverbox: "جزئي", blink: "مش مذكور في التوثيق" },
+      { category: "الملفات", feature: "طابور رفع / تنزيل",                   mobile: "yes",    termux: "no",           termius: "yes", connectbot: "مش مذكور في التوثيق", serverbox: "جزئي", blink: "Files.app" },
+      { category: "الملفات", feature: "إعادة تسمية / حذف / إنشاء عن بعد",   mobile: "yes",    termux: "sftp",           termius: "yes", connectbot: "عن طريق CLI", serverbox: "yes", blink: "Files.app" },
+      { category: "الملفات", feature: "عرض صلاحيات الملفات البعيدة",         mobile: "yes",    termux: "sftp (ls -l)",           termius: "مش مذكور في التوثيق", connectbot: "عن طريق CLI", serverbox: "yes", blink: "عن طريق CLI" },
+      { category: "الملفات", feature: "ترتيب بالاسم أو التاريخ لكل سيرفر",  mobile: "yes",    termux: "no",           termius: "جزئي", connectbot: "مش مذكور في التوثيق", serverbox: "مش مذكور في التوثيق", blink: "مش مذكور في التوثيق" },
+      { category: "الأنفاق", feature: "تحويل بورتات محلي",                   mobile: "yes",    termux: "عن طريق CLI",      termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "الأنفاق", feature: "أنفاق محفوظة مع بروفايل السيرفر",    mobile: "yes",    termux: "عن طريق ssh config", termius: "yes", connectbot: "yes", serverbox: "yes", blink: "LocalForward" },
+      { category: "الأنفاق", feature: "إضافة / حذف أنفاق أثناء التشغيل",    mobile: "yes",     termux: "OpenSSH (ssh -O)",           termius: "yes", connectbot: "yes", serverbox: "مش مذكور في التوثيق", blink: "ControlMaster" },
+      { category: "المفاتيح", feature: "تسجيل الدخول بكلمة سر",              mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "المفاتيح", feature: "تسجيل الدخول بمفتاح خاص",            mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "المفاتيح", feature: "توليد مفاتيح على الجهاز",             mobile: "yes",    termux: "عن طريق ssh-keygen", termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "المفاتيح", feature: "مشاركة / حفظ المفتاح العام المولّد", mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "مش مذكور في التوثيق", blink: "ssh-copy-id" },
+      { category: "النسخ الاحتياطي", feature: "تصدير / استيراد نسخة احتياطية للسيرفرات", mobile: "yes", termux: "عن طريق termux-backup", termius: "خزنة سحابية Pro", connectbot: "JSON", serverbox: "yes", blink: "iCloud (مزامنة اختيارية)" },
+      { category: "النسخ الاحتياطي", feature: "ملف نسخة احتياطية محلية مشفّرة", mobile: "yes", termux: "no",          termius: "no", connectbot: "مش مذكور في التوثيق", serverbox: "yes", blink: "مش مذكور في التوثيق" },
+      { category: "النسخ الاحتياطي", feature: "لا يحتاج حساب",               mobile: "yes",    termux: "yes",          termius: "جزئي", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "الخصوصية والتكلفة", feature: "SSH وSFTP وتحويل البورتات المحلية ببلاش",          mobile: "yes",    termux: "OpenSSH",          termius: "Starter", connectbot: "SSH + الأنفاق", serverbox: "yes", blink: "تجربة ببلاش" },
+      { category: "الخصوصية والتكلفة", feature: "بدون إعلانات",               mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "مش مذكور في التوثيق" },
+      { category: "الخصوصية والتكلفة", feature: "إلغاء اشتراك التحليلات",     mobile: "yes", termux: "بدون تحليلات", termius: "جزئي", connectbot: "بدون تحليلات", serverbox: "yes", blink: "مش مذكور في التوثيق" },
+      { category: "الخصوصية والتكلفة", feature: "بيانات محلية فقط (بدون مزامنة سحابية)", mobile: "yes", termux: "yes", termius: "Starter", connectbot: "yes", serverbox: "مزامنة اختيارية", blink: "مزامنة اختيارية" },
+      { category: "الخصوصية والتكلفة", feature: "الشاشة الآمنة (منع التقاط الشاشة)", mobile: "yes",  termux: "no",         termius: "no", connectbot: "مش مذكور في التوثيق", serverbox: "مش مذكور في التوثيق", blink: "مش مذكور في التوثيق" },
+      { category: "الجلسات", feature: "Eternal Terminal (جلسات بتقاوم القطع)",  mobile: "yes",    termux: "عن طريق CLI",      termius: "no", connectbot: "مش مذكور في التوثيق", serverbox: "مش مذكور في التوثيق", blink: "مش مذكور في التوثيق" },
+      { category: "الجلسات", feature: "تثبيت etserver أوتوماتيكيًا عن طريق SSH", mobile: "yes",   termux: "no",           termius: "no", connectbot: "مش مذكور في التوثيق", serverbox: "مش مذكور في التوثيق", blink: "مش مذكور في التوثيق" },
+      { category: "الجلسات", feature: "مدير جلسات tmux",                        mobile: "yes",    termux: "عن طريق CLI",      termius: "no", connectbot: "عن طريق CLI", serverbox: "yes", blink: "عن طريق CLI" },
+      { category: "الجلسات", feature: "تدوّر على جلسات tmux بالوسم", mobile: "Android", termux: "مش مذكور في التوثيق", termius: "مش مذكور في التوثيق", connectbot: "مش مذكور في التوثيق", serverbox: "مش مذكور في التوثيق", blink: "مش مذكور في التوثيق" },
+      { category: "الجلسات", feature: "مديرو جلسات herdr وZellij",              mobile: "yes"    , termux: "عن طريق CLI",     termius: "no", connectbot: "عن طريق CLI", serverbox: "عن طريق CLI", blink: "عن طريق CLI" },
+      { category: "الجلسات", feature: "رد بضغطة واحدة على وكيل واقف مستني",     mobile: "yes",    termux: "no",           termius: "no", connectbot: "مش مذكور في التوثيق", serverbox: "مش مذكور في التوثيق", blink: "مش مذكور في التوثيق" },
+      { category: "الإضافات", feature: "دعم الإضافات",                        mobile: "yes",    termux: "عن طريق الحزم",    termius: "no", connectbot: "مش مذكور في التوثيق", serverbox: "yes", blink: "مش مذكور في التوثيق" },
+      { category: "الإضافات", feature: "كتالوج إضافات بيتثبت وقت الحاجة",      mobile: "yes",    termux: "no",           termius: "no", connectbot: "مش مذكور في التوثيق", serverbox: "yes", blink: "مش مذكور في التوثيق" }
     ],
     agentAppsHeading: "Mobile SSH ضد تطبيقات وكلاء البرمجة بالـ AI",
     agentAppsIntro:
-      "فيه فئة بتكبر بسرعة من التطبيقات موجودة بس عشان تشغّل وكلاء البرمجة — Claude Code و Codex وغيرهم — من موبايلك. بعضها تطبيقات SSH أو ريلاي من طرف تالت (Onepilot و Happy و Omnara و Moshi و Orca و T3 Code و Paseo)؛ وكمان OpenAI و Anthropic دلوقتي بيقدّموا ده بشكل أصلي، مع Codex جوه تطبيق ChatGPT و Claude Code جوه تطبيق Claude، والاتنين بيشتغلوا في سحابة المورّد نفسه. Mobile SSH بيتقاطع معاهم كلهم — تقدر تشغّل الوكلاء دول عن طريق SSH وتوصلك تنبيهات لما يحتاجوك — بس بيقرّب للموضوع من الناحية التانية: هو أولًا عميل SSH عام ومباشر، وثانيًا رفيق للوكلاء.",
+      "Mobile SSH بيتصل بالسيرفر بتاعك مباشرة عن طريق SSH. على Android، اسحب شريط التمرير في الشات عشان ترجع لطلب بعته لـ Claude Code أو Codex. حدّد الكلام اللي جوّه الجدول عشان تنسخه. في مدير tmux تقدر تدوّر على الجلسة بالاسم أو بالوسم.",
     agentAppsRows: [
-      { feature: "بيشغّل وكلاء البرمجة من موبايلك",                  mobile: "yes", onepilot: "yes",      happy: "yes",        omnara: "yes", moshi: "yes", orca: "yes",     t3code: "yes", paseo: "yes", chatgpt: "yes",         claude: "yes" },
-      { feature: "بيشتغل مع أي وكيل برمجة (مش مورّد واحد)",          mobile: "yes", onepilot: "yes",      happy: "Claude Code", omnara: "yes", moshi: "yes", orca: "yes",    t3code: "المورّدين المدعومين", paseo: "المورّدين المدعومين + ACP", chatgpt: "Codex بس",    claude: "Claude Code بس" },
-      { feature: "بيشتغل على جهازك أنت (مش سحابة مورّد)",           mobile: "yes", onepilot: "yes",      happy: "yes",        omnara: "yes", moshi: "yes", orca: "yes",     t3code: "yes", paseo: "yes", chatgpt: "no",          claude: "جزئي" },
-      { feature: "SSH مباشر — من غير ريلاي سحابي",                 mobile: "yes", onepilot: "yes",      happy: "no",         omnara: "no", moshi: "yes", orca: "no",      t3code: "نسخة الكمبيوتر بس", paseo: "نسخة الكمبيوتر أو CLI بس", chatgpt: "no",          claude: "no" },
-      { feature: "ترمنال SSH عام (شغّل أي أمر)",                    mobile: "yes", onepilot: "yes",      happy: "no",         omnara: "جزئي", moshi: "yes", orca: "طرفية الكمبيوتر المقترن",    t3code: "طرفية الجهاز المضيف المتقرن", paseo: "طرفية عن طريق خدمة في الخلفية", chatgpt: "no",          claude: "no" },
-      { feature: "نقل ملفات SFTP",                                 mobile: "yes", onepilot: "جزئي",     happy: "no",         omnara: "no", moshi: "التوثيق بيقول كلام متعارض", orca: "نسخة الكمبيوتر بس",      t3code: "مش موثّق", paseo: "مش موثّق", chatgpt: "no",          claude: "no" },
-      { feature: "تحويل بورتات محلي",                              mobile: "yes", onepilot: "yes",      happy: "no",         omnara: "no", moshi: "معاينات التطوير (Pro)", orca: "نسخة الكمبيوتر بس",      t3code: "مش موثّق", paseo: "معاينات خدمات HTTP", chatgpt: "no",          claude: "no" },
-      { feature: "مدير جلسات tmux",                                mobile: "yes", onepilot: "جزئي",     happy: "no",         omnara: "no", moshi: "Pro", orca: "مش موثّق",      t3code: "مش موثّق", paseo: "مش موثّق", chatgpt: "no",          claude: "no" },
-      { feature: "بيشتغل مع وكيل ركّبته انت بنفسك",                 mobile: "yes", onepilot: "yes",      happy: "yes",        omnara: "yes", moshi: "yes", orca: "yes",     t3code: "yes", paseo: "yes", chatgpt: "no",          claude: "no" },
-      { feature: "تنبيهات الوكيل (لما وكيل متصل يحتاج ردك)",   mobile: "yes", onepilot: "yes",      happy: "yes",        omnara: "yes", moshi: "yes", orca: "yes",     t3code: "حساب T3 Connect", paseo: "yes", chatgpt: "yes",         claude: "yes" },
-      { feature: "موافقة/رفض طلبات الوكيل بضغطة واحدة",             mobile: "yes", onepilot: "yes",      happy: "yes",        omnara: "yes", moshi: "بعد التجربة محتاج Pro", orca: "الوكلاء المدعومين",     t3code: "yes", paseo: "الوكلاء المدعومين", chatgpt: "yes",         claude: "yes" },
-      { feature: "من غير أي إعداد سيرفر أو SSH",                   mobile: "no",  onepilot: "no",       happy: "جزئي",       omnara: "جزئي", moshi: "no", orca: "لازم تقرنه بكمبيوتر",    t3code: "سيرفر + اقتران", paseo: "خدمة في الخلفية + اقتران", chatgpt: "yes",         claude: "yes" },
-      { feature: "Android و iOS",                                  mobile: "yes", onepilot: "iOS بس",   happy: "yes",        omnara: "yes", moshi: "yes", orca: "yes",     t3code: "yes", paseo: "yes", chatgpt: "yes",         claude: "yes" },
-      { feature: "لا يحتاج حساب",                                  mobile: "yes", onepilot: "yes",      happy: "yes",        omnara: "no", moshi: "yes", orca: "LAN/Tailscale؛ Relay محتاج حساب",      t3code: "LAN/Tailscale؛ T3 Connect محتاج حساب", paseo: "yes", chatgpt: "no",          claude: "no" },
-      { feature: "بدون جدار دفع Pro (كل المميزات مجانية)",         mobile: "yes", onepilot: "no",       happy: "no",         omnara: "no", moshi: "no", orca: "yes",      t3code: "yes", paseo: "yes", chatgpt: "باقة مجانية", claude: "no" },
-      { feature: "مفتوح المصدر",                                   mobile: "Apache 2.0",  onepilot: "no",       happy: "MIT",        omnara: "Apache", moshi: "no", orca: "MIT",  t3code: "MIT", paseo: "Apache 2.0", chatgpt: "no",          claude: "no" }
+      { feature: "شات مع الوكيل أو متابعة المحادثة أول بأول", mobile: "Android · Claude Code, Codex", cursor: "yes", copilot: "yes", chatgpt: "yes", claude: "yes", onepilot: "yes", happy: "yes", moshi: "Pro", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "بيشتغل مع أكتر من وكيل برمجة", mobile: "yes", cursor: "Grok Build", copilot: "Copilot, Claude, Codex", chatgpt: "Codex بس", claude: "Claude Code بس", onepilot: "yes", happy: "Claude Code, Codex, Gemini, Grok + ACP", moshi: "yes", orca: "yes", t3code: "المورّدين المدعومين", paseo: "المورّدين المدعومين + ACP" },
+      { feature: "بيشتغل على جهازك أنت (مش سحابة مورّد)", mobile: "yes", cursor: "Grok Build TUI", copilot: "Copilot CLI", chatgpt: "Codex Remote", claude: "Remote Control", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "SSH مباشر — من غير ريلاي سحابي", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "yes", orca: "no", t3code: "نسخة الكمبيوتر بس", paseo: "نسخة الكمبيوتر أو CLI بس" },
+      { feature: "ترمنال SSH عام (شغّل أي أمر)", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "yes", orca: "طرفية الكمبيوتر المقترن", t3code: "طرفية الجهاز المضيف المتقرن", paseo: "طرفية عن طريق خدمة في الخلفية" },
+      { feature: "نقل ملفات SFTP", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "مش موثّق", happy: "no", moshi: "التوثيق بيقول كلام متعارض", orca: "نسخة الكمبيوتر بس", t3code: "مش موثّق", paseo: "مش موثّق" },
+      { feature: "تحويل بورتات محلي", mobile: "yes", cursor: "مش موثّق", copilot: "مش موثّق", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "معاينات التطوير (Pro)", orca: "نسخة الكمبيوتر بس", t3code: "نسخة الكمبيوتر بس", paseo: "معاينات خدمات HTTP" },
+      { feature: "مدير جلسات tmux", mobile: "yes", cursor: "مش موثّق", copilot: "مش موثّق", chatgpt: "no", claude: "no", onepilot: "مش موثّق", happy: "no", moshi: "Pro", orca: "مش موثّق", t3code: "مش موثّق", paseo: "مش موثّق" },
+      { feature: "بيشتغل مع وكيل ركّبته انت بنفسك", mobile: "yes", cursor: "Grok Build", copilot: "Copilot CLI", chatgpt: "Codex", claude: "Claude Code", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "تنبيهات الوكيل (لما وكيل متصل يحتاج ردك)", mobile: "yes", cursor: "yes", copilot: "مش موثّق", chatgpt: "yes", claude: "yes", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "حساب T3 Connect", paseo: "yes" },
+      { feature: "موافقة/رفض طلبات الوكيل بضغطة واحدة", mobile: "yes", cursor: "اسمح مرّة واحدة (TUI)", copilot: "Copilot CLI", chatgpt: "yes", claude: "yes", onepilot: "Claude Code", happy: "yes", moshi: "بعد التجربة محتاج Pro", orca: "الوكلاء المدعومين", t3code: "yes", paseo: "الوكلاء المدعومين" },
+      { feature: "من غير أي إعداد سيرفر أو SSH", mobile: "no", cursor: "Cloud Agents", copilot: "yes", chatgpt: "Codex Cloud", claude: "claude.ai/code", onepilot: "no", happy: "لازم تقرنه بكمبيوتر", moshi: "no", orca: "لازم تقرنه بكمبيوتر", t3code: "سيرفر + اقتران", paseo: "خدمة في الخلفية + اقتران" },
+      { feature: "Android و iOS", mobile: "yes", cursor: "yes", copilot: "yes", chatgpt: "yes", claude: "yes", onepilot: "iOS بس", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "لا يحتاج حساب", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "yes", moshi: "yes", orca: "LAN/Tailscale؛ Relay محتاج حساب", t3code: "LAN/Tailscale؛ T3 Connect محتاج حساب", paseo: "yes" },
+      { feature: "بدون جدار دفع Pro (كل المميزات مجانية)", mobile: "yes", cursor: "no", copilot: "Copilot Free · Chat", chatgpt: "باقة مجانية", claude: "no", onepilot: "no", happy: "باقة مجانية", moshi: "no", orca: "yes", t3code: "باقة مجانية", paseo: "yes" },
+      { feature: "مفتوح المصدر", mobile: "Apache 2.0", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "no", happy: "MIT", moshi: "no", orca: "MIT", t3code: "MIT", paseo: "Apache 2.0" }
     ],
     agentAppsNote:
-      "تطبيقات ChatGPT و Claude الأصلية هي أسهل طريقة عشان تشغّل وكيل مورّد واحد من غير أي إعداد — من غير سيرفر، بس حساب — وبيضيفوا شاشة موافقة/رفض بضغطة واحدة ومصقولة. المشكلة: بيشغّلوا موديلهم بس في سحابتهم بس، من غير ترمنال عام، من غير SFTP أو أنفاق، ومن غير إمكانية استخدام جهازك أنت، وهما مدفوعين أو محتاجين حساب. Onepilot و Happy و Omnara بيخلّوا الوكيل على جهاز إنت متحكّم فيه (Onepilot عن طريق SSH مباشر؛ Happy و Omnara عن طريق ريلاي سحابي، و Omnara بيحتاج حساب). Mobile SSH بيتصل على طول بالسيرفر بتاعك من غير حساب أو ريلاي تابع لمورّد، بيشغّل أي وكيل جنب ترمنال كامل و SFTP وتحويل بورتات، وكل ميزة مجانية. ودلوقتي بقى بيرد على طلبات الوكيل بنفس الطريقة بتاعتهم — قايمة «الوكلاء» بتعرض كل وكيل على كل اتصال، وزرار لكل اختيار — والفرق إن الوكيل بيشتغل على جهازك انت والرد بيمشي على اتصال SSH بتاعك. والمقايضة هي نفسها من الأول: انت اللي بتجيب السيرفر، وhook الوكيل لازم يتركّب عليه مرة واحدة.",
-    agentAppsSourcesNote: "اتراجع يوم 2026-09-19. طرفية SSH المباشرة في Moshi منفصلة عن خدمته الخلفية الاختيارية لأحداث الوكلاء والموافقات. صفحة التطبيق على Android بتقول إنه بيدعم SFTP، لكن التوثيق التفصيلي بيشرح الرفع عن طريق SCP ومعاينات سيرفرات التطوير؛ عشان كده وضّحنا القيود دي في الخانات الخاصة بيها. تطبيق Orca على الموبايل بيتقرن بـ Orca على الكمبيوتر: LAN/Tailscale ممكن يشتغلوا من غير حساب Orca، لكن Relay محتاج حساب. الجدول موضّح المميزات الموجودة على الكمبيوتر بس والمميزات اللي مش موثّقة. راجعنا T3 Code وPaseo يوم 2026-10-05. الاتنين بيشغّلوا الوكلاء والطرفيات عن طريق سيرفر مرافق؛ واتصالات الموبايل ممكن تستخدم شبكة خاصة أو خدمات الريلاي بتاعتهم. اتصالات SSH موجودة على الكمبيوتر بس (وكمان عن طريق CLI في Paseo). إشعارات الموبايل في T3 Code محتاجة حساب T3 Connect؛ لكن الاقتران المباشر مش محتاج حساب. التطبيقين مجانيين؛ بس رسوم مورّدي الوكلاء بتفضل سارية.",
+      "الشات محتاج Python 3.8 أو أحدث على السيرفر. عشان تبعت رسايل أو ملفات، لازم كمان تثبّت خطّافات الوكيل. Happy وOrca وT3 Code وPaseo بيتصلوا ببرنامج مساعد. مع ChatGPT ‏(Codex Remote) وClaude ‏(Remote Control) تقدر تتحكّم في الوكيل بتاع كل واحد فيهم وهو شغّال على كمبيوترك.",
+    agentAppsSourcesNote: "عشان تستخدم Grok Build ‏(Cursor) محتاج باقة فيها Cloud Agents. ممكن تشغّل الأدوات على كمبيوترك عن طريق Remote Control. من GitHub Mobile تقدر توافق على طلبات جلسة Copilot CLI شغّالة على جهازك. لو سياسة مؤسستك بتسمح، باقات Copilot المدفوعة بتدعم مهام على السحابة ومشغّلات GitHub Actions بتستضيفها بنفسك ونسخ تجريبية من Claude وCodex. Moshi بيذكر SFTP على Google Play وبيشرح في الدليل إزاي ترفع ملفات عن طريق SCP. مقدّمي خدمة الوكلاء ممكن يحاسبوا لوحدهم. اتراجع يوم 26 ديسمبر 2026.",
   },
   privacy: {
     metaTitle: "سياسة الخصوصية | Mobile SSH",
@@ -623,6 +679,7 @@ export const arz: Dict = {
         heading: "البيانات اللي بتتبعت على الشبكة",
         body: "مصادقة SSH بتروح لسيرفراتك ووسطاك بعد مراجعة الهوية. الطرفية وSFTP وVNC والتحويل بيروحوا للوجهات اللي تختارها؛ الكتالوج والتنزيل بيكلموا مصادرهم. Android VPN والبروكسي يقدروا يبعتوا ترافيك تطبيقات تانية وDNS عن طريق SSH أو WireGuard أو Shadowsocks أو OpenVPN حسب المسارات. الترافيك ده مش بيروح لتحليلات Mobile SSH أو تخزين سحابي. لما تدوس نزّل لموديل كلام بيشتغل على الجهاز، التطبيق بيجيب الملف من Hugging Face؛ وHugging Face بيوصله طلب تنزيل عادي، مش صوتك ولا سيرفراتك ولا بيانات دخولك. ومع إضافة إعداد VPN الاختيارية، التطبيق بيستخدم بيانات دخول السحابة اللي بتكتبها عشان يبعت طلبات إنشاء أو فحص أو مسح السيرفرات من الموبايل على طول لمزوّد السحابة اللي تختاره."
       },
+      { heading: "اتصالات مباشرة (Android)", body: "Telnet بيبعت كلمات السر والبيانات من غير تشفير. استخدمه بس على شبكة بتثق فيها. التطبيق مش بيستخدم بيانات دخول SSH المحفوظة." },
       { heading: "المساعد الصوتي على Android (تجريبي)", body: "المساعد الصوتي تجريبي ومقفول من الأول، ومش بيعمل أي حاجة لحد ما تفعّله من الإعدادات. الميكروفون مش بيسجّل غير وانت في محادثة انت اللي بدأتها، أو وانت دايس على زرار الميكروفون، أو وانت بتسجّل بصمة صوتك؛ وAndroid بيعرض إشعار طول ما المحادثة تقدر تسمع. مع Gemma على الموبايل ده، الكلام بيتفهم وبيترد عليه على الجهاز نفسه: الصوت والنصوص المتحوّلة مش بتتبعت لـ Mobile SSH ولا لسيرفر صوت ولا لـ Google. الأوامر اللي Gemma بيقترحها مش بتشتغل غير على السيرفر اللي المحادثة بتتحكم فيه، وبعد ما تأكّد بس، ما عدا قايمة صغيرة من الفحوصات للقراية بس. البرومبت اللي بتمليه لـ Claude Code أو Codex مش بيتكتب في الوكيل ده على سيرفرك غير بعد ما تأكّده أو تدوس «ابعت»؛ وبعدها الوكيل بيتعامل معاه كأنه برومبت مكتوب في الترمنال بتاعه، وبيبعته للمزوّد بتاعه بحسابك. الردود بتتقال بأصوات تحويل النص لكلام المتسطّبة على موبايلك؛ ولو صوت ناقص، التطبيق يقدر يطلب من محرك الكلام في موبايلك ينزّله. ومع سيرفر صوت انت مشغّله، الصوت والنصوص والردود بتروح للسيرفر ده: عبر اتصال SSH بتاعك لو التطبيق سطّبه على سيرفر من سيرفراتك المحفوظة، أو عبر اتصال مشفّر (wss) لو انت كتبت عنوان سيرفر صوت مخصّص. والسيرفر ده ممكن يبعتها لمزوّدين كلام أو ذكاء اصطناعي انت ظبطتهم هناك، حسب شروطهم. لو بتستخدم كلام ElevenLabs، الموبايل بيستخدم مفتاح API المحفوظ في إضافة ElevenLabs عشان ياخد توكن بيتستخدم مرة واحدة من ElevenLabs، ومش بيدّي لسيرفر الصوت غير التوكن ده، والسيرفر بيبعت نص الرد لـ ElevenLabs عشان يتقال. التعرّف على الكلام في Android والكتابة بالصوت في الكيبورد بيتولاهم مزوّد الكلام في موبايلك، وممكن يستخدم خدمات أونلاين. بصمة الصوت اللي بتتستخدم لمطابقة صوتك بتتبعت لسيرفر الصوت بتاعك بس وبتتخزن هناك. الصوت عمره ما بيتبعت للتحليلات؛ وتسجيلات الديباج مش بتشمله غير لو فعّلت ده لوحده." },
       { heading: "قوالب البرومبت على Android (تجريبية)", body: "قوالب البرومبت ميزة تجريبية بتفضل مقفولة لحد ما تشغّلها من الإعدادات. القوالب بتتخزن متشفّرة على الموبايل ومش بتدخل في النسخ الاحتياطية. لما يبقى فيه قوالب لسيرفر محفوظ، التطبيق بيسطّب برنامج مساعد صغير في الفولدر الرئيسي بتاعك على السيرفر ده، وبيضيف سطر واحد عليه علامة في crontab المستخدم بتاعك بيشغّل المساعد كل دقيقة. المساعد بيحتفظ بنسخ من القوالب ونتايج تشغيلها على السيرفر، وبيشغّلها بأداة سطر الأوامر Claude Code أو Codex المتسطّبة هناك والمسجّل دخولها؛ والأداة دي بتبعت البرومبت والملفات اللي بتقراها للمزوّد بتاعها بحسابك وحسب شروط المزوّد ده. التشغيل للقراية بس. الموبايل بيزامن القوالب وبيقرا النتايج عبر SSH لما تتصل، وبيحتفظ بالنتايج متشفّرة لحد 30 يوم. كتابة أو تعديل القوالب بـ Gemma بيحصل على الموبايل. «شيله من السيرفر» بيمسح المساعد وسطره في crontab، وممكن كمان يمسح القوالب وسجل التشغيل المحفوظين على السيرفر. Mobile SSH مش بيوصله قوالبك ولا البرومبتات ولا النتايج." },
       { heading: "دردشة وكلاء البرمجة على Android", body: "عشان يعرض محادثات Claude Code أو Codex، التطبيق بيرفع برنامج مساعد صغير على سيرفرك وبيقرا ملفات جلسات الوكلاء هناك عبر SSH. المساعد ممكن يخزّن صفحات المحادثة مؤقتًا في الفولدر الرئيسي بتاعك، والموبايل بيحتفظ بآخر الصفحات في التخزين الخاص بالتطبيق لحد 30 يوم، بره النسخ الاحتياطية. لو سطّبت هوكس الوكلاء، المساعد بيضيف إدخالات Mobile SSH لإعدادات الهوكس عند الوكلاء على السيرفر ده. النص اللي بتبعته من الدردشة بيوصل للوكيل ده على سيرفرك، وهو بيتعامل معاه كأنه برومبت مكتوب في الترمنال بتاعه." },
@@ -638,7 +695,7 @@ export const arz: Dict = {
       { heading: "تحليلات الاستخدام", body: "لما التحليلات تبقى مفعّلة، Mobile SSH بيبعت لـ Aptabase تفاعلات المميزات (بما فيها استخدام VPN والبروكسي ونوع مدير جلسات الترمينال)، وتشخيص الاتصال، وإصدارات التطبيق ونظام التشغيل، وموديل الجهاز، واللغة، ومعرّف جلسة مؤقت عبر HTTPS عشان يحسّن التطبيق. Aptabase بيعالج عنوان IP بتاع الطلب وUser-Agent عشان يستنتج البلد أو المنطقة ومعرّف مستعار بيتغيّر يوميًا؛ ومش بيخزّن عنوان IP الأصلي أو User-Agent مع التحليلات. الأحداث مش بتشمل حركة التصفح أو استعلامات DNS أو عناوين السيرفرات أو أسامي المستخدمين أو بيانات الدخول أو الأوامر أو محتويات الملفات أو التسجيلات الصوتية أو النصوص المتحوّلة أو البرومبتات أو القوالب. إصدارات Android اللي فيها رسالة موافقة على التحليلات بتحتاج موافقة صريحة؛ إصدارات Android القديمة وiOS بتشغّل التحليلات افتراضيًا. كل المميزات شغّالة من غير تحليلات. تقدر توقف الجمع من الإعدادات؛ الأحداث اللي اتحطّت في الطابور قبل كده على iOS ممكن لسه تتبعت. موافقة Android بتتخزّن على الجهاز بس ومش بترجع من النسخ الاحتياطية. شوف [اتفاقية معالجة البيانات بتاعة Aptabase](https://aptabase.com/legal/dpa)." },
       {
         "heading": "النسخ اللي بتصدرها",
-        "body": "النسخة الكاملة فيها المخزون والإعدادات، وكمان VPN وبروكسي على Android. عبارة مرور بتشفر الملف؛ من غيرها الباسوردات والمفاتيح الخاصة نص صريح. انت تختار الحفظ والمشاركة. مفيش ثقة SSH أو جلسات شغالة أو إذن مجلد. المعاينة بتوضح الأقسام وتفضيلات الأمان اللي هتتطبق. قوالب البرومبت وموديلات الكلام المتنزّلة وإعدادات مضيف الصوت وبيانات دخول إعداد VPN وسجل الدردشة أو التشغيل المتخزّن مؤقتًا مش بيدخلوا."
+        "body": "النسخة الكاملة فيها المخزون والإعدادات، وكمان VPN وبروكسي على Android. عبارة مرور بتشفر الملف؛ من غيرها الباسوردات والمفاتيح الخاصة نص صريح. انت تختار الحفظ والمشاركة. مفيش ثقة SSH أو جلسات شغالة أو إذن مجلد. المعاينة بتوضح الأقسام وتفضيلات الأمان اللي هتتطبق. قوالب البرومبت وموديلات الكلام المتنزّلة وإعدادات مضيف الصوت وبيانات دخول إعداد VPN وسجل الدردشة أو التشغيل المتخزّن مؤقتًا مش بيدخلوا. إعدادات وضع الاتصال البطيء وUSB HID بتفضل على الجهاز الأصلي ومش بتدخل في النسخة الاحتياطية على Android."
       },
       {
         "heading": "توجيه VPN على Android",
@@ -659,6 +716,8 @@ export const arz: Dict = {
         "label": "USB وNFC ‏(Android)",
         "body": "عشان تكلم مفتاح FIDO2 حقيقي للتسجيل أو توقيع SSH، مع إذن USB وتأكيد اللمس أو PIN لما يلزم."
       },
+      { label: "USB تسلسلي / UART · USB HID (Android)", body: "Android بيطلب إذن لكل محوّل USB أو جهاز HID. التطبيق بيعالج تقارير HID على الموبايل وبيمسح السجل المعروض لما تفصل الاتصال." },
+      { label: "Bluetooth (Android)", body: "إذن الأجهزة القريبة بيخلّيك تختار جهاز Bluetooth Classic SPP عملتله اقتران وتتصل بيه. التطبيق مش بيدوّر على أجهزة ومش بيطلب موقعك." },
       { label: "الميكروفون ‏(Android)", body: "بيتستخدم بس للمحادثات الصوتية والدوس للكلام اللي انت بتبدأهم، ولتسجيل بصمة صوتك. بيظهر إشعار طول ما المحادثة تقدر تسمع." },
       { label: "إعدادات الصوت ‏(Android)", body: "بتتستخدم عشان المساعد يتسمع من الموبايل أو السماعة الخارجية أو الهيدسيت أو صوت العربية." },
       { label: "المساعد الافتراضي ‏(Android، اختياري)", body: "لو اخترت Mobile SSH كمساعد للموبايل، الدوسة الطويلة على الهيدسيت تقدر تبدأ محادثة أو تكمّلها، حتى والموبايل مقفول؛ ونص المحادثة بيفضل مستخبي لحد ما تفتح القفل." },
@@ -718,6 +777,7 @@ export const arz: Dict = {
     noticesIntro: "Mobile SSH متبني على المكتبات المفتوحة والمكوّنات الخارجية دي، وكل واحدة بتتستخدم حسب الترخيص بتاعها.",
     notices: [
       { name: "JSch (mwiede fork) — Android",        license: "BSD 3-clause", url: "https://github.com/mwiede/jsch", licenseUrl: "/licenses/android-third-party-notices.txt" },
+      { name: "usb-serial-for-android — Android", license: "MIT", url: "https://github.com/mik3y/usb-serial-for-android", licenseUrl: "/licenses/usb-serial-for-android-MIT.txt" },
       { name: "JZlib (bundled in JSch) — Android",   license: "BSD 3-clause", licenseUrl: "/licenses/android-third-party-notices.txt" },
       { name: "jBCrypt (bundled in JSch) — Android", license: "ISC", licenseUrl: "/licenses/android-third-party-notices.txt" },
       { name: "Ed25519 / Ed448 Java — Android",      license: "CC0 (public domain)", url: "https://github.com/str4d/ed25519-java", licenseUrl: "/licenses/android-third-party-notices.txt" },

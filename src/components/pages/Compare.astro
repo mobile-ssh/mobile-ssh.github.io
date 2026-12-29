@@ -1,106 +1,128 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { defaultLocale } from "../../i18n/locales";
+import ComparisonPicker from "../ComparisonPicker.astro";
+import ComparisonValue from "../ComparisonValue.astro";
+import { defaultLocale, localizedHref } from "../../i18n/locales";
 import type { LocaleCode } from "../../i18n/locales";
 import { getDict } from "../../i18n";
+import { agentApps, agentAppSources, otherTerminals, serialTerminals, terminalApps, terminalSources } from "../../data/comparison-sources";
 
 const { locale = defaultLocale } = Astro.props as { locale?: LocaleCode };
 const t = getDict(locale);
 
 const featureRows = t.compare.featureRows;
 const categories = [...new Set(featureRows.map(r => r.category))];
-const agentApps = [
-  { key: "mobile", name: "Mobile SSH" },
-  { key: "onepilot", name: "Onepilot" },
-  { key: "happy", name: "Happy" },
-  { key: "omnara", name: "Omnara" },
-  { key: "moshi", name: "Moshi" },
-  { key: "orca", name: "Orca" },
-  { key: "t3code", name: "T3 Code" },
-  { key: "paseo", name: "Paseo" },
-  { key: "chatgpt", name: "ChatGPT" },
-  { key: "claude", name: "Claude" }
-] as const;
 ---
 
 <BaseLayout title={t.compare.metaTitle} description={t.compare.metaDescription} locale={locale} pathKey="compare">
   <main>
     <header class="page-header">
       <p class="eyebrow">{t.compare.eyebrow}</p>
-      <h1>{t.compare.h1}</h1>
+      <h1 id="overview-heading">{t.compare.h1}</h1>
       <p>{t.compare.intro}</p>
+      <nav class="comparison-links" aria-label={t.nav.compare}>
+        <a href="#alternatives-heading">{t.compare.alternativesHeading}</a>
+        <a href="#hardware-heading">{t.compare.hardwareHeading}</a>
+        <a href="#features-heading">{t.compare.featureHeading}</a>
+        <a href="#agent-apps-heading">{t.compare.agentAppsHeading}</a>
+      </nav>
     </header>
 
     <section class="content-page">
-      <table class="compare-table">
-        <thead>
-          <tr>
-            <th>{t.compare.columns.need}</th>
-            <th>{t.compare.columns.mobileSsh}</th>
-            <th>{t.compare.columns.termux}</th>
-            <th>{t.compare.columns.termius}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {t.compare.rows.map((row) => (
+      <ComparisonPicker group="terminal" labels={t.compare} />
+      <div class="feat-scroll" tabindex="0" role="region" aria-labelledby="overview-heading">
+        <table class="compare-table" data-compare="terminal">
+          <thead>
             <tr>
-              <td>{row.need}</td>
-              <td>{row.mobileSsh}</td>
-              <td>{row.termux}</td>
-              <td>{row.termius}</td>
+              <th scope="col">{t.compare.need}</th>
+              {terminalApps.map(app => (
+                <th scope="col" data-app={app.key}>{app.name}</th>
+              ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {t.compare.rows.map((row) => (
+              <tr>
+                <th scope="row">{row.need}</th>
+                {terminalApps.map(app => (
+                  <td data-app={app.key}>{app.key === "mobile" ? row.mobileSsh : row[app.key]}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
-      <h2 class="feat-heading">{t.compare.featureHeading}</h2>
+      <h2 class="feat-heading" id="alternatives-heading">{t.compare.alternativesHeading}</h2>
+      <div class="feature-grid">
+        {otherTerminals.map(app => (
+          <article class="feature-card">
+            <h3><a href={app.url}>{app.name}</a></h3>
+            <p>{t.compare.alternatives[app.key]}</p>
+          </article>
+        ))}
+      </div>
 
-      <div class="feat-scroll">
-      <table class="feat-table">
-        <thead>
-          <tr>
-            <th class="feat-col-feature">{t.compare.columns.need}</th>
-            <th class="feat-col-app highlight-col">Mobile SSH</th>
-            <th class="feat-col-app">Termux</th>
-            <th class="feat-col-app">Termius</th>
-          </tr>
-        </thead>
-        <tbody>
+      <h2 class="feat-heading" id="hardware-heading">{t.compare.hardwareHeading}</h2>
+      <div class="feature-grid hardware">
+        {serialTerminals.map(app => (
+          <article class="feature-card">
+            <h3><a href={app.url}>{app.name}</a></h3>
+            <p>{t.compare.alternatives[app.key]}</p>
+          </article>
+        ))}
+      </div>
+
+      <h2 class="feat-heading" id="features-heading">{t.compare.featureHeading}</h2>
+      <ComparisonPicker group="terminal" labels={t.compare} />
+      <div class="feat-scroll" tabindex="0" role="region" aria-labelledby="features-heading">
+        <table class="feat-table" data-compare="terminal">
+          <thead>
+            <tr>
+              <th scope="col" class="feat-col-feature">{t.compare.need}</th>
+              {terminalApps.map(app => (
+                <th scope="col" data-app={app.key} class:list={["feat-col-app", { "highlight-col": app.key === "mobile" }]}>
+                  {app.name}
+                </th>
+              ))}
+            </tr>
+          </thead>
           {categories.map(cat => (
-            <>
+            <tbody>
               <tr class="cat-row">
-                <td colspan="4">{cat}</td>
+                <th scope="rowgroup" colspan={terminalApps.length + 1}>{cat}</th>
               </tr>
               {featureRows.filter(r => r.category === cat).map(row => (
                 <tr>
-                  <td class="feat-name">{row.feature}</td>
-                  <td class={`feat-cell highlight-col ${row.mobile === 'yes' ? 'yes' : row.mobile === 'no' ? 'no' : 'partial'}`}>
-                    {row.mobile === 'yes' ? '✓' : row.mobile === 'no' ? '✗' : row.mobile}
-                  </td>
-                  <td class={`feat-cell ${row.termux === 'yes' ? 'yes' : row.termux === 'no' ? 'no' : 'partial'}`}>
-                    {row.termux === 'yes' ? '✓' : row.termux === 'no' ? '✗' : row.termux}
-                  </td>
-                  <td class={`feat-cell ${row.termius === 'yes' ? 'yes' : row.termius === 'no' ? 'no' : 'partial'}`}>
-                    {row.termius === 'yes' ? '✓' : row.termius === 'no' ? '✗' : row.termius}
-                  </td>
+                  <th scope="row" class="feat-name">{row.feature}</th>
+                  {terminalApps.map(({ key }) => (
+                    <td data-app={key} class:list={["feat-cell", { "highlight-col": key === "mobile" }]}>
+                      <ComparisonValue value={row[key]} labels={t.compare} />
+                    </td>
+                  ))}
                 </tr>
               ))}
-            </>
+            </tbody>
           ))}
-        </tbody>
-      </table>
+        </table>
+      </div>
+      <div class="comparison-links">
+        <strong>{t.compare.sources}</strong>
+        <a href={localizedHref(locale, "/docs/getting-started/")}>Mobile SSH</a>
+        {terminalSources.map(source => <a href={source.url}>{source.name}</a>)}
       </div>
 
       <h2 class="feat-heading" id="agent-apps-heading">{t.compare.agentAppsHeading}</h2>
       <p class="agent-intro">{t.compare.agentAppsIntro}</p>
 
+      <ComparisonPicker group="agent" labels={t.compare} />
       <div class="feat-scroll" tabindex="0" role="region" aria-labelledby="agent-apps-heading">
-        <table class="feat-table agent-table">
+        <table class="feat-table agent-table" data-compare="agent">
           <thead>
             <tr>
-              <th class="feat-col-feature" scope="col">{t.compare.columns.need}</th>
+              <th class="feat-col-feature" scope="col">{t.compare.need}</th>
               {agentApps.map(app => (
-                <th class={`feat-col-app ${app.key === "mobile" ? "highlight-col" : ""}`} scope="col">
+                <th scope="col" data-app={app.key} class:list={["feat-col-app", { "highlight-col": app.key === "mobile" }]}>
                   {app.name}
                 </th>
               ))}
@@ -109,10 +131,10 @@ const agentApps = [
           <tbody>
             {t.compare.agentAppsRows.map((row) => (
               <tr>
-                <td class="feat-name">{row.feature}</td>
+                <th scope="row" class="feat-name">{row.feature}</th>
                 {agentApps.map(app => (
-                  <td class={`feat-cell ${app.key === "mobile" ? "highlight-col " : ""}${row[app.key] === "yes" ? "yes" : row[app.key] === "no" ? "no" : "partial"}`}>
-                    {row[app.key] === "yes" ? "✓" : row[app.key] === "no" ? "✗" : row[app.key]}
+                  <td data-app={app.key} class:list={["feat-cell", { "highlight-col": app.key === "mobile" }]}>
+                    <ComparisonValue value={row[app.key]} labels={t.compare} />
                   </td>
                 ))}
               </tr>
@@ -121,29 +143,59 @@ const agentApps = [
         </table>
       </div>
       <p class="agent-note">{t.compare.agentAppsSourcesNote}</p>
+      <div class="comparison-links">
+        <strong>{t.compare.sources}</strong>
+        <a href={localizedHref(locale, "/docs/terminal/")}>Mobile SSH</a>
+        {agentAppSources.map(source => <a href={source.url}>{source.name}</a>)}
+      </div>
       <p class="agent-note">{t.compare.agentAppsNote}</p>
     </section>
   </main>
 
 <style>
+  .page-header { padding-block: 2rem 1.5rem; }
+  #overview-heading { max-inline-size: 100%; text-wrap: balance; }
+
   /* Highlight the Mobile SSH column (2nd column) in the overview table */
-  :global(.compare-table th:nth-child(2)),
-  :global(.compare-table td:nth-child(2)) {
+  .compare-table {
+    min-inline-size: 69rem;
+    table-layout: fixed;
+    font-size: 0.94rem;
+    line-height: 1.45;
+  }
+  .compare-table th:first-child { width: 9rem; }
+  .compare-table:not(.paired) thead th:nth-child(2) { width: 19%; }
+  .compare-table th, .compare-table td { padding: 0.8rem; }
+  .compare-table th:nth-child(2),
+  .compare-table td:nth-child(2) {
     background: #e8f5e9;
-    border-left: 2px solid var(--green);
-    border-right: 2px solid var(--green);
+    border-inline: 2px solid var(--green);
     font-weight: 500;
   }
-  :global(.compare-table th:nth-child(2)) {
-    background: var(--green);
+  .compare-table th:nth-child(2) {
+    background: #087552;
     color: #fff;
     font-weight: 700;
+  }
+
+  .comparison-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.25rem;
+    margin-block-start: 1rem;
+    font-size: 0.95rem;
+  }
+  .comparison-links a { text-decoration: underline; text-underline-offset: 0.2em; }
+  .feature-card h3 { margin-block: 0 0.5rem; }
+  @media (min-width: 901px) {
+    .hardware { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
   /* Feature-by-feature table */
   .feat-heading {
     margin: 2.5rem 0 1rem;
     font-size: 1.5rem;
+    scroll-margin-block-start: 8rem;
   }
 
   .feat-table {
@@ -152,7 +204,9 @@ const agentApps = [
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 8px;
-    overflow: hidden;
+    min-inline-size: 64rem;
+    table-layout: fixed;
+    text-align: start;
     font-size: 0.93rem;
   }
 
@@ -165,23 +219,34 @@ const agentApps = [
     border-bottom: 1px solid var(--line);
   }
   .feat-table thead th.highlight-col {
-    background: var(--green);
+    background: #087552;
     color: #fff;
   }
 
-  .feat-col-feature { width: 38%; }
-  .feat-col-app     { width: 20.5%; }
+  .feat-col-feature { width: 16rem; }
 
-  /* Feature column plus ten app columns; scroll within the table on phones. */
+  /* Keep long product lists inside a horizontal scroll region on phones. */
   .agent-intro { margin: 0 0 1.25rem; }
   .agent-note { margin: 1rem 0 0; font-size: 0.9rem; color: var(--muted); }
   .feat-scroll { overflow-x: auto; }
-  .agent-table { min-width: 1300px; }
-  .agent-table .feat-col-feature { width: 24%; }
-  .agent-table .feat-col-app     { width: 7.6%; }
+  .feat-scroll table { overflow: visible; }
+  .feat-scroll th { text-align: start; }
+  .feat-scroll :is(th, td) { overflow-wrap: anywhere; }
+  .agent-table { min-inline-size: 105rem; }
+  .feat-scroll table.paired { min-inline-size: 0; }
+  .paired .feat-col-feature { width: 38%; }
+
+  /* Keep the row label visible as readers move across the app columns. */
+  .feat-scroll th[scope="row"], .feat-scroll thead th:first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .feat-scroll th[scope="row"] { background: var(--surface); }
 
   /* Category header rows */
-  .cat-row td {
+  .cat-row th {
     background: #edf3f5;
     font-weight: 700;
     font-size: 0.8rem;
@@ -195,6 +260,7 @@ const agentApps = [
 
   /* Feature name cell */
   .feat-name {
+    font-weight: 500;
     padding: 0.6rem 1rem;
     border-bottom: 1px solid var(--line);
     vertical-align: middle;
@@ -207,25 +273,29 @@ const agentApps = [
     vertical-align: middle;
     font-size: 0.92rem;
   }
-  .feat-cell.yes     { color: #0a7a54; font-weight: 700; }
-  .feat-cell.no      { color: #c0392b; font-weight: 700; }
-  .feat-cell.partial { color: var(--amber); font-size: 0.85rem; }
 
   /* Keep Mobile SSH column highlighted */
   .feat-table .highlight-col {
     background: #e8f5e9;
-    border-left: 2px solid var(--green);
-    border-right: 2px solid var(--green);
+    border-inline: 2px solid var(--green);
   }
 
   /* Last feature row in a group — remove bottom border */
   .feat-table tbody tr:last-child .feat-name,
   .feat-table tbody tr:last-child .feat-cell { border-bottom: 0; }
 
+  @media (max-width: 900px) {
+    .feat-heading { scroll-margin-block-start: 16rem; }
+  }
+
   @media (max-width: 700px) {
     .feat-table { font-size: 0.82rem; }
-    .feat-col-feature { width: 42%; }
-    .feat-col-app     { width: 19%; }
+    .compare-table th, .compare-table td { padding: 0.75rem; font-size: 0.9rem; }
+    .compare-table { min-inline-size: 74rem; }
+    .agent-table { min-inline-size: 88rem; }
+    .compare-table th:first-child, .feat-col-feature { width: min(32vw, 12rem); }
+    .compare-table.paired th:first-child { width: 25%; }
+    .compare-table.paired :is(th, td) { padding: 0.5rem; font-size: 0.84rem; }
     .feat-name, .feat-cell, .feat-table thead th { padding: 0.5rem 0.5rem; }
   }
 </style>

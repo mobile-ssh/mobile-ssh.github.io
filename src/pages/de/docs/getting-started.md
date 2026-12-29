@@ -48,6 +48,26 @@ Beim Hinzufügen oder Bearbeiten eines Servers legt die Auswahl **Transport** fe
 
 Android bietet auch experimentelle **Teleport**-Proxyverbindungen. Sprungserverrouten erfordern SSH und lassen sich nicht mit Eternal Terminal kombinieren.
 
+## Direktverbindungen (Android)
+
+**Einstellungen → Allgemein → Direktverbindungen**
+
+Aktiviere die gewünschten Terminals und öffne eines auf dem Startbildschirm. Standardmäßig sind alle deaktiviert. Sobald du das Terminal verlässt oder die App in den Hintergrund schickst, wird die Verbindung getrennt. USB-Seriell und USB HID erfordern ein Telefon mit USB-Host-Unterstützung.
+
+- **USB-Seriell / UART** (FTDI, CH340/CH341, CP210x, PL2303, CDC-ACM) — Schließe einen USB-Seriell-Adapter mit einem Datenkabel oder OTG-Adapter an. Wähle den Port und passe Baudrate, Datenbits, Parität und Stoppbits an dein Gerät an. Voreingestellt ist `115200 8N1`. Erlaube den USB-Zugriff auf Anfrage.
+- **Bluetooth-Seriell (SPP)** — Kopple zuerst in den Bluetooth-Einstellungen ein serielles Bluetooth-Classic-Gerät. Erlaube den Zugriff auf Geräte in der Nähe, um gekoppelte Bluetooth-Geräte anzuzeigen.
+- **Telnet** — Gib Host und Port ein (Standard `23`). Gespeicherte SSH-Zugangsdaten bleiben getrennt. **Telnet überträgt Passwörter und Daten unverschlüsselt. Verwende es nur in einem vertrauenswürdigen Netzwerk.**
+
+Wähle bei beiden seriellen Verbindungen CR, LF oder CRLF für die Eingabetaste. Schalte das lokale Echo vor der Passworteingabe aus.
+
+### USB HID
+
+**Einstellungen → Allgemein → USB HID → USB HID aktivieren**
+
+Zeige USB HID auf dem Startbildschirm an, um Geräteberichte anzusehen und zu senden. USB-Sicherheitsschlüssel funktionieren unabhängig von dieser Einstellung. Wähle ein USB-Gerät, um seine HID-Berichte in Hexadezimaldarstellung zu sehen. Tastaturen, Mäuse und Sicherheitsschlüssel sind ausgeschlossen. Wähle die Schnittstelle, tippe auf **Verbinden** und erlaube den USB-Zugriff.
+
+Senden erscheint nur bei Schnittstellen, die Ausgabereports unterstützen. Gib die Hex-Bytes aus dem Gerätehandbuch ein, einschließlich der Report-ID, falls das Gerät eine verwendet.
+
 ## Server speichern
 
 Gespeicherte Server bewahren das Verbindungsziel und die optionale Tunnel-Konfiguration auf. Ein gespeicherter Server kann enthalten:
@@ -123,6 +143,8 @@ Identitäten, aktive Sitzungen, Systemrechte und Ordnerfreigaben werden nicht wi
 
 Android-Sicherungen schließen außerdem Prompt-Vorlagen und ihre Editorentwürfe, heruntergeladene Modelle, Sprachhost-Einstellungen, Cloud-Zugangsdaten von VPN Setup sowie Chat- und Prompt-Ausführungscaches aus. Richte sie auf einem neuen Smartphone erneut ein; eine Sicherung verschiebt oder entfernt keine bereits auf einem Server eingerichteten Zeitpläne.
 
+Android-Backups enthalten weder die Einstellung für langsame Verbindungen noch die für USB HID. Beide bleiben auf dem ursprünglichen Gerät.
+
 ## Aktive Sitzungen
 
 **Aktive Sitzungen** zeigt die Anzahl und öffnet das Terminalraster. Unter Android listet eine dauerhafte Benachrichtigung Hosts und öffnet Verbindungssteuerungen.
@@ -151,6 +173,8 @@ Der Sprachassistent ist experimentell und standardmäßig deaktiviert. Er kann G
 3. Starte eine Sprachunterhaltung für das gewünschte Terminal. Wähle **Nachrichten**, um aufzunehmen, zu prüfen und zu senden, oder **Live**, um freihändig mit gesprochenen Antworten zu kommunizieren. Eine benutzerdefinierte Sprachserver-Adresse verwendet den Live-Modus.
 4. Prüfe vorgeschlagene Befehle vor dem Bestätigen. Gemma kann eine kurze Liste ausschließlich lesender Prüfungen ohne Bestätigung ausführen; andere Befehle und Prompts an Claude Code oder Codex benötigen deine Bestätigung oder **Senden**.
 
+Wenn ein Terminal verbunden ist, kann Gemma die sichtbare Ausgabe vorlesen, ohne etwas in den Terminalbereich einzugeben. Um eine tmux-Sitzung oder einen tmux-Socket zu finden, nenne einfach einen Teil des Namens.
+
 Smartphone-Modelle laden erst nach Antippen von Herunterladen etwa 2.6–3.7 GB von Hugging Face herunter. Getaktete Downloads benötigen eine Bestätigung; ein im WLAN gestarteter Download pausiert beim Wechsel zu einer getakteten Verbindung. Mit Gemma bleibt die Sprache auf dem Smartphone; die Serveroption überträgt Audio an deinen konfigurierten Sprachdienst. Die Mikrofonberechtigung wird bei Verwendung einer Sprachfunktion angefragt. Fehlt eine Offline-Sprachausgabestimme, bietet die App deren Download über die Sprach-Engine des Smartphones an.
 
 Übernimmt eine andere App das Audio oder sendet ein Headset Stopp, pausiert die Unterhaltung unter Beibehaltung von Modus und Kontext. Nutze **Unterhaltung fortsetzen** auf der Sprachseite oder in der Benachrichtigung oder drücke die Wiedergabetaste am Headset. Eine Pause durch Audio einer anderen App endet, sobald dieses Audio endet.
@@ -171,7 +195,7 @@ Vorlagen und Editorentwürfe sind auf dem Smartphone verschlüsselt und von Sich
 
 Plugins erweitern Mobile SSH um zusätzliche Workflows. Öffne **Plugins** auf dem Startbildschirm, um:
 
-- Katalog nach Kategorien durchsuchen und Plugins suchen.
+- Katalog nach Kategorien durchsuchen und Plugins suchen. Trenne unter Android die Suchbegriffe mit Leerzeichen. Jeder Begriff muss zum Plugin passen, etwa einer zum Namen und ein anderer zur Kategorie.
 - Die gewünschten zu installieren -- jedes Plugin wird bei Bedarf heruntergeladen und per SHA-256-Prüfsumme verifiziert im app-privaten Speicher abgelegt.
 - Installierte Plugins vom selben Bildschirm aus auszuführen.
 

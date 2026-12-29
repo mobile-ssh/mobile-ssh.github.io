@@ -32,7 +32,7 @@ export const yue: Dict = {
     eyebrow: "Android 同 iOS 嘅 SSH 用戶端",
     h1: "Mobile SSH",
     intro:
-      "專為手機同平板而設嘅 SSH 終端、tmux、herdr 同 Zellij 管理器、SFTP、VNC 桌面、跳板主機同本機隧道。Eternal Terminal 令遠端 shell 喺連線中斷後仍然運作。Android 仲有編程代理聊天、可選語音同提示詞排程、雲端 VPN 設定，以及 USB/NFC 安全金鑰。",
+      "喺手機或者平板用 SSH、SFTP、VNC 同 tmux 管理伺服器。喺 Android，你仲可以用標籤搵工作階段、喺聊天入面跟進 Claude Code 或 Codex 嘅工作、設定自己嘅 VPN，或者用 USB 或傳統藍牙連接主控台。",
     versionLine: "{count} 種語言 · Android 原始碼 {version} · iOS {iosVersion} 測試版",
     ctaDocs: "睇說明文件",
     ctaPlay: "喺 Google Play 下載",
@@ -57,6 +57,7 @@ export const yue: Dict = {
       "Mobile SSH 幫你縮短常見嘅管理路徑：儲存伺服器、連線、保持工作階段、需要嗰陣搬檔案、然後快速返去仲開緊嘅終端機。",
     features: [
       { title: "SSH 終端機", text: "xterm-256color 終端機，支援 24-bit 真彩色、斜體、終端機內搜尋、OSC 133 shell 整合，仲有捏住調文字大細 —— Android 同 iOS 上仲有可設定嘅字型同配色，以及 Nerd Font powerline／圖示字形。" },
+      { title: "直接連線 (Android)", text: "用 USB/UART 或者已配對嘅傳統藍牙裝置連接主控台，亦可以睇 USB HID 報告。只好喺可信嘅網絡用 Telnet。呢幾個選項預設都係關閉嘅。" },
       { title: "多工作階段格網", text: "同時最多八個 SSH 工作階段喺可調大小嘅格網入面 —— 撳窗格聚焦、雙撳入全螢幕、捏住調文字大細。" },
       { title: "撳得嘅連結", text: "終端機輸出裡面嘅 URL 會有底線，撳一下就喺瀏覽器打開 —— 唔使複製或者切換 App。" },
       { title: "伺服器資料夾同名稱", text: "將已儲存嘅伺服器整理入可摺疊嘅群組，仲可以幫伺服器改個名，清單就顯示個名而唔係位址。一旦個名會有歧義，位址就會自動走返出嚟，所以每一行都唔會撈亂。" },
@@ -200,11 +201,11 @@ export const yue: Dict = {
       "iPhone 上嘅代理提示設定，有震動、聲音同「淨係耳機」開關。",
       "iPhone 上嘅 Mobile SSH 主畫面，有「使用中工作階段」橫幅同一行「繼續」可以返返去運行中嘅工作階段，下面係伺服器、憑證、日誌、設定、關於同插件嘅磚。"
     ],
-    compareHead: "同 Termux、Termius 之間嘅定位",
+    compareHead: "手機 SSH 用戶端比較",
     compareIntro:
-      "Mobile SSH 故意保持窄範圍：佢唔係完整嘅 Linux 環境，亦唔係跨平台嘅團隊保險庫。佢係一個為 Android 同 iOS 而設嘅本機 SSH/SFTP 工具，俾你快速用到流動用家最常用嘅工作階段控制。",
+      "比較 SSH 用戶端、本機 Shell 同編程代理 App，睇吓邊種連線啱你嘅硬件、代理喺邊度運行，同埋邊啲功能要訂閱。",
     compareGuideTitle: "對比指南",
-    compareGuideText: "喺你嘅電話或者平板上幾時揀 Mobile SSH、Termux 定 Termius。",
+    compareGuideText: "比較 Mobile SSH、Termius、ConnectBot、ServerBox、Blink Shell 同 Termux，睇埋手機上嘅序列埠終端機同編程代理。",
     privacyTitle: "私隱政策",
     privacyText: "睇吓邊啲連線資料留喺本機，邊啲會送去你嘅伺服器。",
     vpnHead: "喺自己嘅雲端帳戶運行 VPN",
@@ -264,6 +265,17 @@ export const yue: Dict = {
         ]
       },
       {
+        title: "直接連線 (Android)",
+        items: [
+          "設定 → 一般 → 直接連線 — 呢啲終端機預設都係關閉嘅。啟用你要用嘅終端機，再喺主畫面打開。離開終端機或者將 App 切到背景就會斷線。",
+          "USB 序列埠同 USB HID 要用支援 USB 主機模式嘅手機。",
+          "USB 序列埠 / UART (FTDI, CH340/CH341, CP210x, PL2303, CDC-ACM) — 揀好連接埠，按裝置要求設定鮑率、資料位元、同位檢查同停止位元。預設係 115200 8N1。見到提示時允許 USB 存取。",
+          "藍牙序列埠 (SPP) — 請先在藍牙設定中與傳統藍牙序列埠裝置配對。",
+          "Telnet 會以未加密的方式傳送密碼和資料。請只在可信任的網絡上使用。輸入主機同連接埠（預設 23）。App 唔會用儲存咗嘅 SSH 憑證。",
+          "設定 → 一般 → USB HID — 在主畫面顯示 USB HID，以便查看和傳送裝置報告。USB 安全密鑰不受此設定影響。"
+        ]
+      },
+      {
         title: "終端機",
         items: [
           "VT100/xterm-256color 終端機行為，支援 24-bit 真彩色同斜體 —— 會向 shell 報 TERM=xterm-256color 同 COLORTERM=truecolor",
@@ -279,6 +291,7 @@ export const yue: Dict = {
           "撳一下聚焦、可選嘅「撳一下顯示鍵盤」、複製同全部複製",
           "捏住調文字大細，連同遠端終端機重設大細",
           "雙撳窗格入全螢幕模式",
+          "喺 Android 橫向畫面撳伺服器名，可以切換工作階段，或者將兩個工作階段並排比較。開鍵盤時，用緊嘅終端機會有更多顯示空間",
           "長按選取終端文字，再複製、貼上、分享或者全選。Android 會喺選取工具列保留複製同貼上，唔會改變窗格大小；窄螢幕會用圖示",
           "OSC 52 剪貼簿 —— 由遠端 tmux 或者 vim 工作階段直接將文字複製到電話剪貼簿（Android 同 iOS）",
           "兩個平台支援實體鍵盤同聽寫；iOS 預設開聽寫同建議，連自動更正。關閉可用直接終端輸入",
@@ -289,6 +302,7 @@ export const yue: Dict = {
           "可設定嘅終端機字型（系統等寬字型、JetBrains Mono 或 Source Code Pro）同 ANSI 配色（Solarized、Gruvbox、Dracula、Nord），喺 Android 同 iOS 上即時套用到開住嘅窗格",
           "喺設定或者用雙指縮放調整終端字體大小。Android 預設令終端顏色跟隨應用程式主題；關閉「終端配合應用程式主題」就可以固定配色",
           "連線速度同停頓標記分清繁忙指令同冇回應連線，可選調暗同震動",
+          "Android 預設開啟慢速連線模式，減少打字延遲。顯示大量輸出可能要耐啲。改完設定請重新連線",
           "設定控制遠端通知、完成提示同讀取剪貼簿，呢啲權限預設關閉",
           "終端遊戲可以喺 Android 同 iOS 主動啟用方向滑動，將手指滑動變成方向鍵；預設仍然係一般捲動",
           "Android 可以喺「頂部圖示」重排或隱藏工具列操作，加入已安裝外掛嘅捷徑。「搜尋」同「遠端桌面」預設隱藏。全螢幕時工具列預設隱藏，額外按鍵會繼續顯示；兩者可分開設定"
@@ -310,6 +324,7 @@ export const yue: Dict = {
           "代理整合喺你嘅伺服器運行。Android 聊天可安裝 Claude Code 或 Codex 生命週期掛鈎；iOS 喺「代理提示」設定提供「安裝代理掛鈎」",
           "Eternal Terminal（ET）傳輸令工作階段喺斷網、休眠同 IP 轉變之間都唔斷，仲可以選擇經 SSH 自動裝好 etserver",
           "Tmux 管理器：列出並切換工作階段、視窗同窗格 —— attach、重新命名、新建、分割、放大或者 kill，可按名稱／日期排序，🔔 標示等緊輸入嘅代理",
+          "喺 Android 可以直接幫 tmux 工作階段加標籤，唔使改名。之後用名或者標籤都搵到",
           "一個多工器工具列掣開 tmux、herdr 同 Zellij；Herdr 有窗格預覽、聚焦同回覆，Zellij 支援執行緊同已退出工作階段",
           "搜尋已載入嘅 tmux、herdr 同 Zellij 工作階段、socket、視窗／分頁同窗格，符合結果會保留上層結構；唔會搜尋未開啟嘅遠端分支",
           "Android tmux 清理會移除已停止伺服器留下嘅 socket，並忘記檔案已消失嘅已儲存 socket；仍有 tmux 伺服器監聽嘅 socket 會保留"
@@ -320,6 +335,7 @@ export const yue: Dict = {
         items: [
           "本機同遠端雙窗格 SFTP 瀏覽器，仲有一個會列出每一次傳輸、可以捲動嘅傳輸日誌",
           "將上載同下載排隊，亦可分享檔案去 Mobile SSH。Android 用已開啟嘅終端，重新連線後可繼續上載；iOS 分享延伸功能會上載去最近成功連接嘅伺服器",
+          "喺 Android，如果開啟 SFTP 上載通道時逾時，程式會喺寫入資料之前再試一次",
           "喺手機同遠端主機之間遞迴上載同下載成個資料夾",
           "遠端重新命名、刪除、新增、編輯、壓縮做 .tar.gz、權限（chmod/chown）同詳細資料",
           "兩個平台都可以用另一個 App 開啟已下載嘅檔案 —— 喺 iOS，下載嘅檔案仲會喺「檔案」App 嘅 On My iPhone 入面見到",
@@ -365,6 +381,7 @@ export const yue: Dict = {
         title: "插件",
         items: [
           "瀏覽、搜尋、安裝同執行目錄外掛。原本目錄有較新嘅兼容版本時，Android 會顯示「更新至」，並保留外掛設定同資料",
+          "喺 Android 搵外掛程式時，每個搜尋字詞都要喺名稱、描述、分類或者短 ID 入面搵到。亦可以輸入完整 ID 精確搜尋",
           "插件由公開目錄按需下載，經 SHA-256 驗證後放入 App 專屬儲存",
           "插件要聲明佢需要乜嘢 —— SSH 指令、通道、儲存空間 —— 冇聲明過嘅嘢，個 App 一律唔畀",
           "伺服器變更執行前要先檢視同批准。Android 設定流程有清楚標示嘅審閱區塊，亦可睇原始詳情，並支援暫停同繼續",
@@ -414,6 +431,8 @@ export const yue: Dict = {
         items: [
           "預設關閉；喺設定啟用。Gemma 4 可以直接喺手機上運行：由 Hugging Face 下載一次模型，語音就留喺裝置上，唔使語音伺服器",
           "問伺服器或者畫面上嘅嘢，打開伺服器同工作階段，聽編程代理嘅回覆，或者向佢口述提示詞；一小份唯讀檢查清單以外嘅指令都要你同意",
+          "唔使開終端機都可以同 Gemma 傾偈。連線之後，可以用部分名稱搵 tmux 工作階段或者 socket，亦可以叫 Gemma 讀出畫面內容，期間唔會喺終端機打字",
+          "讀出回覆時，停止、繼續、重複同跳過掣只會喺用得嗰陣先出現",
           "或者喺你自己嘅 Linux SSH 伺服器運行語音服務，用訊息或即時對話使用伺服器助手、Codex 或 Claude；向終端輸入或更改多工器要另外啟用",
           "Gemma 要用受支援嘅 64 位元手機，並另外下載約 2.6–3.7 GB 模型。計流量下載要確認；Wi-Fi 下載切換去計流量連線會暫停",
           "可以由語音頁面、通知或者耳機播放鍵繼續暫停嘅對話。因其他應用程式佔用音訊而暫停，會喺該音訊結束後恢復"
@@ -424,6 +443,7 @@ export const yue: Dict = {
         "items": [
           "為伺服器上已經運行嘅 Claude Code 或 Codex 對話開啟聊天；可以跟住目前 tmux 窗格，或者按標題搜尋同選擇對話",
           "格式化回覆有可複製程式碼、表格、工作清單同連結。你嘅提示詞會醒目顯示，並可跳去上一條或下一條",
+          "拖曳捲動條或者撳標記就可以睇返之前嘅提示詞。亦可以揀選同複製表格入面嘅文字",
           "聊天同終端輸入共用草稿。安裝提供嘅代理掛鈎後，可以發送提示詞同附加檔案；仍可能要確認提供者信任或重新載入",
           "聊天會喺伺服器安裝小型輔助程式，需要 Python 3.8 或更新版本。佢唔會啟動或重新啟動編程代理"
         ]
@@ -443,61 +463,79 @@ export const yue: Dict = {
       "保安提示：而家嘅 App 將儲存嘅伺服器同憑證紀錄擺喺裝置本機（iOS 上嘅秘密會放入系統 Keychain），並無雲端同步。請用強力螢幕鎖保護裝置，唔好喺共用裝置上儲憑證。"
   },
   compare: {
-    metaTitle: "流動裝置上嘅 Mobile SSH、Termux 同 Termius",
+    metaTitle: "手機 SSH 用戶端比較 | Mobile SSH",
     metaDescription:
-      "針對 Android 同 iOS 嘅 SSH 工作流程，對 Mobile SSH、Termux 同 Termius 嘅均衡對比。",
+      "比較 Mobile SSH、Termius、ConnectBot、ServerBox、Blink Shell 同 Termux，睇埋手機上嘅序列埠終端機同編程代理。",
     eyebrow: "流動 SSH 選擇",
-    h1: "Mobile SSH、Termux 同 Termius",
+    h1: "手機 SSH 用戶端比較",
     intro:
-      "Mobile SSH 喺 Android 同 iOS 結合 SSH、SFTP、VNC 同多工器，Android 仲有內置 VPN 同安全金鑰。Termux 係 Android Linux 環境，Termius 係有帳戶式生產力功能嘅跨平台 SSH 客戶端。",
-    columns: {
-      need: "需要",
-      mobileSsh: "Mobile SSH",
-      termux: "Termux",
-      termius: "Termius"
-    },
+      "Android 嘅 ConnectBot 同 iOS 嘅 Blink Shell 都支援 SSH 同 Mosh。用 ServerBox 可以監察伺服器，用 Termius 可以同團隊共享主機設定，Termux 就可以喺 Android 行 Linux 工具。睇下呢啲程式同 Mobile SSH 有咩分別。",
+    need: "需要",
+    compareWith: "揀個 App 同 Mobile SSH 比較",
+    allApps: "所有 App",
     rows: [
       {
         need: "主要用途",
-        mobileSsh: "SSH、SFTP、VNC、跳板主機同多工管理器；Android 仲有編程代理聊天、雲端 VPN 設定精靈、安全金鑰、可選語音同提示詞排程。",
+        mobileSsh: "Android 同 iOS 都支援 SSH、SFTP、VNC 同 tmux。喺 Android 仲可以同編程代理傾偈同埋用串列主控台。",
         termux: "帶 APT 套件嘅 Android 終端機模擬器同 Linux 環境。",
-        termius: "面向 Android、iOS、桌面同網頁化團隊工作流程嘅現代 SSH 用戶端。"
+        termius: "手機同電腦都用到 SSH、SFTP、Mosh 同 Telnet。用 Mosh 要有支援佢嘅伺服器。",
+        connectbot: "Android 上開源嘅 SSH 同 Mosh 用戶端。",
+        serverbox: "監察伺服器，亦有 SSH 同 Mosh 終端機。",
+        blink: "喺 iPhone 同 iPad 用 SSH、Mosh 同本機 Unix 工具。"
       },
       {
         need: "設定方式",
         mobileSsh: "儲存伺服器同憑證，可選跳板機，認證前先檢查身份再連線。",
         termux: "裝 OpenSSH 等套件，配置 shell 工具，喺類 Linux 命令列上做嘢。",
-        termius: "透過 Termius 嘅 App／帳戶模型建立或同步主機、金鑰、snippet 同保險庫。"
+        termius: "Starter 可以免費將連線資料儲喺本機保險庫。Pro 加埋跨裝置同步，Team 仲有共用保險庫。",
+        connectbot: "儲存主機，再核對主機金鑰。",
+        serverbox: "經 SSH 加入伺服器，或者用 ServerBox Monitor。",
+        blink: "儲存主機，或者直接執行 ssh 指令。"
       },
       {
         need: "流動終端機控制",
         mobileSsh: "額外按鍵、網格、全螢幕、雙指縮放、剪貼簿控制同外接鍵盤。Android 全螢幕時預設保留額外按鍵。iOS 可以關閉「聽寫與建議」嚟直接輸入。",
         termux: "終端機環境好強大；行為睇你裝咗咩工具同點配置。",
-        termius: "手機鍵盤插件、手勢、分頁、自動完成、snippet，仲有打磨過嘅終端機 UX。"
+        termius: "手機鍵盤插件、手勢、分頁、自動完成、snippet，仲有打磨過嘅終端機 UX。",
+        connectbot: "令 Ctrl、Esc 同方向鍵一直顯示喺畫面。",
+        serverbox: "有螢幕按鍵同 tmux 控制項。",
+        blink: "更改按鍵功能，自訂快捷鍵。"
       },
       {
         need: "檔案傳輸",
         mobileSsh: "兩個平台有雙窗格 SFTP、tmux 資料夾歷史、遠端分享同接收分享檔案；iOS 可記住外部 Files 資料夾。",
         termux: "用 scp、sftp、rsync 等命令列或者裝咗嘅檔案工具。",
-        termius: "內建 SFTP 同主機／金鑰管理。"
+        termius: "內建 SFTP 同主機／金鑰管理。",
+        connectbot: "經 SSH 用 ZMODEM 收發檔案。",
+        serverbox: "用 SFTP 或 SCP 瀏覽同編輯檔案。",
+        blink: "喺「檔案」App 用 SFTP，或者執行 scp 指令。"
       },
       {
         need: "多工作階段工作",
-        mobileSsh: "喺格網入面同時最多八個 SSH 工作階段。",
+        mobileSsh: "用格仔排版同時顯示最多八個 SSH 工作階段。喺 Android 橫向畫面撳伺服器名，就可以切換工作階段，或者將兩個工作階段並排比較。亦可以用名或者標籤搵 tmux 工作階段。",
         termux: "喺 Termux 內或者遠端 shell 用 tmux 等多工器。",
-        termius: "視乎平台同 plan 提供分頁同分屏工作流。"
+        termius: "視乎平台同 plan 提供分頁同分屏工作流。",
+        connectbot: "喺已開啟嘅終端機之間切換。",
+        serverbox: "分割畫面，同時喺幾個窗格輸入。",
+        blink: "喺 iPad 用分頁同多個視窗。"
       },
       {
         need: "資料模型",
         mobileSsh: "設定、憑證、主機信任留喺裝置，可做便攜清單同設定備份。Android 備份仲有 VPN；SSH 信任留喺各裝置。",
         termux: "Termux App 環境入面嘅類 Linux 檔案系統同套件。",
-        termius: "為主機、金鑰、snippet、轉發規則、known hosts 同團隊分享提供加密保險庫。"
+        termius: "為主機、金鑰、snippet、轉發規則、known hosts 同團隊分享提供加密保險庫。",
+        connectbot: "Android 備份可以包括儲喺裝置嘅主機設定。",
+        serverbox: "支援加密備份，可以經 WebDAV 或 iCloud 同步。",
+        blink: "可以揀用 iCloud 同步儲低咗嘅主機。"
       },
       {
         need: "最啱嘅場合",
         mobileSsh: "你想喺 Android 或者 iOS 上用一個簡單 App 連伺服器、傳檔案、保持工作階段。",
         termux: "你想喺 Android 上有完整命令列環境，又識自己裝同配置套件。",
-        termius: "你想要跨裝置同步、打磨過嘅生產力功能、保險庫同團隊協作。"
+        termius: "你想要跨裝置同步、打磨過嘅生產力功能、保險庫同團隊協作。",
+        connectbot: "喺 Android 快速檢查伺服器同開 SSH 通道。",
+        serverbox: "監察資源用量同管理容器。",
+        blink: "喺 iPad 駁外置鍵盤寫程式。"
       }
     ],
     cards: [
@@ -514,97 +552,115 @@ export const yue: Dict = {
         body: "你想要一個商業、跨平台嘅 SSH 工作空間，有加密保險庫同步、團隊分享、金鑰管理、snippet，同埋多裝置上一致嘅 App。"
       }
     ],
+    alternativesHeading: "邊款終端機啱你用？",
+    hardwareHeading: "Android 序列埠終端機",
+    alternatives: {
+      connectbot: "喺 Android 轉網絡嗰陣，ConnectBot 可以用 Mosh 保持工作階段，Mobile SSH 就提供 Eternal Terminal。兩者都要喺伺服器裝相應嘅軟件。",
+      serverbox: "ServerBox 集合咗 CPU 同記憶體用量圖表、Docker 記錄、SSH 同 SFTP。用 Mobile SSH 可以切換唔同終端機，喺 Android 仲可以用標籤搵 tmux 工作階段。",
+      blink: "喺 iPhone 同 iPad 上，Blink Shell 有 SSH、Mosh 同本機 Unix 工具，亦喺「檔案」App 整合咗 SFTP。Mobile SSH 就有雙窗格 SFTP 瀏覽器。",
+      serialUsb: "用 USB 接駁微控制器時，Serial USB Terminal 提供逐行收發資料嘅主控台。Android 版 Mobile SSH 亦支援 USB/UART，可以設定鮑率、同位檢查同停止位元。",
+      serialBluetooth: "Mobile SSH 可以喺 Android 連接配對咗嘅傳統藍牙 SPP 裝置。如果用 BLE UART，可以睇吓 Serial Bluetooth Terminal 支唔支援你嘅轉接器。"
+    },
+    sources: "資料來源",
+    yes: "係",
+    no: "唔係",
     featureHeading: "逐項功能對比",
     featureRows: [
-      { category: "連線", feature: "喺 Android 同 iOS 上運行",             mobile: "yes",    termux: "淨係 Android", termius: "yes" },
-      { category: "連線", feature: "已儲存嘅伺服器設定檔",               mobile: "yes",    termux: "經由 ssh config", termius: "yes" },
-      { category: "連線", feature: "搜尋已儲存嘅伺服器",                  mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "連線", feature: "伺服器資料夾／群組",                  mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "連線", feature: "搜尋優先嘅「新增工作階段」選擇器",        mobile: "Android", termux: "no",          termius: "no" },
-      { category: "連線", feature: "每個伺服器多個位址（LAN／VPN 漫遊）", mobile: "yes", termux: "no",     termius: "no" },
-      { category: "連線", feature: "可重用憑證紀錄",                      mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "連線", feature: "主畫面列出可以續返嘅嘢",              mobile: "yes",    termux: "no",           termius: "部分" },
-      { category: "連線", feature: "離線 tmux 工作階段清單（唔使連線）",      mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "連線", feature: "顯示伺服器名稱而唔係位址",            mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "連線", feature: "登入日誌",                            mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "連線", feature: "Teleport 代理伺服器傳輸（實驗性）",          mobile: "Android", termux: "no",          termius: "no" },
-      { category: "連線", feature: "IPv6 主機同轉發目標",                  mobile: "yes",    termux: "yes",          termius: "部分" },
-      { category: "終端機", feature: "SSH 終端機",                        mobile: "yes",    termux: "經由 OpenSSH",  termius: "yes" },
-      { category: "終端機", feature: "xterm-256color 模擬",               mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "終端機", feature: "可設定嘅捲動緩衝區（1k–50k 行）",     mobile: "yes",    termux: "可設定",       termius: "部分" },
-      { category: "終端機", feature: "終端機內搜尋（捲動緩衝區）",              mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "終端機", feature: "額外按鍵列（ESC/TAB/CTRL/…）",     mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "終端機", feature: "捏住調文字大細",                    mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "終端機", feature: "雙撳窗格入全螢幕",                  mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "終端機", feature: "終端機輸出入面撳得嘅 URL",        mobile: "yes",    termux: "部分",         termius: "yes" },
-      { category: "終端機", feature: "文字選擇：複製／分享／全選",        mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "終端機", feature: "硬件／Bluetooth 鍵盤支援",         mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "終端機", feature: "Shell 整合（OSC 133）",             mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "終端機", feature: "內嵌圖片（Kitty graphics）",        mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "終端機", feature: "App 自繪嘅馬賽克字形（chafa、ANSI art）", mobile: "yes", termux: "睇字型",  termius: "no" },
-      { category: "終端機", feature: "喺滑鼠模式 TUI 入面撳一下即係撳滑鼠", mobile: "yes", termux: "yes",       termius: "no" },
-      { category: "終端機", feature: "Nerd Font／powerline 字形顯示",     mobile: "yes",     termux: "可設定",      termius: "部分" },
-      { category: "工作階段", feature: "多個同時 SSH 工作階段",                   mobile: "最多 8 個", termux: "最多 8 個",  termius: "yes" },
-      { category: "工作階段", feature: "格網窗格佈局",                        mobile: "yes",    termux: "經由 tmux",    termius: "標籤頁" },
-      { category: "工作階段", feature: "識 tmux 嘅捲動",                      mobile: "yes",    termux: "yes",          termius: "no" },
-      { category: "工作階段", feature: "重連時嘅 tmux reattach 提示",         mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "工作階段", feature: "代理提示（Claude Code / Codex）",   mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "工作階段", feature: "持續通知列出工作階段清單",                mobile: "Android", termux: "部分",        termius: "no" },
-      { category: "工作階段", feature: "前景服務同 wake lock",                mobile: "Android", termux: "yes",         termius: "部分" },
-      { category: "工作階段", feature: "帶退避嘅自動重連",                    mobile: "yes",    termux: "經由 autossh", termius: "yes" },
-      { category: "檔案", feature: "內建 SFTP 檔案傳輸介面",              mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "檔案", feature: "本機加遠端雙窗格瀏覽器",              mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "檔案", feature: "上載／下載排隊",                      mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "檔案", feature: "遠端重新命名／刪除／新增",            mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "檔案", feature: "遠端檔案權限查看",                    mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "檔案", feature: "每部主機個別按名或日期排序",        mobile: "yes",    termux: "no",           termius: "部分" },
-      { category: "通道", feature: "本機連接埠轉發",                        mobile: "yes",    termux: "經由 CLI",      termius: "yes" },
-      { category: "通道", feature: "通道隨伺服器設定檔儲存",              mobile: "yes",    termux: "經由 ssh config", termius: "yes" },
-      { category: "通道", feature: "執行時加／刪通道",                    mobile: "no",     termux: "no",           termius: "yes" },
-      { category: "金鑰", feature: "密碼驗證",                            mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "金鑰", feature: "私鑰驗證",                            mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "金鑰", feature: "裝置上產生金鑰",                      mobile: "yes",    termux: "經由 ssh-keygen", termius: "yes" },
-      { category: "金鑰", feature: "分享／儲存產生嘅公鑰",                mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "備份", feature: "匯出／匯入伺服器備份",                mobile: "yes",    termux: "經由 termux-backup", termius: "Pro 雲端保險庫" },
-      { category: "備份", feature: "加密本機備份檔案",                    mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "備份", feature: "唔需要帳號",                          mobile: "yes",    termux: "yes",          termius: "部分" },
-      { category: "私隱與費用", feature: "冇 Pro paywall",                mobile: "yes",    termux: "yes",          termius: "部分" },
-      { category: "私隱與費用", feature: "冇廣告",                        mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "私隱與費用", feature: "可選退出分析",                  mobile: "yes", termux: "冇分析",      termius: "no" },
-      { category: "私隱與費用", feature: "只係本機資料（冇雲端同步）",    mobile: "yes",    termux: "yes",          termius: "部分" },
-      { category: "私隱與費用", feature: "Secure screen（阻止螢幕擷取）",   mobile: "yes",     termux: "no",          termius: "no" },
-      { category: "工作階段", feature: "Eternal Terminal（彈性工作階段）",         mobile: "yes",    termux: "經由 CLI",      termius: "no" },
-      { category: "工作階段", feature: "經 SSH 自動安裝 etserver",             mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "工作階段", feature: "tmux 工作階段管理器",                      mobile: "yes",    termux: "經由 CLI",      termius: "no" },
-      { category: "工作階段", feature: "herdr 同 Zellij 工作階段管理器",           mobile: "yes"    , termux: "經由 CLI",     termius: "no" },
-      { category: "工作階段", feature: "一撳回覆卡住咗嘅代理",               mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "插件", feature: "插件支援",                             mobile: "yes",    termux: "經由套件",      termius: "no" },
-      { category: "插件", feature: "按需安裝嘅插件目錄",                   mobile: "yes",    termux: "no",           termius: "no" }
+      { category: "連線", feature: "喺 Android 同 iOS 上運行",             mobile: "yes",    termux: "淨係 Android", termius: "yes", connectbot: "淨係 Android", serverbox: "yes", blink: "iOS / iPadOS" },
+      { category: "連線", feature: "已儲存嘅伺服器設定檔",               mobile: "yes",    termux: "經由 ssh config", termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "連線", feature: "搜尋已儲存嘅伺服器",                  mobile: "yes",    termux: "no",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "文件冇提及" },
+      { category: "連線", feature: "伺服器資料夾／群組",                  mobile: "yes",    termux: "no",           termius: "yes", connectbot: "文件冇提及", serverbox: "標籤", blink: "文件冇提及" },
+      { category: "連線", feature: "搜尋優先嘅「新增工作階段」選擇器",        mobile: "Android", termux: "no",          termius: "no", connectbot: "文件冇提及", serverbox: "yes", blink: "文件冇提及" },
+      { category: "連線", feature: "每個伺服器多個位址（LAN／VPN 漫遊）", mobile: "yes", termux: "no",     termius: "no", connectbot: "文件冇提及", serverbox: "yes", blink: "文件冇提及" },
+      { category: "連線", feature: "可重用憑證紀錄",                      mobile: "yes",    termux: "no",           termius: "yes", connectbot: "SSH 金鑰", serverbox: "yes", blink: "SSH 金鑰" },
+      { category: "連線", feature: "主畫面列出可以續返嘅嘢",              mobile: "yes",    termux: "no",           termius: "部分", connectbot: "部分", serverbox: "工作區", blink: "文件冇提及" },
+      { category: "連線", feature: "離線 tmux 工作階段清單（唔使連線）",      mobile: "yes",    termux: "no",           termius: "no", connectbot: "文件冇提及", serverbox: "文件冇提及", blink: "文件冇提及" },
+      { category: "連線", feature: "顯示伺服器名稱而唔係位址",            mobile: "yes",    termux: "經由 ssh config",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "連線", feature: "登入日誌",                            mobile: "yes",    termux: "no",           termius: "Pro", connectbot: "文件冇提及", serverbox: "yes", blink: "文件冇提及" },
+      { category: "連線", feature: "Teleport 代理伺服器傳輸（實驗性）",          mobile: "Android", termux: "no",          termius: "no", connectbot: "文件冇提及", serverbox: "文件冇提及", blink: "文件冇提及" },
+      { category: "連線", feature: "IPv6 主機同轉發目標",                  mobile: "yes",    termux: "yes",          termius: "部分", connectbot: "部分", serverbox: "文件冇提及", blink: "文件冇提及" },
+      { category: "連線", feature: "序列埠終端機", mobile: "Android · USB/UART", termux: "termux-usb + 額外工具", termius: "Android", connectbot: "文件冇提及", serverbox: "Proxmox VE / libvirt", blink: "文件冇提及" },
+      { category: "連線", feature: "Bluetooth Classic 序列埠（已配對裝置，SPP）", mobile: "Android", termux: "文件冇提及", termius: "文件冇提及", connectbot: "文件冇提及", serverbox: "文件冇提及", blink: "文件冇提及" },
+      { category: "連線", feature: "Telnet（冇加密）", mobile: "Android", termux: "BusyBox", termius: "yes", connectbot: "yes", serverbox: "文件冇提及", blink: "文件冇提及" },
+      { category: "連線", feature: "用十六進制顯示 USB HID 報告", mobile: "Android", termux: "termux-usb + 額外工具", termius: "文件冇提及", connectbot: "文件冇提及", serverbox: "文件冇提及", blink: "文件冇提及" },
+      { category: "連線", feature: "慢速網絡選項", mobile: "慢速連線模式（Android 預設開啟）", termux: "ssh -C / Mosh", termius: "Mosh", connectbot: "Mosh", serverbox: "Mosh", blink: "Mosh" },
+      { category: "終端機", feature: "SSH 終端機",                        mobile: "yes",    termux: "經由 OpenSSH",  termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "終端機", feature: "xterm-256color 模擬",               mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "xterm_plus", blink: "yes" },
+      { category: "終端機", feature: "可設定嘅捲動緩衝區（1k–50k 行）",     mobile: "yes",    termux: "可設定",       termius: "部分", connectbot: "可設定", serverbox: "文件冇提及", blink: "文件冇提及" },
+      { category: "終端機", feature: "終端機內搜尋（捲動緩衝區）",              mobile: "yes",    termux: "no",           termius: "no", connectbot: "部分", serverbox: "文件冇提及", blink: "文件冇提及" },
+      { category: "終端機", feature: "額外按鍵列（ESC/TAB/CTRL/…）",     mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "終端機", feature: "捏住調文字大細",                    mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "文件冇提及", blink: "yes" },
+      { category: "終端機", feature: "雙撳窗格入全螢幕",                  mobile: "yes",    termux: "no",           termius: "no", connectbot: "文件冇提及", serverbox: "部分", blink: "文件冇提及" },
+      { category: "終端機", feature: "終端機輸出入面撳得嘅 URL",        mobile: "yes",    termux: "部分",         termius: "yes", connectbot: "yes", serverbox: "文件冇提及", blink: "部分" },
+      { category: "終端機", feature: "文字選擇：複製／分享／全選",        mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "部分", serverbox: "部分", blink: "部分" },
+      { category: "終端機", feature: "硬件／Bluetooth 鍵盤支援",         mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "終端機", feature: "Shell 整合（OSC 133）",             mobile: "yes",    termux: "no",           termius: "no", connectbot: "文件冇提及", serverbox: "yes", blink: "文件冇提及" },
+      { category: "終端機", feature: "內嵌圖片（Kitty graphics）",        mobile: "yes",    termux: "no",           termius: "no", connectbot: "yes", serverbox: "文件冇提及", blink: "文件冇提及" },
+      { category: "終端機", feature: "App 自繪嘅馬賽克字形（chafa、ANSI art）", mobile: "yes", termux: "睇字型",  termius: "no", connectbot: "文件冇提及", serverbox: "文件冇提及", blink: "文件冇提及" },
+      { category: "終端機", feature: "喺滑鼠模式 TUI 入面撳一下即係撳滑鼠", mobile: "yes", termux: "yes",       termius: "no", connectbot: "部分", serverbox: "文件冇提及", blink: "部分" },
+      { category: "終端機", feature: "Nerd Font／powerline 字形顯示",     mobile: "yes",     termux: "可設定",      termius: "部分", connectbot: "可設定", serverbox: "可設定", blink: "可設定" },
+      { category: "工作階段", feature: "多個同時 SSH 工作階段",                   mobile: "最多 8 個", termux: "yes",  termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "工作階段", feature: "格網窗格佈局",                        mobile: "yes",    termux: "經由 tmux",    termius: "分頁同分割畫面", connectbot: "文件冇提及", serverbox: "yes", blink: "iPadOS Split View" },
+      { category: "工作階段", feature: "識 tmux 嘅捲動",                      mobile: "yes",    termux: "yes",          termius: "no", connectbot: "文件冇提及", serverbox: "部分", blink: "tmux (mouse on)" },
+      { category: "工作階段", feature: "重連時嘅 tmux reattach 提示",         mobile: "yes",    termux: "no",           termius: "no", connectbot: "文件冇提及", serverbox: "自動連返工作階段", blink: "tmux attach" },
+      { category: "工作階段", feature: "代理提示（Claude Code / Codex）",   mobile: "yes",    termux: "no",           termius: "no", connectbot: "文件冇提及", serverbox: "OSC 7501", blink: "文件冇提及" },
+      { category: "工作階段", feature: "持續通知列出工作階段清單",                mobile: "Android", termux: "部分",        termius: "no", connectbot: "Android", serverbox: "Android", blink: "文件冇提及" },
+      { category: "工作階段", feature: "前景服務同 wake lock",                mobile: "Android", termux: "yes",         termius: "部分", connectbot: "Android", serverbox: "Android", blink: "文件冇提及" },
+      { category: "工作階段", feature: "帶退避嘅自動重連",                    mobile: "yes",    termux: "經由 autossh", termius: "yes", connectbot: "自動重新連線", serverbox: "自動重新連線", blink: "文件冇提及" },
+      { category: "檔案", feature: "內建 SFTP 檔案傳輸介面",              mobile: "yes",    termux: "no",           termius: "yes", connectbot: "Z-Modem（冇 SFTP）", serverbox: "yes", blink: "Files.app" },
+      { category: "檔案", feature: "本機加遠端雙窗格瀏覽器",              mobile: "yes",    termux: "no",           termius: "yes", connectbot: "文件冇提及", serverbox: "部分", blink: "文件冇提及" },
+      { category: "檔案", feature: "上載／下載排隊",                      mobile: "yes",    termux: "no",           termius: "yes", connectbot: "文件冇提及", serverbox: "部分", blink: "Files.app" },
+      { category: "檔案", feature: "遠端重新命名／刪除／新增",            mobile: "yes",    termux: "sftp",           termius: "yes", connectbot: "經由 CLI", serverbox: "yes", blink: "Files.app" },
+      { category: "檔案", feature: "遠端檔案權限查看",                    mobile: "yes",    termux: "sftp (ls -l)",           termius: "文件冇提及", connectbot: "經由 CLI", serverbox: "yes", blink: "經由 CLI" },
+      { category: "檔案", feature: "每部主機個別按名或日期排序",        mobile: "yes",    termux: "no",           termius: "部分", connectbot: "文件冇提及", serverbox: "文件冇提及", blink: "文件冇提及" },
+      { category: "通道", feature: "本機連接埠轉發",                        mobile: "yes",    termux: "經由 CLI",      termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "通道", feature: "通道隨伺服器設定檔儲存",              mobile: "yes",    termux: "經由 ssh config", termius: "yes", connectbot: "yes", serverbox: "yes", blink: "LocalForward" },
+      { category: "通道", feature: "執行時加／刪通道",                    mobile: "yes",     termux: "OpenSSH (ssh -O)",           termius: "yes", connectbot: "yes", serverbox: "文件冇提及", blink: "ControlMaster" },
+      { category: "金鑰", feature: "密碼驗證",                            mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "金鑰", feature: "私鑰驗證",                            mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "金鑰", feature: "裝置上產生金鑰",                      mobile: "yes",    termux: "經由 ssh-keygen", termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "金鑰", feature: "分享／儲存產生嘅公鑰",                mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "文件冇提及", blink: "ssh-copy-id" },
+      { category: "備份", feature: "匯出／匯入伺服器備份",                mobile: "yes",    termux: "經由 termux-backup", termius: "Pro 雲端保險庫", connectbot: "JSON", serverbox: "yes", blink: "iCloud (可選擇同步)" },
+      { category: "備份", feature: "加密本機備份檔案",                    mobile: "yes",    termux: "no",           termius: "no", connectbot: "文件冇提及", serverbox: "yes", blink: "文件冇提及" },
+      { category: "備份", feature: "唔需要帳號",                          mobile: "yes",    termux: "yes",          termius: "部分", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "私隱與費用", feature: "免費用 SSH、SFTP 同本機連接埠轉送",                mobile: "yes",    termux: "OpenSSH",          termius: "Starter", connectbot: "SSH + 通道", serverbox: "yes", blink: "免費試用" },
+      { category: "私隱與費用", feature: "冇廣告",                        mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "文件冇提及" },
+      { category: "私隱與費用", feature: "可選退出分析",                  mobile: "yes", termux: "冇分析",      termius: "部分", connectbot: "冇分析", serverbox: "yes", blink: "文件冇提及" },
+      { category: "私隱與費用", feature: "只係本機資料（冇雲端同步）",    mobile: "yes",    termux: "yes",          termius: "Starter", connectbot: "yes", serverbox: "可選擇同步", blink: "可選擇同步" },
+      { category: "私隱與費用", feature: "Secure screen（阻止螢幕擷取）",   mobile: "yes",     termux: "no",          termius: "no", connectbot: "文件冇提及", serverbox: "文件冇提及", blink: "文件冇提及" },
+      { category: "工作階段", feature: "Eternal Terminal（彈性工作階段）",         mobile: "yes",    termux: "經由 CLI",      termius: "no", connectbot: "文件冇提及", serverbox: "文件冇提及", blink: "文件冇提及" },
+      { category: "工作階段", feature: "經 SSH 自動安裝 etserver",             mobile: "yes",    termux: "no",           termius: "no", connectbot: "文件冇提及", serverbox: "文件冇提及", blink: "文件冇提及" },
+      { category: "工作階段", feature: "tmux 工作階段管理器",                      mobile: "yes",    termux: "經由 CLI",      termius: "no", connectbot: "經由 CLI", serverbox: "yes", blink: "經由 CLI" },
+      { category: "工作階段", feature: "用標籤搵 tmux 工作階段", mobile: "Android", termux: "文件冇提及", termius: "文件冇提及", connectbot: "文件冇提及", serverbox: "文件冇提及", blink: "文件冇提及" },
+      { category: "工作階段", feature: "herdr 同 Zellij 工作階段管理器",           mobile: "yes"    , termux: "經由 CLI",     termius: "no", connectbot: "經由 CLI", serverbox: "經由 CLI", blink: "經由 CLI" },
+      { category: "工作階段", feature: "一撳回覆卡住咗嘅代理",               mobile: "yes",    termux: "no",           termius: "no", connectbot: "文件冇提及", serverbox: "文件冇提及", blink: "文件冇提及" },
+      { category: "插件", feature: "插件支援",                             mobile: "yes",    termux: "經由套件",      termius: "no", connectbot: "文件冇提及", serverbox: "yes", blink: "文件冇提及" },
+      { category: "插件", feature: "按需安裝嘅插件目錄",                   mobile: "yes",    termux: "no",           termius: "no", connectbot: "文件冇提及", serverbox: "yes", blink: "文件冇提及" }
     ],
     agentAppsHeading: "Mobile SSH 同 AI 編碼代理 App 嘅對比",
     agentAppsIntro:
-      "有一類快速增長嘅 App，專門用嚟由你部電話驅動編碼代理 —— Claude Code、Codex 之類。有啲係第三方 SSH 或者中繼 App（Onepilot、Happy、Omnara、Moshi、Orca、T3 Code、Paseo）；而家 OpenAI 同 Anthropic 都原生內建咗呢個功能，ChatGPT App 入面有 Codex，Claude App 入面有 Claude Code，兩者都喺供應商自己嘅雲端運行。Mobile SSH 同佢哋全部都有重疊 —— 你可以經 SSH 運行呢啲代理，喺佢哋需要你嗰陣收到提示 —— 但佢係由另一邊入手：佢首先係一個通用、直連嘅 SSH 用戶端，其次先至係代理夥伴。",
+      "Mobile SSH 透過 SSH 直接連去你部伺服器。喺 Android，你可以喺聊天畫面拖動捲軸，搵返之前發畀 Claude Code 或 Codex 嘅提示詞，亦可以揀選表格入面嘅文字嚟複製。喺 tmux 管理員入面，可以用名或者標籤搵工作階段。",
     agentAppsRows: [
-      { feature: "由你部電話運行編碼代理",                mobile: "yes", onepilot: "yes",      happy: "yes",         omnara: "yes", moshi: "yes", orca: "yes",     t3code: "yes", paseo: "yes", chatgpt: "yes",         claude: "yes" },
-      { feature: "適用於任何編碼代理（唔限於單一供應商）", mobile: "yes", onepilot: "yes",      happy: "Claude Code", omnara: "yes", moshi: "yes", orca: "yes",     t3code: "支援嘅供應商", paseo: "支援嘅供應商 + ACP", chatgpt: "淨係 Codex",  claude: "淨係 Claude Code" },
-      { feature: "喺你自己嘅機器上運行（唔係供應商雲端）",   mobile: "yes", onepilot: "yes",      happy: "yes",         omnara: "yes", moshi: "yes", orca: "yes",     t3code: "yes", paseo: "yes", chatgpt: "no",          claude: "部分" },
-      { feature: "直連 SSH —— 冇雲端中繼",                  mobile: "yes", onepilot: "yes",      happy: "no",          omnara: "no", moshi: "yes", orca: "no",      t3code: "淨係桌面版", paseo: "淨係桌面版或者 CLI", chatgpt: "no",          claude: "no" },
-      { feature: "通用 SSH 終端機（運行任何命令）",         mobile: "yes", onepilot: "yes",      happy: "no",          omnara: "部分", moshi: "yes", orca: "已配對電腦嘅終端",    t3code: "已配對主機嘅終端", paseo: "經背景服務用終端", chatgpt: "no",          claude: "no" },
-      { feature: "SFTP 檔案傳輸",                           mobile: "yes", onepilot: "部分",     happy: "no",          omnara: "no", moshi: "文件講法唔一致", orca: "淨係桌面版",      t3code: "文件冇講明", paseo: "文件冇講明", chatgpt: "no",          claude: "no" },
-      { feature: "本機連接埠轉發",                            mobile: "yes", onepilot: "yes",      happy: "no",          omnara: "no", moshi: "開發預覽（Pro）", orca: "淨係桌面版",      t3code: "文件冇講明", paseo: "HTTP 服務預覽", chatgpt: "no",          claude: "no" },
-      { feature: "tmux 工作階段管理器",                         mobile: "yes", onepilot: "部分",     happy: "no",          omnara: "no", moshi: "Pro", orca: "文件冇講明",      t3code: "文件冇講明", paseo: "文件冇講明", chatgpt: "no",          claude: "no" },
-      { feature: "適用於你自己裝嘅代理",                  mobile: "yes", onepilot: "yes",      happy: "yes",         omnara: "yes", moshi: "yes", orca: "yes",     t3code: "yes", paseo: "yes", chatgpt: "no",          claude: "no" },
-      { feature: "代理通知（已連線嘅代理需要你輸入時）",  mobile: "yes", onepilot: "yes",      happy: "yes",         omnara: "yes", moshi: "yes", orca: "yes",     t3code: "T3 Connect 帳戶", paseo: "yes", chatgpt: "yes",         claude: "yes" },
-      { feature: "一撳批准／拒絕代理提示",               mobile: "yes", onepilot: "yes",      happy: "yes",         omnara: "yes", moshi: "試用完要 Pro", orca: "支援嘅代理",     t3code: "yes", paseo: "支援嘅代理", chatgpt: "yes",         claude: "yes" },
-      { feature: "零伺服器或 SSH 設定",                     mobile: "no",  onepilot: "no",       happy: "部分",        omnara: "部分", moshi: "no", orca: "要同電腦配對",    t3code: "伺服器 + 配對", paseo: "背景服務 + 配對", chatgpt: "yes",         claude: "yes" },
-      { feature: "Android 同 iOS",                          mobile: "yes", onepilot: "淨係 iOS", happy: "yes",         omnara: "yes", moshi: "yes", orca: "yes",     t3code: "yes", paseo: "yes", chatgpt: "yes",         claude: "yes" },
-      { feature: "唔需要帳號",                              mobile: "yes", onepilot: "yes",      happy: "yes",         omnara: "no", moshi: "yes", orca: "LAN/Tailscale；Relay 要帳戶",      t3code: "LAN/Tailscale；T3 Connect 要帳戶", paseo: "yes", chatgpt: "no",          claude: "no" },
-      { feature: "冇 Pro paywall（所有功能免費）",          mobile: "yes", onepilot: "no",       happy: "no",          omnara: "no", moshi: "no", orca: "yes",      t3code: "yes", paseo: "yes", chatgpt: "免費版",      claude: "no" },
-      { feature: "開源",                                    mobile: "Apache 2.0",  onepilot: "no",       happy: "MIT",         omnara: "Apache", moshi: "no", orca: "MIT",  t3code: "MIT", paseo: "Apache 2.0", chatgpt: "no",          claude: "no" }
+      { feature: "同代理傾偈或者即時睇對話記錄", mobile: "Android · Claude Code, Codex", cursor: "yes", copilot: "yes", chatgpt: "yes", claude: "yes", onepilot: "yes", happy: "yes", moshi: "Pro", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "支援多款編程代理", mobile: "yes", cursor: "Grok Build", copilot: "Copilot, Claude, Codex", chatgpt: "淨係 Codex", claude: "淨係 Claude Code", onepilot: "yes", happy: "Claude Code, Codex, Gemini, Grok + ACP", moshi: "yes", orca: "yes", t3code: "支援嘅供應商", paseo: "支援嘅供應商 + ACP" },
+      { feature: "喺你自己嘅機器上運行（唔係供應商雲端）", mobile: "yes", cursor: "Grok Build TUI", copilot: "Copilot CLI", chatgpt: "Codex Remote", claude: "Remote Control", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "直連 SSH —— 冇雲端中繼", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "yes", orca: "no", t3code: "淨係桌面版", paseo: "淨係桌面版或者 CLI" },
+      { feature: "通用 SSH 終端機（運行任何命令）", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "yes", orca: "已配對電腦嘅終端", t3code: "已配對主機嘅終端", paseo: "經背景服務用終端" },
+      { feature: "SFTP 檔案傳輸", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "文件冇講明", happy: "no", moshi: "文件講法唔一致", orca: "淨係桌面版", t3code: "文件冇講明", paseo: "文件冇講明" },
+      { feature: "本機連接埠轉發", mobile: "yes", cursor: "文件冇講明", copilot: "文件冇講明", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "開發預覽（Pro）", orca: "淨係桌面版", t3code: "淨係桌面版", paseo: "HTTP 服務預覽" },
+      { feature: "tmux 工作階段管理器", mobile: "yes", cursor: "文件冇講明", copilot: "文件冇講明", chatgpt: "no", claude: "no", onepilot: "文件冇講明", happy: "no", moshi: "Pro", orca: "文件冇講明", t3code: "文件冇講明", paseo: "文件冇講明" },
+      { feature: "適用於你自己裝嘅代理", mobile: "yes", cursor: "Grok Build", copilot: "Copilot CLI", chatgpt: "Codex", claude: "Claude Code", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "代理通知（已連線嘅代理需要你輸入時）", mobile: "yes", cursor: "yes", copilot: "文件冇講明", chatgpt: "yes", claude: "yes", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "T3 Connect 帳戶", paseo: "yes" },
+      { feature: "一撳批准／拒絕代理提示", mobile: "yes", cursor: "允許一次（TUI）", copilot: "Copilot CLI", chatgpt: "yes", claude: "yes", onepilot: "Claude Code", happy: "yes", moshi: "試用完要 Pro", orca: "支援嘅代理", t3code: "yes", paseo: "支援嘅代理" },
+      { feature: "零伺服器或 SSH 設定", mobile: "no", cursor: "Cloud Agents", copilot: "yes", chatgpt: "Codex Cloud", claude: "claude.ai/code", onepilot: "no", happy: "要同電腦配對", moshi: "no", orca: "要同電腦配對", t3code: "伺服器 + 配對", paseo: "背景服務 + 配對" },
+      { feature: "Android 同 iOS", mobile: "yes", cursor: "yes", copilot: "yes", chatgpt: "yes", claude: "yes", onepilot: "淨係 iOS", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "唔需要帳號", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "yes", moshi: "yes", orca: "LAN/Tailscale；Relay 要帳戶", t3code: "LAN/Tailscale；T3 Connect 要帳戶", paseo: "yes" },
+      { feature: "冇 Pro paywall（所有功能免費）", mobile: "yes", cursor: "no", copilot: "Copilot Free · Chat", chatgpt: "免費版", claude: "no", onepilot: "no", happy: "免費版", moshi: "no", orca: "yes", t3code: "免費版", paseo: "yes" },
+      { feature: "開源", mobile: "Apache 2.0", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "no", happy: "MIT", moshi: "no", orca: "MIT", t3code: "MIT", paseo: "Apache 2.0" }
     ],
     agentAppsNote:
-      "原生嘅 ChatGPT 同 Claude App 係零設定運行單一供應商代理最順滑嘅方法 —— 唔使伺服器，淨係要個帳號 —— 而且佢哋加咗一個精緻嘅一撳批准／拒絕畫面。但問題係：佢哋淨係喺自己嘅雲端運行自己嘅模型，冇通用終端機、冇 SFTP 或者通道，亦唔可以用你自己嘅機器，而且要俾錢或者要帳號。Onepilot、Happy 同 Omnara 就將代理保留喺你控制嘅硬件上（Onepilot 經直連 SSH；Happy 同 Omnara 經雲端中繼，而 Omnara 仲要帳號）。Mobile SSH 直接連去你自己嘅伺服器，唔使帳號亦冇供應商中繼，可以喺完整終端機、SFTP 同連接埠轉發旁邊運行任何代理，而且每個功能都免費。而家佢回覆代理提示嘅方式同佢哋一樣 —— 有個 Agents 清單列出每條連線上面嘅每個代理，每個選項一個掣 —— 分別在於個代理係喺你自己部機上面跑，而回覆係行你自己條 SSH 連線。取捨仍然係一路以嚟嗰個：伺服器要你自己提供，而 agent hook 要喺上面裝一次。",
-    agentAppsSourcesNote: "核查日期：2026-09-19。Moshi 嘅直連 SSH 終端，同佢用嚟處理代理事件同審批嘅可選後端係分開嘅。佢嘅 Android 商店頁面話支援 SFTP，但詳細文件講嘅係 SCP 上載同開發伺服器預覽，所以表格相關格仔都有註明限制。Orca 手機 App 會同電腦上嘅 Orca 配對：用 LAN/Tailscale 可以唔使 Orca 帳戶，但 Relay 就要帳戶。淨係桌面版有嘅功能，同文件冇講明嘅功能，都喺表格標咗出嚟。 T3 Code 同 Paseo 嘅核查日期係 2026-10-05。兩者都經配套伺服器運行代理同終端；手機可以經私人網絡或者佢哋各自嘅中繼服務連線。SSH 連線淨係桌面版有（Paseo 仲可以經 CLI 連線）。T3 Code 嘅手機推送通知要有 T3 Connect 帳戶；直接配對就唔使。兩款用戶端都免費；代理供應商嘅收費仍然要另外支付。",
+      "要用聊天功能，伺服器要裝 Python 3.8 或以上版本。要傳訊息或者檔案，仲要裝代理嘅掛鈎。Happy、Orca、T3 Code 同 Paseo 會連去配套軟件。用 ChatGPT（Codex Remote）同 Claude（Remote Control），你可以分別控制佢哋喺你部電腦上面運行嘅代理。",
+    agentAppsSourcesNote: "用 Grok Build（Cursor）要有包 Cloud Agents 嘅計劃。Remote Control 可以喺你部電腦上面執行工具。喺 GitHub Mobile，你可以批准本機 Copilot CLI 工作階段發出嘅要求。如果機構政策允許，Copilot 付費計劃支援雲端任務、自己託管嘅 GitHub Actions 執行器，同埋預覽版嘅 Claude 同 Codex。Moshi 喺 Google Play 列出 SFTP，文件就講解點樣用 SCP 上載。代理供應商可能會另外收費。2026 年 12 月 26 日核對。",
   },
   privacy: {
     metaTitle: "私隱政策 | Mobile SSH",
@@ -623,6 +679,7 @@ export const yue: Dict = {
         heading: "經網絡送出嘅資料",
         body: "SSH 先查身份，再將認證送去設定嘅伺服器同跳板機。終端、SFTP、VNC 同轉發流量送去所選目的地。插件目錄同下載聯絡所設來源。Android VPN／代理可按路由將其他應用程式流量同 DNS 經你嘅 SSH、WireGuard、Shadowsocks 或 OpenVPN 伺服器傳送，唔會交畀 Mobile SSH 分析或雲端儲存。當你為裝置上嘅語音模型撳「下載」，App 會由 Hugging Face 攞檔案；Hugging Face 收到嘅只係普通下載請求，唔包括你把聲、伺服器或者憑證。用可選嘅 VPN 設定插件時，App 會用你輸入嘅雲端憑證，由手機直接向你揀嘅雲端供應商發出建立、檢查或者刪除伺服器嘅請求。"
       },
+      { heading: "直接連線 (Android)", body: "Telnet 會以未加密的方式傳送密碼和資料。請只在可信任的網絡上使用。App 唔會用儲存咗嘅 SSH 憑證。" },
       { heading: "Android 語音助手（實驗性）", body: "語音助手係實驗性功能，預設關閉；喺你喺設定啟用之前，佢乜都唔會做。咪高峰只會喺你開始嘅對話進行緊、你撳住咪高峰掣，或者你錄緊聲音檔案嘅時候錄音；對話可以收聽期間，Android 會顯示通知。用呢部手機上嘅 Gemma 時，語音喺裝置上辨識同回答：音訊同轉錄文字唔會傳俾 Mobile SSH、語音伺服器或者 Google。Gemma 建議嘅指令只會喺對話控制緊嘅伺服器上運行，而且要你確認之後先運行，一小份唯讀檢查清單除外。你為 Claude Code 或 Codex 口述嘅提示詞，要你確認或者撳「傳送」之後，先會輸入你伺服器上嘅嗰個代理；之後代理會當係喺佢終端機輸入嘅提示詞咁處理，並用你嘅帳戶傳俾佢嘅供應商。回覆由手機安裝咗嘅文字轉語音聲音讀出；如果缺少某把聲，App 可以叫手機嘅語音引擎下載。用你自己運行嘅語音伺服器時，音訊、轉錄文字同回覆會傳去嗰部伺服器：如果係 App 喺你一部已儲存伺服器上設定嘅，就經你嘅 SSH 連線；如果係你輸入嘅自訂語音伺服器地址，就經加密連線（wss）。嗰部伺服器可能按相關條款將佢哋傳俾你喺嗰度設定嘅語音或者 AI 供應商。如果你用 ElevenLabs 語音，手機會用 ElevenLabs 插件入面儲存嘅 API 金鑰向 ElevenLabs 攞一次性權杖，只將呢個權杖交俾你嘅語音伺服器，再由伺服器將回覆文字傳俾 ElevenLabs 讀出。Android 語音辨識同鍵盤語音輸入由手機嘅語音服務供應商處理，可能會用網上服務。用嚟配對聲音嘅聲音檔案只會傳去你嘅語音伺服器並儲存喺嗰度。語音音訊永遠唔會傳去分析；只有你另外開啟，除錯錄製先會包括佢。" },
       { heading: "Android 提示詞範本（實驗性）", body: "提示詞範本係實驗性功能，喺你喺設定開啟之前都係關閉。範本加密儲存喺手機，唔納入備份。當某部已儲存嘅伺服器有範本，App 會喺嗰部伺服器你嘅主目錄安裝一個細嘅輔助程式，並喺你嘅用戶 crontab 加一行有標記嘅項目，每分鐘運行一次輔助程式。輔助程式喺伺服器保存範本同運行結果嘅副本，再用嗰度已經安裝同登入咗嘅 Claude Code 或 Codex 命令列工具運行佢哋；呢個工具會用你嘅帳戶、按佢供應商嘅條款，將提示詞同佢讀取嘅檔案傳俾嗰個供應商。運行係唯讀嘅。手機喺你連線時經 SSH 同步範本同讀取結果，並將結果加密保存最多 30 日。用 Gemma 撰寫或者修改範本喺手機上進行。「由伺服器移除」會刪除輔助程式同佢嘅 crontab 項目，亦可以一併刪除伺服器上保存嘅範本同運行記錄。Mobile SSH 唔會收到你嘅範本、提示詞或者結果。" },
       { heading: "Android 編程代理聊天", body: "為咗顯示 Claude Code 或 Codex 嘅對話，App 會將一個細嘅輔助程式上載到你嘅伺服器，並經 SSH 讀取嗰度嘅代理工作階段檔案。輔助程式可能會喺你嘅主目錄快取對話頁面，手機會將最近嘅頁面保存喺 App 私人儲存空間最多 30 日，唔納入備份。如果你安裝代理鈎子，輔助程式會喺嗰部伺服器代理嘅鈎子設定加入 Mobile SSH 項目。你由聊天傳送嘅文字會送到你伺服器上嘅嗰個代理，佢會當係喺佢終端機輸入嘅提示詞咁處理。" },
@@ -638,7 +695,7 @@ export const yue: Dict = {
       { heading: "使用情況分析", body: "開啟分析後，Mobile SSH 會經 HTTPS 向 Aptabase 傳送功能互動（包括 VPN／代理使用情況同終端機多工器類型）、連線診斷資料、應用程式同系統版本、裝置型號、語言，以及臨時工作階段 ID，用嚟改善應用程式。Aptabase 會處理請求嘅 IP 位址同 User-Agent，以推算國家／地區同每日化名識別碼；佢唔會將原本嘅 IP 位址或 User-Agent 同分析資料一齊儲存。事件唔包括瀏覽流量、DNS 查詢、伺服器位址、用戶名、登入憑證、指令、檔案內容、語音音訊、轉錄文字、提示詞或範本。有分析同意提示嘅 Android 版本需要用戶明確同意；較舊嘅 Android 版本同 iOS 預設開啟分析。所有功能都可以喺冇分析嘅情況下使用。你可以喺設定停止收集資料；iOS 之前已經排隊嘅事件仍然可能會送出。Android 嘅同意只會儲存喺本機，唔會從備份還原。詳情請睇 [Aptabase 嘅資料處理協議](https://aptabase.com/legal/dpa)。" },
       {
         "heading": "你匯出嘅備份",
-        "body": "完整備份有清單同偏好，Android 仲有 VPN／代理。密碼會加密，冇密碼就明文含登入密碼同私鑰。你揀儲存或分享位置。不含 SSH 信任、活動工作階段同系統資料夾授權。預覽會顯示套用嘅區域同安全偏好。提示詞範本、已下載嘅語音模型、語音主機設定、VPN 設定憑證，同埋快取咗嘅聊天或運行記錄都唔包括在內。"
+        "body": "完整備份有清單同偏好，Android 仲有 VPN／代理。密碼會加密，冇密碼就明文含登入密碼同私鑰。你揀儲存或分享位置。不含 SSH 信任、活動工作階段同系統資料夾授權。預覽會顯示套用嘅區域同安全偏好。提示詞範本、已下載嘅語音模型、語音主機設定、VPN 設定憑證，同埋快取咗嘅聊天或運行記錄都唔包括在內。慢速連線模式同 USB HID 設定會留喺原本部機，唔會放入 Android 備份。"
       },
       {
         "heading": "Android VPN 路由",
@@ -659,6 +716,8 @@ export const yue: Dict = {
         "label": "USB 同 NFC（Android）",
         "body": "用嚟同實體 FIDO2 金鑰通訊，做註冊或 SSH 簽署，按需要取得 USB 權限同觸摸／PIN 確認。"
       },
+      { label: "USB 序列埠 / UART · USB HID (Android)", body: "Android 會逐個要求存取 USB 轉接器或 HID 裝置。App 喺手機處理 HID 報告，斷線嗰陣會清除畫面上嘅記錄。" },
+      { label: "Bluetooth (Android)", body: "「附近的裝置」權限用嚟揀同連接已配對嘅傳統藍牙 SPP 裝置。App 唔會掃描裝置，亦唔會要求你提供位置。" },
       { label: "咪高峰（Android）", body: "只用嚟進行你開始嘅語音對話同撳住講嘢，同埋錄製聲音檔案。對話可以收聽期間會顯示通知。" },
       { label: "音訊設定（Android）", body: "用嚟經手機、喇叭、耳機或者車載音響播放助手嘅聲音。" },
       { label: "預設助手（Android，可選）", body: "如果你揀 Mobile SSH 做手機嘅助手，長撳耳機掣就可以開始或者繼續對話，手機鎖咗都得；對話文字喺解鎖之前會保持隱藏。" },
@@ -718,6 +777,7 @@ export const yue: Dict = {
     noticesIntro: "Mobile SSH 用咗以下嘅開源庫同第三方元件，每個都係按各自嘅授權使用。",
     notices: [
       { name: "JSch (mwiede fork) — Android",        license: "BSD 3-clause", url: "https://github.com/mwiede/jsch", licenseUrl: "/licenses/android-third-party-notices.txt" },
+      { name: "usb-serial-for-android — Android", license: "MIT", url: "https://github.com/mik3y/usb-serial-for-android", licenseUrl: "/licenses/usb-serial-for-android-MIT.txt" },
       { name: "JZlib (bundled in JSch) — Android",   license: "BSD 3-clause", licenseUrl: "/licenses/android-third-party-notices.txt" },
       { name: "jBCrypt (bundled in JSch) — Android", license: "ISC", licenseUrl: "/licenses/android-third-party-notices.txt" },
       { name: "Ed25519 / Ed448 Java — Android",      license: "CC0 (public domain)", url: "https://github.com/str4d/ed25519-java", licenseUrl: "/licenses/android-third-party-notices.txt" },

@@ -20,9 +20,13 @@ Mobile SSH terminali telefon ve tablet kullanımı için tasarlanmıştır. Bir 
 
 Mobile SSH aynı anda sekiz SSH oturumuna kadar çalıştırabilir. Her oturum terminal ızgarasında bir bölme olarak görünür. Seçmek için bir bölmeye dokunun ya da başka bir bağlantı başlatmak için **+ Add Session** düğmesini kullanın.
 
+Android'de yatay modda oturum değiştirmek için sunucu adına dokunun. İki terminal yan yanayken yazmak istediğiniz bölmenin başlığına dokunun. Klavyeyi açtığınızda bu terminale daha fazla yer ayrılır. İki terminali yeniden görmek için klavyeyi gizleyin.
+
 Bölme başlığı nerede olduğunuzu adlandırır. Android'de bölmenin gerçek çalışma dizinini gösterir — tmux'tan sorulur ya da kabuk tarafından OSC 7 ile bildirilir ve uygulama açıkken tazelenir; iOS'ta ise uzak tarafın belirlediği başlığı, o yoksa `user@host:port` biçimini gösterir.
 
 Bölmeyi kapatmak SSH oturumunu keser. Ana ekrana dönünce canlı bağlantılar **Etkin Oturumlar** üzerinden kullanılabilir. Başlık yanıt vermeyen bağlantıları gösterir; Ayarlar aktarım hızı ve isteğe bağlı karartma veya titreşim sunar.
+
+Android'de **Ayarlar → Genel → Ağ kesintileri → Yavaş bağlantı modu** varsayılan olarak açıktır. Yavaş bağlantılarda yazma gecikmesini azaltmak için kuyrukta bekleyen terminal çıktısını sınırlar. Uzun çıktıların görüntülenmesi daha fazla zaman alabilir. Ayarı değiştirdikten sonra SSH ile yeniden bağlanın.
 
 ## Eternal Terminal (ET)
 
@@ -140,6 +144,8 @@ tmux new -A -s work
 
 Bağlantı kesildiğinde uygulama tmux oturumunu ve soketini hatırlayarak aynı hedefe döner. Aynı sunucudaki bölmeler kendi bağlı oturumlarını korur. Oturum yoksa kabuk kullanılabilir kalır.
 
+Android'de dikey modda tek bir tmux bölmesi görünürken klavyeyi açtığınızda uzaktaki ızgaranın boyutu aynı kalır. Telefonda görünüm imleci izlediği için tmux tüm ekranı yeniden çizmek zorunda kalmaz.
+
 iOS'ta soket değiştirmek Ctrl+B varsaymak yerine geçerli tmux önekini okur. Desteklenmeyen önek veya başarısız sorgu mesajla durur. Yazma, bölmeyi kapatma veya bağlantıyı kesme bekleyen bağlanma adımlarını iptal eder; tanınmayan tam ekran programa bağlanma komutları gönderilmez.
 
 ## Tmux yöneticisi
@@ -156,6 +162,8 @@ Yöneticiden şunları yapabilirsiniz:
 - Yeni bir oturum veya pencere **oluşturun** ve bunları **yeniden adlandırın**.
 - Bir bölmeyi yatay veya dikey **bölün**, bir bölmeyi **yakınlaştırın** ve oturumları, pencereleri veya bölmeleri **sonlandırın**.
 - Oturumları Son kullanılan (varsayılan), ad veya oluşturulma tarihine göre **sıralayın**.
+
+Android'de oturumu yeniden adlandırmadan yaptığınız işi açıklamak için oturum adının yanındaki **Etiket ekle** düğmesine dokunun. Ada veya etikete göre arama yapabilirsiniz. Etiketi değiştirmek ya da kaldırmak için **Etiketi düzenle** düğmesini kullanın.
 
 🔔 simgesi, ajanı girdi bekleyen her oturumu işaretler; böylece duraklamış bir Claude Code veya Codex çalışmasını bir bakışta fark edip ona bağlanabilirsiniz. Bu, yukarıdaki reattach ipuçlarını tamamlar: reattach mantığı yeniden bağlanmada son oturumunuzu otomatik olarak geri yüklerken, yönetici size tam elle denetim sunar.
 
@@ -177,6 +185,8 @@ Her sunucunun **Bağlanınca ekle** seçimi vardır: **Otomatik (algıla)**, **H
 ## Android'de kodlama ajanı Sohbeti
 
 Sohbet, sunucunuzda zaten çalışan bir Claude Code veya Codex konuşmasını okur. Yanıtlar biçimlendirilmiş metin, kopyalanabilir kod blokları, tablolar ve bağlantılar içerir. Kendi istemleriniz vurgulanır; önceki veya sonraki isteme ya da en yeni mesaja geçiş kontrolleri bulunur.
+
+Uzun bir konuşmaya göz atmak için kaydırma çubuğunu sürükleyin veya önceki bir isteme dönmek için bir işarete dokunun. Tablodaki metni de seçip kopyalayabilirsiniz.
 
 1. Sunucuya bağlanın ve terminal araç çubuğundan **Sohbet**'i açın.
 2. Sohbet mümkün olduğunda geçerli tmux bölmesini izler. Aksi hâlde oturum seçicisini açıp konuşmayı seçin veya başlığa göre arayın.

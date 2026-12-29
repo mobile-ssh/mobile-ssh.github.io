@@ -20,6 +20,8 @@ Vérifiez :
 
 Si le même hôte fonctionne depuis un autre appareil, comparez exactement l'hôte, le port, le nom d'utilisateur, la clé et le chemin réseau.
 
+Sur Android, si SSH cesse de tenter de se reconnecter après un changement de réseau ou de VPN, vérifiez la connexion. Passez à une autre application puis revenez au terminal ouvert dans Mobile SSH pour réessayer. Si l’en-tête du volet propose de réessayer, touchez-le.
+
 ## Une identité de serveur demande votre attention
 
 Les deux plateformes vérifient l'identité SSH avant d'envoyer les identifiants. Sur iOS, une nouvelle clé nécessite confirmation de l'empreinte et **Faire confiance et reconnecter**. Sur Android, **Réglages → Général → Sécurité → Accepter automatiquement les nouvelles identités SSH** est activé par défaut : la première clé brute est enregistrée et les suivantes doivent correspondre. Désactivez-le pour vérifier chaque nouvelle empreinte avant connexion.
@@ -139,6 +141,8 @@ Vérifiez :
 - Pour SOCKS5, configurez adresse locale, port, mot de passe et DNS distant dans le client. Le proxy ne redirige pas automatiquement toutes les apps.
 - Pour WireGuard, vérifiez négociation, clés, `AllowedIPs` et DNS. Pour Shadowsocks, accordez chiffrement/mot de passe et vérifiez le relais UDP pour DNS.
 - Pour OpenVPN, utilisez un profil autonome compatible, vérifiez CA/identité et identifiants, et fournissez un DNS VPN au tunnel complet. Corrigez erreurs d'authentification/certificat puis arrêtez et redémarrez le profil.
+
+Le message **En attente d’un échange de clés WireGuard** est normal en l’absence de trafic. Essayez de joindre un hôte dont l’adresse figure dans les plages de `AllowedIPs`. Le tunnel apparaît comme actif après le premier échange de clés. Mobile SSH actualise la connexion WireGuard quand vous changez de réseau.
 
 SSH VPN, Shadowsocks et OpenVPN peuvent bloquer le trafic capturé pendant les reconnexions sans basculer en accès direct. L'arrêt met fin à cette protection. Un VPN ne contourne pas les restrictions internet imposées au serveur par son fournisseur ou administrateur.
 

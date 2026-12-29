@@ -20,6 +20,8 @@ Prüfe:
 
 Wenn derselbe Host von einem anderen Gerät funktioniert, vergleiche genau Host, Port, Benutzername, Schlüssel und Netzwerkpfad.
 
+Wenn SSH unter Android nach einem Netzwerk- oder VPN-Wechsel keine weiteren Verbindungsversuche unternimmt, prüfe die Verbindung. Wechsle dann aus Mobile SSH heraus und zurück ins offene Terminal, um es erneut zu versuchen. Bietet die Kopfzeile einen erneuten Versuch an, tippe darauf.
+
 ## Die Serveridentität erfordert Aufmerksamkeit
 
 Beide Plattformen prüfen SSH-Identitäten vor Zugangsdaten. Unter iOS erfordert ein unbekannter Schlüssel Fingerabdruckbestätigung und **Vertrauen und neu verbinden**. Unter Android ist **Einstellungen → Allgemein → Sicherheit → Neue SSH-Identitäten automatisch akzeptieren** standardmäßig an: erster Rohschlüssel gespeichert, spätere müssen passen. Schalte dies aus, um neue Fingerabdrücke vor Verbindung zu prüfen.
@@ -139,6 +141,8 @@ Prüfe:
 - Für SOCKS5 im Client Loopbackadresse, Port, Passwort und entferntes DNS setzen. Ein laufender Proxy leitet nicht alle Apps um.
 - Für WireGuard Handshake, Schlüssel, `AllowedIPs` und DNS prüfen. Für Shadowsocks Chiffre/Passwort und UDP-Relay für DNS prüfen.
 - Für OpenVPN ein unterstütztes eigenständiges Profil verwenden, CA/Identität und Zugangsdaten prüfen, VPN-DNS für Volltunnel angeben. Anmelde-/Zertifikatsfehler korrigieren und Profil neu starten.
+
+**Warten auf einen WireGuard-Handshake** ist bei einem noch ungenutzten Tunnel normal. Verbinde dich mit einem Host, dessen Adresse unter `AllowedIPs` fällt. Nach dem ersten Handshake wird der Tunnel als aktiv angezeigt. Bei einem Netzwerkwechsel aktualisiert Mobile SSH die WireGuard-Verbindung.
 
 SSH VPN, Shadowsocks und OpenVPN können erfassten Verkehr beim Wiederverbinden blockieren, statt direkt zu senden. Stoppen beendet den Schutz. VPN umgeht keine Internetbeschränkung des Serveranbieters oder Administrators.
 

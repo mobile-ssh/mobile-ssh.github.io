@@ -48,6 +48,26 @@ Al añadir o editar un servidor, el selector **Transport** decide cómo se conec
 
 Android ofrece además conexiones experimentales mediante proxy **Teleport**. Las rutas SSH con bastiones requieren SSH y no pueden combinarse con Eternal Terminal.
 
+## Conexiones directas (Android)
+
+**Ajustes → General → Conexiones directas**
+
+Activa los terminales que necesites y abre uno desde la pantalla de inicio. Están desactivados por defecto. Salir del terminal o enviar la aplicación a segundo plano cierra la conexión. USB serie y USB HID requieren un teléfono compatible con el modo host USB.
+
+- **USB serie / UART** (FTDI, CH340/CH341, CP210x, PL2303, CDC-ACM) — Conecta un adaptador USB a serie con un cable de datos o un adaptador OTG. Elige el puerto y ajusta los baudios, los bits de datos, la paridad y los bits de parada según tu dispositivo. El valor inicial es `115200 8N1`. Permite el acceso USB cuando se te solicite.
+- **Bluetooth serie (SPP)** — Primero vincula un dispositivo serie Bluetooth Classic en los ajustes de Bluetooth. Permite el acceso a dispositivos cercanos para ver los dispositivos Bluetooth vinculados.
+- **Telnet** — Introduce el host y el puerto (`23` por defecto). Las credenciales SSH guardadas se mantienen aparte. **Telnet envía contraseñas y datos sin cifrar. Úsalo solo en una red de confianza.**
+
+En ambas conexiones serie puedes asignar CR, LF o CRLF a Intro. Desactiva el eco local antes de escribir una contraseña.
+
+### USB HID
+
+**Ajustes → General → USB HID → Activar USB HID**
+
+Muestra USB HID en la pantalla de inicio para ver y enviar informes del dispositivo. Las llaves de seguridad USB funcionan independientemente de este ajuste. Elige un dispositivo USB para ver sus informes HID en hexadecimal. Se excluyen los teclados, los ratones y las llaves de seguridad. Elige la interfaz, toca **Conectar** y permite el acceso USB.
+
+Enviar solo aparece si la interfaz admite informes de salida. Introduce los bytes hexadecimales que indique el manual y el identificador del informe si el dispositivo lo usa.
+
 ## Guardar servidores
 
 Los servidores guardados conservan el destino de conexión y la configuración opcional de túneles. Un servidor guardado puede incluir:
@@ -123,6 +143,8 @@ No se restauran identidades, sesiones activas, permisos del sistema ni acceso a 
 
 Las copias de seguridad de Android también excluyen las plantillas de instrucciones y sus borradores, los modelos descargados, los ajustes del servidor de voz, las credenciales de nube de VPN Setup y las cachés de Chat o de ejecuciones de instrucciones. Vuelve a configurarlos en un teléfono nuevo; una copia de seguridad no mueve ni elimina las programaciones ya instaladas en un servidor.
 
+La configuración del modo de conexión lenta y de USB HID se queda en el dispositivo original y se excluye de las copias de Android.
+
 ## Sesiones activas
 
 Con sesiones en ejecución, **Sesiones activas** muestra su número y abre la cuadrícula. En Android, una notificación persistente también enumera hosts activos y abre sus controles.
@@ -151,6 +173,8 @@ El asistente de voz es experimental y está desactivado por defecto. Puede usar 
 3. Inicia una conversación de voz para la terminal que quieras controlar. Elige **Mensajes** para grabar, revisar y enviar, o **En directo** para conversar sin usar las manos y recibir respuestas habladas. Una dirección de servidor de voz personalizada usa el modo En directo.
 4. Revisa los comandos propuestos antes de confirmarlos. Gemma puede ejecutar una lista breve de comprobaciones de solo lectura sin confirmación; los demás comandos y las instrucciones dirigidas a Claude Code o Codex requieren tu confirmación o **Enviar**.
 
+Con el terminal conectado, pide a Gemma que lea en voz alta la salida visible sin escribir en el panel. También puedes buscar una sesión o un socket de tmux diciendo parte de su nombre.
+
 Los modelos para el teléfono descargan unos 2.6–3.7 GB de Hugging Face solo después de tocar Descargar. Las descargas en conexiones de uso medido requieren confirmación, y una descarga iniciada por Wi-Fi se pausa si la conexión pasa a ser de uso medido. Con Gemma, la voz permanece en el teléfono; la opción de servidor envía el audio al servicio de voz configurado. El permiso de micrófono se solicita al usar una función de voz. Si falta una voz de síntesis sin conexión, la app ofrece descargarla mediante el motor de voz del teléfono.
 
 Si otra app toma el control del audio o los auriculares envían Detener, la conversación se pausa conservando el modo y el contexto. Usa **Continuar conversación** en la página Voz o en la notificación, o pulsa Reproducir en los auriculares. Una pausa causada por el audio de otra app termina cuando finaliza ese audio.
@@ -171,7 +195,7 @@ Las plantillas y sus borradores se cifran en el teléfono y se excluyen de las c
 
 Los complementos amplían Mobile SSH con flujos de trabajo adicionales. Abre **Plugins** desde la pantalla de inicio para:
 
-- Explora el catálogo por categoría y busca plugins.
+- Explora el catálogo por categoría y busca plugins. En Android, separa los términos con espacios. El plugin debe coincidir con todos, aunque uno esté en el nombre y otro en la categoría.
 - Instalar los que quieras — cada complemento se descarga bajo demanda y se verifica con una suma de comprobación SHA-256 en el almacenamiento privado de la app.
 - Ejecutar desde esa misma pantalla los complementos instalados.
 

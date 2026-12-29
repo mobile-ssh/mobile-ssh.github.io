@@ -32,7 +32,7 @@ export const pcm: Dict = {
     eyebrow: "SSH client for Android & iOS",
     h1: "Mobile SSH",
     intro:
-      "SSH terminals, managers for tmux, herdr and Zellij, SFTP, VNC desktops, jump hosts and local tunnels — dem build am for phones and tablets. Eternal Terminal dey keep remote shells alive when connection break. Android still get Chat with coding agents, optional voice and prompt schedules, cloud VPN setup and USB/NFC security keys.",
+      "Use SSH, SFTP, VNC and tmux to manage your servers from phone or tablet. For Android, you fit use label find session, follow Claude Code or Codex for Chat, set up your own VPN or connect to console with USB or Bluetooth Classic.",
     versionLine: "{count} languages · Android source {version} · iOS {iosVersion} beta",
     ctaDocs: "Read di docs",
     ctaPlay: "Get am for Google Play",
@@ -57,6 +57,7 @@ export const pcm: Dict = {
       "Mobile SSH dey keep di admin road short: save server, connect, keep session dey alive, move file wen you need am, and quick return to live terminal.",
     features: [
       { title: "SSH terminal", text: "xterm-256color terminal wit 24-bit true color, italics, in-terminal search, OSC 133 shell integration, and pinch-to-zoom text sizing — plus font and color scheme wey you fit configure and Nerd Font powerline/icon glyphs for Android and iOS." },
+      { title: "Direct connection dem (Android)", text: "Use USB/UART or Bluetooth Classic device wey you don pair to connect to console, or check USB HID report dem. Use Telnet only for network wey you trust. All di options dey off at first." },
       { title: "Multi-session grid", text: "Up to eight SSH session for resizable grid — tap pane to focus, double-tap for fullscreen, pinch to resize text." },
       { title: "Clickable links", text: "URLs wey dey inside di terminal dey underline and go open for browser wit one tap — no need to copy or switch app." },
       { title: "Server folders and name", text: "Arrange saved servers for collapsible groups, and give server name wey go show instead of im address. Di address dey come back wenever name go confuse person, so di rows no dey blur together." },
@@ -200,11 +201,11 @@ export const pcm: Dict = {
       "Agent alert settings for iPhone wit vibration, sound, and headphones-only toggles.",
       "Mobile SSH home screen for iPhone wit one Active Sessions banner and one Continue row wey you fit take go back to session wey dey run, wit tiles for Servers, Credentials, Logs, Settings, About and Plugins under am."
     ],
-    compareHead: "Where e stand next to Termux and Termius",
+    compareHead: "Compare SSH apps for phone",
     compareIntro:
-      "Mobile SSH na intentionally narrow tool: e no be full Linux environment, e no be cross-platform team vault. Na local SSH/SFTP tool for Android and iOS wey give fast access to di session controls wey mobile user dey need pass.",
+      "Compare SSH clients, local shells and apps for coding agents. Check which connection fit work with your device, where your agent dey run and wetin you need subscription to use.",
     compareGuideTitle: "Comparison guide",
-    compareGuideText: "Wen to choose Mobile SSH, Termux, or Termius for your phone or tablet.",
+    compareGuideText: "Compare Mobile SSH with Termius, ConnectBot, ServerBox, Blink Shell and Termux. See serial terminals and coding agents wey you fit use for phone.",
     privacyTitle: "Privacy policy",
     privacyText: "Check wetin connection data dey stay local and wetin dem send go your server.",
     vpnHead: "VPN for your own cloud account",
@@ -264,6 +265,17 @@ export const pcm: Dict = {
         ]
       },
       {
+        title: "Direct connection dem (Android)",
+        items: [
+          "Settings → General → Direct connection dem — Turn on di terminals wey you need and open one from Home. All of dem dey off at first. If you comot for di terminal or put di app for background, di connection go close.",
+          "USB serial and USB HID need phone wey support USB host mode.",
+          "USB serial / UART (FTDI, CH340/CH341, CP210x, PL2303, CDC-ACM) — Choose port and set baud rate, data bits, parity and stop bits to match your device. Di default na 115200 8N1. Allow USB access when e ask.",
+          "Bluetooth serial (SPP) — First pair one Bluetooth Classic serial device for Bluetooth settings.",
+          "Telnet dey send password and data without encryption. Use am only for network wey you trust. Enter host and port (default na 23). Di app no go use SSH login details wey you save.",
+          "Settings → General → USB HID — Show USB HID for home screen so you fit see and send device report dem. USB security key dem still dey work even if you turn this setting off."
+        ]
+      },
+      {
         title: "Terminal",
         items: [
           "VT100/xterm-256color style terminal behavior wit 24-bit true color and italics — di app dey tell di shell say TERM=xterm-256color and COLORTERM=truecolor",
@@ -279,6 +291,7 @@ export const pcm: Dict = {
           "Tap to focus, optional tap-to-show-keyboard setting, copy and copy-all action",
           "Pinch-to-zoom text sizing wit remote terminal resize",
           "Double-tap pane fullscreen mode",
+          "For Android, turn your phone sideways and tap server name to switch session or compare two side by side. Once keyboard open, di terminal wey you dey use go get more space",
           "Long-press to select terminal text, then Copy, Paste, Share or Select all. Android dey keep Copy and Paste visible for selection toolbar without changing pane size; narrow screens dey use icons",
           "OSC 52 clipboard — copy text from remote tmux or vim session straight go di phone clipboard (Android and iOS)",
           "Hardware keyboards and voice dictation work for both platforms; iOS enables Dictation & suggestions by default, including autocorrection. Turn am off if you want direct terminal input",
@@ -289,6 +302,7 @@ export const pcm: Dict = {
           "Terminal font wey you fit configure (system monospace, JetBrains Mono, or Source Code Pro) and ANSI color scheme (Solarized, Gruvbox, Dracula, Nord) for Android and iOS, wey dey apply live to open panes",
           "Change terminal text size for Settings or with pinch gesture. For Android, terminal colors dey follow app theme by default; turn off Match terminal to app theme if you want keep one color scheme",
           "Connection speed and stalled-link indicators help you know whether remote command dey busy or connection no dey answer; dimming and vibration na optional",
+          "Mode for slow connection dey on by default for Android so typing no go delay too much. Plenty output fit take longer to show. Connect again if you change dis setting",
           "Settings controls remote notifications, command-finished alerts and remote clipboard reads; these permissions dey off by default",
           "Terminal games fit enable directional swipes wey send arrow keys for Android and iOS; normal scrolling na still the default",
           "For Android Top icons, rearrange or hide toolbar actions and add shortcuts for installed plugins. Search and Remote desktop dey hidden by default. For fullscreen, toolbar dey hide by default but extra keys stay visible; set each one separately"
@@ -310,6 +324,7 @@ export const pcm: Dict = {
           "Agent integration dey run for your server. Android Chat fit install Claude Code or Codex lifecycle hooks; iOS get Install Agent Hook for Agent alerts settings",
           "Eternal Terminal (ET) transport for sessions wey dey survive network drop, sleep, and IP change, wit optional automatic etserver setup over SSH",
           "Tmux manager: list and switch sessions, windows, and panes — attach, rename, create, split, zoom, or kill, wit name/date sorting and 🔔 for agents wey dey wait for input",
+          "For Android, give tmux session label without changing di name. You fit find am by name or label",
           "One multiplexer toolbar button opens tmux, herdr and Zellij managers; Herdr get pane preview, focus and replies, while Zellij handles sessions wey dey live or don exit",
           "Search tmux, herdr and Zellij sessions, sockets, windows/tabs and panes wey don load, with matching results still under their parent; search no go enter remote branches wey you never open",
           "Android tmux cleanup dey remove leftover sockets from servers wey don stop, and forget saved sockets if their files don disappear; e keep sockets wey listening tmux server still dey use"
@@ -320,6 +335,7 @@ export const pcm: Dict = {
         items: [
           "Dual-pane SFTP browser for local and remote file, wit transfer log wey dey show every transfer and dey scroll",
           "Queue uploads and downloads, and share files into Mobile SSH. Android dey use the open terminal and fit continue uploads after reconnect; iOS Share Extension dey upload to the last server wey connect successfully",
+          "For Android, if SFTP upload channel take too long to open, di app go try one more time before e write any data",
           "Recursive folder upload and download between phone and remote host",
           "Remote rename, delete, create, edit, compress go .tar.gz, permissions (chmod/chown), and details",
           "Open file wey you don download inside anoda app for di two platforms — for iOS, download dey also show inside di Files app under \"On My iPhone\"",
@@ -365,6 +381,7 @@ export const pcm: Dict = {
         title: "Plugins",
         items: [
           "Browse, search, install and run catalog plugins. Android dey show Update to when newer compatible version dey the original catalog, and e keep plugin settings and data",
+          "For Android, every word wey you search for must dey inside di plugin name, description, category or short ID. You fit still type di full ID exactly as e be",
           "Plugins dey download as you need dem from public catalog and dem dey SHA-256 verified enter app-private storage",
           "Plugin dey declare wetin e need — SSH commands, tunnel, storage — and di app dey refuse anything wey e no ask for",
           "Review and approve server changes before dem run. Android guided workflows get labelled review sections and raw details wey you fit open; you fit pause and resume dem",
@@ -414,6 +431,8 @@ export const pcm: Dict = {
         items: [
           "E dey off by default; enable am for Settings. Gemma 4 fit run for di phone itself: download model once from Hugging Face and speech go stay for di device, no voice server",
           "Ask about di server or di screen, open servers and sessions, hear wetin coding agent reply, or dictate prompt give am; commands wey no dey di short read-only check list need your yes",
+          "You fit talk to Gemma even if terminal no open. Once you connect, use part of di name find tmux session or socket, or ask Gemma to read wetin dey for screen without typing anything for terminal",
+          "As Gemma dey read reply, di buttons to stop, continue, repeat or skip go show only when you fit use dem",
           "Or host voice for your own Linux SSH server, with Messages or Live conversation and di server assistant, Codex or Claude; terminal input and multiplexer changes need separate permission",
           "Gemma need supported 64-bit phone and separate model download of about 2.6–3.7 GB. Metered downloads need confirmation; Wi-Fi download dey pause if connection switch to metered network",
           "Continue paused conversation from Voice page, notification or headset Play. If another app audio cause the pause, conversation go resume when that audio finish"
@@ -424,6 +443,7 @@ export const pcm: Dict = {
         "items": [
           "Open Chat for Claude Code or Codex conversation wey already dey run for your server; follow current tmux pane or search and choose conversation by title",
           "Formatted replies get code wey you fit copy, tables, task lists and links. Your prompts dey highlighted, with previous/next controls",
+          "Drag di scrollbar or tap one mark to go back to a prompt. You fit select and copy text from table",
           "Chat and terminal input share one draft. Send prompts and attach files after installing the agent hooks wey app offer; provider trust approval or reload fit still dey necessary",
           "Chat dey install small helper for server and need Python 3.8 or newer. E no dey launch or restart the coding agent"
         ]
@@ -443,61 +463,79 @@ export const pcm: Dict = {
       "Security note: di current app dey store saved server and credential record local for di device (secrets dey stay inside di system Keychain for iOS). No cloud sync. Use strong screen lock to protect device, and no save credential on shared device."
   },
   compare: {
-    metaTitle: "Mobile SSH vs Termux vs Termius for mobile",
+    metaTitle: "Compare SSH apps for phone | Mobile SSH",
     metaDescription:
-      "Balanced comparison of Mobile SSH, Termux and Termius for SSH workflow on Android and iOS.",
+      "Compare Mobile SSH with Termius, ConnectBot, ServerBox, Blink Shell and Termux. See serial terminals and coding agents wey you fit use for phone.",
     eyebrow: "Mobile SSH options",
-    h1: "Mobile SSH vs Termux vs Termius",
+    h1: "Compare SSH apps for phone",
     intro:
-      "Mobile SSH joins SSH, SFTP, VNC and multiplexer managers for Android and iOS, with built-in VPN clients and security-key login for Android. Termux na Linux environment for Android, while Termius na SSH client for different platforms with productivity features wey use account.",
-    columns: {
-      need: "Need",
-      mobileSsh: "Mobile SSH",
-      termux: "Termux",
-      termius: "Termius"
-    },
+      "ConnectBot for Android and Blink Shell for iOS dey support SSH and Mosh. ServerBox dey monitor server, Termius let team members share host, and Termux dey run Linux tools for Android. See how each app take compare with Mobile SSH.",
+    need: "Need",
+    compareWith: "Compare Mobile SSH with",
+    allApps: "All di apps",
     rows: [
       {
         need: "Main purpose",
-        mobileSsh: "SSH, SFTP, VNC, jump hosts and multiplexer managers; Android still get Chat with coding agents, guided cloud VPN setup, security keys and optional voice and prompt schedules.",
+        mobileSsh: "SSH, SFTP, VNC and tmux dey for Android and iOS. For Android, you fit also chat with coding agents and use serial consoles.",
         termux: "Android terminal emulator and Linux environment wit APT packages.",
-        termius: "Modern SSH client for Android, iOS, desktop and web-oriented team workflow."
+        termius: "You fit use SSH, SFTP, Mosh and Telnet for phone and computer. Your server must support Mosh before you fit use am.",
+        connectbot: "SSH and Mosh app for Android wey anybody fit see the source code.",
+        serverbox: "Monitor server with SSH and Mosh terminals.",
+        blink: "Use SSH, Mosh and Unix tools wey dey your iPhone or iPad."
       },
       {
         need: "Setup style",
         mobileSsh: "Save server and credentials, choose jump hosts if you need dem, then connect with server identity checks before login.",
         termux: "Install packages like OpenSSH, set up shell tools, work from Linux-like command line.",
-        termius: "Create or sync host, key, snippet and vault through Termius app/account model."
+        termius: "Starter dey save your connections for local vault for free. Pro fit sync dem across your devices and Team give una vault wey una fit share.",
+        connectbot: "Save the server and check im key.",
+        serverbox: "Add server with SSH or use ServerBox Monitor.",
+        blink: "Save server or run ssh straight."
       },
       {
         need: "Mobile terminal control",
         mobileSsh: "Extra keys, grids, fullscreen, pinch zoom, clipboard controls and external keyboards. Android dey keep extra keys visible for fullscreen by default. For iOS, you fit turn off Dictation & suggestions for direct input.",
         termux: "Powerful terminal environment; behavior depend on di tool and config wey you install.",
-        termius: "Mobile keyboard add-on, gesture, tab, autocomplete, snippet and polished terminal UX."
+        termius: "Mobile keyboard add-on, gesture, tab, autocomplete, snippet and polished terminal UX.",
+        connectbot: "Make Ctrl, Esc and arrow keys stay for screen.",
+        serverbox: "Keys for screen and buttons to control tmux.",
+        blink: "Change wetin keys dey do and set your own shortcuts."
       },
       {
         need: "File transfer",
         mobileSsh: "Dual-pane SFTP, folder history wey knows tmux, remote file sharing and incoming shared files for both platforms; iOS fit remember external Files folder.",
         termux: "Use command-line tool like scp, sftp, rsync, or installed file utility.",
-        termius: "Built-in SFTP and host/key management."
+        termius: "Built-in SFTP and host/key management.",
+        connectbot: "Use ZMODEM send and receive files through SSH.",
+        serverbox: "Use SFTP or SCP find and edit files.",
+        blink: "Use SFTP inside Files app or run scp."
       },
       {
         need: "Multi-session work",
-        mobileSsh: "Up to eight SSH session same time for grid.",
+        mobileSsh: "You fit see up to eight SSH sessions for one grid. If you turn your Android phone sideways, tap server name to switch session or compare two side by side. You fit search for tmux session by name or label.",
         termux: "Use multiplexer like tmux inside Termux or remote shell.",
-        termius: "Tab and split-view workflow, depending on platform and plan."
+        termius: "Tab and split-view workflow, depending on platform and plan.",
+        connectbot: "Switch between terminals wey you don open.",
+        serverbox: "Split screen and type for many panes at once.",
+        blink: "Open tabs and different windows for iPad."
       },
       {
         need: "Data model",
         mobileSsh: "Profiles, credentials, host trust and settings stay for device; you fit export portable inventory/settings backups. Android backups include VPN profiles too; SSH trust stays for each device.",
         termux: "Linux-like file system and package inside di Termux app environment.",
-        termius: "Encrypted vault for host, key, snippet, forwarding rule, known hosts and team sharing."
+        termius: "Encrypted vault for host, key, snippet, forwarding rule, known hosts and team sharing.",
+        connectbot: "Server settings dey your phone and Android fit back them up.",
+        serverbox: "Backup wey get encryption and sync through WebDAV or iCloud.",
+        blink: "You fit sync servers wey you save through iCloud."
       },
       {
         need: "Best fit",
         mobileSsh: "You want simple app for Android or iOS to connect server, transfer file and keep session alive.",
         termux: "You want full command-line environment for Android, and you comfortable to install and config package.",
-        termius: "You want cross-device sync, polished productivity, vault and collaboration."
+        termius: "You want cross-device sync, polished productivity, vault and collaboration.",
+        connectbot: "Check server sharp sharp and open SSH tunnels for Android.",
+        serverbox: "See how much resources server dey use and manage containers.",
+        blink: "Write code for iPad with external keyboard."
       }
     ],
     cards: [
@@ -514,97 +552,115 @@ export const pcm: Dict = {
         body: "You want commercial, cross-platform SSH workspace wit encrypted vault sync, team sharing, keychain management, snippet, and one consistent app on plenty device."
       }
     ],
+    alternativesHeading: "Which terminal go fit your work?",
+    hardwareHeading: "Serial terminals for Android",
+    alternatives: {
+      connectbot: "For Android, ConnectBot get Mosh and Mobile SSH get Eternal Terminal to keep session alive when you change network. Each one need im own software for server.",
+      serverbox: "For ServerBox you fit see CPU and memory charts, read Docker logs and use SSH and SFTP. For Mobile SSH you fit switch between terminals wey dey run and use label find tmux session for Android.",
+      blink: "For iPhone and iPad, Blink Shell get SSH, Mosh, local Unix tools and SFTP inside Files. Mobile SSH get SFTP browser wey show two panes.",
+      serialUsb: "Serial USB Terminal get console wey dey work line by line for microcontroller wey you connect with USB. Mobile SSH sef support USB/UART for Android. You fit set baud rate, parity and stop bits.",
+      serialBluetooth: "Mobile SSH fit connect to Bluetooth Classic SPP device wey you don pair for Android. For BLE UART, check if Serial Bluetooth Terminal support your adapter."
+    },
+    sources: "Where di info come from",
+    yes: "Yes",
+    no: "No",
     featureHeading: "Feature by feature",
     featureRows: [
-      { category: "Connection",       feature: "E dey run on Android and iOS",                mobile: "yes",     termux: "Android just",  termius: "yes" },
-      { category: "Connection",       feature: "Saved server profile",                       mobile: "yes",     termux: "via ssh config", termius: "yes" },
-      { category: "Connection",       feature: "Search saved servers",                        mobile: "yes",     termux: "no",            termius: "yes" },
-      { category: "Connection",       feature: "Server folders / groups",                     mobile: "yes",     termux: "no",            termius: "yes" },
-      { category: "Connection",       feature: "Search-first Add Session picker",             mobile: "Android", termux: "no",            termius: "no" },
-      { category: "Connection",       feature: "Plenty address per server (LAN/VPN roaming)", mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Connection",       feature: "Reusable credential record",                  mobile: "yes",     termux: "no",            termius: "yes" },
-      { category: "Connection",       feature: "Home screen dey list wetin you fit resume",   mobile: "yes",     termux: "no",            termius: "partial" },
-      { category: "Connection",       feature: "Offline tmux session list (no need connection)", mobile: "yes",  termux: "no",            termius: "no" },
-      { category: "Connection",       feature: "Server name wey dey show instead of address", mobile: "yes",     termux: "no",            termius: "yes" },
-      { category: "Connection",       feature: "Login log",                                   mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Connection",       feature: "Teleport proxy transport (experimental)",     mobile: "Android", termux: "no",            termius: "no" },
-      { category: "Connection",       feature: "IPv6 host and forward destination",           mobile: "yes",     termux: "yes",           termius: "partial" },
-      { category: "Terminal",         feature: "SSH terminal",                                mobile: "yes",     termux: "via OpenSSH",   termius: "yes" },
-      { category: "Terminal",         feature: "xterm-256color emulation",                    mobile: "yes",     termux: "yes",           termius: "yes" },
-      { category: "Terminal",         feature: "Scrollback wey you fit set (1k–50k lines)",   mobile: "yes",     termux: "you fit configure am", termius: "partial" },
-      { category: "Terminal",         feature: "Search inside terminal (scrollback)",         mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Terminal",         feature: "Extra key row (ESC/TAB/CTRL/…)",              mobile: "yes",     termux: "yes",           termius: "yes" },
-      { category: "Terminal",         feature: "Pinch-to-zoom text sizing",                   mobile: "yes",     termux: "yes",           termius: "yes" },
-      { category: "Terminal",         feature: "Double-tap pane to fullscreen",               mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Terminal",         feature: "URL wey fit tap for terminal output",         mobile: "yes",     termux: "partial",       termius: "yes" },
-      { category: "Terminal",         feature: "Text selection: copy / share / select all",   mobile: "yes",     termux: "yes",           termius: "yes" },
-      { category: "Terminal",         feature: "Hardware / Bluetooth keyboard support",       mobile: "yes",     termux: "yes",           termius: "yes" },
-      { category: "Terminal",         feature: "Shell integration (OSC 133)",                 mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Terminal",         feature: "Inline images (Kitty graphics)",              mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Terminal",         feature: "Mosaic glyphs wey di app dey draw (chafa, ANSI art)", mobile: "yes", termux: "e depend on font", termius: "no" },
-      { category: "Terminal",         feature: "Tap dey act like click for mouse-mode TUI",   mobile: "yes", termux: "yes",           termius: "no" },
-      { category: "Terminal",         feature: "Nerd Font / powerline glyph rendering",       mobile: "yes",     termux: "you fit configure am", termius: "partial" },
-      { category: "Sessions",         feature: "Plenty SSH session same time",                mobile: "up to 8", termux: "up to 8",       termius: "yes" },
-      { category: "Sessions",         feature: "Grid pane layout",                            mobile: "yes",     termux: "via tmux",      termius: "tabs" },
-      { category: "Sessions",         feature: "tmux-friendly scroll",                        mobile: "yes",     termux: "yes",           termius: "no" },
-      { category: "Sessions",         feature: "tmux reattach hint on reconnect",             mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Sessions",         feature: "Agent alerts (Claude Code / Codex)",          mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Sessions",         feature: "Ongoing notification wit session list",       mobile: "Android", termux: "partial",       termius: "no" },
-      { category: "Sessions",         feature: "Foreground service & wake lock",              mobile: "Android", termux: "yes",           termius: "partial" },
-      { category: "Sessions",         feature: "Auto-reconnect wit backoff",                  mobile: "yes",     termux: "via autossh",   termius: "yes" },
-      { category: "Files",            feature: "Built-in SFTP file transfer UI",              mobile: "yes",     termux: "no",            termius: "yes" },
-      { category: "Files",            feature: "Dual-pane local + remote browser",            mobile: "yes",     termux: "no",            termius: "yes" },
-      { category: "Files",            feature: "Upload / download queue",                     mobile: "yes",     termux: "no",            termius: "yes" },
-      { category: "Files",            feature: "Remote rename / delete / create",             mobile: "yes",     termux: "no",            termius: "yes" },
-      { category: "Files",            feature: "Remote file permissions view",                mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Files",            feature: "Sort by name or date per host",               mobile: "yes",     termux: "no",            termius: "partial" },
-      { category: "Tunnels",          feature: "Local port forwarding",                       mobile: "yes",     termux: "via CLI",       termius: "yes" },
-      { category: "Tunnels",          feature: "Saved tunnels wit server profile",            mobile: "yes",     termux: "via ssh config", termius: "yes" },
-      { category: "Tunnels",          feature: "Runtime add / remove tunnels",                mobile: "no",      termux: "no",            termius: "yes" },
-      { category: "Keys",             feature: "Password login",                              mobile: "yes",     termux: "yes",           termius: "yes" },
-      { category: "Keys",             feature: "Private key login",                           mobile: "yes",     termux: "yes",           termius: "yes" },
-      { category: "Keys",             feature: "Key generation on device",                    mobile: "yes",     termux: "via ssh-keygen", termius: "yes" },
-      { category: "Keys",             feature: "Share / save generated public key",           mobile: "yes",     termux: "yes",           termius: "yes" },
-      { category: "Backup",           feature: "Export / import server backup",               mobile: "yes",     termux: "via termux-backup", termius: "Pro cloud vault" },
-      { category: "Backup",           feature: "Encrypted local backup file",                 mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Backup",           feature: "No account needed",                           mobile: "yes",     termux: "yes",           termius: "partial" },
-      { category: "Privacy & cost",   feature: "No Pro paywall",                              mobile: "yes",     termux: "yes",           termius: "partial" },
-      { category: "Privacy & cost",   feature: "No ads",                                      mobile: "yes",     termux: "yes",           termius: "yes" },
-      { category: "Privacy & cost",   feature: "Analytics opt-out",                           mobile: "yes", termux: "no analytics",  termius: "no" },
-      { category: "Privacy & cost",   feature: "Local-only data (no cloud sync)",             mobile: "yes",     termux: "yes",           termius: "partial" },
-      { category: "Privacy & cost",   feature: "Secure screen (block screen capture)",        mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Sessions",         feature: "Eternal Terminal (sessions wey no dey die)",  mobile: "yes",     termux: "via CLI",       termius: "no" },
-      { category: "Sessions",         feature: "Auto-install etserver over SSH",              mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Sessions",         feature: "tmux session manager",                        mobile: "yes",     termux: "via CLI",       termius: "no" },
-      { category: "Sessions",         feature: "herdr and Zellij session manager",            mobile: "yes"    , termux: "via CLI",       termius: "no" },
-      { category: "Sessions",         feature: "One-tap reply to agent wey block",            mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Plugins",          feature: "Plugin support",                              mobile: "yes",     termux: "via packages",  termius: "no" },
-      { category: "Plugins",          feature: "Plugin catalog wey dey install on demand",    mobile: "yes",     termux: "no",            termius: "no" }
+      { category: "Connection",       feature: "E dey run on Android and iOS",                mobile: "yes",     termux: "Android just",  termius: "yes", connectbot: "Android", serverbox: "yes", blink: "iOS / iPadOS" },
+      { category: "Connection",       feature: "Saved server profile",                       mobile: "yes",     termux: "via ssh config", termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Connection",       feature: "Search saved servers",                        mobile: "yes",     termux: "no",            termius: "yes", connectbot: "yes", serverbox: "yes", blink: "Dem no mention am" },
+      { category: "Connection",       feature: "Server folders / groups",                     mobile: "yes",     termux: "no",            termius: "yes", connectbot: "Dem no mention am", serverbox: "Tags", blink: "Dem no mention am" },
+      { category: "Connection",       feature: "Search-first Add Session picker",             mobile: "Android", termux: "no",            termius: "no", connectbot: "Dem no mention am", serverbox: "yes", blink: "Dem no mention am" },
+      { category: "Connection",       feature: "Plenty address per server (LAN/VPN roaming)", mobile: "yes",     termux: "no",            termius: "no", connectbot: "Dem no mention am", serverbox: "yes", blink: "Dem no mention am" },
+      { category: "Connection",       feature: "Reusable credential record",                  mobile: "yes",     termux: "no",            termius: "yes", connectbot: "SSH keys", serverbox: "yes", blink: "SSH keys" },
+      { category: "Connection",       feature: "Home screen dey list wetin you fit resume",   mobile: "yes",     termux: "no",            termius: "partial", connectbot: "partial", serverbox: "Workspaces", blink: "Dem no mention am" },
+      { category: "Connection",       feature: "Offline tmux session list (no need connection)", mobile: "yes",  termux: "no",            termius: "no", connectbot: "Dem no mention am", serverbox: "Dem no mention am", blink: "Dem no mention am" },
+      { category: "Connection",       feature: "Server name wey dey show instead of address", mobile: "yes",     termux: "via ssh config",            termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Connection",       feature: "Login log",                                   mobile: "yes",     termux: "no",            termius: "Pro", connectbot: "Dem no mention am", serverbox: "yes", blink: "Dem no mention am" },
+      { category: "Connection",       feature: "Teleport proxy transport (experimental)",     mobile: "Android", termux: "no",            termius: "no", connectbot: "Dem no mention am", serverbox: "Dem no mention am", blink: "Dem no mention am" },
+      { category: "Connection",       feature: "IPv6 host and forward destination",           mobile: "yes",     termux: "yes",           termius: "partial", connectbot: "partial", serverbox: "Dem no mention am", blink: "Dem no mention am" },
+      { category: "Connection", feature: "Serial terminal", mobile: "Android · USB/UART", termux: "termux-usb + extra tools", termius: "Android", connectbot: "Dem no mention am", serverbox: "Proxmox VE / libvirt", blink: "Dem no mention am" },
+      { category: "Connection", feature: "Bluetooth Classic serial (devices wey you don pair, SPP)", mobile: "Android", termux: "Dem no mention am", termius: "Dem no mention am", connectbot: "Dem no mention am", serverbox: "Dem no mention am", blink: "Dem no mention am" },
+      { category: "Connection", feature: "Telnet (e no encrypt data)", mobile: "Android", termux: "BusyBox", termius: "yes", connectbot: "yes", serverbox: "Dem no mention am", blink: "Dem no mention am" },
+      { category: "Connection", feature: "USB HID reports for hex", mobile: "Android", termux: "termux-usb + extra tools", termius: "Dem no mention am", connectbot: "Dem no mention am", serverbox: "Dem no mention am", blink: "Dem no mention am" },
+      { category: "Connection", feature: "Wetin you fit use if network slow", mobile: "Mode for slow connection (e dey on by default for Android)", termux: "ssh -C / Mosh", termius: "Mosh", connectbot: "Mosh", serverbox: "Mosh", blink: "Mosh" },
+      { category: "Terminal",         feature: "SSH terminal",                                mobile: "yes",     termux: "via OpenSSH",   termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Terminal",         feature: "xterm-256color emulation",                    mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "xterm_plus", blink: "yes" },
+      { category: "Terminal",         feature: "Scrollback wey you fit set (1k–50k lines)",   mobile: "yes",     termux: "you fit configure am", termius: "partial", connectbot: "you fit configure am", serverbox: "Dem no mention am", blink: "Dem no mention am" },
+      { category: "Terminal",         feature: "Search inside terminal (scrollback)",         mobile: "yes",     termux: "no",            termius: "no", connectbot: "partial", serverbox: "Dem no mention am", blink: "Dem no mention am" },
+      { category: "Terminal",         feature: "Extra key row (ESC/TAB/CTRL/…)",              mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Terminal",         feature: "Pinch-to-zoom text sizing",                   mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "Dem no mention am", blink: "yes" },
+      { category: "Terminal",         feature: "Double-tap pane to fullscreen",               mobile: "yes",     termux: "no",            termius: "no", connectbot: "Dem no mention am", serverbox: "partial", blink: "Dem no mention am" },
+      { category: "Terminal",         feature: "URL wey fit tap for terminal output",         mobile: "yes",     termux: "partial",       termius: "yes", connectbot: "yes", serverbox: "Dem no mention am", blink: "partial" },
+      { category: "Terminal",         feature: "Text selection: copy / share / select all",   mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "partial", serverbox: "partial", blink: "partial" },
+      { category: "Terminal",         feature: "Hardware / Bluetooth keyboard support",       mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Terminal",         feature: "Shell integration (OSC 133)",                 mobile: "yes",     termux: "no",            termius: "no", connectbot: "Dem no mention am", serverbox: "yes", blink: "Dem no mention am" },
+      { category: "Terminal",         feature: "Inline images (Kitty graphics)",              mobile: "yes",     termux: "no",            termius: "no", connectbot: "yes", serverbox: "Dem no mention am", blink: "Dem no mention am" },
+      { category: "Terminal",         feature: "Mosaic glyphs wey di app dey draw (chafa, ANSI art)", mobile: "yes", termux: "e depend on font", termius: "no", connectbot: "Dem no mention am", serverbox: "Dem no mention am", blink: "Dem no mention am" },
+      { category: "Terminal",         feature: "Tap dey act like click for mouse-mode TUI",   mobile: "yes", termux: "yes",           termius: "no", connectbot: "partial", serverbox: "Dem no mention am", blink: "partial" },
+      { category: "Terminal",         feature: "Nerd Font / powerline glyph rendering",       mobile: "yes",     termux: "you fit configure am", termius: "partial", connectbot: "you fit configure am", serverbox: "you fit configure am", blink: "you fit configure am" },
+      { category: "Sessions",         feature: "Plenty SSH session same time",                mobile: "up to 8", termux: "yes",       termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Sessions",         feature: "Grid pane layout",                            mobile: "yes",     termux: "via tmux",      termius: "Tabs and split screen", connectbot: "Dem no mention am", serverbox: "yes", blink: "iPadOS Split View" },
+      { category: "Sessions",         feature: "tmux-friendly scroll",                        mobile: "yes",     termux: "yes",           termius: "no", connectbot: "Dem no mention am", serverbox: "partial", blink: "tmux (mouse on)" },
+      { category: "Sessions",         feature: "tmux reattach hint on reconnect",             mobile: "yes",     termux: "no",            termius: "no", connectbot: "Dem no mention am", serverbox: "E dey attach by itself", blink: "tmux attach" },
+      { category: "Sessions",         feature: "Agent alerts (Claude Code / Codex)",          mobile: "yes",     termux: "no",            termius: "no", connectbot: "Dem no mention am", serverbox: "OSC 7501", blink: "Dem no mention am" },
+      { category: "Sessions",         feature: "Ongoing notification wit session list",       mobile: "Android", termux: "partial",       termius: "no", connectbot: "Android", serverbox: "Android", blink: "Dem no mention am" },
+      { category: "Sessions",         feature: "Foreground service & wake lock",              mobile: "Android", termux: "yes",           termius: "partial", connectbot: "Android", serverbox: "Android", blink: "Dem no mention am" },
+      { category: "Sessions",         feature: "Auto-reconnect wit backoff",                  mobile: "yes",     termux: "via autossh",   termius: "yes", connectbot: "E dey connect again by itself", serverbox: "E dey connect again by itself", blink: "Dem no mention am" },
+      { category: "Files",            feature: "Built-in SFTP file transfer UI",              mobile: "yes",     termux: "no",            termius: "yes", connectbot: "Z-Modem (no SFTP)", serverbox: "yes", blink: "Files.app" },
+      { category: "Files",            feature: "Dual-pane local + remote browser",            mobile: "yes",     termux: "no",            termius: "yes", connectbot: "Dem no mention am", serverbox: "partial", blink: "Dem no mention am" },
+      { category: "Files",            feature: "Upload / download queue",                     mobile: "yes",     termux: "no",            termius: "yes", connectbot: "Dem no mention am", serverbox: "partial", blink: "Files.app" },
+      { category: "Files",            feature: "Remote rename / delete / create",             mobile: "yes",     termux: "sftp",            termius: "yes", connectbot: "via CLI", serverbox: "yes", blink: "Files.app" },
+      { category: "Files",            feature: "Remote file permissions view",                mobile: "yes",     termux: "sftp (ls -l)",            termius: "Dem no mention am", connectbot: "via CLI", serverbox: "yes", blink: "via CLI" },
+      { category: "Files",            feature: "Sort by name or date per host",               mobile: "yes",     termux: "no",            termius: "partial", connectbot: "Dem no mention am", serverbox: "Dem no mention am", blink: "Dem no mention am" },
+      { category: "Tunnels",          feature: "Local port forwarding",                       mobile: "yes",     termux: "via CLI",       termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Tunnels",          feature: "Saved tunnels wit server profile",            mobile: "yes",     termux: "via ssh config", termius: "yes", connectbot: "yes", serverbox: "yes", blink: "LocalForward" },
+      { category: "Tunnels",          feature: "Runtime add / remove tunnels",                mobile: "yes",      termux: "OpenSSH (ssh -O)",            termius: "yes", connectbot: "yes", serverbox: "Dem no mention am", blink: "ControlMaster" },
+      { category: "Keys",             feature: "Password login",                              mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Keys",             feature: "Private key login",                           mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Keys",             feature: "Key generation on device",                    mobile: "yes",     termux: "via ssh-keygen", termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Keys",             feature: "Share / save generated public key",           mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "Dem no mention am", blink: "ssh-copy-id" },
+      { category: "Backup",           feature: "Export / import server backup",               mobile: "yes",     termux: "via termux-backup", termius: "Pro cloud vault", connectbot: "JSON", serverbox: "yes", blink: "iCloud (Sync if you like)" },
+      { category: "Backup",           feature: "Encrypted local backup file",                 mobile: "yes",     termux: "no",            termius: "no", connectbot: "Dem no mention am", serverbox: "yes", blink: "Dem no mention am" },
+      { category: "Backup",           feature: "No account needed",                           mobile: "yes",     termux: "yes",           termius: "partial", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Privacy & cost",   feature: "Free SSH, SFTP and local port forwarding",                              mobile: "yes",     termux: "OpenSSH",           termius: "Starter", connectbot: "SSH + Tunnels", serverbox: "yes", blink: "Try am for free" },
+      { category: "Privacy & cost",   feature: "No ads",                                      mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "Dem no mention am" },
+      { category: "Privacy & cost",   feature: "Analytics opt-out",                           mobile: "yes", termux: "no analytics",  termius: "partial", connectbot: "no analytics", serverbox: "yes", blink: "Dem no mention am" },
+      { category: "Privacy & cost",   feature: "Local-only data (no cloud sync)",             mobile: "yes",     termux: "yes",           termius: "Starter", connectbot: "yes", serverbox: "Sync if you like", blink: "Sync if you like" },
+      { category: "Privacy & cost",   feature: "Secure screen (block screen capture)",        mobile: "yes",     termux: "no",            termius: "no", connectbot: "Dem no mention am", serverbox: "Dem no mention am", blink: "Dem no mention am" },
+      { category: "Sessions",         feature: "Eternal Terminal (sessions wey no dey die)",  mobile: "yes",     termux: "via CLI",       termius: "no", connectbot: "Dem no mention am", serverbox: "Dem no mention am", blink: "Dem no mention am" },
+      { category: "Sessions",         feature: "Auto-install etserver over SSH",              mobile: "yes",     termux: "no",            termius: "no", connectbot: "Dem no mention am", serverbox: "Dem no mention am", blink: "Dem no mention am" },
+      { category: "Sessions",         feature: "tmux session manager",                        mobile: "yes",     termux: "via CLI",       termius: "no", connectbot: "via CLI", serverbox: "yes", blink: "via CLI" },
+      { category: "Sessions", feature: "Find tmux session by label", mobile: "Android", termux: "Dem no mention am", termius: "Dem no mention am", connectbot: "Dem no mention am", serverbox: "Dem no mention am", blink: "Dem no mention am" },
+      { category: "Sessions",         feature: "herdr and Zellij session manager",            mobile: "yes"    , termux: "via CLI",       termius: "no", connectbot: "via CLI", serverbox: "via CLI", blink: "via CLI" },
+      { category: "Sessions",         feature: "One-tap reply to agent wey block",            mobile: "yes",     termux: "no",            termius: "no", connectbot: "Dem no mention am", serverbox: "Dem no mention am", blink: "Dem no mention am" },
+      { category: "Plugins",          feature: "Plugin support",                              mobile: "yes",     termux: "via packages",  termius: "no", connectbot: "Dem no mention am", serverbox: "yes", blink: "Dem no mention am" },
+      { category: "Plugins",          feature: "Plugin catalog wey dey install on demand",    mobile: "yes",     termux: "no",            termius: "no", connectbot: "Dem no mention am", serverbox: "yes", blink: "Dem no mention am" }
     ],
     agentAppsHeading: "Mobile SSH vs AI coding-agent app dem",
     agentAppsIntro:
-      "One kind app dey grow fast now wey dem build just to drive coding agent — Claude Code, Codex, and dem friend — from your phone. Some na third-party SSH or relay app (Onepilot, Happy, Omnara, Moshi, Orca, T3 Code, Paseo); OpenAI and Anthropic don begin ship am natively too, wit Codex inside di ChatGPT app and Claude Code inside di Claude app, di two of dem dey run for di vendor own cloud. Mobile SSH dey overlap wit all of dem — you fit run dem agent over SSH and get alert wen dem need you — but e dey approach di work from di oda side: e be general, direct SSH client first, and agent companion second.",
+      "Mobile SSH dey connect straight to your server through SSH. For Android, drag the scroll bar for Chat to go back to wetin you ask Claude Code or Codex before. Select text inside table to copy am. For tmux manager, you fit use name or label find session.",
     agentAppsRows: [
-      { feature: "E dey run coding agent from your phone",          mobile: "yes", onepilot: "yes",      happy: "yes",         omnara: "yes", moshi: "yes", orca: "yes",     t3code: "yes", paseo: "yes", chatgpt: "yes",          claude: "yes" },
-      { feature: "E dey work wit any coding agent (no be one vendor)", mobile: "yes", onepilot: "yes",   happy: "Claude Code", omnara: "yes", moshi: "yes", orca: "yes",     t3code: "Providers wey e support", paseo: "Providers wey e support + ACP", chatgpt: "Codex just",   claude: "Claude Code just" },
-      { feature: "E dey run for your own machine (no be vendor cloud)", mobile: "yes", onepilot: "yes",  happy: "yes",         omnara: "yes", moshi: "yes", orca: "yes",     t3code: "yes", paseo: "yes", chatgpt: "no",           claude: "partial" },
-      { feature: "Direct SSH — no cloud relay",                     mobile: "yes", onepilot: "yes",      happy: "no",          omnara: "no", moshi: "yes", orca: "no",      t3code: "Only for computer", paseo: "Only for computer/CLI", chatgpt: "no",           claude: "no" },
-      { feature: "General SSH terminal (run any command)",          mobile: "yes", onepilot: "yes",      happy: "no",          omnara: "partial", moshi: "yes", orca: "Terminal for computer wey you pair", t3code: "Terminal for host wey you pair", paseo: "Terminal through daemon", chatgpt: "no",           claude: "no" },
-      { feature: "SFTP file transfer",                              mobile: "yes", onepilot: "partial",  happy: "no",          omnara: "no", moshi: "Docs no agree", orca: "Only for computer",      t3code: "Docs no talk am", paseo: "Docs no talk am", chatgpt: "no",           claude: "no" },
-      { feature: "Local port forwarding",                           mobile: "yes", onepilot: "yes",      happy: "no",          omnara: "no", moshi: "Dev previews (Pro)", orca: "Only for computer",      t3code: "Docs no talk am", paseo: "Preview for HTTP services", chatgpt: "no",           claude: "no" },
-      { feature: "tmux session manager",                            mobile: "yes", onepilot: "partial",  happy: "no",          omnara: "no", moshi: "Pro", orca: "Docs no talk am",      t3code: "Docs no talk am", paseo: "Docs no talk am", chatgpt: "no",           claude: "no" },
-      { feature: "E dey work wit agent wey you install yourself",   mobile: "yes", onepilot: "yes",      happy: "yes",         omnara: "yes", moshi: "yes", orca: "yes",     t3code: "yes", paseo: "yes", chatgpt: "no",           claude: "no" },
-      { feature: "Agent alerts (when agent wey connect need your input)",      mobile: "yes", onepilot: "yes",      happy: "yes",         omnara: "yes", moshi: "yes", orca: "yes",     t3code: "T3 Connect account", paseo: "yes", chatgpt: "yes",          claude: "yes" },
-      { feature: "One-tap approve/deny for agent prompt",           mobile: "yes", onepilot: "yes",      happy: "yes",         omnara: "yes", moshi: "Pro after trial finish", orca: "Agents wey e supports",     t3code: "yes", paseo: "Agents wey e support", chatgpt: "yes",          claude: "yes" },
-      { feature: "No server or SSH setup at all",                   mobile: "no",  onepilot: "no",       happy: "partial",     omnara: "partial", moshi: "no", orca: "Pair with computer", t3code: "Server + pairing", paseo: "Daemon + pairing", chatgpt: "yes",          claude: "yes" },
-      { feature: "Android and iOS",                                 mobile: "yes", onepilot: "iOS just", happy: "yes",         omnara: "yes", moshi: "yes", orca: "yes",     t3code: "yes", paseo: "yes", chatgpt: "yes",          claude: "yes" },
-      { feature: "No need account",                                 mobile: "yes", onepilot: "yes",      happy: "yes",         omnara: "no", moshi: "yes", orca: "LAN/Tailscale; Relay need account",      t3code: "LAN/Tailscale; T3 Connect need account", paseo: "yes", chatgpt: "no",           claude: "no" },
-      { feature: "No Pro paywall (all feature free)",               mobile: "yes", onepilot: "no",       happy: "no",          omnara: "no", moshi: "no", orca: "yes",      t3code: "yes", paseo: "yes", chatgpt: "free level",   claude: "no" },
-      { feature: "Open source",                                     mobile: "Apache 2.0",  onepilot: "no",       happy: "MIT",         omnara: "Apache", moshi: "no", orca: "MIT",  t3code: "MIT", paseo: "Apache 2.0", chatgpt: "no",           claude: "no" }
+      { feature: "Chat with agent or follow wetin e dey do live", mobile: "Android · Claude Code, Codex", cursor: "yes", copilot: "yes", chatgpt: "yes", claude: "yes", onepilot: "yes", happy: "yes", moshi: "Pro", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "E dey work with different coding agents", mobile: "yes", cursor: "Grok Build", copilot: "Copilot, Claude, Codex", chatgpt: "Codex just", claude: "Claude Code just", onepilot: "yes", happy: "Claude Code, Codex, Gemini, Grok + ACP", moshi: "yes", orca: "yes", t3code: "Providers wey e support", paseo: "Providers wey e support + ACP" },
+      { feature: "E dey run for your own machine (no be vendor cloud)", mobile: "yes", cursor: "Grok Build TUI", copilot: "Copilot CLI", chatgpt: "Codex Remote", claude: "Remote Control", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "Direct SSH — no cloud relay", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "yes", orca: "no", t3code: "Only for computer", paseo: "Only for computer/CLI" },
+      { feature: "General SSH terminal (run any command)", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "yes", orca: "Terminal for computer wey you pair", t3code: "Terminal for host wey you pair", paseo: "Terminal through daemon" },
+      { feature: "SFTP file transfer", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "Docs no talk am", happy: "no", moshi: "Docs no agree", orca: "Only for computer", t3code: "Docs no talk am", paseo: "Docs no talk am" },
+      { feature: "Local port forwarding", mobile: "yes", cursor: "Docs no talk am", copilot: "Docs no talk am", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "Dev previews (Pro)", orca: "Only for computer", t3code: "Only for computer", paseo: "Preview for HTTP services" },
+      { feature: "tmux session manager", mobile: "yes", cursor: "Docs no talk am", copilot: "Docs no talk am", chatgpt: "no", claude: "no", onepilot: "Docs no talk am", happy: "no", moshi: "Pro", orca: "Docs no talk am", t3code: "Docs no talk am", paseo: "Docs no talk am" },
+      { feature: "E dey work wit agent wey you install yourself", mobile: "yes", cursor: "Grok Build", copilot: "Copilot CLI", chatgpt: "Codex", claude: "Claude Code", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "Agent alerts (when agent wey connect need your input)", mobile: "yes", cursor: "yes", copilot: "Docs no talk am", chatgpt: "yes", claude: "yes", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "T3 Connect account", paseo: "yes" },
+      { feature: "One-tap approve/deny for agent prompt", mobile: "yes", cursor: "Allow once (TUI)", copilot: "Copilot CLI", chatgpt: "yes", claude: "yes", onepilot: "Claude Code", happy: "yes", moshi: "Pro after trial finish", orca: "Agents wey e supports", t3code: "yes", paseo: "Agents wey e support" },
+      { feature: "No server or SSH setup at all", mobile: "no", cursor: "Cloud Agents", copilot: "yes", chatgpt: "Codex Cloud", claude: "claude.ai/code", onepilot: "no", happy: "Pair with computer", moshi: "no", orca: "Pair with computer", t3code: "Server + pairing", paseo: "Daemon + pairing" },
+      { feature: "Android and iOS", mobile: "yes", cursor: "yes", copilot: "yes", chatgpt: "yes", claude: "yes", onepilot: "iOS just", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "No need account", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "yes", moshi: "yes", orca: "LAN/Tailscale; Relay need account", t3code: "LAN/Tailscale; T3 Connect need account", paseo: "yes" },
+      { feature: "No Pro paywall (all feature free)", mobile: "yes", cursor: "no", copilot: "Copilot Free · Chat", chatgpt: "free level", claude: "no", onepilot: "no", happy: "free level", moshi: "no", orca: "yes", t3code: "free level", paseo: "yes" },
+      { feature: "Open source", mobile: "Apache 2.0", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "no", happy: "MIT", moshi: "no", orca: "MIT", t3code: "MIT", paseo: "Apache 2.0" }
     ],
     agentAppsNote:
-      "Di native ChatGPT and Claude app dem na di smoothest way to run one vendor own agent witout any setup — no server, na just account — and dem dey add polished one-tap approve/deny screen. Di catch be say: dem dey run only dem own model for dem own cloud, witout general terminal, no SFTP or tunnel, and you no fit bring your own machine, and dem dey charge money or lock am for account. Onepilot, Happy, and Omnara dey keep di agent for hardware wey you control (Onepilot na direct SSH; Happy and Omnara na cloud relay, and Omnara need account). Mobile SSH dey connect straight to your own server witout account or vendor relay, e dey run any agent along wit full terminal, SFTP, and port forwarding, and every feature dey free. Now e dey answer agent prompt di same way dem dey do am — Agents list wey dey show every agent across every connection, wit button for each choice — di difference be say di agent dey run for your own machine and di reply dey travel over your own SSH connection. Di trade-off na di same one wey e always be: you go bring di server, and dem go install di agent hook on am once.",
-    agentAppsSourcesNote: "We check am on 2026-09-19. Moshi direct SSH terminal dey separate from im optional backend for agent events and approvals. Im Android listing dey advertise SFTP, but im detailed docs describe SCP uploads and dev-server previews; we add di matching explanations for those cells. Orca mobile app dey pair with Orca for computer: LAN/Tailscale fit work without Orca account, but Relay need one. Di table mark features wey dey only for computer and features wey docs no explain. We check T3 Code and Paseo on 2026-10-05. Di two dey run agents and terminals through companion server; mobile connections fit use private network or dem relay services. SSH connections dey only for computer (Paseo get am for CLI too). T3 Code mobile push alerts need T3 Connect account; direct pairing no need am. Di two clients dey free; you still go pay any agent-provider charges.",
+      "Chat need Python 3.8 or newer for your server. If you wan send message or file, you go need agent hooks too. Happy, Orca, T3 Code and Paseo dey connect to another program wey you install. With ChatGPT (Codex Remote) or Claude (Remote Control), you fit control that app own agent as e dey run for your computer.",
+    agentAppsSourcesNote: "Grok Build (Cursor) need plan wey get Cloud Agents. Remote Control fit run tools for your computer. For GitHub Mobile, you fit approve request wey come from Copilot CLI session for your computer. If your organisation allow am, paid Copilot plan fit run tasks for cloud, use GitHub Actions runner wey you host yourself and let you try Claude and Codex before dem fully launch. Moshi list SFTP for Google Play, and their docs show how to upload with SCP. People wey provide the agents fit charge you separately. We check am on 26 December 2026.",
   },
   privacy: {
     metaTitle: "Privacy Policy | Mobile SSH",
@@ -623,6 +679,7 @@ export const pcm: Dict = {
         heading: "Information wey dey send over network",
         body: "SSH login goes to your configured servers and jump hosts after their identity checks. Terminal, SFTP, VNC and forwarded traffic go to endpoints wey you choose. Plugin catalogs and downloads contact their configured sources. Android VPN/proxy profiles fit send other apps traffic and DNS through your SSH, WireGuard, Shadowsocks or OpenVPN servers, based on di routes wey you choose. This traffic no dey go to Mobile SSH analytics or cloud storage. When you tap Download for on-device speech model, di app go collect di file from Hugging Face; Hugging Face go only receive normal download request, no be your voice, servers or credentials. With di optional VPN setup plugin, di app dey use di cloud credentials wey you enter to send requests wey dey create, check or delete servers straight from di phone go di cloud provider wey you choose."
       },
+      { heading: "Direct connection dem (Android)", body: "Telnet dey send password and data without encryption. Use am only for network wey you trust. Di app no go use SSH login details wey you save." },
       { heading: "Voice assistant for Android (experimental)", body: "Di voice assistant na experimental and e dey off by default; e no go do anything until you enable am for Settings. Di microphone dey record only when conversation wey you start dey active, when you hold microphone button, or when you dey record voice profile; Android go show notification as long as conversation fit listen. With Gemma for dis phone, di phone itself dey recognise and answer speech: audio and transcripts no dey go Mobile SSH, voice server or Google. Commands wey Gemma suggest go run only for di server wey di conversation dey control, and only after you confirm dem, except one short list of read-only checks. Prompt wey you talk out for Claude Code or Codex go enter dat agent for your server only after you confirm am or tap Send; then di agent go handle am like prompt wey person type for im terminal, and e go send am to im provider under your account. Na text-to-speech voices wey dey your phone dey talk di replies; if one no dey, di app fit ask your phone speech engine make e download am. With voice server wey you run, audio, transcripts and replies dey go dat server: through your SSH connection if na di app set am up for one of your saved servers, or through encrypted (wss) connection if you type di address of custom voice server. Dat server fit send dem to speech or AI providers wey you configure there, under their own terms. If you use ElevenLabs speech, di phone dey use di API key wey you save for di ElevenLabs plugin to collect one-time token from ElevenLabs, and na only dat token e dey pass to your voice server, wey go send di reply text to ElevenLabs make e talk am. Android speech recognition and keyboard voice typing na your phone speech provider dey handle dem, and e fit use online services. Voice profile for voice matching dey go only your voice server and na there e dey stay. Voice audio no dey ever go analytics; debug recordings go include am only if you turn am on separately." },
       { heading: "Prompt templates for Android (experimental)", body: "Prompt templates na experimental feature wey go stay off until you turn am on for Settings. Di phone dey store templates encrypted and dem no dey enter backups. When saved server get templates, di app go install small helper for your home folder for dat server and add one marked line to your user crontab, wey dey run di helper every minute. Di helper dey keep copies of di templates and their run results for di server, and e dey run dem with di Claude Code or Codex command-line tool wey don already install and sign in there; dat tool dey send di prompt and di files wey e read to im provider under your account and dat provider terms. Runs na read-only. Di phone dey sync templates and read results over SSH when you connect, and e dey keep results encrypted reach 30 days. If you use Gemma write or change template, e dey happen for di phone. Remove am from server dey delete di helper and im crontab line, and e fit also delete di templates and run history wey dey di server. Mobile SSH no dey receive your templates, prompts or results." },
       { heading: "Coding-agent Chat for Android", body: "To show Claude Code or Codex conversations, di app dey upload small helper to your server and read di agents session files there over SSH. Di helper fit cache conversation pages for your home folder, and di phone dey keep recent pages for private app storage reach 30 days, outside backups. If you install agent hooks, di helper go add Mobile SSH entries to di agents hook settings for dat server. Text wey you send from Chat dey go dat agent for your server, and e go handle am like prompt wey person type for im terminal." },
@@ -638,7 +695,7 @@ export const pcm: Dict = {
       { heading: "Usage analytics", body: "When you enable am, Mobile SSH dey send feature interactions (including VPN/proxy use and terminal multiplexer type), connection diagnostics, app/OS versions, device model, language and temporary session ID through HTTPS to Aptabase to improve the app. Aptabase dey process the request IP address and User-Agent to get country/region and daily identifier wey use alias; e no dey store the original IP address or User-Agent with analytics. Events no include browsing traffic, DNS queries, server addresses, usernames, login credentials, commands, file contents, voice audio, transcripts, prompts or templates. Android builds wey get analytics consent prompt need you to agree first; older Android builds and iOS dey enable analytics by default. All features dey work without analytics. Settings fit stop collection; events wey don enter queue before fit still send for iOS. Android consent dey stay only for that device, and backup restore no dey bring am back. See [Aptabase data processing agreement](https://aptabase.com/legal/dpa)." },
       {
         "heading": "Backups wey you export",
-        "body": "Full backups include inventory and app settings, plus VPN/proxy profiles for Android. Passphrase encrypts di file; without am, passwords and private keys dey plain text. You choose where to save or share am. SSH host trust, active sessions and system folder grants no dey included. Import preview shows di sections and security preferences wey go apply. Prompt templates, downloaded speech models, voice host settings, VPN setup credentials and cached Chat or run history no dey inside."
+        "body": "Full backups include inventory and app settings, plus VPN/proxy profiles for Android. Passphrase encrypts di file; without am, passwords and private keys dey plain text. You choose where to save or share am. SSH host trust, active sessions and system folder grants no dey included. Import preview shows di sections and security preferences wey go apply. Prompt templates, downloaded speech models, voice host settings, VPN setup credentials and cached Chat or run history no dey inside. Settings for slow connection mode and USB HID dey stay for di first phone. Android backup no carry dem."
       },
       {
         "heading": "VPN routing for Android",
@@ -659,6 +716,8 @@ export const pcm: Dict = {
         "label": "USB and NFC (Android)",
         "body": "dem dey communicate with physical FIDO2 security key for enrollment or SSH signing, with USB access and touch/PIN confirmation when needed."
       },
+      { label: "USB serial / UART · USB HID (Android)", body: "Android go ask for access to each USB adapter or HID device. Di app dey process HID report dem for di phone and clear di history wey show when you disconnect." },
+      { label: "Bluetooth (Android)", body: "Nearby devices permission let you pick and connect to Bluetooth Classic SPP device wey you don pair. Di app no dey scan or ask for your location." },
       { label: "Microphone (Android)", body: "na only for voice conversations and push-to-talk wey you start, and to record voice profile. Notification go show as long as conversation fit listen." },
       { label: "Audio settings (Android)", body: "e dey use am play di assistant through di phone, speaker, headset or car audio." },
       { label: "Default assistant (Android, optional)", body: "if you choose Mobile SSH as di phone assistant, long press for headset fit start or continue conversation, even when di phone lock; conversation text go hide until you unlock." },
@@ -714,6 +773,7 @@ export const pcm: Dict = {
     noticesIntro: "Mobile SSH dey use di open-source libraries and third-party components below; each one dey under im own license.",
     notices: [
       { name: "JSch (mwiede fork) — Android",        license: "BSD 3-clause", url: "https://github.com/mwiede/jsch", licenseUrl: "/licenses/android-third-party-notices.txt" },
+      { name: "usb-serial-for-android — Android", license: "MIT", url: "https://github.com/mik3y/usb-serial-for-android", licenseUrl: "/licenses/usb-serial-for-android-MIT.txt" },
       { name: "JZlib (bundled in JSch) — Android",   license: "BSD 3-clause", licenseUrl: "/licenses/android-third-party-notices.txt" },
       { name: "jBCrypt (bundled in JSch) — Android", license: "ISC", licenseUrl: "/licenses/android-third-party-notices.txt" },
       { name: "Ed25519 / Ed448 Java — Android",      license: "CC0 (public domain)", url: "https://github.com/str4d/ed25519-java", licenseUrl: "/licenses/android-third-party-notices.txt" },

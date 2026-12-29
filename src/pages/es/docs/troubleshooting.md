@@ -20,6 +20,8 @@ Comprueba:
 
 Si el mismo host funciona desde otro dispositivo, compara exactamente host, puerto, nombre de usuario, clave y ruta de red.
 
+En Android, si SSH deja de intentar reconectarse tras un cambio de red o VPN, comprueba la conexión. Cambia de aplicación y vuelve a la terminal abierta en Mobile SSH para intentarlo de nuevo. Si el encabezado del panel ofrece reintentar, tócalo.
+
 ## La identidad del servidor requiere atención
 
 Ambas plataformas comprueban la identidad SSH antes de enviar credenciales. En iOS una clave nueva requiere confirmar su huella y **Confiar y reconectar**. En Android, **Ajustes → General → Seguridad → Aceptar automáticamente nuevas identidades SSH** está activado por defecto: guarda la primera clave sin certificado y exige que las siguientes coincidan. Desactívalo para revisar huellas nuevas antes de conectar.
@@ -139,6 +141,8 @@ Comprueba:
 - En SOCKS5, configura dirección local, puerto, contraseña y DNS remoto en el cliente. Un proxy activo no redirige automáticamente todas las apps.
 - En WireGuard, revisa intercambio de claves, claves, `AllowedIPs` y DNS. En Shadowsocks, verifica cifrado/contraseña y retransmisión UDP para DNS.
 - En OpenVPN, usa un perfil autocontenido compatible, verifica CA/identidad y credenciales, y proporciona DNS VPN para túnel completo. Corrige errores de autenticación o certificado y reinicia el perfil.
+
+El mensaje **Esperando el intercambio de claves de WireGuard** puede ser normal si aún no hay tráfico. Prueba a conectarte a un equipo cuya dirección esté incluida en `AllowedIPs`. El túnel se muestra como activo tras el primer intercambio de claves. Mobile SSH actualiza la conexión de WireGuard al cambiar de red.
 
 SSH VPN, Shadowsocks y OpenVPN pueden mantener bloqueado el tráfico capturado al reconectar, en vez de enviarlo directamente. Detenerlos termina esa protección. Una VPN no elimina restricciones de internet impuestas al servidor por su proveedor o administrador.
 

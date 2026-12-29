@@ -399,13 +399,13 @@ p {
 
 .compare-table th,
 .compare-table td {
-  text-align: left;
+  text-align: start;
   vertical-align: top;
   padding: 1rem;
   border-bottom: 1px solid var(--line);
 }
 
-.compare-table th {
+.compare-table thead th {
   background: #edf3f5;
   font-size: 0.94rem;
 }
@@ -630,11 +630,6 @@ pre code {
 
   .doc-nav {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .compare-table {
-    display: block;
-    overflow-x: auto;
   }
 }
 

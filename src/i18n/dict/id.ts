@@ -32,7 +32,7 @@ export const id: Dict = {
     eyebrow: "Klien SSH untuk Android & iOS",
     h1: "Mobile SSH",
     intro:
-      "Terminal SSH, pengelola tmux, herdr, dan Zellij, SFTP, desktop VNC, host perantara, dan tunnel lokal — dirancang untuk ponsel dan tablet. Eternal Terminal menjaga shell jarak jauh tetap berjalan saat koneksi terputus. Android menambahkan Chat agen pemrograman, suara opsional dan penjadwalan prompt, penyiapan VPN cloud, serta kunci keamanan USB/NFC.",
+      "Kelola server dari ponsel atau tablet dengan SSH, SFTP, VNC, dan tmux. Di Android, cari sesi berdasarkan label, ikuti Claude Code atau Codex di Chat, siapkan VPN sendiri, atau akses konsol lewat USB atau Bluetooth Classic.",
     versionLine: "{count} bahasa · Kode sumber Android {version} · iOS {iosVersion} beta",
     ctaDocs: "Baca dokumentasi",
     ctaPlay: "Dapatkan di Google Play",
@@ -57,6 +57,7 @@ export const id: Dict = {
       "Mobile SSH memendekkan jalur administrasi umum: simpan server, sambungkan, jaga sesi tetap hidup, pindahkan berkas saat diperlukan, dan kembali cepat ke terminal aktif.",
     features: [
       { title: "Terminal SSH", text: "Terminal xterm-256color dengan warna sejati 24-bit, huruf miring, pencarian di dalam terminal, integrasi shell OSC 133, dan penyesuaian ukuran teks dengan cubit — plus font dan skema warna yang dapat dikonfigurasi serta glyph powerline/ikon Nerd Font di Android dan iOS." },
+      { title: "Koneksi langsung (Android)", text: "Akses konsol melalui USB/UART atau perangkat Bluetooth Classic yang disandingkan, atau periksa laporan USB HID. Gunakan Telnet hanya di jaringan tepercaya. Semua opsi ini awalnya nonaktif." },
       { title: "Kisi multi-sesi", text: "Hingga delapan sesi SSH dalam kisi yang dapat diubah ukurannya — ketuk panel untuk fokus, ketuk ganda untuk layar penuh, cubit untuk ubah ukuran teks." },
       { title: "Tautan yang dapat diklik", text: "URL di terminal digarisbawahi dan terbuka di peramban dengan satu ketuk — tanpa menyalin atau berpindah aplikasi." },
       { title: "Folder dan nama server", text: "Atur server tersimpan ke dalam grup yang dapat diciutkan, dan beri sebuah server nama yang ditampilkan menggantikan alamatnya. Alamatnya muncul kembali setiap kali sebuah nama menjadi ambigu, sehingga barisnya tidak pernah tampak seragam." },
@@ -200,11 +201,11 @@ export const id: Dict = {
       "Pengaturan peringatan agen di iPhone dengan sakelar getaran, suara, dan hanya-headphone.",
       "Layar beranda Mobile SSH di iPhone dengan spanduk Sesi Aktif dan baris Lanjutkan untuk kembali ke sesi yang sedang berjalan, di atas ubin Server, Kredensial, Log, Pengaturan, Tentang, dan Plugin."
     ],
-    compareHead: "Tempatnya di samping Termux dan Termius",
+    compareHead: "Perbandingan klien SSH seluler",
     compareIntro:
-      "Mobile SSH sengaja dibuat sempit: bukan lingkungan Linux lengkap maupun brankas tim lintas platform. Ini adalah alat SSH/SFTP lokal untuk Android dan iOS dengan akses cepat ke kontrol sesi yang paling sering dibutuhkan pengguna seluler.",
+      "Bandingkan klien SSH, shell lokal, dan aplikasi agen pemrograman. Periksa koneksi yang cocok untuk perangkat Anda, tempat agen berjalan, dan fitur yang memerlukan langganan.",
     compareGuideTitle: "Panduan perbandingan",
-    compareGuideText: "Kapan memilih Mobile SSH, Termux, atau Termius di ponsel atau tablet Anda.",
+    compareGuideText: "Bandingkan Mobile SSH dengan Termius, ConnectBot, ServerBox, Blink Shell, dan Termux. Jelajahi juga terminal serial dan agen pemrograman di ponsel.",
     privacyTitle: "Kebijakan privasi",
     privacyText: "Lihat data koneksi mana yang disimpan lokal dan apa yang dikirim ke server Anda.",
     vpnHead: "VPN di akun cloud Anda sendiri",
@@ -264,6 +265,17 @@ export const id: Dict = {
         ]
       },
       {
+        title: "Koneksi langsung (Android)",
+        items: [
+          "Pengaturan → Umum → Koneksi langsung — Aktifkan terminal yang diperlukan dan buka salah satunya dari layar utama. Semuanya nonaktif secara default. Keluar dari terminal atau memindahkan aplikasi ke latar belakang akan menutup koneksi.",
+          "Serial USB dan USB HID memerlukan ponsel yang mendukung mode host USB.",
+          "Serial USB / UART (FTDI, CH340/CH341, CP210x, PL2303, CDC-ACM) — Pilih port dan sesuaikan laju baud, bit data, paritas, serta bit stop dengan perangkat. Setelan awalnya 115200 8N1. Izinkan akses USB saat diminta.",
+          "Serial Bluetooth (SPP) — Sandingkan perangkat serial Bluetooth Classic terlebih dahulu di setelan Bluetooth.",
+          "Telnet mengirim sandi dan data tanpa enkripsi. Gunakan hanya di jaringan tepercaya. Masukkan host dan port (default 23). Kredensial SSH tersimpan tetap terpisah.",
+          "Pengaturan → Umum → USB HID — Tampilkan USB HID di layar utama untuk melihat dan mengirim laporan perangkat. Kunci keamanan USB tetap berfungsi meski setelan ini dinonaktifkan."
+        ]
+      },
+      {
         title: "Terminal",
         items: [
           "Perilaku terminal bergaya VT100/xterm-256color dengan warna sejati 24-bit dan huruf miring — shell diberi tahu TERM=xterm-256color dan COLORTERM=truecolor",
@@ -279,6 +291,7 @@ export const id: Dict = {
           "Sentuh untuk fokus, opsi sentuh-untuk-tampilkan-keyboard, aksi salin dan salin semua",
           "Cubit untuk ukuran teks dengan resize terminal jarak jauh",
           "Mode layar penuh panel dengan ketuk ganda",
+          "Di Android dalam mode lanskap, ketuk nama server untuk beralih sesi atau membandingkan dua sesi berdampingan. Saat papan ketik dibuka, terminal aktif mendapat lebih banyak ruang",
           "Tekan lama untuk memilih teks terminal, lalu pilih Salin, Tempel, Bagikan, atau Pilih semua. Android mempertahankan Salin dan Tempel di bilah pilihan tanpa mengubah ukuran panel; layar sempit menggunakan ikon",
           "Clipboard OSC 52 — salin teks dari sesi tmux atau vim jarak jauh langsung ke clipboard ponsel (Android dan iOS)",
           "Papan ketik fisik dan dikte pada kedua platform; iOS mengaktifkan Dikte dan saran termasuk koreksi otomatis secara bawaan. Matikan untuk masukan langsung",
@@ -289,6 +302,7 @@ export const id: Dict = {
           "Font terminal yang dapat dikonfigurasi (monospace sistem, JetBrains Mono, atau Source Code Pro) dan skema warna ANSI (Solarized, Gruvbox, Dracula, Nord) di Android dan iOS, diterapkan secara langsung ke panel yang terbuka",
           "Atur ukuran teks terminal di Setelan atau dengan gerakan mencubit. Secara bawaan, warna terminal Android mengikuti tema aplikasi; nonaktifkan Sesuaikan terminal dengan tema aplikasi untuk mempertahankan skema tetap",
           "Laju trafik dan indikator koneksi macet membedakan perintah sibuk dari koneksi tanpa respons; peredupan/getaran opsional",
+          "Di Android, mode koneksi lambat aktif secara bawaan untuk mengurangi jeda saat mengetik. Keluaran yang panjang bisa lebih lama ditampilkan. Hubungkan ulang setelah mengubah pengaturan ini",
           "Pengaturan mengontrol notifikasi jarak jauh, perintah selesai dan pembacaan papan klip jarak jauh; izin tersebut nonaktif secara bawaan",
           "Gim terminal dapat mengaktifkan usapan berarah yang mengirim tombol panah di Android dan iOS; pengguliran biasa tetap menjadi perilaku bawaan",
           "Di Android, urutkan ulang atau sembunyikan tindakan bilah alat dan tambahkan pintasan plugin terpasang di Ikon atas. Pencarian dan Desktop jarak jauh disembunyikan secara bawaan. Dalam layar penuh, bilah alat tersembunyi secara bawaan sementara tombol tambahan tetap terlihat; atur keduanya secara terpisah"
@@ -310,6 +324,7 @@ export const id: Dict = {
           "Integrasi agen berjalan di server Anda. Chat Android menawarkan pemasangan hook siklus hidup Claude Code atau Codex; iOS menyediakan Pasang Hook Agen di setelan Peringatan agen",
           "Transport Eternal Terminal (ET) untuk sesi yang bertahan saat koneksi jaringan terputus, perangkat tidur, dan IP berubah, dengan opsi penyiapan etserver otomatis melalui SSH",
           "Pengelola tmux: lihat daftar dan beralih antar sesi, jendela, dan panel — attach, ganti nama, buat, pisah, zoom, atau kill, dengan pengurutan nama/tanggal dan 🔔 untuk agen yang menunggu input",
+          "Di Android, tambahkan label ke sesi tmux tanpa mengubah namanya, lalu cari berdasarkan nama atau label",
           "Satu tombol multiplexer membuka tmux, herdr dan Zellij; Herdr mendukung pratinjau panel, fokus dan balasan, Zellij sesi aktif maupun berhenti",
           "Cari sesi, soket, jendela/tab, dan panel tmux, herdr, serta Zellij yang sudah dimuat sambil mempertahankan hasil dalam hierarki induknya; cabang jarak jauh yang belum dibuka tidak dicari",
           "Pembersihan tmux Android menghapus socket sisa server yang berhenti dan melupakan socket tersimpan yang filenya sudah hilang; socket yang digunakan server tmux yang masih mendengarkan tetap dipertahankan"
@@ -320,6 +335,7 @@ export const id: Dict = {
         items: [
           "Penjelajah SFTP dua panel untuk berkas lokal dan jarak jauh, dengan log transfer yang menampilkan setiap transfer dan dapat digulir",
           "Antrekan unggahan dan unduhan serta bagikan file ke Mobile SSH. Android menggunakan terminal yang terbuka dan dapat melanjutkan unggahan setelah tersambung kembali; unggahan Ekstensi Berbagi iOS menuju server terakhir yang berhasil tersambung",
+          "Di Android, jika waktu tunggu untuk membuka kanal unggahan SFTP habis, aplikasi mencoba sekali lagi sebelum menulis data",
           "Unggah dan unduh folder rekursif antara ponsel dan host jarak jauh",
           "Aksi jarak jauh: ganti nama, hapus, buat, edit, kompres ke .tar.gz, izin (chmod/chown), dan detail",
           "Buka berkas yang diunduh di aplikasi lain di kedua platform — di iOS, unduhan juga muncul di aplikasi Files di bawah \"On My iPhone\"",
@@ -365,6 +381,7 @@ export const id: Dict = {
         title: "Plugin",
         items: [
           "Jelajahi, cari, pasang, dan jalankan plugin katalog. Android menampilkan Perbarui ke saat versi kompatibel yang lebih baru tersedia dari katalog asal, sambil mempertahankan pengaturan dan data plugin",
+          "Di Android, setiap kata pencarian harus ada di nama, deskripsi, kategori, atau ID singkat plugin. Anda juga bisa memasukkan ID lengkap yang persis sama",
           "Plugin diunduh sesuai kebutuhan dari katalog publik dan diverifikasi SHA-256 ke penyimpanan privat aplikasi",
           "Sebuah plugin mendeklarasikan apa yang dibutuhkannya — perintah SSH, sebuah tunnel, penyimpanan — dan aplikasi menolak apa pun yang tidak dimintanya",
           "Tinjau dan setujui perubahan server sebelum dijalankan. Alur kerja terpandu Android menampilkan bagian tinjauan berlabel dengan rincian mentah yang dapat dibuka, serta bisa dijeda dan dilanjutkan",
@@ -414,6 +431,8 @@ export const id: Dict = {
         items: [
           "Mati secara bawaan; aktifkan di Pengaturan. Gemma 4 dapat berjalan di ponsel itu sendiri: unduh model sekali dari Hugging Face dan ucapan tetap di perangkat, tanpa server suara",
           "Tanyakan tentang server atau layar, buka server dan sesi, dengarkan balasan agen pemrograman, atau diktekan prompt untuknya; perintah di luar daftar pendek pemeriksaan hanya-baca memerlukan persetujuan Anda",
+          "Bicaralah dengan Gemma tanpa membuka terminal. Saat terhubung, cari sesi atau soket tmux dengan sebagian namanya, atau minta Gemma membacakan isi layar tanpa mengetik di terminal",
+          "Tombol untuk menghentikan, melanjutkan, mengulang, atau melewati balasan suara hanya muncul saat tindakannya tersedia",
           "Atau jalankan suara di server SSH Linux Anda sendiri, dengan percakapan Pesan atau Langsung dan asisten server, Codex, atau Claude; masukan terminal dan perubahan multiplexer memerlukan izin terpisah",
           "Gemma memerlukan ponsel 64-bit yang didukung dan unduhan model terpisah sekitar 2.6–3.7 GB. Unduhan melalui koneksi berkuota memerlukan konfirmasi, dan unduhan Wi-Fi dijeda jika berpindah ke koneksi berkuota",
           "Lanjutkan percakapan yang dijeda melalui halaman Suara, notifikasi, atau tombol Putar headset. Jeda karena aplikasi lain mengambil alih audio akan berakhir saat audio tersebut selesai"
@@ -424,6 +443,7 @@ export const id: Dict = {
         "items": [
           "Buka Chat untuk percakapan Claude Code atau Codex yang sudah berjalan di server Anda; ikuti panel tmux saat ini atau cari dan pilih percakapan berdasarkan judul",
           "Balasan berformat mencakup kode yang dapat disalin, tabel, daftar tugas, dan tautan. Prompt Anda disorot dengan navigasi sebelumnya/berikutnya",
+          "Seret bilah gulir atau ketuk penanda untuk kembali ke perintah sebelumnya. Pilih dan salin teks dari tabel",
           "Chat dan input terminal berbagi draf. Kirim prompt dan lampirkan file setelah memasang hook agen yang ditawarkan; persetujuan kepercayaan penyedia atau pemuatan ulang mungkin masih diperlukan",
           "Chat memasang helper kecil di server dan memerlukan Python 3.8 atau lebih baru. Chat tidak pernah menjalankan atau memulai ulang agen pemrograman"
         ]
@@ -443,61 +463,79 @@ export const id: Dict = {
       "Catatan keamanan: aplikasi saat ini menyimpan profil server dan kredensial yang tersimpan secara lokal di perangkat (di iOS, rahasia disimpan di Keychain sistem). Tidak ada sinkronisasi awan. Lindungi perangkat dengan kunci layar yang kuat dan hindari menyimpan kredensial di perangkat bersama."
   },
   compare: {
-    metaTitle: "Mobile SSH vs Termux vs Termius di perangkat seluler",
+    metaTitle: "Perbandingan klien SSH seluler | Mobile SSH",
     metaDescription:
-      "Perbandingan yang seimbang antara Mobile SSH, Termux, dan Termius untuk alur SSH di Android dan iOS.",
+      "Bandingkan Mobile SSH dengan Termius, ConnectBot, ServerBox, Blink Shell, dan Termux. Jelajahi juga terminal serial dan agen pemrograman di ponsel.",
     eyebrow: "Pilihan SSH seluler",
-    h1: "Mobile SSH vs Termux vs Termius",
+    h1: "Perbandingan klien SSH seluler",
     intro:
-      "Mobile SSH menggabungkan SSH, SFTP, VNC dan pengelola multiplexer pada Android/iOS, dengan VPN bawaan dan autentikasi kunci keamanan di Android. Termux adalah lingkungan Linux Android; Termius klien SSH lintas platform dengan fitur produktivitas berbasis akun.",
-    columns: {
-      need: "Kebutuhan",
-      mobileSsh: "Mobile SSH",
-      termux: "Termux",
-      termius: "Termius"
-    },
+      "ConnectBot di Android dan Blink Shell di iOS mendukung SSH dan Mosh. ServerBox memantau server, Termius memungkinkan tim berbagi host, dan Termux menjalankan alat Linux di Android. Bandingkan tiap aplikasi dengan Mobile SSH.",
+    need: "Kebutuhan",
+    compareWith: "Bandingkan Mobile SSH dengan",
+    allApps: "Semua aplikasi",
     rows: [
       {
         need: "Tujuan utama",
-        mobileSsh: "SSH, SFTP, VNC, host perantara, dan pengelola multiplexer; Android juga menawarkan Chat agen pemrograman, penyiapan VPN cloud terpandu, kunci keamanan, serta suara opsional dan penjadwalan prompt.",
+        mobileSsh: "SSH, SFTP, VNC, dan tmux di Android dan iOS. Android juga menyediakan obrolan dengan agen pemrograman dan konsol serial.",
         termux: "Emulator terminal Android dan lingkungan Linux dengan paket APT.",
-        termius: "Klien SSH modern di Android, iOS, desktop, dan alur kerja tim berorientasi web."
+        termius: "SSH, SFTP, Mosh, dan Telnet di ponsel dan komputer. Mosh memerlukan server yang kompatibel.",
+        connectbot: "Klien SSH dan Mosh sumber terbuka untuk Android.",
+        serverbox: "Pemantauan server dengan terminal SSH dan Mosh.",
+        blink: "SSH, Mosh, dan alat Unix lokal di iPhone dan iPad."
       },
       {
         need: "Gaya penyetelan",
         mobileSsh: "Simpan server/kredensial, pilih host perantara bila perlu, lalu hubungkan dengan pemeriksaan identitas sebelum autentikasi.",
         termux: "Pasang paket seperti OpenSSH, konfigurasi alat shell, dan bekerja dari baris perintah ala Linux.",
-        termius: "Buat atau sinkronkan host, kunci, snippet, dan brankas melalui model aplikasi/akun Termius."
+        termius: "Starter menyimpan koneksi di brankas lokal secara gratis. Pro menambahkan sinkronisasi antarperangkat dan Team menyediakan brankas bersama.",
+        connectbot: "Simpan server dan verifikasi kuncinya.",
+        serverbox: "Tambahkan server melalui SSH atau gunakan ServerBox Monitor.",
+        blink: "Simpan server atau jalankan ssh langsung."
       },
       {
         need: "Kontrol terminal seluler",
         mobileSsh: "Tombol tambahan, kisi, layar penuh, zoom dengan cubitan, kontrol papan klip, dan keyboard eksternal. Secara bawaan, Android mempertahankan tombol tambahan dalam layar penuh. Dikte & saran di iOS dapat dinonaktifkan untuk input langsung.",
         termux: "Lingkungan terminal yang kuat; perilakunya tergantung pada alat dan konfigurasi terpasang.",
-        termius: "Add-on keyboard seluler, gestur, tab, autocomplete, snippet, dan UX terminal yang rapi."
+        termius: "Add-on keyboard seluler, gestur, tab, autocomplete, snippet, dan UX terminal yang rapi.",
+        connectbot: "Biarkan Ctrl, Esc, dan tombol panah terlihat.",
+        serverbox: "Tombol di layar dan kontrol tmux.",
+        blink: "Atur ulang fungsi tombol dan sesuaikan pintasan."
       },
       {
         need: "Transfer berkas",
         mobileSsh: "SFTP dua panel, riwayat folder tmux, berbagi berkas jarak jauh dan menerima berbagi pada kedua platform; iOS dapat mengingat folder Files eksternal.",
         termux: "Gunakan alat baris perintah seperti scp, sftp, rsync, atau utilitas berkas yang terpasang.",
-        termius: "Fitur SFTP bawaan dan manajemen host/kunci."
+        termius: "Fitur SFTP bawaan dan manajemen host/kunci.",
+        connectbot: "Kirim dan terima berkas melalui SSH dengan ZMODEM.",
+        serverbox: "Telusuri dan sunting berkas melalui SFTP atau SCP.",
+        blink: "Gunakan SFTP di aplikasi File atau jalankan scp."
       },
       {
         need: "Kerja multi-sesi",
-        mobileSsh: "Hingga delapan sesi SSH bersamaan dalam kisi.",
+        mobileSsh: "Hingga delapan sesi SSH dalam kisi. Di Android dalam mode lanskap, ketuk nama server untuk beralih sesi atau membandingkan dua sesi berdampingan. Cari sesi tmux berdasarkan nama atau label.",
         termux: "Gunakan multiplexer seperti tmux di dalam Termux atau shell jarak jauh.",
-        termius: "Tab dan tampilan terbagi tergantung platform dan paket."
+        termius: "Tab dan tampilan terbagi tergantung platform dan paket.",
+        connectbot: "Beralih di antara terminal yang terbuka.",
+        serverbox: "Bagi layar dan ketik di beberapa panel sekaligus.",
+        blink: "Gunakan tab dan beberapa jendela di iPad."
       },
       {
         need: "Model data",
         mobileSsh: "Profil, kredensial, kepercayaan host dan pengaturan di perangkat; cadangan inventaris/pengaturan portabel opsional. Android juga menyertakan VPN; kepercayaan SSH tetap per perangkat.",
         termux: "Sistem berkas ala Linux dan paket di dalam lingkungan aplikasi Termux.",
-        termius: "Brankas terenkripsi untuk host, kunci, snippet, aturan penerusan, known hosts, dan berbagi tim."
+        termius: "Brankas terenkripsi untuk host, kunci, snippet, aturan penerusan, known hosts, dan berbagi tim.",
+        connectbot: "Pengaturan server tersimpan di perangkat dan bisa masuk cadangan Android.",
+        serverbox: "Cadangan terenkripsi dan sinkronisasi melalui WebDAV atau iCloud.",
+        blink: "Pilihan sinkronisasi server tersimpan melalui iCloud."
       },
       {
         need: "Kasus terbaik",
         mobileSsh: "Anda ingin aplikasi sederhana di Android atau iOS untuk menyambung ke server, memindahkan berkas, dan menjaga sesi tetap hidup.",
         termux: "Anda ingin lingkungan baris perintah lengkap di Android dan nyaman memasang/mengonfigurasi paket.",
-        termius: "Anda ingin sinkronisasi lintas perangkat, fitur produktivitas rapi, brankas, dan kolaborasi."
+        termius: "Anda ingin sinkronisasi lintas perangkat, fitur produktivitas rapi, brankas, dan kolaborasi.",
+        connectbot: "Memeriksa server dan membuka terowongan SSH di Android.",
+        serverbox: "Memantau penggunaan sumber daya dan mengelola kontainer.",
+        blink: "Menulis kode di iPad dengan papan ketik eksternal."
       }
     ],
     cards: [
@@ -514,97 +552,115 @@ export const id: Dict = {
         body: "Anda ingin ruang kerja SSH komersial lintas platform dengan sinkronisasi brankas terenkripsi, berbagi tim, manajemen keyring, snippet, dan aplikasi yang konsisten di beberapa perangkat."
       }
     ],
+    alternativesHeading: "Terminal mana yang sesuai dengan cara kerja Anda?",
+    hardwareHeading: "Terminal serial untuk Android",
+    alternatives: {
+      connectbot: "Agar sesi tetap aktif saat berganti jaringan di Android, ConnectBot menawarkan Mosh dan Mobile SSH menawarkan Eternal Terminal. Masing-masing memerlukan perangkat lunak tersendiri di server.",
+      serverbox: "ServerBox menyatukan grafik CPU dan memori, log Docker, SSH, dan SFTP. Mobile SSH memungkinkan Anda beralih antarterminal aktif dan mencari sesi tmux berdasarkan label di Android.",
+      blink: "Di iPhone dan iPad, Blink Shell memadukan SSH dan Mosh dengan alat Unix lokal serta SFTP di app File. Mobile SSH memiliki peramban SFTP dua panel.",
+      serialUsb: "Serial USB Terminal menyediakan konsol berbasis baris untuk mikrokontroler yang tersambung lewat USB. Mobile SSH juga mendukung USB/UART di Android dengan laju baud, paritas, dan bit stop yang bisa diatur.",
+      serialBluetooth: "Mobile SSH terhubung ke perangkat Bluetooth Classic SPP yang disandingkan di Android. Untuk UART lewat BLE, periksa apakah Serial Bluetooth Terminal mendukung adaptor Anda."
+    },
+    sources: "Sumber",
+    yes: "Ya",
+    no: "Tidak",
     featureHeading: "Fitur per fitur",
     featureRows: [
-      { category: "Koneksi",          feature: "Berjalan di Android dan iOS",                    mobile: "yes",     termux: "Android saja",  termius: "yes" },
-      { category: "Koneksi",          feature: "Profil server tersimpan",                        mobile: "yes",     termux: "melalui ssh config", termius: "yes" },
-      { category: "Koneksi",          feature: "Cari server tersimpan",                          mobile: "yes",     termux: "no",            termius: "yes" },
-      { category: "Koneksi",          feature: "Folder / grup server",                           mobile: "yes",     termux: "no",            termius: "yes" },
-      { category: "Koneksi",          feature: "Pemilih Tambah Sesi berbasis pencarian",         mobile: "Android", termux: "no",            termius: "no" },
-      { category: "Koneksi",          feature: "Beberapa alamat per server (roaming LAN/VPN)",   mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Koneksi",          feature: "Catatan kredensial yang dapat dipakai ulang",    mobile: "yes",     termux: "no",            termius: "yes" },
-      { category: "Koneksi",          feature: "Layar beranda menampilkan apa yang bisa dilanjutkan", mobile: "yes", termux: "no",            termius: "sebagian" },
-      { category: "Koneksi",          feature: "Daftar sesi tmux luring (tanpa perlu koneksi)",  mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Koneksi",          feature: "Server bernama ditampilkan menggantikan alamat", mobile: "yes",     termux: "no",            termius: "yes" },
-      { category: "Koneksi",          feature: "Log masuk",                                      mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Koneksi",          feature: "Transport proxy Teleport (eksperimental)",       mobile: "Android", termux: "no",            termius: "no" },
-      { category: "Koneksi",          feature: "Host IPv6 dan tujuan penerusan",                 mobile: "yes",     termux: "yes",           termius: "sebagian" },
-      { category: "Terminal",         feature: "Terminal SSH",                                   mobile: "yes",     termux: "melalui OpenSSH",   termius: "yes" },
-      { category: "Terminal",         feature: "Emulasi xterm-256color",                         mobile: "yes",     termux: "yes",           termius: "yes" },
-      { category: "Terminal",         feature: "Scrollback dapat dikonfigurasi (1.000–50.000 baris)", mobile: "yes", termux: "dapat dikonfigurasi", termius: "sebagian" },
-      { category: "Terminal",         feature: "Pencarian di terminal (scrollback)",             mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Terminal",         feature: "Baris tombol tambahan (ESC/TAB/CTRL/…)",         mobile: "yes",     termux: "yes",           termius: "yes" },
-      { category: "Terminal",         feature: "Ukuran teks dengan cubit",                       mobile: "yes",     termux: "yes",           termius: "yes" },
-      { category: "Terminal",         feature: "Ketuk ganda panel ke layar penuh",               mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Terminal",         feature: "URL yang dapat diklik di keluaran terminal",     mobile: "yes",     termux: "sebagian",      termius: "yes" },
-      { category: "Terminal",         feature: "Seleksi teks: salin / bagikan / pilih semua",   mobile: "yes",     termux: "yes",           termius: "yes" },
-      { category: "Terminal",         feature: "Dukungan keyboard hardware / Bluetooth",         mobile: "yes",     termux: "yes",           termius: "yes" },
-      { category: "Terminal",         feature: "Integrasi shell (OSC 133)",                      mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Terminal",         feature: "Gambar inline (grafis Kitty)",                   mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Terminal",         feature: "Glyph mosaik yang digambar aplikasi (chafa, ANSI art)", mobile: "yes", termux: "tergantung font", termius: "no" },
-      { category: "Terminal",         feature: "Ketukan berfungsi sebagai klik di TUI mode mouse", mobile: "yes", termux: "yes",         termius: "no" },
-      { category: "Terminal",         feature: "Perenderan glyph Nerd Font / powerline",         mobile: "yes",     termux: "dapat dikonfigurasi", termius: "sebagian" },
-      { category: "Sesi",             feature: "Beberapa sesi SSH bersamaan",                    mobile: "hingga 8", termux: "hingga 8",     termius: "yes" },
-      { category: "Sesi",             feature: "Tata letak panel kisi",                          mobile: "yes",     termux: "melalui tmux",  termius: "tab" },
-      { category: "Sesi",             feature: "Gulir ramah tmux",                               mobile: "yes",     termux: "yes",           termius: "no" },
-      { category: "Sesi",             feature: "Petunjuk reattach tmux saat penyambungan ulang", mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Sesi",             feature: "Peringatan agen (Claude Code / Codex)",          mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Sesi",             feature: "Notifikasi berkelanjutan dengan daftar sesi",    mobile: "Android", termux: "sebagian",      termius: "no" },
-      { category: "Sesi",             feature: "Layanan latar depan & wake lock",                mobile: "Android", termux: "yes",           termius: "sebagian" },
-      { category: "Sesi",             feature: "Penyambungan ulang otomatis dengan backoff",     mobile: "yes",     termux: "melalui autossh", termius: "yes" },
-      { category: "Berkas",           feature: "UI transfer berkas SFTP bawaan",                 mobile: "yes",     termux: "no",            termius: "yes" },
-      { category: "Berkas",           feature: "Penjelajah dua panel lokal + jarak jauh",        mobile: "yes",     termux: "no",            termius: "yes" },
-      { category: "Berkas",           feature: "Antrean unggah / unduh",                         mobile: "yes",     termux: "no",            termius: "yes" },
-      { category: "Berkas",           feature: "Ganti nama / hapus / buat jarak jauh",           mobile: "yes",     termux: "no",            termius: "yes" },
-      { category: "Berkas",           feature: "Tampilan izin berkas jarak jauh",                mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Berkas",           feature: "Urutkan berdasarkan nama atau tanggal per host", mobile: "yes",     termux: "no",            termius: "sebagian" },
-      { category: "Tunnel",           feature: "Penerusan port lokal",                           mobile: "yes",     termux: "melalui CLI",       termius: "yes" },
-      { category: "Tunnel",           feature: "Tunnel tersimpan bersama profil server",         mobile: "yes",     termux: "melalui ssh config", termius: "yes" },
-      { category: "Tunnel",           feature: "Tambah / hapus tunnel saat runtime",             mobile: "no",      termux: "no",            termius: "yes" },
-      { category: "Kunci",            feature: "Autentikasi kata sandi",                         mobile: "yes",     termux: "yes",           termius: "yes" },
-      { category: "Kunci",            feature: "Autentikasi kunci privat",                       mobile: "yes",     termux: "yes",           termius: "yes" },
-      { category: "Kunci",            feature: "Pembuatan kunci di perangkat",                   mobile: "yes",     termux: "melalui ssh-keygen", termius: "yes" },
-      { category: "Kunci",            feature: "Bagikan / simpan kunci publik yang dibuat",      mobile: "yes",     termux: "yes",           termius: "yes" },
-      { category: "Cadangan",         feature: "Ekspor / impor cadangan server",                 mobile: "yes",     termux: "melalui termux-backup", termius: "brankas awan Pro" },
-      { category: "Cadangan",         feature: "Berkas cadangan lokal terenkripsi",              mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Cadangan",         feature: "Tidak perlu akun",                               mobile: "yes",     termux: "yes",           termius: "sebagian" },
-      { category: "Privasi & biaya",  feature: "Tanpa paywall Pro",                              mobile: "yes",     termux: "yes",           termius: "sebagian" },
-      { category: "Privasi & biaya",  feature: "Tanpa iklan",                                   mobile: "yes",     termux: "yes",           termius: "yes" },
-      { category: "Privasi & biaya",  feature: "Opsi keluar analitik",                           mobile: "yes", termux: "tanpa analitik", termius: "no" },
-      { category: "Privasi & biaya",  feature: "Data hanya lokal (tanpa sinkronisasi awan)",     mobile: "yes",     termux: "yes",           termius: "sebagian" },
-      { category: "Privasi & biaya",  feature: "Layar aman (blokir penangkapan layar)",          mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Sesi",             feature: "Eternal Terminal (sesi tangguh)",                mobile: "yes",     termux: "melalui CLI",   termius: "no" },
-      { category: "Sesi",             feature: "Pasang etserver otomatis melalui SSH",           mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Sesi",             feature: "Pengelola sesi tmux",                            mobile: "yes",     termux: "melalui CLI",   termius: "no" },
-      { category: "Sesi",             feature: "Pengelola sesi herdr dan Zellij",                mobile: "yes"    , termux: "melalui CLI",   termius: "no" },
-      { category: "Sesi",             feature: "Balasan satu ketuk untuk agen yang tertahan",    mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Plugin",           feature: "Dukungan plugin",                                mobile: "yes",     termux: "melalui paket", termius: "no" },
-      { category: "Plugin",           feature: "Katalog plugin pasang-sesuai-kebutuhan",         mobile: "yes",     termux: "no",            termius: "no" }
+      { category: "Koneksi",          feature: "Berjalan di Android dan iOS",                    mobile: "yes",     termux: "Android saja",  termius: "yes", connectbot: "Android saja", serverbox: "yes", blink: "iOS / iPadOS" },
+      { category: "Koneksi",          feature: "Profil server tersimpan",                        mobile: "yes",     termux: "melalui ssh config", termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Koneksi",          feature: "Cari server tersimpan",                          mobile: "yes",     termux: "no",            termius: "yes", connectbot: "yes", serverbox: "yes", blink: "Tidak didokumentasikan" },
+      { category: "Koneksi",          feature: "Folder / grup server",                           mobile: "yes",     termux: "no",            termius: "yes", connectbot: "Tidak didokumentasikan", serverbox: "Tag", blink: "Tidak didokumentasikan" },
+      { category: "Koneksi",          feature: "Pemilih Tambah Sesi berbasis pencarian",         mobile: "Android", termux: "no",            termius: "no", connectbot: "Tidak didokumentasikan", serverbox: "yes", blink: "Tidak didokumentasikan" },
+      { category: "Koneksi",          feature: "Beberapa alamat per server (roaming LAN/VPN)",   mobile: "yes",     termux: "no",            termius: "no", connectbot: "Tidak didokumentasikan", serverbox: "yes", blink: "Tidak didokumentasikan" },
+      { category: "Koneksi",          feature: "Catatan kredensial yang dapat dipakai ulang",    mobile: "yes",     termux: "no",            termius: "yes", connectbot: "Kunci SSH", serverbox: "yes", blink: "Kunci SSH" },
+      { category: "Koneksi",          feature: "Layar beranda menampilkan apa yang bisa dilanjutkan", mobile: "yes", termux: "no",            termius: "sebagian", connectbot: "sebagian", serverbox: "Ruang kerja", blink: "Tidak didokumentasikan" },
+      { category: "Koneksi",          feature: "Daftar sesi tmux luring (tanpa perlu koneksi)",  mobile: "yes",     termux: "no",            termius: "no", connectbot: "Tidak didokumentasikan", serverbox: "Tidak didokumentasikan", blink: "Tidak didokumentasikan" },
+      { category: "Koneksi",          feature: "Server bernama ditampilkan menggantikan alamat", mobile: "yes",     termux: "melalui ssh config",            termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Koneksi",          feature: "Log masuk",                                      mobile: "yes",     termux: "no",            termius: "Pro", connectbot: "Tidak didokumentasikan", serverbox: "yes", blink: "Tidak didokumentasikan" },
+      { category: "Koneksi",          feature: "Transport proxy Teleport (eksperimental)",       mobile: "Android", termux: "no",            termius: "no", connectbot: "Tidak didokumentasikan", serverbox: "Tidak didokumentasikan", blink: "Tidak didokumentasikan" },
+      { category: "Koneksi",          feature: "Host IPv6 dan tujuan penerusan",                 mobile: "yes",     termux: "yes",           termius: "sebagian", connectbot: "sebagian", serverbox: "Tidak didokumentasikan", blink: "Tidak didokumentasikan" },
+      { category: "Koneksi", feature: "Terminal serial", mobile: "Android · USB/UART", termux: "termux-usb + alat tambahan", termius: "Android", connectbot: "Tidak didokumentasikan", serverbox: "Proxmox VE / libvirt", blink: "Tidak didokumentasikan" },
+      { category: "Koneksi", feature: "Serial Bluetooth Classic (perangkat yang disandingkan, SPP)", mobile: "Android", termux: "Tidak didokumentasikan", termius: "Tidak didokumentasikan", connectbot: "Tidak didokumentasikan", serverbox: "Tidak didokumentasikan", blink: "Tidak didokumentasikan" },
+      { category: "Koneksi", feature: "Telnet (tanpa enkripsi)", mobile: "Android", termux: "BusyBox", termius: "yes", connectbot: "yes", serverbox: "Tidak didokumentasikan", blink: "Tidak didokumentasikan" },
+      { category: "Koneksi", feature: "Laporan USB HID dalam heksadesimal", mobile: "Android", termux: "termux-usb + alat tambahan", termius: "Tidak didokumentasikan", connectbot: "Tidak didokumentasikan", serverbox: "Tidak didokumentasikan", blink: "Tidak didokumentasikan" },
+      { category: "Koneksi", feature: "Opsi untuk koneksi lambat", mobile: "Mode koneksi lambat (aktif secara bawaan di Android)", termux: "ssh -C / Mosh", termius: "Mosh", connectbot: "Mosh", serverbox: "Mosh", blink: "Mosh" },
+      { category: "Terminal",         feature: "Terminal SSH",                                   mobile: "yes",     termux: "melalui OpenSSH",   termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Terminal",         feature: "Emulasi xterm-256color",                         mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "xterm_plus", blink: "yes" },
+      { category: "Terminal",         feature: "Scrollback dapat dikonfigurasi (1.000–50.000 baris)", mobile: "yes", termux: "dapat dikonfigurasi", termius: "sebagian", connectbot: "dapat dikonfigurasi", serverbox: "Tidak didokumentasikan", blink: "Tidak didokumentasikan" },
+      { category: "Terminal",         feature: "Pencarian di terminal (scrollback)",             mobile: "yes",     termux: "no",            termius: "no", connectbot: "sebagian", serverbox: "Tidak didokumentasikan", blink: "Tidak didokumentasikan" },
+      { category: "Terminal",         feature: "Baris tombol tambahan (ESC/TAB/CTRL/…)",         mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Terminal",         feature: "Ukuran teks dengan cubit",                       mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "Tidak didokumentasikan", blink: "yes" },
+      { category: "Terminal",         feature: "Ketuk ganda panel ke layar penuh",               mobile: "yes",     termux: "no",            termius: "no", connectbot: "Tidak didokumentasikan", serverbox: "sebagian", blink: "Tidak didokumentasikan" },
+      { category: "Terminal",         feature: "URL yang dapat diklik di keluaran terminal",     mobile: "yes",     termux: "sebagian",      termius: "yes", connectbot: "yes", serverbox: "Tidak didokumentasikan", blink: "sebagian" },
+      { category: "Terminal",         feature: "Seleksi teks: salin / bagikan / pilih semua",   mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "sebagian", serverbox: "sebagian", blink: "sebagian" },
+      { category: "Terminal",         feature: "Dukungan keyboard hardware / Bluetooth",         mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Terminal",         feature: "Integrasi shell (OSC 133)",                      mobile: "yes",     termux: "no",            termius: "no", connectbot: "Tidak didokumentasikan", serverbox: "yes", blink: "Tidak didokumentasikan" },
+      { category: "Terminal",         feature: "Gambar inline (grafis Kitty)",                   mobile: "yes",     termux: "no",            termius: "no", connectbot: "yes", serverbox: "Tidak didokumentasikan", blink: "Tidak didokumentasikan" },
+      { category: "Terminal",         feature: "Glyph mosaik yang digambar aplikasi (chafa, ANSI art)", mobile: "yes", termux: "tergantung font", termius: "no", connectbot: "Tidak didokumentasikan", serverbox: "Tidak didokumentasikan", blink: "Tidak didokumentasikan" },
+      { category: "Terminal",         feature: "Ketukan berfungsi sebagai klik di TUI mode mouse", mobile: "yes", termux: "yes",         termius: "no", connectbot: "sebagian", serverbox: "Tidak didokumentasikan", blink: "sebagian" },
+      { category: "Terminal",         feature: "Perenderan glyph Nerd Font / powerline",         mobile: "yes",     termux: "dapat dikonfigurasi", termius: "sebagian", connectbot: "dapat dikonfigurasi", serverbox: "dapat dikonfigurasi", blink: "dapat dikonfigurasi" },
+      { category: "Sesi",             feature: "Beberapa sesi SSH bersamaan",                    mobile: "hingga 8", termux: "yes",     termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Sesi",             feature: "Tata letak panel kisi",                          mobile: "yes",     termux: "melalui tmux",  termius: "Tab dan tampilan terbagi", connectbot: "Tidak didokumentasikan", serverbox: "yes", blink: "iPadOS Split View" },
+      { category: "Sesi",             feature: "Gulir ramah tmux",                               mobile: "yes",     termux: "yes",           termius: "no", connectbot: "Tidak didokumentasikan", serverbox: "sebagian", blink: "tmux (mouse on)" },
+      { category: "Sesi",             feature: "Petunjuk reattach tmux saat penyambungan ulang", mobile: "yes",     termux: "no",            termius: "no", connectbot: "Tidak didokumentasikan", serverbox: "Otomatis bergabung ke sesi", blink: "tmux attach" },
+      { category: "Sesi",             feature: "Peringatan agen (Claude Code / Codex)",          mobile: "yes",     termux: "no",            termius: "no", connectbot: "Tidak didokumentasikan", serverbox: "OSC 7501", blink: "Tidak didokumentasikan" },
+      { category: "Sesi",             feature: "Notifikasi berkelanjutan dengan daftar sesi",    mobile: "Android", termux: "sebagian",      termius: "no", connectbot: "Android", serverbox: "Android", blink: "Tidak didokumentasikan" },
+      { category: "Sesi",             feature: "Layanan latar depan & wake lock",                mobile: "Android", termux: "yes",           termius: "sebagian", connectbot: "Android", serverbox: "Android", blink: "Tidak didokumentasikan" },
+      { category: "Sesi",             feature: "Penyambungan ulang otomatis dengan backoff",     mobile: "yes",     termux: "melalui autossh", termius: "yes", connectbot: "Koneksi ulang otomatis", serverbox: "Koneksi ulang otomatis", blink: "Tidak didokumentasikan" },
+      { category: "Berkas",           feature: "UI transfer berkas SFTP bawaan",                 mobile: "yes",     termux: "no",            termius: "yes", connectbot: "Z-Modem (tanpa SFTP)", serverbox: "yes", blink: "Files.app" },
+      { category: "Berkas",           feature: "Penjelajah dua panel lokal + jarak jauh",        mobile: "yes",     termux: "no",            termius: "yes", connectbot: "Tidak didokumentasikan", serverbox: "sebagian", blink: "Tidak didokumentasikan" },
+      { category: "Berkas",           feature: "Antrean unggah / unduh",                         mobile: "yes",     termux: "no",            termius: "yes", connectbot: "Tidak didokumentasikan", serverbox: "sebagian", blink: "Files.app" },
+      { category: "Berkas",           feature: "Ganti nama / hapus / buat jarak jauh",           mobile: "yes",     termux: "sftp",            termius: "yes", connectbot: "melalui CLI", serverbox: "yes", blink: "Files.app" },
+      { category: "Berkas",           feature: "Tampilan izin berkas jarak jauh",                mobile: "yes",     termux: "sftp (ls -l)",            termius: "Tidak didokumentasikan", connectbot: "melalui CLI", serverbox: "yes", blink: "melalui CLI" },
+      { category: "Berkas",           feature: "Urutkan berdasarkan nama atau tanggal per host", mobile: "yes",     termux: "no",            termius: "sebagian", connectbot: "Tidak didokumentasikan", serverbox: "Tidak didokumentasikan", blink: "Tidak didokumentasikan" },
+      { category: "Tunnel",           feature: "Penerusan port lokal",                           mobile: "yes",     termux: "melalui CLI",       termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Tunnel",           feature: "Tunnel tersimpan bersama profil server",         mobile: "yes",     termux: "melalui ssh config", termius: "yes", connectbot: "yes", serverbox: "yes", blink: "LocalForward" },
+      { category: "Tunnel",           feature: "Tambah / hapus tunnel saat runtime",             mobile: "yes",      termux: "OpenSSH (ssh -O)",            termius: "yes", connectbot: "yes", serverbox: "Tidak didokumentasikan", blink: "ControlMaster" },
+      { category: "Kunci",            feature: "Autentikasi kata sandi",                         mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Kunci",            feature: "Autentikasi kunci privat",                       mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Kunci",            feature: "Pembuatan kunci di perangkat",                   mobile: "yes",     termux: "melalui ssh-keygen", termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Kunci",            feature: "Bagikan / simpan kunci publik yang dibuat",      mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "Tidak didokumentasikan", blink: "ssh-copy-id" },
+      { category: "Cadangan",         feature: "Ekspor / impor cadangan server",                 mobile: "yes",     termux: "melalui termux-backup", termius: "brankas awan Pro", connectbot: "JSON", serverbox: "yes", blink: "iCloud (Sinkronisasi opsional)" },
+      { category: "Cadangan",         feature: "Berkas cadangan lokal terenkripsi",              mobile: "yes",     termux: "no",            termius: "no", connectbot: "Tidak didokumentasikan", serverbox: "yes", blink: "Tidak didokumentasikan" },
+      { category: "Cadangan",         feature: "Tidak perlu akun",                               mobile: "yes",     termux: "yes",           termius: "sebagian", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Privasi & biaya",  feature: "SSH, SFTP, dan penerusan port lokal gratis",                              mobile: "yes",     termux: "OpenSSH",           termius: "Starter", connectbot: "SSH + Tunnel", serverbox: "yes", blink: "Uji coba gratis" },
+      { category: "Privasi & biaya",  feature: "Tanpa iklan",                                   mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "Tidak didokumentasikan" },
+      { category: "Privasi & biaya",  feature: "Opsi keluar analitik",                           mobile: "yes", termux: "tanpa analitik", termius: "sebagian", connectbot: "tanpa analitik", serverbox: "yes", blink: "Tidak didokumentasikan" },
+      { category: "Privasi & biaya",  feature: "Data hanya lokal (tanpa sinkronisasi awan)",     mobile: "yes",     termux: "yes",           termius: "Starter", connectbot: "yes", serverbox: "Sinkronisasi opsional", blink: "Sinkronisasi opsional" },
+      { category: "Privasi & biaya",  feature: "Layar aman (blokir penangkapan layar)",          mobile: "yes",     termux: "no",            termius: "no", connectbot: "Tidak didokumentasikan", serverbox: "Tidak didokumentasikan", blink: "Tidak didokumentasikan" },
+      { category: "Sesi",             feature: "Eternal Terminal (sesi tangguh)",                mobile: "yes",     termux: "melalui CLI",   termius: "no", connectbot: "Tidak didokumentasikan", serverbox: "Tidak didokumentasikan", blink: "Tidak didokumentasikan" },
+      { category: "Sesi",             feature: "Pasang etserver otomatis melalui SSH",           mobile: "yes",     termux: "no",            termius: "no", connectbot: "Tidak didokumentasikan", serverbox: "Tidak didokumentasikan", blink: "Tidak didokumentasikan" },
+      { category: "Sesi",             feature: "Pengelola sesi tmux",                            mobile: "yes",     termux: "melalui CLI",   termius: "no", connectbot: "melalui CLI", serverbox: "yes", blink: "melalui CLI" },
+      { category: "Sesi", feature: "Pencarian sesi tmux berdasarkan label", mobile: "Android", termux: "Tidak didokumentasikan", termius: "Tidak didokumentasikan", connectbot: "Tidak didokumentasikan", serverbox: "Tidak didokumentasikan", blink: "Tidak didokumentasikan" },
+      { category: "Sesi",             feature: "Pengelola sesi herdr dan Zellij",                mobile: "yes"    , termux: "melalui CLI",   termius: "no", connectbot: "melalui CLI", serverbox: "melalui CLI", blink: "melalui CLI" },
+      { category: "Sesi",             feature: "Balasan satu ketuk untuk agen yang tertahan",    mobile: "yes",     termux: "no",            termius: "no", connectbot: "Tidak didokumentasikan", serverbox: "Tidak didokumentasikan", blink: "Tidak didokumentasikan" },
+      { category: "Plugin",           feature: "Dukungan plugin",                                mobile: "yes",     termux: "melalui paket", termius: "no", connectbot: "Tidak didokumentasikan", serverbox: "yes", blink: "Tidak didokumentasikan" },
+      { category: "Plugin",           feature: "Katalog plugin pasang-sesuai-kebutuhan",         mobile: "yes",     termux: "no",            termius: "no", connectbot: "Tidak didokumentasikan", serverbox: "yes", blink: "Tidak didokumentasikan" }
     ],
     agentAppsHeading: "Mobile SSH vs aplikasi agen pemrograman AI",
     agentAppsIntro:
-      "Ada kategori aplikasi yang berkembang pesat yang khusus untuk mengendalikan agen pemrograman — Claude Code, Codex, dan sejenisnya — dari ponsel Anda. Beberapa adalah aplikasi SSH atau relay pihak ketiga (Onepilot, Happy, Omnara, Moshi, Orca, T3 Code, Paseo); OpenAI dan Anthropic kini juga menyediakannya secara native, dengan Codex di dalam aplikasi ChatGPT dan Claude Code di dalam aplikasi Claude, keduanya berjalan di awan milik vendor sendiri. Mobile SSH beririsan dengan semuanya — Anda dapat menjalankan agen tersebut melalui SSH dan mendapat peringatan saat mereka membutuhkan Anda — tetapi ia menghampiri tugas ini dari sisi lain: ia adalah klien SSH langsung yang serbaguna terlebih dahulu, dan pendamping agen setelahnya.",
+      "Mobile SSH terhubung langsung ke server Anda melalui SSH. Di Android, seret bilah gulir di Chat untuk kembali ke perintah yang Anda kirim ke Claude Code atau Codex. Pilih teks dalam tabel untuk menyalinnya. Di pengelola tmux, cari sesi berdasarkan nama atau label.",
     agentAppsRows: [
-      { feature: "Menjalankan agen pemrograman dari ponsel Anda",         mobile: "yes", onepilot: "yes",      happy: "yes",        omnara: "yes", moshi: "yes", orca: "yes",      t3code: "yes", paseo: "yes", chatgpt: "yes",          claude: "yes" },
-      { feature: "Bekerja dengan agen pemrograman apa pun (bukan satu vendor)", mobile: "yes", onepilot: "yes", happy: "Claude Code", omnara: "yes", moshi: "yes", orca: "yes",   t3code: "Penyedia yang didukung", paseo: "Penyedia yang didukung + ACP", chatgpt: "Codex saja",   claude: "Claude Code saja" },
-      { feature: "Berjalan di mesin Anda sendiri (bukan awan vendor)",     mobile: "yes", onepilot: "yes",      happy: "yes",        omnara: "yes", moshi: "yes", orca: "yes",      t3code: "yes", paseo: "yes", chatgpt: "no",           claude: "sebagian" },
-      { feature: "SSH langsung — tanpa relay awan",                        mobile: "yes", onepilot: "yes",      happy: "no",         omnara: "no", moshi: "yes", orca: "no",       t3code: "Hanya di komputer", paseo: "Hanya di komputer/CLI", chatgpt: "no",           claude: "no" },
-      { feature: "Terminal SSH umum (jalankan perintah apa pun)",          mobile: "yes", onepilot: "yes",      happy: "no",         omnara: "sebagian", moshi: "yes", orca: "Terminal komputer yang dipasangkan", t3code: "Terminal mesin yang dipasangkan", paseo: "Terminal melalui daemon", chatgpt: "no",           claude: "no" },
-      { feature: "Transfer berkas SFTP",                                   mobile: "yes", onepilot: "sebagian", happy: "no",         omnara: "no", moshi: "Dokumentasi bertentangan", orca: "Hanya di komputer",       t3code: "Tidak didokumentasikan", paseo: "Tidak didokumentasikan", chatgpt: "no",           claude: "no" },
-      { feature: "Penerusan port lokal",                                   mobile: "yes", onepilot: "yes",      happy: "no",         omnara: "no", moshi: "Pratinjau pengembangan (Pro)", orca: "Hanya di komputer",       t3code: "Tidak didokumentasikan", paseo: "Pratinjau layanan HTTP", chatgpt: "no",           claude: "no" },
-      { feature: "Pengelola sesi tmux",                                    mobile: "yes", onepilot: "sebagian", happy: "no",         omnara: "no", moshi: "Pro", orca: "Tidak didokumentasikan",       t3code: "Tidak didokumentasikan", paseo: "Tidak didokumentasikan", chatgpt: "no",           claude: "no" },
-      { feature: "Bekerja dengan agen yang Anda pasang sendiri",           mobile: "yes", onepilot: "yes",      happy: "yes",        omnara: "yes", moshi: "yes", orca: "yes",      t3code: "yes", paseo: "yes", chatgpt: "no",           claude: "no" },
-      { feature: "Peringatan agen (saat agen yang terhubung membutuhkan masukan)",           mobile: "yes", onepilot: "yes",      happy: "yes",        omnara: "yes", moshi: "yes", orca: "yes",      t3code: "Akun T3 Connect", paseo: "yes", chatgpt: "yes",          claude: "yes" },
-      { feature: "Setujui/tolak prompt agen dengan satu ketuk",            mobile: "yes", onepilot: "yes",      happy: "yes",        omnara: "yes", moshi: "Pro setelah masa uji coba", orca: "Agen yang didukung",      t3code: "yes", paseo: "Agen yang didukung", chatgpt: "yes",          claude: "yes" },
-      { feature: "Tanpa penyiapan server atau SSH",                        mobile: "no",  onepilot: "no",       happy: "sebagian",   omnara: "sebagian", moshi: "no", orca: "Pemasangan dengan komputer", t3code: "Server + pemasangan", paseo: "Daemon + pemasangan", chatgpt: "yes",          claude: "yes" },
-      { feature: "Android dan iOS",                                        mobile: "yes", onepilot: "iOS saja", happy: "yes",        omnara: "yes", moshi: "yes", orca: "yes",      t3code: "yes", paseo: "yes", chatgpt: "yes",          claude: "yes" },
-      { feature: "Tidak perlu akun",                                       mobile: "yes", onepilot: "yes",      happy: "yes",        omnara: "no", moshi: "yes", orca: "LAN/Tailscale; Relay memerlukan akun",       t3code: "LAN/Tailscale; T3 Connect memerlukan akun", paseo: "yes", chatgpt: "no",           claude: "no" },
-      { feature: "Tanpa paywall Pro (semua fitur gratis)",                 mobile: "yes", onepilot: "no",       happy: "no",         omnara: "no", moshi: "no", orca: "yes",       t3code: "yes", paseo: "yes", chatgpt: "paket gratis", claude: "no" },
-      { feature: "Sumber terbuka",                                         mobile: "Apache 2.0",  onepilot: "no",       happy: "MIT",        omnara: "Apache", moshi: "no", orca: "MIT",   t3code: "MIT", paseo: "Apache 2.0", chatgpt: "no",           claude: "no" }
+      { feature: "Obrolan agen atau transkrip langsung", mobile: "Android · Claude Code, Codex", cursor: "yes", copilot: "yes", chatgpt: "yes", claude: "yes", onepilot: "yes", happy: "yes", moshi: "Pro", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "Mendukung beberapa agen pemrograman", mobile: "yes", cursor: "Grok Build", copilot: "Copilot, Claude, Codex", chatgpt: "Codex saja", claude: "Claude Code saja", onepilot: "yes", happy: "Claude Code, Codex, Gemini, Grok + ACP", moshi: "yes", orca: "yes", t3code: "Penyedia yang didukung", paseo: "Penyedia yang didukung + ACP" },
+      { feature: "Berjalan di mesin Anda sendiri (bukan awan vendor)", mobile: "yes", cursor: "Grok Build TUI", copilot: "Copilot CLI", chatgpt: "Codex Remote", claude: "Remote Control", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "SSH langsung — tanpa relay awan", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "yes", orca: "no", t3code: "Hanya di komputer", paseo: "Hanya di komputer/CLI" },
+      { feature: "Terminal SSH umum (jalankan perintah apa pun)", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "yes", orca: "Terminal komputer yang dipasangkan", t3code: "Terminal mesin yang dipasangkan", paseo: "Terminal melalui daemon" },
+      { feature: "Transfer berkas SFTP", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "Tidak didokumentasikan", happy: "no", moshi: "Dokumentasi bertentangan", orca: "Hanya di komputer", t3code: "Tidak didokumentasikan", paseo: "Tidak didokumentasikan" },
+      { feature: "Penerusan port lokal", mobile: "yes", cursor: "Tidak didokumentasikan", copilot: "Tidak didokumentasikan", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "Pratinjau pengembangan (Pro)", orca: "Hanya di komputer", t3code: "Hanya di komputer", paseo: "Pratinjau layanan HTTP" },
+      { feature: "Pengelola sesi tmux", mobile: "yes", cursor: "Tidak didokumentasikan", copilot: "Tidak didokumentasikan", chatgpt: "no", claude: "no", onepilot: "Tidak didokumentasikan", happy: "no", moshi: "Pro", orca: "Tidak didokumentasikan", t3code: "Tidak didokumentasikan", paseo: "Tidak didokumentasikan" },
+      { feature: "Bekerja dengan agen yang Anda pasang sendiri", mobile: "yes", cursor: "Grok Build", copilot: "Copilot CLI", chatgpt: "Codex", claude: "Claude Code", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "Peringatan agen (saat agen yang terhubung membutuhkan masukan)", mobile: "yes", cursor: "yes", copilot: "Tidak didokumentasikan", chatgpt: "yes", claude: "yes", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "Akun T3 Connect", paseo: "yes" },
+      { feature: "Setujui/tolak prompt agen dengan satu ketuk", mobile: "yes", cursor: "Izinkan sekali (TUI)", copilot: "Copilot CLI", chatgpt: "yes", claude: "yes", onepilot: "Claude Code", happy: "yes", moshi: "Pro setelah masa uji coba", orca: "Agen yang didukung", t3code: "yes", paseo: "Agen yang didukung" },
+      { feature: "Tanpa penyiapan server atau SSH", mobile: "no", cursor: "Cloud Agents", copilot: "yes", chatgpt: "Codex Cloud", claude: "claude.ai/code", onepilot: "no", happy: "Pemasangan dengan komputer", moshi: "no", orca: "Pemasangan dengan komputer", t3code: "Server + pemasangan", paseo: "Daemon + pemasangan" },
+      { feature: "Android dan iOS", mobile: "yes", cursor: "yes", copilot: "yes", chatgpt: "yes", claude: "yes", onepilot: "iOS saja", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "Tidak perlu akun", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "yes", moshi: "yes", orca: "LAN/Tailscale; Relay memerlukan akun", t3code: "LAN/Tailscale; T3 Connect memerlukan akun", paseo: "yes" },
+      { feature: "Tanpa paywall Pro (semua fitur gratis)", mobile: "yes", cursor: "no", copilot: "Copilot Free · Chat", chatgpt: "paket gratis", claude: "no", onepilot: "no", happy: "paket gratis", moshi: "no", orca: "yes", t3code: "paket gratis", paseo: "yes" },
+      { feature: "Sumber terbuka", mobile: "Apache 2.0", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "no", happy: "MIT", moshi: "no", orca: "MIT", t3code: "MIT", paseo: "Apache 2.0" }
     ],
     agentAppsNote:
-      "Aplikasi ChatGPT dan Claude native adalah cara termulus untuk menjalankan agen satu vendor tanpa penyiapan apa pun — tanpa server, cukup sebuah akun — dan keduanya menambahkan layar setuju/tolak satu ketuk yang rapi. Kekurangannya: keduanya hanya menjalankan model mereka sendiri di awan mereka sendiri, tanpa terminal umum, tanpa SFTP atau tunnel, dan tanpa opsi menggunakan mesin Anda sendiri, serta berbayar atau memerlukan akun. Onepilot, Happy, dan Omnara menyimpan agen di perangkat keras yang Anda kendalikan (Onepilot melalui SSH langsung; Happy dan Omnara melalui relay awan, dan Omnara memerlukan akun). Mobile SSH terhubung langsung ke server Anda sendiri tanpa akun atau relay vendor, menjalankan agen apa pun berdampingan dengan terminal lengkap, SFTP, dan penerusan port, dan setiap fitur gratis. Kini ia menjawab prompt agen dengan cara yang sama seperti mereka — daftar Agents yang menampilkan setiap agen di seluruh koneksi, dengan satu tombol untuk tiap pilihan — bedanya, agennya berjalan di mesin Anda dan balasannya melintas melalui koneksi SSH Anda sendiri. Komprominya tetap sama seperti sejak awal: Anda yang menyediakan servernya, dan hook agen harus dipasang di sana sekali.",
-    agentAppsSourcesNote: "Diperiksa pada 2026-09-19. Terminal SSH langsung Moshi terpisah dari layanan backend opsionalnya untuk peristiwa dan persetujuan agen. Halaman aplikasi Android-nya mengiklankan SFTP, tetapi dokumentasi terperincinya menjelaskan unggahan SCP dan pratinjau server pengembangan; sel terkait diberi keterangan yang sesuai. Aplikasi seluler Orca dipasangkan dengan Orca di komputer: LAN/Tailscale dapat berfungsi tanpa akun Orca, sedangkan Relay memerlukannya. Fitur yang hanya tersedia di komputer dan fitur yang tidak didokumentasikan ditandai dalam tabel. T3 Code dan Paseo diperiksa pada 2026-10-05. Keduanya menjalankan agen dan terminal melalui server pendamping; koneksi seluler dapat menggunakan jaringan pribadi atau layanan relay masing-masing. Koneksi SSH hanya tersedia di komputer (juga melalui CLI untuk Paseo). Notifikasi push seluler T3 Code memerlukan akun T3 Connect; pemasangan langsung tidak. Kedua klien gratis; biaya penyedia agen tetap berlaku.",
+      "Chat memerlukan Python 3.8 atau yang lebih baru di server. Untuk mengirim pesan atau berkas, Anda juga memerlukan hook agen. Happy, Orca, T3 Code, dan Paseo terhubung ke perangkat lunak pendamping. ChatGPT (Codex Remote) dan Claude (Remote Control) dapat mengendalikan agen masing-masing yang berjalan di komputer Anda.",
+    agentAppsSourcesNote: "Grok Build (Cursor) memerlukan paket dengan Cloud Agents. Remote Control dapat menjalankan alat di komputer Anda. Di GitHub Mobile, Anda dapat menyetujui permintaan dari sesi Copilot CLI lokal. Jika kebijakan organisasi mengizinkan, paket Copilot berbayar mendukung tugas di cloud, runner GitHub Actions di server sendiri, serta pratinjau Claude dan Codex. Moshi mencantumkan SFTP di Google Play dan menjelaskan pengunggahan melalui SCP dalam dokumentasinya. Penyedia agen mungkin mengenakan biaya terpisah. Diperiksa pada 26 Desember 2026.",
   },
   privacy: {
     metaTitle: "Kebijakan Privasi | Mobile SSH",
@@ -623,6 +679,7 @@ export const id: Dict = {
         heading: "Informasi yang dikirim melalui jaringan",
         body: "Autentikasi SSH menuju server/bastion pilihan setelah verifikasi identitas. Trafik terminal, SFTP, VNC dan penerusan menuju titik akhir pilihan. Katalog dan unduhan plugin menghubungi sumbernya. Profil VPN/proxy Android dapat membawa trafik aplikasi lain dan DNS melalui SSH, WireGuard, Shadowsocks atau OpenVPN sesuai rute. Trafik ini tidak dikirim ke analitik atau penyimpanan awan Mobile SSH. Saat Anda mengetuk Unduh untuk model ucapan di perangkat, aplikasi mengambil berkas dari Hugging Face; Hugging Face menerima permintaan unduhan biasa, bukan suara, server, atau kredensial Anda. Dengan plugin opsional Penyiapan VPN, aplikasi memakai kredensial awan yang Anda masukkan untuk mengirim permintaan membuat, memeriksa, atau menghapus server langsung dari ponsel ke penyedia awan yang Anda pilih."
       },
+      { heading: "Koneksi langsung (Android)", body: "Telnet mengirim sandi dan data tanpa enkripsi. Gunakan hanya di jaringan tepercaya. Kredensial SSH tersimpan tetap terpisah." },
       { heading: "Asisten suara di Android (eksperimental)", body: "Asisten suara bersifat eksperimental dan mati secara bawaan; asisten ini tidak melakukan apa pun sampai Anda mengaktifkannya di Pengaturan. Mikrofon hanya merekam selama percakapan yang Anda mulai sedang aktif, selama Anda menahan tombol mikrofon, atau selama Anda merekam profil suara; Android menampilkan notifikasi selama percakapan dapat mendengarkan. Dengan Gemma di ponsel ini, ucapan dikenali dan dijawab di perangkat: audio dan transkrip tidak dikirim ke Mobile SSH, ke server suara, atau ke Google. Perintah yang diusulkan Gemma hanya berjalan di server yang dikendalikan percakapan dan hanya setelah Anda mengonfirmasinya, kecuali daftar pendek pemeriksaan hanya-baca. Prompt yang Anda diktekan untuk Claude Code atau Codex baru diketik ke agen itu di server Anda setelah Anda mengonfirmasinya atau mengetuk Kirim; agen lalu memperlakukannya seperti prompt yang diketik di terminalnya dan mengirimkannya ke penyedianya dengan akun Anda. Balasan diucapkan oleh suara teks-ke-ucapan yang terpasang di ponsel Anda; jika ada yang belum terpasang, aplikasi dapat meminta mesin ucapan ponsel untuk mengunduhnya. Dengan server suara milik Anda, audio, transkrip, dan balasan dikirim ke server itu: melalui koneksi SSH Anda jika aplikasi memasangnya di salah satu server tersimpan Anda, atau melalui koneksi terenkripsi (wss) jika Anda memasukkan alamat server suara kustom. Server itu dapat meneruskannya ke penyedia ucapan atau AI yang Anda atur di sana, sesuai ketentuan mereka. Jika Anda memakai suara ElevenLabs, ponsel memakai kunci API yang tersimpan di plugin ElevenLabs untuk mendapatkan token sekali pakai dari ElevenLabs dan hanya meneruskan token itu ke server suara Anda, yang mengirim teks balasan ke ElevenLabs untuk diucapkan. Pengenalan ucapan Android dan pengetikan suara keyboard ditangani oleh penyedia ucapan ponsel Anda, yang mungkin memakai layanan online. Profil suara untuk pencocokan suara hanya dikirim ke server suara Anda dan disimpan di sana. Audio suara tidak pernah dikirim ke analitik; rekaman debug hanya menyertakannya jika Anda menyalakannya secara terpisah." },
       { heading: "Templat prompt di Android (eksperimental)", body: "Templat prompt adalah fitur eksperimental yang tetap mati sampai Anda menyalakannya di Pengaturan. Templat disimpan terenkripsi di ponsel dan tidak masuk cadangan. Jika server tersimpan memiliki templat, aplikasi memasang program pembantu kecil di folder home Anda di server itu dan menambahkan satu baris bertanda ke crontab pengguna Anda, yang menjalankan pembantu setiap menit. Pembantu menyimpan salinan templat dan hasil eksekusinya di server, lalu menjalankannya dengan alat baris perintah Claude Code atau Codex yang sudah terpasang dan masuk di sana; alat itu mengirim prompt dan berkas yang dibacanya ke penyedianya dengan akun Anda dan sesuai ketentuan penyedia tersebut. Eksekusi bersifat hanya-baca. Ponsel menyinkronkan templat dan membaca hasil melalui SSH saat Anda terhubung, dan menyimpan hasil terenkripsi hingga 30 hari. Menulis atau merevisi templat dengan Gemma dilakukan di ponsel. Hapus dari server menghapus pembantu dan baris crontab-nya, dan juga dapat menghapus templat serta riwayat eksekusi yang disimpan di server. Mobile SSH tidak menerima templat, prompt, atau hasil Anda." },
       { heading: "Chat agen pemrograman di Android", body: "Untuk menampilkan percakapan Claude Code atau Codex, aplikasi mengunggah program pembantu kecil ke server Anda dan membaca berkas sesi agen di sana melalui SSH. Pembantu dapat menyimpan cache halaman percakapan di folder home Anda, dan ponsel menyimpan halaman terbaru di penyimpanan pribadi aplikasi hingga 30 hari, tidak masuk cadangan. Jika Anda memasang hook agen, pembantu menambahkan entri Mobile SSH ke pengaturan hook agen di server itu. Teks yang Anda kirim dari Chat dikirim ke agen tersebut di server Anda, yang memperlakukannya seperti prompt yang diketik di terminalnya." },
@@ -638,7 +695,7 @@ export const id: Dict = {
       { heading: "Analitik penggunaan", body: "Saat diaktifkan, Mobile SSH mengirim interaksi fitur (termasuk penggunaan VPN/proksi dan jenis multiplekser terminal), diagnostik koneksi, versi aplikasi/OS, model perangkat, bahasa, dan ID sesi sementara melalui HTTPS ke Aptabase untuk meningkatkan aplikasi. Aptabase memproses alamat IP permintaan dan User-Agent untuk memperoleh negara/wilayah dan pengenal pseudonim harian; alamat IP asli atau User-Agent tidak disimpan bersama analitik. Peristiwa tidak mencakup lalu lintas penelusuran, kueri DNS, alamat server, nama pengguna, kredensial, perintah, isi berkas, audio suara, transkrip, prompt, dan templat. Build Android yang memiliki permintaan persetujuan analitik memerlukan persetujuan aktif; build Android lama dan iOS mengaktifkan analitik secara bawaan. Semua fitur berfungsi tanpa analitik. Pengaturan dapat menghentikan pengumpulan; peristiwa yang sudah mengantre mungkin masih dikirim di iOS. Persetujuan Android disimpan hanya di perangkat dan tidak dipulihkan dari cadangan. Lihat [perjanjian pemrosesan data Aptabase](https://aptabase.com/legal/dpa)." },
       {
         "heading": "Cadangan yang Anda ekspor",
-        "body": "Cadangan lengkap memuat inventaris dan pengaturan, ditambah VPN/proxy Android. Frasa sandi mengenkripsi berkas; tanpa itu sandi dan kunci privat berupa teks biasa. Anda memilih lokasi simpan/bagikan. Kepercayaan SSH, sesi aktif dan izin folder sistem dikecualikan. Pratinjau impor menunjukkan bagian dan preferensi keamanan yang diterapkan. Templat prompt, model ucapan yang diunduh, pengaturan host suara, kredensial Penyiapan VPN, serta riwayat Chat atau eksekusi yang di-cache tidak disertakan."
+        "body": "Cadangan lengkap memuat inventaris dan pengaturan, ditambah VPN/proxy Android. Frasa sandi mengenkripsi berkas; tanpa itu sandi dan kunci privat berupa teks biasa. Anda memilih lokasi simpan/bagikan. Kepercayaan SSH, sesi aktif dan izin folder sistem dikecualikan. Pratinjau impor menunjukkan bagian dan preferensi keamanan yang diterapkan. Templat prompt, model ucapan yang diunduh, pengaturan host suara, kredensial Penyiapan VPN, serta riwayat Chat atau eksekusi yang di-cache tidak disertakan. Setelan mode koneksi lambat dan USB HID tetap di perangkat asal dan tidak masuk dalam cadangan Android."
       },
       {
         "heading": "Perutean VPN di Android",
@@ -659,6 +716,8 @@ export const id: Dict = {
         "label": "USB dan NFC (Android)",
         "body": "untuk berbicara dengan kunci FIDO2 fisik saat pendaftaran atau tanda tangan SSH, dengan izin USB dan konfirmasi sentuhan/PIN sesuai kebutuhan."
       },
+      { label: "Serial USB / UART · USB HID (Android)", body: "Android meminta akses untuk setiap adaptor USB atau perangkat HID. Aplikasi memproses laporan HID secara lokal dan menghapus riwayat yang ditampilkan saat koneksi terputus." },
+      { label: "Bluetooth (Android)", body: "Izin perangkat di sekitar memungkinkan Anda memilih dan terhubung ke perangkat Bluetooth Classic SPP yang sudah disandingkan. Aplikasi tidak memindai perangkat atau meminta lokasi." },
       { label: "Mikrofon (Android)", body: "hanya dipakai untuk percakapan suara dan tekan-untuk-bicara yang Anda mulai, serta untuk merekam profil suara. Notifikasi ditampilkan selama percakapan dapat mendengarkan." },
       { label: "Pengaturan audio (Android)", body: "dipakai untuk memutar asisten melalui ponsel, speaker, headset, atau audio mobil." },
       { label: "Asisten default (Android, opsional)", body: "jika Anda memilih Mobile SSH sebagai asisten ponsel, tekan lama pada headset dapat memulai atau melanjutkan percakapan, juga saat ponsel terkunci; teks percakapan tetap tersembunyi sampai Anda membuka kunci." },
@@ -714,6 +773,7 @@ export const id: Dict = {
     noticesIntro: "Mobile SSH dibangun di atas pustaka open-source dan komponen pihak ketiga berikut. Setiap komponen digunakan menurut lisensinya masing-masing.",
     notices: [
       { name: "JSch (mwiede fork) — Android",        license: "BSD 3-clause", url: "https://github.com/mwiede/jsch", licenseUrl: "/licenses/android-third-party-notices.txt" },
+      { name: "usb-serial-for-android — Android", license: "MIT", url: "https://github.com/mik3y/usb-serial-for-android", licenseUrl: "/licenses/usb-serial-for-android-MIT.txt" },
       { name: "JZlib (bundled in JSch) — Android",   license: "BSD 3-clause", licenseUrl: "/licenses/android-third-party-notices.txt" },
       { name: "jBCrypt (bundled in JSch) — Android", license: "ISC", licenseUrl: "/licenses/android-third-party-notices.txt" },
       { name: "Ed25519 / Ed448 Java — Android",      license: "CC0 (public domain)", url: "https://github.com/str4d/ed25519-java", licenseUrl: "/licenses/android-third-party-notices.txt" },

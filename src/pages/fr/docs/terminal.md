@@ -20,9 +20,13 @@ Le terminal de Mobile SSH est conçu pour une utilisation sur téléphone et tab
 
 Mobile SSH peut exécuter jusqu'à huit sessions SSH simultanément. Chaque session apparaît comme un volet dans la grille de terminaux. Touchez un volet pour le sélectionner, ou utilisez **+ Add Session** pour démarrer une autre connexion.
 
+Sur Android en mode paysage, touchez le nom d’un serveur pour changer de session. Si deux terminaux sont côte à côte, touchez le titre du volet dans lequel vous voulez écrire. Ce terminal prend plus de place à l’ouverture du clavier. Masquez le clavier pour revoir les deux terminaux.
+
 L'en-tête du volet indique où vous êtes. Sur Android, il affiche le répertoire de travail réel du volet, demandé à tmux ou signalé par le shell via OSC 7 et rafraîchi tant que l'app est ouverte ; sur iOS, il affiche le titre défini par la machine distante, à défaut `user@host:port`.
 
 Fermer un volet déconnecte sa session SSH. Revenir à l'accueil conserve les connexions dans **Sessions actives**. L'en-tête indique les connexions bloquées ; les réglages proposent les débits et une atténuation ou vibration facultative lorsque la liaison ne répond plus.
+
+Sur Android, l’option **Paramètres → Général → Coupures réseau → Mode connexion lente** est activée par défaut. Elle limite le volume de données en attente d’affichage pour réduire le délai de frappe sur les réseaux lents. Les longues sorties peuvent prendre plus de temps à s’afficher. Reconnectez-vous en SSH après toute modification.
 
 ## Eternal Terminal (ET)
 
@@ -140,6 +144,8 @@ tmux new -A -s work
 
 Après une coupure, l'app mémorise la session tmux et son socket pour retrouver la même cible. Chaque volet du même hôte conserve son propre rattachement. Si la session n'existe plus, le shell reste disponible.
 
+Sur Android, en mode portrait avec un seul volet tmux à l’écran, l’ouverture du clavier conserve la taille de la grille distante. La vue suit le curseur sur le téléphone et évite à tmux de tout redessiner.
+
 Sur iOS, changer de socket consulte le préfixe tmux actuel sans supposer Ctrl+B. Un préfixe incompatible ou une recherche échouée arrête l'opération avec un message. Saisir, fermer le volet ou déconnecter annule les étapes de rattachement en attente ; aucun ordre de rattachement n'est envoyé à un programme plein écran non identifié.
 
 ## Gestionnaire tmux
@@ -156,6 +162,8 @@ Depuis le gestionnaire, vous pouvez :
 - **Créer** une nouvelle session ou fenêtre, et les **renommer**.
 - **Diviser** un volet horizontalement ou verticalement, **zoomer** un volet et **tuer** sessions, fenêtres ou volets.
 - **Trier** les sessions par utilisation récente (par défaut), nom ou date de création.
+
+Sur Android, touchez **Ajouter un libellé** à côté du nom d’une session pour décrire la tâche sans renommer la session. La recherche porte sur le nom et le libellé. Utilisez **Modifier le libellé** pour le changer ou le supprimer.
 
 Un 🔔 marque toute session dont l'agent attend une entrée : vous repérez ainsi d'un coup d'œil une exécution de Claude Code ou de Codex en pause et vous vous y attachez. Cela complète les indications de rattachement ci-dessus : la logique de rattachement restaure automatiquement votre dernière session à la reconnexion, tandis que le gestionnaire vous donne un contrôle manuel complet.
 
@@ -177,6 +185,8 @@ Chaque serveur propose **Rattacher à la connexion** : **Auto (détecter)**, **R
 ## Chat avec des agents de programmation sur Android
 
 Chat lit une conversation Claude Code ou Codex déjà active sur votre serveur. Les réponses comprennent du texte mis en forme, des blocs de code copiables, des tableaux et des liens. Vos propres prompts sont mis en évidence, avec des commandes pour atteindre le précédent, le suivant ou le message le plus récent.
+
+Faites glisser la barre de défilement pour parcourir une longue conversation ou touchez un repère pour revenir à une demande précédente. Vous pouvez aussi sélectionner et copier du texte dans un tableau.
 
 1. Connectez-vous au serveur et ouvrez **Chat** depuis la barre du terminal.
 2. Chat suit le volet tmux courant lorsque c'est possible. Sinon, ouvrez son sélecteur de sessions et sélectionnez ou recherchez la conversation par titre.

@@ -20,6 +20,8 @@ Bu sayfa yaygın Mobile SSH sorunlarını ve sunucu tarafı SSH ayarlarını de�
 
 Aynı sunucu başka bir cihazdan çalışıyorsa tam olarak ana bilgisayarı, portu, kullanıcı adını, anahtarı ve ağ yolunu karşılaştırın.
 
+Android'de ağ veya VPN değişikliğinden sonra SSH yeniden bağlanmayı denemeyi bırakırsa bağlantınızı kontrol edin. Tekrar denemek için başka bir uygulamaya geçip Mobile SSH'deki açık terminale dönün. Bölme başlığında yeniden deneme seçeneği varsa başlığa dokunun.
+
 ## Sunucu kimliği dikkat gerektiriyor
 
 İki platform kimlik bilgisi göndermeden SSH kimliğini kontrol eder. iOS'ta yeni anahtar parmak izi onayı ve **Güven ve yeniden bağlan** ister. Android'de **Ayarlar → Genel → Güvenlik → Yeni SSH kimliklerini otomatik kabul et** varsayılan açıktır: ilk ham anahtar kaydedilir, sonrakiler eşleşmelidir. Bağlanmadan yeni izi incelemek için kapatın.
@@ -139,6 +141,8 @@ Android'de nedeni giderdikten sonra aktarım kuyruğunda **Sürdür**, **Yeniden
 - SOCKS5 istemcisinde yerel adres, port, parola ve uzak DNS ayarlayın. Proxy tüm uygulamaları otomatik yönlendirmez.
 - WireGuard'da el sıkışma, anahtar, `AllowedIPs`, DNS; Shadowsocks'ta şifreleme/parola ve DNS için UDP aktarımını kontrol edin.
 - OpenVPN'de desteklenen bağımsız profil kullanın, CA/kimlik ve giriş bilgilerini doğrulayın, tam tünel için VPN DNS sağlayın. Giriş/sertifika hatalarını düzeltip profili yeniden başlatın.
+
+Henüz trafik yokken **WireGuard el sıkışması bekleniyor** iletisi normal olabilir. Adresi `AllowedIPs` kapsamına giren bir sunucuya bağlanmayı deneyin. İlk el sıkışmasından sonra tünel etkin görünür. Ağ değiştirdiğinizde Mobile SSH, WireGuard bağlantısını yeniler.
 
 SSH VPN, Shadowsocks ve OpenVPN yeniden bağlantıda doğrudana dönmek yerine yakalanan trafiği engelleyebilir. Durdurma korumayı bitirir. VPN, sunucu sağlayıcısı veya yöneticisinin internet kısıtlamasını aşmaz.
 

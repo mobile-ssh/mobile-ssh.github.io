@@ -56,6 +56,8 @@ La importación de la clave privada es independiente de la transferencia de arch
 
 Las subidas siguen la ruta SSH del servidor seleccionado, incluidos los bastiones guardados. En Android, pueden continuar tras reconectar; usa los controles de reintento de la cola si fallan.
 
+En Android, si el servidor tarda demasiado en confirmar la apertura de un canal de subida SFTP, Mobile SSH lo intenta una vez más por la misma conexión SSH antes de escribir datos del archivo.
+
 ## Descargar archivos
 
 1. Abre el panel remoto.
@@ -99,6 +101,8 @@ Las transferencias se muestran por estado: En cola / Fallidas / Completadas en A
 
 En Android, las subidas y descargas fallidas ofrecen **Reanudar**, **Reintentar** o **Reiniciar**, con **Reintentar todas** para la lista de fallos. Antes de reanudar, la app comprueba que el archivo parcial sigue coincidiendo; reinicia si no puede continuar de forma segura. Desliza hacia abajo en una lista de archivos para actualizarla.
 
+En Android, con la pantalla en horizontal, toca la flecha hacia arriba del resumen de transferencias para desplegar la lista. Si hay errores, aparecen primero.
+
 En iOS, la cola conserva la carpeta original aunque navegues a otra. Las descargas terminan en almacenamiento temporal antes de reemplazar el destino; cancelar o fallar conserva el archivo existente. Si el destino cambió después de autorizar la sobrescritura, la app se detiene.
 
 ## Sacar archivos de la app
@@ -113,6 +117,8 @@ Ambas plataformas aceptan archivos compartidos por otras apps y tienen un contro
 En Android se comparte con la sesión en ejecución. En iOS, el clip ofrece **Fototeca** o **Archivos**. La extensión para compartir de iOS también sube a un servidor SSH guardado con Mobile SSH cerrado; no ofrece perfiles Eternal Terminal. Verifica primero las identidades desconocidas en la app principal.
 
 En Android, un indicador de subida en la cabecera de la terminal muestra el progreso, la velocidad, el estado de espera o bloqueo y **Detener**. Compartir con una sesión abierta usa la ventana de terminal existente.
+
+En redes lentas, Android da más tiempo para que empiece la subida de archivos compartidos. Si SSH se está reconectando, la subida espera a que termine la autenticación.
 
 Después de subir mediante la extensión de iOS, las rutas se copian al portapapeles y esperan para insertarse cuando haya un panel conectado a ese servidor. No se insertan en un panel de otro host.
 

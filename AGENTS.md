@@ -52,8 +52,11 @@ reordered array does not fail to compile — it captions the wrong video.
 Add one bullet to an English feature group and you have broken 19 locales. Add
 it everywhere in the same change.
 
-Every `compare.agentAppsRows` entry must fill all app columns: `mobile`,
-`onepilot`, `happy`, `omnara`, `moshi`, `orca`, `t3code`, `paseo`, `chatgpt`, `claude`.
+Every row in `compare.rows` and `compare.featureRows` must cover all
+`terminalApps` in `src/data/comparison-sources.ts`. The overview uses `mobileSsh`
+for the Mobile SSH column. Every `compare.agentAppsRows` entry must cover all
+`agentApps` in the same file. The tables, selectors and dictionary types
+use these lists. Keep product names and source URLs there.
 
 ### Placeholders and versions
 

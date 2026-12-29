@@ -32,7 +32,7 @@ export const tr: Dict = {
     eyebrow: "Android ve iOS için SSH istemcisi",
     h1: "Mobile SSH",
     intro:
-      "Telefonlar ve tabletler için SSH terminalleri, tmux, herdr ve Zellij yöneticileri, SFTP, VNC masaüstleri, atlama sunucuları ve yerel tüneller. Eternal Terminal, kesintilerde uzak kabukları çalışır tutar. Android ayrıca kodlama ajanı Sohbeti, isteğe bağlı ses ve istem zamanlamaları, bulut VPN kurulumu ve USB/NFC güvenlik anahtarları sunar.",
+      "Telefon veya tabletinizden SSH, SFTP, VNC ve tmux ile sunucuları yönetin. Android’de oturumları etikete göre bulun, Sohbet’te Claude Code veya Codex’i takip edin, kendi VPN’inizi kurun ya da USB veya Bluetooth Classic ile konsola bağlanın.",
     versionLine: "{count} dil · Android kaynak sürümü {version} · iOS {iosVersion} beta",
     ctaDocs: "Belgeleri oku",
     ctaPlay: "Google Play'den indirin",
@@ -57,6 +57,7 @@ export const tr: Dict = {
       "Mobile SSH yaygın yönetim yolunu kısaltır: sunucuyu kaydet, bağlan, oturumları canlı tut, gerektiğinde dosya taşı ve hızlıca etkin terminallere geri dön.",
     features: [
       { title: "SSH terminali", text: "24-bit gerçek renk, italik, terminal içi arama, OSC 133 kabuk entegrasyonu ve sıkıştırarak metin boyutlandırmayla xterm-256color terminali — ayrıca Android ve iOS'ta yapılandırılabilir yazı tipi ve renk şeması ile Nerd Font powerline/simge glifleri." },
+      { title: "Doğrudan bağlantılar (Android)", text: "USB/UART veya eşleştirilmiş bir Bluetooth Classic cihazıyla konsola bağlanın ya da USB HID raporlarını inceleyin. Telnet’i yalnızca güvendiğiniz ağlarda kullanın. Tüm seçenekler başlangıçta kapalıdır." },
       { title: "Çoklu oturum ızgarası", text: "Yeniden boyutlandırılabilir ızgarada sekiz SSH oturumuna kadar — odaklanmak için bölmeye dokun, tam ekran için çift dokun, metni boyutlandırmak için sıkıştır." },
       { title: "Tıklanabilir bağlantılar", text: "Terminaldeki URL'ler altı çizili olur ve bir dokunuşla tarayıcıda açılır — kopyalamaya veya uygulama değiştirmeye gerek kalmaz." },
       { title: "Sunucu klasörleri ve adları", text: "Kaydedilen sunucuları daraltılabilir gruplara düzenle ve bir sunucuya adresi yerine görünecek bir ad ver. Bir ad belirsiz kalacak olduğunda adres yeniden görünür; böylece satırlar birbirine karışmaz." },
@@ -200,11 +201,11 @@ export const tr: Dict = {
       "Bir iPhone'da ajan uyarısı ayarları; titreşim, ses ve yalnızca kulaklık anahtarlarıyla.",
       "Bir iPhone'da Mobile SSH ana ekranı; Etkin Oturumlar başlığı ve canlı bir oturuma dönmek için bir Devam satırı, altında Sunucular, Kimlik Bilgileri, Günlükler, Ayarlar, Hakkında ve Eklentiler kutucukları."
     ],
-    compareHead: "Termux ve Termius yanında yeri",
+    compareHead: "Mobil SSH istemcilerini karşılaştırın",
     compareIntro:
-      "Mobile SSH kasıtlı olarak dar tutulmuştur: ne tam bir Linux ortamıdır ne de çapraz platform takım kasası. Mobil kullanıcıların en çok ihtiyaç duyduğu oturum denetimlerine hızlı erişim sağlayan, Android ve iOS için yerel bir SSH/SFTP aracıdır.",
+      "SSH istemcilerini, yerel kabukları ve kodlama ajanı uygulamalarını karşılaştırın. Donanımınızın hangi bağlantıları desteklediğini, ajanın nerede çalıştığını ve hangi özelliklerin abonelik gerektirdiğini görün.",
     compareGuideTitle: "Karşılaştırma kılavuzu",
-    compareGuideText: "Telefonda veya tablette Mobile SSH, Termux veya Termius'tan hangisini ne zaman seçmeli.",
+    compareGuideText: "Mobile SSH’yi Termius, ConnectBot, ServerBox, Blink Shell ve Termux ile karşılaştırın. Telefonda seri port terminallerini ve kodlama ajanlarını inceleyin.",
     privacyTitle: "Gizlilik politikası",
     privacyText: "Hangi bağlantı verilerinin yerel kaldığını ve sunucularına ne gönderildiğini incele.",
     vpnHead: "Kendi bulut hesabınızda bir VPN",
@@ -264,6 +265,17 @@ export const tr: Dict = {
         ]
       },
       {
+        title: "Doğrudan bağlantılar (Android)",
+        items: [
+          "Ayarlar → Genel → Doğrudan bağlantılar — İstediğiniz terminalleri etkinleştirip ana ekrandan birini açın. Varsayılan olarak hepsi kapalıdır. Terminalden çıktığınızda veya uygulamayı arka plana aldığınızda bağlantı kapanır.",
+          "USB seri port ve USB HID için telefonun USB ana bilgisayar modunu desteklemesi gerekir.",
+          "USB seri port / UART (FTDI, CH340/CH341, CP210x, PL2303, CDC-ACM) — Bağlantı noktasını seçip baud hızını, veri bitlerini, eşliği ve durdurma bitlerini cihaza göre ayarlayın. Varsayılan ayar 115200 8N1’dir. İstendiğinde USB erişimine izin verin.",
+          "Bluetooth seri port (SPP) — Önce Bluetooth ayarlarında Bluetooth Classic seri port cihazını eşleştirin.",
+          "Telnet, parolaları ve verileri şifrelemeden gönderir. Yalnızca güvendiğiniz ağlarda kullanın. Sunucuyu ve bağlantı noktasını (varsayılan 23) girin. Kayıtlı SSH kimlik bilgileri ayrı tutulur.",
+          "Ayarlar → Genel → USB HID — Cihaz raporlarını görüntülemek ve göndermek için ana ekranda USB HID’yi göster. USB güvenlik anahtarları bu ayardan bağımsız çalışır."
+        ]
+      },
+      {
         title: "Terminal",
         items: [
           "24-bit gerçek renk ve italik ile VT100/xterm-256color terminal davranışı — kabuğa TERM=xterm-256color ve COLORTERM=truecolor bildirilir",
@@ -279,6 +291,7 @@ export const tr: Dict = {
           "Dokunarak odaklan, isteğe bağlı «dokununca klavyeyi göster», kopyala ve tümünü kopyala eylemleri",
           "Sıkıştırarak metin boyutunu değiştir ve uzak terminali yeniden boyutlandır",
           "Çift dokunarak bölme tam ekran modu",
+          "Android’de yatay modda sunucu adına dokunup oturum değiştirin veya iki oturumu yan yana karşılaştırın. Klavye açılınca etkin terminale daha fazla alan ayrılır",
           "Terminal metnini seçmek için uzun basın, ardından Kopyala, Yapıştır, Paylaş veya Tümünü seç'i kullanın. Android, bölmeleri yeniden boyutlandırmadan Kopyala ve Yapıştır'ı seçim araç çubuğunda görünür tutar; dar ekranlarda simgeler kullanılır",
           "OSC 52 pano — uzak bir tmux veya vim oturumundaki metni doğrudan telefon panosuna kopyala (Android ve iOS)",
           "İki platformda fiziksel klavye ve sesle dikte; iOS Dikte ve önerileri otomatik düzeltmeyle varsayılan açar. Doğrudan giriş için kapatın",
@@ -289,6 +302,7 @@ export const tr: Dict = {
           "Android ve iOS'ta yapılandırılabilir terminal yazı tipi (sistem tek aralıklı, JetBrains Mono veya Source Code Pro) ve ANSI renk şeması (Solarized, Gruvbox, Dracula, Nord); açık bölmelere anında uygulanır",
           "Terminal metin boyutunu Ayarlar'dan veya iki parmakla yakınlaştırıp uzaklaştırarak ayarlayın. Android'de terminal renkleri varsayılan olarak uygulama temasını izler; sabit bir renk şeması için Terminali uygulama temasıyla eşleştir'i kapatın",
           "Trafik hızı ve takılma göstergeleri meşgul komutla yanıtsız bağlantıyı ayırır; isteğe bağlı karartma/titreşim",
+          "Android’de yazma gecikmesini azaltmak için yavaş bağlantı modu varsayılan olarak açıktır. Büyük çıktıların görüntülenmesi daha uzun sürebilir. Ayarı değiştirdikten sonra yeniden bağlanın",
           "Ayarlar uzak bildirim, komut bitişi ve uzak pano okumayı kontrol eder; izinler varsayılan kapalıdır",
           "Terminal oyunları, Android ve iOS üzerinde ok tuşlarını gönderen yönlü kaydırmaları etkinleştirebilir; normal kaydırma varsayılan davranış olarak kalır",
           "Android'de Üst simgeler bölümünden araç çubuğu eylemlerini yeniden sıralayın veya gizleyin ve yüklü eklenti kısayolları ekleyin. Arama ve Uzak masaüstü varsayılan olarak gizlidir. Tam ekranda araç çubuğu varsayılan olarak gizlenir, ek tuşlar ise görünür kalır; her birini ayrı yapılandırın"
@@ -310,6 +324,7 @@ export const tr: Dict = {
           "Ajan entegrasyonu sunucunuzda çalışır. Android Sohbet, Claude Code veya Codex yaşam döngüsü kancalarını yüklemeyi önerir; iOS, Ajan uyarıları ayarlarında Ajan Kancasını Yükle seçeneğini sunar",
           "Ağ kesintileri, uyku modu ve IP değişikliklerine dayanan oturumlar için Eternal Terminal (ET) aktarımı; isteğe bağlı olarak SSH üzerinden otomatik etserver kurulumuyla",
           "Tmux yöneticisi: oturumları, pencereleri ve bölmeleri listele ve aralarında geçiş yap — bağlan, yeniden adlandır, oluştur, böl, yakınlaştır veya sonlandır; ada/tarihe göre sıralama ve girdi bekleyen ajanlar için 🔔",
+          "Android’de tmux oturumunu yeniden adlandırmadan etiketleyin, ardından ada veya etikete göre arayın",
           "Tek çoklayıcı düğmesi tmux, herdr ve Zellij'i açar; Herdr bölme önizleme, odak ve yanıtı, Zellij canlı ve çıkılmış oturumları destekler",
           "Yüklenmiş tmux, herdr ve Zellij oturumlarında, soketlerinde, pencerelerinde/sekmelerinde ve bölmelerinde arama yapın; sonuçlar üst öğeleriyle birlikte gösterilir. Henüz açılmamış uzak dallarda arama yapılmaz",
           "Android tmux temizliği, durmuş sunuculardan kalan soketleri siler ve dosyaları kaybolan kayıtlı soketleri unutur; dinlemedeki bir tmux sunucusunun kullandığı soketler korunur"
@@ -320,6 +335,7 @@ export const tr: Dict = {
         items: [
           "Yerel ve uzak dosyalar için çift bölmeli SFTP gezgini; her aktarımı gösteren ve kaydırılabilen bir aktarım günlüğüyle",
           "Yüklemeleri ve indirmeleri kuyruğa alın, dosyaları Mobile SSH ile paylaşın. Android açık terminali kullanır ve yeniden bağlandıktan sonra yüklemeleri sürdürebilir; iOS Paylaşım Uzantısı yüklemeleri, en son başarıyla bağlanılan sunucuya gönderilir",
+          "Android’de SFTP yükleme kanalı açılırken zaman aşımı olursa uygulama herhangi bir veri yazmadan önce bir kez daha dener",
           "Telefon ve uzak ana bilgisayar arasında özyinelemeli klasör yükleme ve indirme",
           "Uzak yeniden adlandırma, silme, oluşturma, düzenleme, .tar.gz olarak sıkıştırma, izinler (chmod/chown) ve ayrıntılar",
           "İndirilen bir dosyayı her iki platformda da başka bir uygulamada açın — iOS'ta indirilenler ayrıca Dosyalar uygulamasında «iPhone'umda» altında görünür",
@@ -365,6 +381,7 @@ export const tr: Dict = {
         title: "Eklentiler",
         items: [
           "Katalog eklentilerine göz atın, arayın, yükleyin ve çalıştırın. Özgün katalogda daha yeni uyumlu bir sürüm bulunduğunda Android Güncelle seçeneğini gösterir; eklenti ayarları ve verileri korunur",
+          "Android’de her arama sözcüğü eklentinin adında, açıklamasında, kategorisinde veya kısa kimliğinde geçmelidir. Tam kimliği de olduğu gibi girebilirsiniz",
           "Eklentiler genel bir katalogdan istek üzerine indirilir ve uygulamaya özel depolamaya SHA-256 ile doğrulanarak kaydedilir",
           "Bir eklenti neye ihtiyaç duyduğunu bildirir — SSH komutları, bir tünel, depolama — ve uygulama, istemediği hiçbir şeye izin vermez",
           "Sunucu değişikliklerini çalıştırılmadan önce inceleyin ve onaylayın. Android'in yönlendirmeli iş akışları, ham ayrıntıların da açılabildiği etiketli inceleme bölümleri gösterir; duraklatılabilir ve sürdürülebilir",
@@ -414,6 +431,8 @@ export const tr: Dict = {
         items: [
           "Varsayılan olarak kapalı; Ayarlar’dan etkinleştirin. Gemma 4 doğrudan telefonda çalışabilir: Hugging Face’ten bir modeli bir kez indirin, konuşma cihazda kalsın, ses sunucusu gerekmez",
           "Sunucuyu veya ekranı sorun, sunucuları ve oturumları açın, bir kodlama ajanının yanıtını dinleyin ya da ona istem dikte edin; kısa bir salt okunur denetim listesi dışındaki komutlar onayınızı bekler",
+          "Terminal açmadan Gemma ile konuşun. Bağlandıktan sonra tmux oturumunu veya soketini adının bir kısmıyla arayın ya da Gemma’dan terminale yazmadan ekranı okumasını isteyin",
+          "Sesli yanıtlarda durdurma, devam ettirme, tekrarlama ve atlama düğmeleri yalnızca ilgili işlem yapılabildiğinde görünür",
           "Ya da sesi kendi Linux SSH sunucunuzda barındırın: Mesajlar veya Canlı konuşmalarla sunucu asistanını, Codex’i veya Claude’u kullanın; terminal girdisi ve çoklayıcı değişiklikleri için ayrı izin gerekir",
           "Gemma, desteklenen 64 bit bir telefon ve yaklaşık 2.6–3.7 GB boyutunda ayrı bir model indirmesi gerektirir. Tarifeli bağlantıdan indirme onay ister; Wi-Fi üzerinden indirme, tarifeli bağlantıya geçilirse duraklar",
           "Duraklatılmış konuşmayı Ses sayfasından, bildirimden veya kulaklığın Oynat tuşundan sürdürün. Başka bir uygulamanın sesi devralması nedeniyle oluşan duraklama, o ses sona erdiğinde biter"
@@ -424,6 +443,7 @@ export const tr: Dict = {
         "items": [
           "Sunucunuzda zaten çalışan bir Claude Code veya Codex konuşması için Sohbet'i açın; geçerli tmux bölmesini izleyin veya başlığa göre bir konuşma arayıp seçin",
           "Biçimlendirilmiş yanıtlar kopyalanabilir kod, tablolar, görev listeleri ve bağlantılar içerir. İstemleriniz önceki/sonraki gezintisiyle vurgulanır",
+          "Bir isteme dönmek için kaydırma çubuğunu sürükleyin veya bir işarete dokunun. Tablolardan metin seçip kopyalayın",
           "Sohbet ve terminal girişi bir taslağı paylaşır. Sunulan ajan kancalarını yükledikten sonra istem gönderin ve dosya ekleyin; sağlayıcı güven onayı veya yeniden yükleme hâlâ gerekebilir",
           "Sohbet sunucuya küçük bir yardımcı kurar ve Python 3.8 veya üzerini gerektirir. Kodlama ajanını asla başlatmaz veya yeniden başlatmaz"
         ]
@@ -443,61 +463,79 @@ export const tr: Dict = {
       "Güvenlik notu: mevcut uygulama, kaydedilen sunucu ve kimlik bilgisi kayıtlarını cihazda yerel olarak saklar (iOS'ta gizli veriler sistem Keychain'inde tutulur). Bulut eşitlemesi sunmaz. Cihazı güçlü bir ekran kilidiyle koru ve paylaşılan cihazlarda kimlik bilgilerini kaydetmekten kaçın."
   },
   compare: {
-    metaTitle: "Mobilde Mobile SSH ile Termux ve Termius",
+    metaTitle: "Mobil SSH istemcilerini karşılaştırın | Mobile SSH",
     metaDescription:
-      "Android ve iOS'ta SSH akışları için Mobile SSH, Termux ve Termius'un dengeli karşılaştırması.",
+      "Mobile SSH’yi Termius, ConnectBot, ServerBox, Blink Shell ve Termux ile karşılaştırın. Telefonda seri port terminallerini ve kodlama ajanlarını inceleyin.",
     eyebrow: "Mobilde SSH seçenekleri",
-    h1: "Mobile SSH, Termux ve Termius",
+    h1: "Mobil SSH istemcilerini karşılaştırın",
     intro:
-      "Mobile SSH, Android/iOS'ta SSH, SFTP, VNC ve çoklayıcıları, Android'de ayrıca VPN ve güvenlik anahtarı girişini birleştirir. Termux Android Linux ortamıdır; Termius hesap tabanlı üretkenlik özellikli çok platformlu SSH istemcisidir.",
-    columns: {
-      need: "İhtiyaç",
-      mobileSsh: "Mobile SSH",
-      termux: "Termux",
-      termius: "Termius"
-    },
+      "Android’de ConnectBot ve iOS’ta Blink Shell hem SSH hem de Mosh destekler. ServerBox ile sunucuları izleyebilir, Termius ile sunucu bilgilerini ekibinizle paylaşabilir, Termux ile Android’de Linux araçlarını çalıştırabilirsiniz. Her uygulamayı Mobile SSH ile karşılaştırın.",
+    need: "İhtiyaç",
+    compareWith: "Mobile SSH ile karşılaştırılacak uygulama",
+    allApps: "Tüm uygulamalar",
     rows: [
       {
         need: "Temel amaç",
-        mobileSsh: "SSH, SFTP, VNC, atlama sunucuları ve çoklayıcı yöneticileri; Android ayrıca kodlama ajanı Sohbeti, yönlendirmeli bulut VPN kurulumu, güvenlik anahtarları, isteğe bağlı ses ve istem zamanlamaları sunar.",
+        mobileSsh: "Android ve iOS’ta SSH, SFTP, VNC ve tmux. Android’de ayrıca kodlama ajanlarıyla sohbet ve seri konsol desteği var.",
         termux: "APT paketli Android terminal emülatörü ve Linux ortamı.",
-        termius: "Android, iOS, masaüstü ve web odaklı takım akışları için modern SSH istemcisi."
+        termius: "Telefonda ve bilgisayarda SSH, SFTP, Mosh ve Telnet. Mosh için uyumlu bir sunucu gerekir.",
+        connectbot: "Android için açık kaynaklı SSH ve Mosh istemcisi.",
+        serverbox: "SSH ve Mosh terminalleriyle sunucu izleme.",
+        blink: "iPhone ve iPad’de SSH, Mosh ve yerel Unix araçları."
       },
       {
         need: "Kurulum tarzı",
         mobileSsh: "Sunucu/kimlik bilgilerini kaydedin, isterseniz atlama sunucusu seçin ve girişten önce kimlik kontrolüyle bağlanın.",
         termux: "OpenSSH gibi paketleri yükle, kabuk araçlarını yapılandır ve Linux benzeri komut satırından çalış.",
-        termius: "Ana bilgisayarları, anahtarları, parçacıkları ve kasaları Termius uygulama/hesap modeliyle oluştur veya eşitle."
+        termius: "Starter, bağlantılarınızı yerel bir kasada ücretsiz saklar. Pro cihazlar arası eşitleme, Team ise paylaşılan kasa sunar.",
+        connectbot: "Sunucuyu kaydet ve anahtarını doğrula.",
+        serverbox: "SSH ile sunucu ekle veya ServerBox Monitor kullan.",
+        blink: "Sunucuyu kaydet veya ssh komutunu doğrudan çalıştır."
       },
       {
         need: "Mobil terminal denetimleri",
         mobileSsh: "Ek tuşlar, ızgaralar, tam ekran, iki parmakla yakınlaştırma, pano denetimleri ve harici klavyeler. Android, tam ekranda ek tuşları varsayılan olarak görünür tutar. iOS'ta doğrudan giriş için Dikte ve öneriler kapatılabilir.",
         termux: "Güçlü terminal ortamı; davranış yüklü araçlara ve yapılandırmaya bağlı.",
-        termius: "Mobil klavye eklentisi, hareketler, sekmeler, otomatik tamamlama, parçacıklar ve cilalı terminal deneyimi."
+        termius: "Mobil klavye eklentisi, hareketler, sekmeler, otomatik tamamlama, parçacıklar ve cilalı terminal deneyimi.",
+        connectbot: "Ctrl, Esc ve ok tuşlarını görünür tut.",
+        serverbox: "Ekran tuşları ve tmux denetimleri.",
+        blink: "Tuş atamalarını ve kısayolları özelleştir."
       },
       {
         need: "Dosya aktarımı",
         mobileSsh: "İki bölmeli SFTP, tmux klasör geçmişi, uzak ve gelen dosya paylaşımı; iOS dış Dosyalar klasörünü hatırlar.",
         termux: "scp, sftp, rsync gibi komut satırı araçlarını veya yüklü dosya yardımcılarını kullan.",
-        termius: "Yerleşik SFTP ile ana bilgisayar/anahtar yönetimi."
+        termius: "Yerleşik SFTP ile ana bilgisayar/anahtar yönetimi.",
+        connectbot: "SSH üzerinden ZMODEM ile dosya gönder ve al.",
+        serverbox: "SFTP veya SCP ile dosyalara göz at ve düzenle.",
+        blink: "Dosyalar uygulamasında SFTP kullan veya scp çalıştır."
       },
       {
         need: "Çoklu oturum çalışması",
-        mobileSsh: "Izgarada eşzamanlı sekiz SSH oturumuna kadar.",
+        mobileSsh: "Izgarada en fazla sekiz SSH oturumu. Android’de yatay modda sunucu adına dokunarak oturum değiştirin veya iki oturumu yan yana karşılaştırın. tmux oturumlarını ada veya etikete göre arayın.",
         termux: "Termux içinde veya uzak kabuklarda tmux gibi çoğullayıcıları kullan.",
-        termius: "Platform ve plana göre sekmeler ve bölünmüş görünüm akışları."
+        termius: "Platform ve plana göre sekmeler ve bölünmüş görünüm akışları.",
+        connectbot: "Açık terminaller arasında geçiş yap.",
+        serverbox: "Ekranı böl ve birkaç bölmeye aynı anda yaz.",
+        blink: "iPad’de sekmeleri ve birden çok pencereyi kullan."
       },
       {
         need: "Veri modeli",
         mobileSsh: "Cihazda profil, kimlik bilgisi, host güveni ve ayarlar; isteğe bağlı taşınabilir envanter/ayar yedeği. Android VPN de içerir; SSH güveni cihazda kalır.",
         termux: "Termux uygulama ortamının içindeki Linux benzeri dosya sistemi ve paketler.",
-        termius: "Ana bilgisayar, anahtar, parçacık, yönlendirme kuralları, known hosts ve takım paylaşımı için şifreli kasalar."
+        termius: "Ana bilgisayar, anahtar, parçacık, yönlendirme kuralları, known hosts ve takım paylaşımı için şifreli kasalar.",
+        connectbot: "Yerel sunucu ayarları Android yedeğine dahil edilebilir.",
+        serverbox: "Şifreli yedekler ve WebDAV veya iCloud ile eşitleme.",
+        blink: "Kayıtlı sunucuları isteğe bağlı olarak iCloud ile eşitleme."
       },
       {
         need: "En uygun durum",
         mobileSsh: "Sunuculara bağlanmak, dosya aktarmak ve oturumları canlı tutmak için Android'de veya iOS'ta basit bir uygulama istiyorsun.",
         termux: "Android'de tam bir komut satırı ortamı istiyorsun ve paket kurmaya/yapılandırmaya hakimsin.",
-        termius: "Cihazlar arası eşitleme, cilalı üretkenlik özellikleri, kasalar ve iş birliği istiyorsun."
+        termius: "Cihazlar arası eşitleme, cilalı üretkenlik özellikleri, kasalar ve iş birliği istiyorsun.",
+        connectbot: "Android’de sunucuları kontrol etmek ve SSH tünelleri açmak.",
+        serverbox: "Kaynak kullanımını izlemek ve konteynerleri yönetmek.",
+        blink: "Harici klavyeyle iPad’de kod yazmak."
       }
     ],
     cards: [
@@ -514,97 +552,115 @@ export const tr: Dict = {
         body: "Şifreli kasa eşitlemesi, takım paylaşımı, anahtarlık yönetimi, parçacıklar ve birden çok cihazda tutarlı bir uygulamayla ticari, çapraz platform bir SSH çalışma alanı istiyorsan."
       }
     ],
+    alternativesHeading: "Hangi terminal işinize uygun?",
+    hardwareHeading: "Android için seri port terminalleri",
+    alternatives: {
+      connectbot: "Android’de ağ değiştiğinde oturumu korumak için ConnectBot Mosh, Mobile SSH ise Eternal Terminal sunar. Her biri sunucuda kendi yazılımını gerektirir.",
+      serverbox: "ServerBox işlemci ve bellek grafiklerini, Docker günlüklerini, SSH ve SFTP’yi bir araya getirir. Mobile SSH’de açık terminaller arasında geçiş yapabilir ve Android’de tmux oturumlarını etikete göre bulabilirsiniz.",
+      blink: "iPhone ve iPad’de Blink Shell, SSH ve Mosh’u yerel Unix araçları ve Dosyalar’da SFTP ile birleştirir. Mobile SSH iki bölmeli bir SFTP tarayıcısı sunar.",
+      serialUsb: "Serial USB Terminal, USB ile bağlı mikrodenetleyiciler için satır tabanlı bir konsol sunar. Android’de Mobile SSH de USB/UART destekler. Baud hızını, eşliği ve durdurma bitlerini ayarlayabilirsiniz.",
+      serialBluetooth: "Mobile SSH, Android’de eşleştirilmiş Bluetooth Classic SPP cihazlarına bağlanır. BLE UART için Serial Bluetooth Terminal’in adaptörünüzü destekleyip desteklemediğini kontrol edin."
+    },
+    sources: "Kaynaklar",
+    yes: "Evet",
+    no: "Hayır",
     featureHeading: "Özellik karşılaştırması",
     featureRows: [
-      { category: "Bağlantı", feature: "Android ve iOS'ta çalışır",                  mobile: "yes",    termux: "yalnızca Android", termius: "yes" },
-      { category: "Bağlantı", feature: "Kaydedilmiş sunucu profilleri",              mobile: "yes",    termux: "ssh config ile", termius: "yes" },
-      { category: "Bağlantı", feature: "Kaydedilen sunucuları arama",                mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "Bağlantı", feature: "Sunucu klasörleri / grupları",               mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "Bağlantı", feature: "Arama öncelikli Oturum Ekle seçici",         mobile: "Android", termux: "no",          termius: "no" },
-      { category: "Bağlantı", feature: "Sunucu başına birden çok adres (LAN/VPN dolaşımı)", mobile: "yes", termux: "no",     termius: "no" },
-      { category: "Bağlantı", feature: "Yeniden kullanılabilir kimlik bilgisi kayıtları", mobile: "yes", termux: "no",         termius: "yes" },
-      { category: "Bağlantı", feature: "Ana ekran neye dönebileceğini listeler",      mobile: "yes",    termux: "no",           termius: "kısmi" },
-      { category: "Bağlantı", feature: "Çevrimdışı tmux oturum listesi (bağlantı gerekmez)", mobile: "yes", termux: "no",     termius: "no" },
-      { category: "Bağlantı", feature: "Adres yerine gösterilen sunucu adları",       mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "Bağlantı", feature: "Giriş günlüğü",                              mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "Bağlantı", feature: "Teleport proxy aktarımı (deneysel)",          mobile: "Android", termux: "no",          termius: "no" },
-      { category: "Bağlantı", feature: "IPv6 ana bilgisayarlar ve yönlendirme hedefleri", mobile: "yes", termux: "yes",         termius: "kısmi" },
-      { category: "Terminal",  feature: "SSH terminali",                              mobile: "yes",    termux: "OpenSSH ile",  termius: "yes" },
-      { category: "Terminal",  feature: "xterm-256color emülasyonu",                  mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "Terminal",  feature: "Yapılandırılabilir geri kaydırma (1.000–50.000 satır)", mobile: "yes", termux: "yapılandırılabilir", termius: "kısmi" },
-      { category: "Terminal",  feature: "Terminal içi arama (geri kaydırma)",         mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "Terminal",  feature: "Ek tuş satırı (ESC/TAB/CTRL/…)",            mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "Terminal",  feature: "Sıkıştırarak metin boyutlandırma",           mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "Terminal",  feature: "Çift dokunarak bölmeyi tam ekrana al",        mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "Terminal",  feature: "Terminaldeki tıklanabilir URL'ler",          mobile: "yes",    termux: "kısmi",        termius: "yes" },
-      { category: "Terminal",  feature: "Metin seçimi: kopyala / paylaş / tümünü seç", mobile: "yes", termux: "yes",          termius: "yes" },
-      { category: "Terminal",  feature: "Donanım / Bluetooth klavye desteği",         mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "Terminal",  feature: "Kabuk entegrasyonu (OSC 133)",               mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "Terminal",  feature: "Satır içi görüntüler (Kitty grafikleri)",     mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "Terminal",  feature: "Uygulamanın çizdiği mozaik glifler (chafa, ANSI sanatı)", mobile: "yes", termux: "yazı tipine bağlı", termius: "no" },
-      { category: "Terminal",  feature: "Fare modlu TUI'lerde dokunuş tıklama sayılır", mobile: "yes", termux: "yes",        termius: "no" },
-      { category: "Terminal",  feature: "Nerd Font / powerline glif oluşturma",       mobile: "yes",     termux: "yapılandırılabilir", termius: "kısmi" },
-      { category: "Oturumlar", feature: "Eşzamanlı birden çok SSH oturumu",          mobile: "en fazla 8", termux: "en fazla 8", termius: "yes" },
-      { category: "Oturumlar", feature: "Izgara bölme düzeni",                       mobile: "yes",    termux: "tmux ile",     termius: "sekmeler" },
-      { category: "Oturumlar", feature: "tmux uyumlu kaydırma",                     mobile: "yes",    termux: "yes",          termius: "no" },
-      { category: "Oturumlar", feature: "Yeniden bağlanmada tmux reattach ipuçları", mobile: "yes",   termux: "no",           termius: "no" },
-      { category: "Oturumlar", feature: "Ajan uyarıları (Claude Code / Codex)",      mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "Oturumlar", feature: "Oturum listesini gösteren süregelen bildirim", mobile: "Android", termux: "kısmi",   termius: "no" },
-      { category: "Oturumlar", feature: "Ön plan servisi ve wake lock",              mobile: "Android", termux: "yes",         termius: "kısmi" },
-      { category: "Oturumlar", feature: "Geri çekilmeli otomatik yeniden bağlanma",  mobile: "yes",    termux: "autossh ile",  termius: "yes" },
-      { category: "Dosyalar",  feature: "Yerleşik SFTP dosya aktarımı arayüzü",      mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "Dosyalar",  feature: "Çift bölmeli yerel + uzak gezgin",          mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "Dosyalar",  feature: "Yükleme / indirme kuyruğu",                mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "Dosyalar",  feature: "Uzak yeniden adlandır / sil / oluştur",     mobile: "yes",    termux: "no",           termius: "yes" },
-      { category: "Dosyalar",  feature: "Uzak dosya izinleri görünümü",              mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "Dosyalar",  feature: "Her ana bilgisayar için ada veya tarihe göre sıralama", mobile: "yes", termux: "no", termius: "kısmi" },
-      { category: "Tüneller",  feature: "Yerel port yönlendirme",                   mobile: "yes",    termux: "CLI ile",      termius: "yes" },
-      { category: "Tüneller",  feature: "Sunucu profiliyle kaydedilen tüneller",     mobile: "yes",    termux: "ssh config ile", termius: "yes" },
-      { category: "Tüneller",  feature: "Çalışma zamanında tünel ekle / kaldır",    mobile: "no",     termux: "no",           termius: "yes" },
-      { category: "Anahtarlar", feature: "Parola ile kimlik doğrulama",              mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "Anahtarlar", feature: "Özel anahtarla kimlik doğrulama",          mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "Anahtarlar", feature: "Cihazda anahtar oluşturma",                mobile: "yes",    termux: "ssh-keygen ile", termius: "yes" },
-      { category: "Anahtarlar", feature: "Oluşturulan genel anahtarı paylaş / kaydet", mobile: "yes", termux: "yes",          termius: "yes" },
-      { category: "Yedekleme", feature: "Sunucu yedeğini dışa / içe aktar",         mobile: "yes",    termux: "termux-backup ile", termius: "Pro bulut kasası" },
-      { category: "Yedekleme", feature: "Şifreli yerel yedek dosyası",              mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "Yedekleme", feature: "Hesap gerekmez",                            mobile: "yes",    termux: "yes",          termius: "kısmi" },
-      { category: "Gizlilik ve maliyet", feature: "Pro paywall yok",                 mobile: "yes",    termux: "yes",          termius: "kısmi" },
-      { category: "Gizlilik ve maliyet", feature: "Reklam yok",                      mobile: "yes",    termux: "yes",          termius: "yes" },
-      { category: "Gizlilik ve maliyet", feature: "Analitikten çıkma seçeneği",      mobile: "yes", termux: "analitik yok", termius: "no" },
-      { category: "Gizlilik ve maliyet", feature: "Yalnızca yerel veriler (bulut eşitlemesi yok)", mobile: "yes", termux: "yes", termius: "kısmi" },
-      { category: "Gizlilik ve maliyet", feature: "Güvenli ekran (ekran yakalamayı engelle)", mobile: "yes",  termux: "no",         termius: "no" },
-      { category: "Oturumlar", feature: "Eternal Terminal (dayanıklı oturumlar)",  mobile: "yes",    termux: "CLI ile",      termius: "no" },
-      { category: "Oturumlar", feature: "SSH üzerinden otomatik etserver kurulumu", mobile: "yes",   termux: "no",           termius: "no" },
-      { category: "Oturumlar", feature: "tmux oturum yöneticisi",                  mobile: "yes",    termux: "CLI ile",      termius: "no" },
-      { category: "Oturumlar", feature: "herdr ve Zellij oturum yöneticileri",     mobile: "yes"    , termux: "CLI ile",     termius: "no" },
-      { category: "Oturumlar", feature: "Takılmış bir ajana tek dokunuşla yanıt",  mobile: "yes",    termux: "no",           termius: "no" },
-      { category: "Eklentiler", feature: "Eklenti desteği",                        mobile: "yes",    termux: "paketlerle",   termius: "no" },
-      { category: "Eklentiler", feature: "İstek üzerine kurulan eklenti kataloğu", mobile: "yes",    termux: "no",           termius: "no" }
+      { category: "Bağlantı", feature: "Android ve iOS'ta çalışır",                  mobile: "yes",    termux: "yalnızca Android", termius: "yes", connectbot: "yalnızca Android", serverbox: "yes", blink: "iOS / iPadOS" },
+      { category: "Bağlantı", feature: "Kaydedilmiş sunucu profilleri",              mobile: "yes",    termux: "ssh config ile", termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Bağlantı", feature: "Kaydedilen sunucuları arama",                mobile: "yes",    termux: "no",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "Belgelerde belirtilmemiş" },
+      { category: "Bağlantı", feature: "Sunucu klasörleri / grupları",               mobile: "yes",    termux: "no",           termius: "yes", connectbot: "Belgelerde belirtilmemiş", serverbox: "Etiketler", blink: "Belgelerde belirtilmemiş" },
+      { category: "Bağlantı", feature: "Arama öncelikli Oturum Ekle seçici",         mobile: "Android", termux: "no",          termius: "no", connectbot: "Belgelerde belirtilmemiş", serverbox: "yes", blink: "Belgelerde belirtilmemiş" },
+      { category: "Bağlantı", feature: "Sunucu başına birden çok adres (LAN/VPN dolaşımı)", mobile: "yes", termux: "no",     termius: "no", connectbot: "Belgelerde belirtilmemiş", serverbox: "yes", blink: "Belgelerde belirtilmemiş" },
+      { category: "Bağlantı", feature: "Yeniden kullanılabilir kimlik bilgisi kayıtları", mobile: "yes", termux: "no",         termius: "yes", connectbot: "SSH anahtarları", serverbox: "yes", blink: "SSH anahtarları" },
+      { category: "Bağlantı", feature: "Ana ekran neye dönebileceğini listeler",      mobile: "yes",    termux: "no",           termius: "kısmi", connectbot: "kısmi", serverbox: "Çalışma alanları", blink: "Belgelerde belirtilmemiş" },
+      { category: "Bağlantı", feature: "Çevrimdışı tmux oturum listesi (bağlantı gerekmez)", mobile: "yes", termux: "no",     termius: "no", connectbot: "Belgelerde belirtilmemiş", serverbox: "Belgelerde belirtilmemiş", blink: "Belgelerde belirtilmemiş" },
+      { category: "Bağlantı", feature: "Adres yerine gösterilen sunucu adları",       mobile: "yes",    termux: "ssh config ile",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Bağlantı", feature: "Giriş günlüğü",                              mobile: "yes",    termux: "no",           termius: "Pro", connectbot: "Belgelerde belirtilmemiş", serverbox: "yes", blink: "Belgelerde belirtilmemiş" },
+      { category: "Bağlantı", feature: "Teleport proxy aktarımı (deneysel)",          mobile: "Android", termux: "no",          termius: "no", connectbot: "Belgelerde belirtilmemiş", serverbox: "Belgelerde belirtilmemiş", blink: "Belgelerde belirtilmemiş" },
+      { category: "Bağlantı", feature: "IPv6 ana bilgisayarlar ve yönlendirme hedefleri", mobile: "yes", termux: "yes",         termius: "kısmi", connectbot: "kısmi", serverbox: "Belgelerde belirtilmemiş", blink: "Belgelerde belirtilmemiş" },
+      { category: "Bağlantı", feature: "Seri port terminali", mobile: "Android · USB/UART", termux: "termux-usb + ek araçlar", termius: "Android", connectbot: "Belgelerde belirtilmemiş", serverbox: "Proxmox VE / libvirt", blink: "Belgelerde belirtilmemiş" },
+      { category: "Bağlantı", feature: "Bluetooth Classic seri portu (eşleştirilmiş cihazlar, SPP)", mobile: "Android", termux: "Belgelerde belirtilmemiş", termius: "Belgelerde belirtilmemiş", connectbot: "Belgelerde belirtilmemiş", serverbox: "Belgelerde belirtilmemiş", blink: "Belgelerde belirtilmemiş" },
+      { category: "Bağlantı", feature: "Telnet (şifrelenmemiş)", mobile: "Android", termux: "BusyBox", termius: "yes", connectbot: "yes", serverbox: "Belgelerde belirtilmemiş", blink: "Belgelerde belirtilmemiş" },
+      { category: "Bağlantı", feature: "Onaltılık biçimde USB HID raporları", mobile: "Android", termux: "termux-usb + ek araçlar", termius: "Belgelerde belirtilmemiş", connectbot: "Belgelerde belirtilmemiş", serverbox: "Belgelerde belirtilmemiş", blink: "Belgelerde belirtilmemiş" },
+      { category: "Bağlantı", feature: "Yavaş bağlantı seçenekleri", mobile: "Yavaş bağlantı modu (Android’de varsayılan olarak açık)", termux: "ssh -C / Mosh", termius: "Mosh", connectbot: "Mosh", serverbox: "Mosh", blink: "Mosh" },
+      { category: "Terminal",  feature: "SSH terminali",                              mobile: "yes",    termux: "OpenSSH ile",  termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Terminal",  feature: "xterm-256color emülasyonu",                  mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "xterm_plus", blink: "yes" },
+      { category: "Terminal",  feature: "Yapılandırılabilir geri kaydırma (1.000–50.000 satır)", mobile: "yes", termux: "yapılandırılabilir", termius: "kısmi", connectbot: "yapılandırılabilir", serverbox: "Belgelerde belirtilmemiş", blink: "Belgelerde belirtilmemiş" },
+      { category: "Terminal",  feature: "Terminal içi arama (geri kaydırma)",         mobile: "yes",    termux: "no",           termius: "no", connectbot: "kısmi", serverbox: "Belgelerde belirtilmemiş", blink: "Belgelerde belirtilmemiş" },
+      { category: "Terminal",  feature: "Ek tuş satırı (ESC/TAB/CTRL/…)",            mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Terminal",  feature: "Sıkıştırarak metin boyutlandırma",           mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "Belgelerde belirtilmemiş", blink: "yes" },
+      { category: "Terminal",  feature: "Çift dokunarak bölmeyi tam ekrana al",        mobile: "yes",    termux: "no",           termius: "no", connectbot: "Belgelerde belirtilmemiş", serverbox: "kısmi", blink: "Belgelerde belirtilmemiş" },
+      { category: "Terminal",  feature: "Terminaldeki tıklanabilir URL'ler",          mobile: "yes",    termux: "kısmi",        termius: "yes", connectbot: "yes", serverbox: "Belgelerde belirtilmemiş", blink: "kısmi" },
+      { category: "Terminal",  feature: "Metin seçimi: kopyala / paylaş / tümünü seç", mobile: "yes", termux: "yes",          termius: "yes", connectbot: "kısmi", serverbox: "kısmi", blink: "kısmi" },
+      { category: "Terminal",  feature: "Donanım / Bluetooth klavye desteği",         mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Terminal",  feature: "Kabuk entegrasyonu (OSC 133)",               mobile: "yes",    termux: "no",           termius: "no", connectbot: "Belgelerde belirtilmemiş", serverbox: "yes", blink: "Belgelerde belirtilmemiş" },
+      { category: "Terminal",  feature: "Satır içi görüntüler (Kitty grafikleri)",     mobile: "yes",    termux: "no",           termius: "no", connectbot: "yes", serverbox: "Belgelerde belirtilmemiş", blink: "Belgelerde belirtilmemiş" },
+      { category: "Terminal",  feature: "Uygulamanın çizdiği mozaik glifler (chafa, ANSI sanatı)", mobile: "yes", termux: "yazı tipine bağlı", termius: "no", connectbot: "Belgelerde belirtilmemiş", serverbox: "Belgelerde belirtilmemiş", blink: "Belgelerde belirtilmemiş" },
+      { category: "Terminal",  feature: "Fare modlu TUI'lerde dokunuş tıklama sayılır", mobile: "yes", termux: "yes",        termius: "no", connectbot: "kısmi", serverbox: "Belgelerde belirtilmemiş", blink: "kısmi" },
+      { category: "Terminal",  feature: "Nerd Font / powerline glif oluşturma",       mobile: "yes",     termux: "yapılandırılabilir", termius: "kısmi", connectbot: "yapılandırılabilir", serverbox: "yapılandırılabilir", blink: "yapılandırılabilir" },
+      { category: "Oturumlar", feature: "Eşzamanlı birden çok SSH oturumu",          mobile: "en fazla 8", termux: "yes", termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Oturumlar", feature: "Izgara bölme düzeni",                       mobile: "yes",    termux: "tmux ile",     termius: "Sekmeler ve bölünmüş görünüm", connectbot: "Belgelerde belirtilmemiş", serverbox: "yes", blink: "iPadOS Split View" },
+      { category: "Oturumlar", feature: "tmux uyumlu kaydırma",                     mobile: "yes",    termux: "yes",          termius: "no", connectbot: "Belgelerde belirtilmemiş", serverbox: "kısmi", blink: "tmux (mouse on)" },
+      { category: "Oturumlar", feature: "Yeniden bağlanmada tmux reattach ipuçları", mobile: "yes",   termux: "no",           termius: "no", connectbot: "Belgelerde belirtilmemiş", serverbox: "Oturuma otomatik katılma", blink: "tmux attach" },
+      { category: "Oturumlar", feature: "Ajan uyarıları (Claude Code / Codex)",      mobile: "yes",    termux: "no",           termius: "no", connectbot: "Belgelerde belirtilmemiş", serverbox: "OSC 7501", blink: "Belgelerde belirtilmemiş" },
+      { category: "Oturumlar", feature: "Oturum listesini gösteren süregelen bildirim", mobile: "Android", termux: "kısmi",   termius: "no", connectbot: "Android", serverbox: "Android", blink: "Belgelerde belirtilmemiş" },
+      { category: "Oturumlar", feature: "Ön plan servisi ve wake lock",              mobile: "Android", termux: "yes",         termius: "kısmi", connectbot: "Android", serverbox: "Android", blink: "Belgelerde belirtilmemiş" },
+      { category: "Oturumlar", feature: "Geri çekilmeli otomatik yeniden bağlanma",  mobile: "yes",    termux: "autossh ile",  termius: "yes", connectbot: "Otomatik yeniden bağlanma", serverbox: "Otomatik yeniden bağlanma", blink: "Belgelerde belirtilmemiş" },
+      { category: "Dosyalar",  feature: "Yerleşik SFTP dosya aktarımı arayüzü",      mobile: "yes",    termux: "no",           termius: "yes", connectbot: "Z-Modem (SFTP yok)", serverbox: "yes", blink: "Files.app" },
+      { category: "Dosyalar",  feature: "Çift bölmeli yerel + uzak gezgin",          mobile: "yes",    termux: "no",           termius: "yes", connectbot: "Belgelerde belirtilmemiş", serverbox: "kısmi", blink: "Belgelerde belirtilmemiş" },
+      { category: "Dosyalar",  feature: "Yükleme / indirme kuyruğu",                mobile: "yes",    termux: "no",           termius: "yes", connectbot: "Belgelerde belirtilmemiş", serverbox: "kısmi", blink: "Files.app" },
+      { category: "Dosyalar",  feature: "Uzak yeniden adlandır / sil / oluştur",     mobile: "yes",    termux: "sftp",           termius: "yes", connectbot: "CLI ile", serverbox: "yes", blink: "Files.app" },
+      { category: "Dosyalar",  feature: "Uzak dosya izinleri görünümü",              mobile: "yes",    termux: "sftp (ls -l)",           termius: "Belgelerde belirtilmemiş", connectbot: "CLI ile", serverbox: "yes", blink: "CLI ile" },
+      { category: "Dosyalar",  feature: "Her ana bilgisayar için ada veya tarihe göre sıralama", mobile: "yes", termux: "no", termius: "kısmi", connectbot: "Belgelerde belirtilmemiş", serverbox: "Belgelerde belirtilmemiş", blink: "Belgelerde belirtilmemiş" },
+      { category: "Tüneller",  feature: "Yerel port yönlendirme",                   mobile: "yes",    termux: "CLI ile",      termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Tüneller",  feature: "Sunucu profiliyle kaydedilen tüneller",     mobile: "yes",    termux: "ssh config ile", termius: "yes", connectbot: "yes", serverbox: "yes", blink: "LocalForward" },
+      { category: "Tüneller",  feature: "Çalışma zamanında tünel ekle / kaldır",    mobile: "yes",     termux: "OpenSSH (ssh -O)",           termius: "yes", connectbot: "yes", serverbox: "Belgelerde belirtilmemiş", blink: "ControlMaster" },
+      { category: "Anahtarlar", feature: "Parola ile kimlik doğrulama",              mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Anahtarlar", feature: "Özel anahtarla kimlik doğrulama",          mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Anahtarlar", feature: "Cihazda anahtar oluşturma",                mobile: "yes",    termux: "ssh-keygen ile", termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Anahtarlar", feature: "Oluşturulan genel anahtarı paylaş / kaydet", mobile: "yes", termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "Belgelerde belirtilmemiş", blink: "ssh-copy-id" },
+      { category: "Yedekleme", feature: "Sunucu yedeğini dışa / içe aktar",         mobile: "yes",    termux: "termux-backup ile", termius: "Pro bulut kasası", connectbot: "JSON", serverbox: "yes", blink: "iCloud (İsteğe bağlı eşitleme)" },
+      { category: "Yedekleme", feature: "Şifreli yerel yedek dosyası",              mobile: "yes",    termux: "no",           termius: "no", connectbot: "Belgelerde belirtilmemiş", serverbox: "yes", blink: "Belgelerde belirtilmemiş" },
+      { category: "Yedekleme", feature: "Hesap gerekmez",                            mobile: "yes",    termux: "yes",          termius: "kısmi", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Gizlilik ve maliyet", feature: "Ücretsiz SSH, SFTP ve yerel port yönlendirme",                 mobile: "yes",    termux: "OpenSSH",          termius: "Starter", connectbot: "SSH + Tüneller", serverbox: "yes", blink: "Ücretsiz deneme" },
+      { category: "Gizlilik ve maliyet", feature: "Reklam yok",                      mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "Belgelerde belirtilmemiş" },
+      { category: "Gizlilik ve maliyet", feature: "Analitikten çıkma seçeneği",      mobile: "yes", termux: "analitik yok", termius: "kısmi", connectbot: "analitik yok", serverbox: "yes", blink: "Belgelerde belirtilmemiş" },
+      { category: "Gizlilik ve maliyet", feature: "Yalnızca yerel veriler (bulut eşitlemesi yok)", mobile: "yes", termux: "yes", termius: "Starter", connectbot: "yes", serverbox: "İsteğe bağlı eşitleme", blink: "İsteğe bağlı eşitleme" },
+      { category: "Gizlilik ve maliyet", feature: "Güvenli ekran (ekran yakalamayı engelle)", mobile: "yes",  termux: "no",         termius: "no", connectbot: "Belgelerde belirtilmemiş", serverbox: "Belgelerde belirtilmemiş", blink: "Belgelerde belirtilmemiş" },
+      { category: "Oturumlar", feature: "Eternal Terminal (dayanıklı oturumlar)",  mobile: "yes",    termux: "CLI ile",      termius: "no", connectbot: "Belgelerde belirtilmemiş", serverbox: "Belgelerde belirtilmemiş", blink: "Belgelerde belirtilmemiş" },
+      { category: "Oturumlar", feature: "SSH üzerinden otomatik etserver kurulumu", mobile: "yes",   termux: "no",           termius: "no", connectbot: "Belgelerde belirtilmemiş", serverbox: "Belgelerde belirtilmemiş", blink: "Belgelerde belirtilmemiş" },
+      { category: "Oturumlar", feature: "tmux oturum yöneticisi",                  mobile: "yes",    termux: "CLI ile",      termius: "no", connectbot: "CLI ile", serverbox: "yes", blink: "CLI ile" },
+      { category: "Oturumlar", feature: "tmux oturumlarını etikete göre arama", mobile: "Android", termux: "Belgelerde belirtilmemiş", termius: "Belgelerde belirtilmemiş", connectbot: "Belgelerde belirtilmemiş", serverbox: "Belgelerde belirtilmemiş", blink: "Belgelerde belirtilmemiş" },
+      { category: "Oturumlar", feature: "herdr ve Zellij oturum yöneticileri",     mobile: "yes"    , termux: "CLI ile",     termius: "no", connectbot: "CLI ile", serverbox: "CLI ile", blink: "CLI ile" },
+      { category: "Oturumlar", feature: "Takılmış bir ajana tek dokunuşla yanıt",  mobile: "yes",    termux: "no",           termius: "no", connectbot: "Belgelerde belirtilmemiş", serverbox: "Belgelerde belirtilmemiş", blink: "Belgelerde belirtilmemiş" },
+      { category: "Eklentiler", feature: "Eklenti desteği",                        mobile: "yes",    termux: "paketlerle",   termius: "no", connectbot: "Belgelerde belirtilmemiş", serverbox: "yes", blink: "Belgelerde belirtilmemiş" },
+      { category: "Eklentiler", feature: "İstek üzerine kurulan eklenti kataloğu", mobile: "yes",    termux: "no",           termius: "no", connectbot: "Belgelerde belirtilmemiş", serverbox: "yes", blink: "Belgelerde belirtilmemiş" }
     ],
     agentAppsHeading: "Mobile SSH ile yapay zeka kodlama ajanı uygulamaları",
     agentAppsIntro:
-      "Yalnızca kodlama ajanlarını — Claude Code, Codex ve benzerlerini — telefonundan yönetmek için var olan, hızla büyüyen bir uygulama kategorisi mevcut. Bazıları üçüncü taraf SSH veya aktarım uygulamalarıdır (Onepilot, Happy, Omnara, Moshi, Orca, T3 Code, Paseo); OpenAI ve Anthropic artık bunu yerel olarak da sunuyor: ChatGPT uygulamasının içinde Codex, Claude uygulamasının içinde Claude Code, her ikisi de sağlayıcının kendi bulutunda çalışıyor. Mobile SSH bunların hepsiyle örtüşür — bu ajanları SSH üzerinden çalıştırabilir ve sana ihtiyaç duyduklarında uyarı alabilirsin — ancak işe diğer taraftan yaklaşır: önce genel, doğrudan bir SSH istemcisidir, sonra bir ajan yardımcısıdır.",
+      "Mobile SSH, sunucunuza doğrudan SSH üzerinden bağlanır. Android’de Chat kaydırma çubuğunu sürükleyerek Claude Code veya Codex’e gönderdiğiniz bir isteme dönebilirsiniz. Tablodaki metni kopyalamak için seçin. tmux yöneticisinde ada veya etikete göre oturum arayabilirsiniz.",
     agentAppsRows: [
-      { feature: "Kodlama ajanlarını telefonundan çalıştırır",             mobile: "yes", onepilot: "yes",          happy: "yes",         omnara: "yes", moshi: "yes", orca: "yes",     t3code: "yes", paseo: "yes", chatgpt: "yes",          claude: "yes" },
-      { feature: "Herhangi bir kodlama ajanıyla çalışır (tek sağlayıcıyla değil)", mobile: "yes", onepilot: "yes", happy: "Claude Code", omnara: "yes", moshi: "yes", orca: "yes",     t3code: "Desteklenen sağlayıcılar", paseo: "Desteklenen sağlayıcılar + ACP", chatgpt: "yalnızca Codex", claude: "yalnızca Claude Code" },
-      { feature: "Kendi makinende çalışır (sağlayıcı bulutunda değil)",     mobile: "yes", onepilot: "yes",          happy: "yes",         omnara: "yes", moshi: "yes", orca: "yes",     t3code: "yes", paseo: "yes", chatgpt: "no",           claude: "kısmi" },
-      { feature: "Doğrudan SSH — bulut aktarımı yok",                      mobile: "yes", onepilot: "yes",          happy: "no",          omnara: "no", moshi: "yes", orca: "no",      t3code: "Yalnızca bilgisayarda", paseo: "Yalnızca bilgisayarda/CLI ile", chatgpt: "no",           claude: "no" },
-      { feature: "Genel SSH terminali (herhangi bir komutu çalıştır)",     mobile: "yes", onepilot: "yes",          happy: "no",          omnara: "kısmi", moshi: "yes", orca: "Eşleştirilmiş bilgisayar terminali",   t3code: "Eşleştirilmiş makinenin terminali", paseo: "Arka plan hizmeti üzerinden terminal", chatgpt: "no",           claude: "no" },
-      { feature: "SFTP dosya aktarımı",                                    mobile: "yes", onepilot: "kısmi",        happy: "no",          omnara: "no", moshi: "Çelişkili belgeler", orca: "Yalnızca bilgisayarda",      t3code: "Belgelenmemiş", paseo: "Belgelenmemiş", chatgpt: "no",           claude: "no" },
-      { feature: "Yerel port yönlendirme",                                 mobile: "yes", onepilot: "yes",          happy: "no",          omnara: "no", moshi: "Geliştirme önizlemeleri (Pro)", orca: "Yalnızca bilgisayarda",      t3code: "Belgelenmemiş", paseo: "HTTP hizmet önizlemeleri", chatgpt: "no",           claude: "no" },
-      { feature: "tmux oturum yöneticisi",                                 mobile: "yes", onepilot: "kısmi",        happy: "no",          omnara: "no", moshi: "Pro", orca: "Belgelenmemiş",      t3code: "Belgelenmemiş", paseo: "Belgelenmemiş", chatgpt: "no",           claude: "no" },
-      { feature: "Kendi kurduğunuz bir ajanla çalışır",                    mobile: "yes", onepilot: "yes",          happy: "yes",         omnara: "yes", moshi: "yes", orca: "yes",     t3code: "yes", paseo: "yes", chatgpt: "no",           claude: "no" },
-      { feature: "Ajan bildirimleri (bağlı ajan girdi beklediğinde)", mobile: "yes", onepilot: "yes",   happy: "yes",         omnara: "yes", moshi: "yes", orca: "yes",     t3code: "T3 Connect hesabı", paseo: "yes", chatgpt: "yes",          claude: "yes" },
-      { feature: "Ajan istemlerini tek dokunuşla onayla/reddet",           mobile: "yes", onepilot: "yes",          happy: "yes",         omnara: "yes", moshi: "Denemeden sonra Pro", orca: "Desteklenen ajanlar",     t3code: "yes", paseo: "Desteklenen ajanlar", chatgpt: "yes",          claude: "yes" },
-      { feature: "Sıfır sunucu veya SSH kurulumu",                         mobile: "no",  onepilot: "no",           happy: "kısmi",       omnara: "kısmi", moshi: "no", orca: "Bilgisayarla eşleştirme",   t3code: "Sunucu + eşleştirme", paseo: "Arka plan hizmeti + eşleştirme", chatgpt: "yes",          claude: "yes" },
-      { feature: "Android ve iOS",                                         mobile: "yes", onepilot: "yalnızca iOS", happy: "yes",         omnara: "yes", moshi: "yes", orca: "yes",     t3code: "yes", paseo: "yes", chatgpt: "yes",          claude: "yes" },
-      { feature: "Hesap gerekmez",                                         mobile: "yes", onepilot: "yes",          happy: "yes",         omnara: "no", moshi: "yes", orca: "LAN/Tailscale; Relay hesap gerektirir",      t3code: "LAN/Tailscale; T3 Connect hesap gerektirir", paseo: "yes", chatgpt: "no",           claude: "no" },
-      { feature: "Pro paywall yok (tüm özellikler ücretsiz)",              mobile: "yes", onepilot: "no",           happy: "no",          omnara: "no", moshi: "no", orca: "yes",      t3code: "yes", paseo: "yes", chatgpt: "ücretsiz katman", claude: "no" },
-      { feature: "Açık kaynak",                                            mobile: "Apache 2.0",  onepilot: "no",           happy: "MIT",         omnara: "Apache", moshi: "no", orca: "MIT",  t3code: "MIT", paseo: "Apache 2.0", chatgpt: "no",           claude: "no" }
+      { feature: "Ajanla sohbet veya canlı döküm", mobile: "Android · Claude Code, Codex", cursor: "yes", copilot: "yes", chatgpt: "yes", claude: "yes", onepilot: "yes", happy: "yes", moshi: "Pro", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "Birden fazla kodlama ajanını destekler", mobile: "yes", cursor: "Grok Build", copilot: "Copilot, Claude, Codex", chatgpt: "yalnızca Codex", claude: "yalnızca Claude Code", onepilot: "yes", happy: "Claude Code, Codex, Gemini, Grok + ACP", moshi: "yes", orca: "yes", t3code: "Desteklenen sağlayıcılar", paseo: "Desteklenen sağlayıcılar + ACP" },
+      { feature: "Kendi makinende çalışır (sağlayıcı bulutunda değil)", mobile: "yes", cursor: "Grok Build TUI", copilot: "Copilot CLI", chatgpt: "Codex Remote", claude: "Remote Control", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "Doğrudan SSH — bulut aktarımı yok", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "yes", orca: "no", t3code: "Yalnızca bilgisayarda", paseo: "Yalnızca bilgisayarda/CLI ile" },
+      { feature: "Genel SSH terminali (herhangi bir komutu çalıştır)", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "yes", orca: "Eşleştirilmiş bilgisayar terminali", t3code: "Eşleştirilmiş makinenin terminali", paseo: "Arka plan hizmeti üzerinden terminal" },
+      { feature: "SFTP dosya aktarımı", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "Belgelenmemiş", happy: "no", moshi: "Çelişkili belgeler", orca: "Yalnızca bilgisayarda", t3code: "Belgelenmemiş", paseo: "Belgelenmemiş" },
+      { feature: "Yerel port yönlendirme", mobile: "yes", cursor: "Belgelenmemiş", copilot: "Belgelenmemiş", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "Geliştirme önizlemeleri (Pro)", orca: "Yalnızca bilgisayarda", t3code: "Yalnızca bilgisayarda", paseo: "HTTP hizmet önizlemeleri" },
+      { feature: "tmux oturum yöneticisi", mobile: "yes", cursor: "Belgelenmemiş", copilot: "Belgelenmemiş", chatgpt: "no", claude: "no", onepilot: "Belgelenmemiş", happy: "no", moshi: "Pro", orca: "Belgelenmemiş", t3code: "Belgelenmemiş", paseo: "Belgelenmemiş" },
+      { feature: "Kendi kurduğunuz bir ajanla çalışır", mobile: "yes", cursor: "Grok Build", copilot: "Copilot CLI", chatgpt: "Codex", claude: "Claude Code", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "Ajan bildirimleri (bağlı ajan girdi beklediğinde)", mobile: "yes", cursor: "yes", copilot: "Belgelenmemiş", chatgpt: "yes", claude: "yes", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "T3 Connect hesabı", paseo: "yes" },
+      { feature: "Ajan istemlerini tek dokunuşla onayla/reddet", mobile: "yes", cursor: "Bir kez izin ver (TUI)", copilot: "Copilot CLI", chatgpt: "yes", claude: "yes", onepilot: "Claude Code", happy: "yes", moshi: "Denemeden sonra Pro", orca: "Desteklenen ajanlar", t3code: "yes", paseo: "Desteklenen ajanlar" },
+      { feature: "Sıfır sunucu veya SSH kurulumu", mobile: "no", cursor: "Cloud Agents", copilot: "yes", chatgpt: "Codex Cloud", claude: "claude.ai/code", onepilot: "no", happy: "Bilgisayarla eşleştirme", moshi: "no", orca: "Bilgisayarla eşleştirme", t3code: "Sunucu + eşleştirme", paseo: "Arka plan hizmeti + eşleştirme" },
+      { feature: "Android ve iOS", mobile: "yes", cursor: "yes", copilot: "yes", chatgpt: "yes", claude: "yes", onepilot: "yalnızca iOS", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "Hesap gerekmez", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "yes", moshi: "yes", orca: "LAN/Tailscale; Relay hesap gerektirir", t3code: "LAN/Tailscale; T3 Connect hesap gerektirir", paseo: "yes" },
+      { feature: "Pro paywall yok (tüm özellikler ücretsiz)", mobile: "yes", cursor: "no", copilot: "Copilot Free · Chat", chatgpt: "ücretsiz katman", claude: "no", onepilot: "no", happy: "ücretsiz katman", moshi: "no", orca: "yes", t3code: "ücretsiz katman", paseo: "yes" },
+      { feature: "Açık kaynak", mobile: "Apache 2.0", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "no", happy: "MIT", moshi: "no", orca: "MIT", t3code: "MIT", paseo: "Apache 2.0" }
     ],
     agentAppsNote:
-      "Yerel ChatGPT ve Claude uygulamaları, tek bir sağlayıcının ajanını sıfır kurulumla çalıştırmanın en sorunsuz yoludur — sunucu yok, yalnızca bir hesap — ve cilalı, tek dokunuşla onayla/reddet ekranı eklerler. İşin püf noktası: yalnızca kendi modellerini kendi bulutlarında çalıştırırlar, genel terminal yok, SFTP veya tünel yok, kendi makineni getirme yok ve ücretli ya da hesaba bağlıdırlar. Onepilot, Happy ve Omnara ajanı senin denetlediğin donanımda tutar (Onepilot doğrudan SSH ile; Happy ve Omnara bir bulut aktarımı ile ve Omnara bir hesap gerektirir). Mobile SSH hesap veya sağlayıcı aktarımı olmadan doğrudan kendi sunucuna bağlanır, tam bir terminal, SFTP ve port yönlendirmenin yanında herhangi bir ajanı çalıştırır ve her özellik ücretsizdir. Artık ajan istemlerini onlarla aynı şekilde yanıtlıyor — her bağlantıdaki her ajanı gösteren bir Ajanlar listesi ve her seçenek için bir düğme — aradaki fark, ajanın senin makinende çalışması ve yanıtın kendi SSH bağlantın üzerinden gitmesi. Ödünleşim ise hep olduğu gibi: sunucuyu sen getirirsin ve ajanın kancasının oraya bir kez kurulması gerekir.",
-    agentAppsSourcesNote: "2026-09-19 tarihinde kontrol edildi. Moshi’nin doğrudan SSH terminali, ajan olayları ve onayları için sunduğu isteğe bağlı arka uç hizmetinden ayrıdır. Android mağaza sayfası SFTP desteğini duyurur, ancak ayrıntılı belgeleri SCP yüklemelerini ve geliştirme sunucusu önizlemelerini açıklar; ilgili hücreler buna göre açıklamalar içerir. Orca’nın mobil uygulaması bilgisayardaki Orca ile eşleşir: LAN/Tailscale, Orca hesabı olmadan çalışabilirken Relay hesap gerektirir. Yalnızca bilgisayarda kullanılabilen ve belgelenmemiş özellikler tabloda belirtilmiştir. T3 Code ve Paseo 2026-10-05 tarihinde kontrol edildi. Her ikisi de ajanları ve terminalleri bir yardımcı sunucu üzerinden çalıştırır; mobil bağlantılar özel bir ağ veya kendi aktarım hizmetlerini kullanabilir. SSH bağlantıları yalnızca bilgisayarda kullanılabilir (Paseo için CLI üzerinden de kullanılabilir). T3 Code’un mobil anlık bildirimleri T3 Connect hesabı gerektirir; doğrudan eşleştirme hesap gerektirmez. Her iki istemci de ücretsizdir; ajan sağlayıcılarının ücretleri geçerliliğini korur.",
+      "Chat için sunucuda Python 3.8 veya üzeri gerekir. Mesaj veya dosya göndermek için ayrıca ajanın kancaları gerekir. Happy, Orca, T3 Code ve Paseo yardımcı yazılıma bağlanır. ChatGPT (Codex Remote) ve Claude (Remote Control), bilgisayarınızda çalışan kendi ajanlarını yönetmenizi sağlar.",
+    agentAppsSourcesNote: "Grok Build (Cursor) için Cloud Agents içeren bir plan gerekir. Remote Control bilgisayarınızda araç çalıştırabilir. GitHub Mobile ile yerel Copilot CLI oturumundan gelen istekleri onaylayabilirsiniz. Kuruluş ilkeleri izin veriyorsa ücretli Copilot planları bulut görevlerini, kendi sunucunuzdaki GitHub Actions çalıştırıcılarını ve Claude ile Codex önizlemelerini destekler. Moshi, Google Play’de SFTP desteğinden söz ederken belgelerinde SCP ile yüklemeyi anlatır. Ajan sağlayıcıları ayrıca ücret alabilir. 26 Aralık 2026 tarihinde kontrol edildi.",
   },
   privacy: {
     metaTitle: "Gizlilik Politikası | Mobile SSH",
@@ -623,6 +679,7 @@ export const tr: Dict = {
         heading: "Ağ üzerinden gönderilen bilgiler",
         body: "SSH giriş bilgisi kimlik kontrolünden sonra ayarlı sunucu/bastionlara gider. Terminal, SFTP, VNC ve yönlendirme seçtiğiniz hedefe gider. Eklenti kataloğu/indirme ayarlı kaynağa erişir. Android VPN/proxy, başka uygulama trafiği ve DNS'yi rotaya göre SSH, WireGuard, Shadowsocks veya OpenVPN üzerinden taşır. Bu trafik Mobile SSH analitiğine veya bulut depolamaya gönderilmez. Cihaz üzerindeki bir konuşma modeli için İndir'e dokunduğunuzda uygulama dosyayı Hugging Face'ten alır; Hugging Face sesinizi, sunucularınızı veya kimlik bilgilerinizi değil, sıradan bir indirme isteğini alır. İsteğe bağlı VPN kurulumu eklentisiyle uygulama, girdiğiniz bulut kimlik bilgilerini kullanarak sunucu oluşturma, denetleme veya silme isteklerini telefondan doğrudan seçtiğiniz bulut sağlayıcısına gönderir."
       },
+      { heading: "Doğrudan bağlantılar (Android)", body: "Telnet, parolaları ve verileri şifrelemeden gönderir. Yalnızca güvendiğiniz ağlarda kullanın. Kayıtlı SSH kimlik bilgileri ayrı tutulur." },
       { heading: "Android'de sesli asistan (deneysel)", body: "Sesli asistan deneyseldir ve varsayılan olarak kapalıdır; Ayarlar'dan etkinleştirene kadar hiçbir şey yapmaz. Mikrofon yalnızca başlattığınız bir konuşma etkinken, bir mikrofon düğmesini basılı tutarken veya bir ses profili kaydederken kayıt yapar; bir konuşma dinleyebildiği sürece Android bir bildirim gösterir. Bu telefondaki Gemma ile konuşma cihazda tanınır ve yanıtlanır: ses ve dökümler Mobile SSH'e, bir ses sunucusuna veya Google'a gönderilmez. Gemma'nın önerdiği komutlar yalnızca konuşmanın denetlediği sunucuda ve yalnızca siz onayladıktan sonra çalışır; kısa bir salt okunur denetim listesi bunun dışındadır. Claude Code veya Codex için dikte ettiğiniz bir istem, sunucunuzdaki o ajana ancak siz onayladıktan veya Gönder'e dokunduktan sonra yazılır; ajan onu terminaline yazılmış bir istem gibi işler ve hesabınızla kendi sağlayıcısına gönderir. Yanıtlar telefonunuzda yüklü metin okuma sesleriyle seslendirilir; bir ses eksikse uygulama telefonunuzun konuşma motorundan onu indirmesini isteyebilir. Kendi çalıştırdığınız bir ses sunucusuyla ses, dökümler ve yanıtlar o sunucuya gider: uygulama onu kayıtlı sunucularınızdan birine kurduysa SSH bağlantınız üzerinden, özel bir ses sunucusu adresi girdiyseniz şifreli bir bağlantı (wss) üzerinden. Bu sunucu bunları orada yapılandırdığınız konuşma veya yapay zekâ sağlayıcılarına, onların koşullarıyla gönderebilir. ElevenLabs sesini kullanırsanız telefon, ElevenLabs eklentisinde kayıtlı API anahtarıyla ElevenLabs'ten tek kullanımlık bir belirteç alır ve ses sunucunuza yalnızca bu belirteci iletir; sunucu yanıt metnini seslendirilmesi için ElevenLabs'e gönderir. Android konuşma tanıma ve klavyeyle sesli yazma, telefonunuzun konuşma sağlayıcısı tarafından yürütülür ve çevrimiçi hizmetler kullanabilir. Ses eşleştirme için bir ses profili yalnızca ses sunucunuza gönderilir ve orada saklanır. Ses kaydı asla analitiğe gönderilmez; hata ayıklama kayıtları onu yalnızca bunu ayrıca açarsanız içerir." },
       { heading: "Android'de istem şablonları (deneysel)", body: "İstem şablonları, Ayarlar'dan açana kadar kapalı kalan deneysel bir özelliktir. Şablonlar telefonda şifreli saklanır ve yedeklere dahil edilmez. Kayıtlı bir sunucuda şablon varsa uygulama o sunucudaki ev klasörünüze küçük bir yardımcı program kurar ve kullanıcı crontab'ınıza, yardımcıyı her dakika çalıştıran işaretli bir satır ekler. Yardımcı, şablonların ve çalıştırma sonuçlarının kopyalarını sunucuda tutar ve onları orada zaten kurulu ve oturum açılmış Claude Code veya Codex komut satırı aracıyla çalıştırır; bu araç istemi ve okuduğu dosyaları hesabınızla ve o sağlayıcının koşullarıyla kendi sağlayıcısına gönderir. Çalıştırmalar salt okunurdur. Telefon bağlandığınızda şablonları SSH üzerinden eşitler, sonuçları okur ve sonuçları en fazla 30 gün şifreli tutar. Gemma ile şablon yazmak veya düzeltmek telefonda gerçekleşir. Sunucudan kaldır, yardımcıyı ve crontab satırını siler; sunucuda tutulan şablonları ve çalıştırma geçmişini de silebilir. Mobile SSH şablonlarınızı, istemlerinizi veya sonuçlarınızı almaz." },
       { heading: "Android'de kodlama ajanı Sohbeti", body: "Claude Code veya Codex konuşmalarını göstermek için uygulama sunucunuza küçük bir yardımcı program yükler ve ajanların oturum dosyalarını orada SSH üzerinden okur. Yardımcı, konuşma sayfalarını ev klasörünüzde önbelleğe alabilir; telefon da son sayfaları uygulamanın özel depolamasında en fazla 30 gün, yedeklerin dışında tutar. Ajan kancalarını kurarsanız yardımcı, o sunucudaki ajanların kanca ayarlarına Mobile SSH girdileri ekler. Sohbet'ten gönderdiğiniz metin sunucunuzdaki o ajana iletilir ve ajan onu terminaline yazılmış bir istem gibi işler." },
@@ -638,7 +695,7 @@ export const tr: Dict = {
       { heading: "Kullanım analizi", body: "Analiz etkinleştirildiğinde Mobile SSH, uygulamayı geliştirmek için özellik etkileşimlerini (VPN/proxy kullanımı ve terminal çoklayıcı türü dahil), bağlantı tanılama verilerini, uygulama ve işletim sistemi sürümlerini, cihaz modelini, dili ve geçici bir oturum kimliğini HTTPS üzerinden Aptabase'e gönderir. Aptabase, ülke veya bölgeyi ve günlük takma adlı bir tanımlayıcıyı belirlemek için isteğin IP adresini ve User-Agent bilgisini işler; orijinal IP adresini veya User-Agent bilgisini analiz verileriyle birlikte saklamaz. Olaylar; gezinme trafiği, DNS sorguları, sunucu adresleri, kullanıcı adları, kimlik bilgileri, komutlar, dosya içerikleri, ses kayıtları, dökümler, istemler veya şablonlar içermez. Analiz onayı istemini gösteren Android sürümleri açık onay gerektirir; eski Android sürümlerinde ve iOS'ta analiz varsayılan olarak açıktır. Tüm özellikler analiz olmadan çalışır. Ayarlar'dan veri toplama durdurulabilir; iOS'ta önceden kuyruğa alınmış olaylar yine de gönderilebilir. Android'deki onay cihaza özeldir ve yedeklerden geri yüklenmez. [Aptabase'in veri işleme sözleşmesine](https://aptabase.com/legal/dpa) bakın." },
       {
         "heading": "Dışa aktardığınız yedekler",
-        "body": "Tam yedek envanter/ayarları, Android ayrıca VPN/proxy içerir. Parola dosyayı şifreler; yoksa parola ve özel anahtar açık metindir. Kaydetme/paylaşma hedefini siz seçersiniz. SSH güveni, etkin oturum ve sistem klasör izni dışarıda kalır. Önizleme uygulanacak bölümleri ve güvenlik ayarlarını gösterir. İstem şablonları, indirilen konuşma modelleri, ses sunucusu ayarları, VPN kurulumu kimlik bilgileri ve önbellekteki Sohbet veya çalıştırma geçmişi dahil edilmez."
+        "body": "Tam yedek envanter/ayarları, Android ayrıca VPN/proxy içerir. Parola dosyayı şifreler; yoksa parola ve özel anahtar açık metindir. Kaydetme/paylaşma hedefini siz seçersiniz. SSH güveni, etkin oturum ve sistem klasör izni dışarıda kalır. Önizleme uygulanacak bölümleri ve güvenlik ayarlarını gösterir. İstem şablonları, indirilen konuşma modelleri, ses sunucusu ayarları, VPN kurulumu kimlik bilgileri ve önbellekteki Sohbet veya çalıştırma geçmişi dahil edilmez. Yavaş bağlantı modu ve USB HID ayarları ilk cihazda kalır ve Android yedeklerine dahil edilmez."
       },
       {
         "heading": "Android VPN yönlendirmesi",
@@ -659,6 +716,8 @@ export const tr: Dict = {
         "label": "USB ve NFC (Android)",
         "body": "FIDO2 fiziksel anahtarla kayıt veya SSH imzası için kullanılır; gerektiğinde USB izni, dokunma/PIN onayı istenir."
       },
+      { label: "USB seri port / UART · USB HID (Android)", body: "Android her USB adaptörü veya HID cihazı için erişim ister. Uygulama HID raporlarını cihazda işler ve bağlantı kesildiğinde görüntülenen geçmişi siler." },
+      { label: "Bluetooth (Android)", body: "Yakındaki cihazlar izni, eşleştirilmiş bir Bluetooth Classic SPP cihazını seçip bağlanmanızı sağlar. Uygulama cihaz taraması yapmaz ve konum istemez." },
       { label: "Mikrofon (Android)", body: "yalnızca başlattığınız sesli konuşmalar ve bas-konuş için ve bir ses profili kaydetmek için kullanılır. Bir konuşma dinleyebildiği sürece bir bildirim gösterilir." },
       { label: "Ses ayarları (Android)", body: "asistanı telefon, hoparlör, kulaklık veya araç sesi üzerinden çalmak için kullanılır." },
       { label: "Varsayılan asistan (Android, isteğe bağlı)", body: "Mobile SSH'i telefonun asistanı olarak seçerseniz kulaklıkta uzun basış, telefon kilitliyken de bir konuşmayı başlatabilir veya sürdürebilir; konuşma metni kilidi açana kadar gizli kalır." },
@@ -714,6 +773,7 @@ export const tr: Dict = {
     noticesIntro: "Mobile SSH aşağıdaki açık kaynak kütüphaneler ve üçüncü taraf bileşenler üzerine kurulmuştur. Her biri kendi lisansı kapsamında kullanılır.",
     notices: [
       { name: "JSch (mwiede fork) — Android",        license: "BSD 3-clause", url: "https://github.com/mwiede/jsch", licenseUrl: "/licenses/android-third-party-notices.txt" },
+      { name: "usb-serial-for-android — Android", license: "MIT", url: "https://github.com/mik3y/usb-serial-for-android", licenseUrl: "/licenses/usb-serial-for-android-MIT.txt" },
       { name: "JZlib (bundled in JSch) — Android",   license: "BSD 3-clause", licenseUrl: "/licenses/android-third-party-notices.txt" },
       { name: "jBCrypt (bundled in JSch) — Android", license: "ISC", licenseUrl: "/licenses/android-third-party-notices.txt" },
       { name: "Ed25519 / Ed448 Java — Android",      license: "CC0 (public domain)", url: "https://github.com/str4d/ed25519-java", licenseUrl: "/licenses/android-third-party-notices.txt" },

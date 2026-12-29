@@ -32,7 +32,7 @@ export const fr: Dict = {
     eyebrow: "Client SSH pour Android et iOS",
     h1: "Mobile SSH",
     intro:
-      "Terminaux SSH, gestionnaires tmux, herdr et Zellij, SFTP, bureaux VNC, bastions et tunnels locaux, conçus pour les téléphones et les tablettes. Eternal Terminal maintient les shells distants pendant les interruptions. Android ajoute Chat avec des agents de programmation, la voix facultative et des prompts planifiés, la configuration de VPN dans le cloud et les clés de sécurité USB/NFC.",
+      "Gérez vos serveurs sur téléphone ou tablette avec SSH, SFTP, VNC et tmux. Sur Android, retrouvez une session par son étiquette, suivez Claude Code ou Codex dans le chat, configurez votre VPN ou accédez à une console via USB ou Bluetooth Classic.",
     versionLine: "{count} langues · Code source Android {version} · iOS {iosVersion} bêta",
     ctaDocs: "Lire la documentation",
     ctaPlay: "Disponible sur Google Play",
@@ -57,6 +57,7 @@ export const fr: Dict = {
       "Mobile SSH raccourcit le chemin d'administration habituel : enregistrer un serveur, se connecter, garder les sessions vivantes, déplacer des fichiers au besoin et revenir vite aux terminaux actifs.",
     features: [
       { title: "Terminal SSH", text: "Terminal xterm-256color avec couleurs vraies 24 bits, italiques, recherche dans le terminal, intégration shell OSC 133 et zoom du texte par pincement — plus une police et un jeu de couleurs configurables ainsi que les glyphes powerline/d'icônes Nerd Font sur Android et iOS." },
+      { title: "Connexions directes (Android)", text: "Accédez à une console via USB/UART ou un appareil Bluetooth Classic associé, ou examinez les rapports USB HID. Réservez Telnet aux réseaux de confiance. Chaque option est désactivée par défaut." },
       { title: "Grille multi-sessions", text: "Jusqu'à huit sessions SSH dans une grille redimensionnable — tapotez un panneau pour le focaliser, double-tapez pour le plein écran, pincez pour redimensionner le texte." },
       { title: "Liens cliquables", text: "Les URL dans le terminal sont soulignées et s'ouvrent dans le navigateur d'un tapotement — pas besoin de copier ni de changer d'application." },
       { title: "Dossiers et noms de serveurs", text: "Organisez les serveurs enregistrés en groupes repliables, et donnez à un serveur un nom qui s'affiche à la place de son adresse. L'adresse revient dès qu'un nom serait ambigu, pour que les lignes ne se confondent jamais." },
@@ -200,11 +201,11 @@ export const fr: Dict = {
       "Réglages des alertes agent sur un iPhone avec les options vibration, son et écouteurs uniquement.",
       "Écran d'accueil de Mobile SSH sur un iPhone avec une bannière Sessions actives et une ligne Continuer pour revenir à une session en cours, au-dessus des tuiles Serveurs, Identifiants, Journaux, Paramètres, À propos et Plugins."
     ],
-    compareHead: "Sa place à côté de Termux et Termius",
+    compareHead: "Comparatif des clients SSH mobiles",
     compareIntro:
-      "Mobile SSH est volontairement restreint : ce n'est pas un environnement Linux complet, ni un coffre cloud d'équipe. C'est un outil SSH/SFTP local pour Android et iOS avec un accès rapide aux contrôles de session dont les utilisateurs mobiles ont le plus besoin.",
+      "Comparez les clients SSH, les shells locaux et les applications pour agents de programmation. Vérifiez la compatibilité avec votre matériel, où s’exécute votre agent et quelles fonctions nécessitent un abonnement.",
     compareGuideTitle: "Guide de comparaison",
-    compareGuideText: "Quand choisir Mobile SSH, Termux ou Termius sur votre téléphone ou votre tablette.",
+    compareGuideText: "Comparez Mobile SSH à Termius, ConnectBot, ServerBox, Blink Shell et Termux. Découvrez aussi les terminaux série et les agents de programmation sur mobile.",
     privacyTitle: "Politique de confidentialité",
     privacyText: "Quelles données de connexion restent locales et quelles données sont envoyées à vos serveurs.",
     vpnHead: "Un VPN dans votre propre compte cloud",
@@ -264,6 +265,17 @@ export const fr: Dict = {
         ]
       },
       {
+        title: "Connexions directes (Android)",
+        items: [
+          "Paramètres → Général → Connexions directes — Activez les terminaux voulus et ouvrez-en un depuis l’accueil. Ils sont désactivés par défaut. Quitter le terminal ou passer l’application en arrière-plan coupe la connexion.",
+          "Les connexions USB série et USB HID nécessitent un téléphone compatible avec le mode hôte USB.",
+          "USB série / UART (FTDI, CH340/CH341, CP210x, PL2303, CDC-ACM) — Choisissez le port et réglez le débit, les bits de données, la parité et les bits d’arrêt selon votre appareil. Le réglage par défaut est 115200 8N1. Autorisez l’accès USB à la demande.",
+          "Bluetooth série (SPP) — Associez d’abord un appareil série Bluetooth Classic dans les paramètres Bluetooth.",
+          "Telnet transmet les mots de passe et les données sans chiffrement. Utilisez-le uniquement sur un réseau de confiance. Saisissez l’hôte et le port (23 par défaut). Les identifiants SSH enregistrés restent séparés.",
+          "Paramètres → Général → USB HID — Affichez USB HID sur l’écran d’accueil pour consulter et envoyer les rapports du périphérique. Les clés de sécurité USB fonctionnent indépendamment de ce réglage."
+        ]
+      },
+      {
         title: "Terminal",
         items: [
           "Comportement de terminal de type VT100/xterm-256color avec couleurs vraies 24 bits et italiques — le shell reçoit TERM=xterm-256color et COLORTERM=truecolor",
@@ -279,6 +291,7 @@ export const fr: Dict = {
           "Tap pour focus, option « tap pour afficher le clavier », actions de copie et tout copier",
           "Pincement pour redimensionner le texte avec resize du terminal distant",
           "Mode plein écran d'un panneau au double-tap",
+          "Sur Android en mode paysage, touchez le nom d’un serveur pour changer de session ou comparer deux sessions côte à côte. L’ouverture du clavier donne plus de place au terminal actif",
           "Appuyez longuement pour sélectionner du texte dans le terminal, puis choisissez Copier, Coller, Partager ou Tout sélectionner. Android garde Copier et Coller visibles dans la barre de sélection sans redimensionner les volets ; les écrans étroits utilisent des icônes",
           "Presse-papiers OSC 52 — copiez du texte depuis une session tmux ou vim distante directement vers le presse-papiers du téléphone (Android et iOS)",
           "Claviers physiques et dictée vocale sur les deux plateformes ; iOS active Dictée et suggestions par défaut, avec correction automatique. Désactivez ce mode pour saisir directement dans le terminal",
@@ -289,6 +302,7 @@ export const fr: Dict = {
           "Police de terminal configurable (police monospace du système, JetBrains Mono ou Source Code Pro) et jeu de couleurs ANSI (Solarized, Gruvbox, Dracula, Nord) sur Android et iOS, appliqués en direct aux panneaux ouverts",
           "Réglez la taille du texte du terminal dans les réglages ou par pincement. Sur Android, les couleurs du terminal suivent par défaut le thème de l'app ; désactivez Adapter le terminal au thème de l'app pour conserver une palette fixe",
           "Les indicateurs de débit et de connexion sans réponse aident à distinguer une commande distante occupée d’une connexion bloquée ; assombrissement et vibrations sont facultatifs",
+          "Sur Android, le mode connexion lente est activé par défaut pour réduire le délai de saisie. Les sorties volumineuses peuvent mettre plus de temps à s’afficher. Reconnectez-vous après avoir modifié ce réglage",
           "Les réglages contrôlent les notifications distantes, alertes de fin de commande et lectures distantes du presse-papiers ; ces autorisations sont désactivées par défaut",
           "Les jeux de terminal peuvent activer des gestes directionnels envoyant les touches fléchées sur Android et iOS ; le défilement normal reste le comportement par défaut",
           "Sur Android, réorganisez ou masquez les actions de la barre et ajoutez des raccourcis vers les extensions installées dans Icônes du haut. Recherche et Bureau distant sont masqués par défaut. En plein écran, la barre se masque par défaut tandis que les touches supplémentaires restent visibles ; configurez chaque élément séparément"
@@ -310,6 +324,7 @@ export const fr: Dict = {
           "L'intégration des agents s'exécute sur votre serveur. Chat sur Android propose d'installer les hooks de cycle de vie de Claude Code ou Codex ; iOS fournit Installer le hook d'agent dans les réglages des alertes d'agents",
           "Transport Eternal Terminal (ET) pour des sessions qui survivent aux coupures réseau, à la mise en veille et aux changements d'IP, avec installation automatique optionnelle d'etserver via SSH",
           "Gestionnaire tmux : listez et basculez entre sessions, fenêtres et panneaux — attachez, renommez, créez, divisez, zoomez ou tuez, avec tri par nom/date et un 🔔 pour les agents en attente d'intervention",
+          "Sur Android, ajoutez une étiquette à une session tmux sans la renommer, puis recherchez-la par nom ou par étiquette",
           "Un seul bouton de multiplexeur ouvre les gestionnaires tmux, herdr et Zellij ; Herdr propose aperçus, focus et réponses par volet, et Zellij gère les sessions actives et terminées",
           "Recherchez parmi les sessions, sockets, fenêtres/onglets et volets chargés de tmux, herdr et Zellij, en conservant les résultats dans leur hiérarchie ; les branches distantes non ouvertes ne sont pas recherchées",
           "Le nettoyage tmux d'Android supprime les sockets restants des serveurs arrêtés et oublie les sockets enregistrés dont les fichiers ont disparu ; les sockets utilisés par un serveur tmux à l'écoute sont conservés"
@@ -320,6 +335,7 @@ export const fr: Dict = {
         items: [
           "Explorateur SFTP à deux panneaux pour fichiers locaux et distants, avec un journal de transfert qui affiche chaque transfert et se fait défiler",
           "Mettez les envois et téléchargements en file d'attente et partagez des fichiers vers Mobile SSH. Android utilise le terminal ouvert et peut poursuivre les envois après reconnexion ; les envois de l'extension de partage iOS ciblent le dernier serveur auquel la connexion a réussi",
+          "Sur Android, si le délai d’ouverture du canal d’envoi SFTP expire, l’application fait une seconde tentative avant d’écrire les données",
           "Envoi et téléchargement récursifs de dossiers entre le téléphone et l'hôte distant",
           "Actions distantes renommer, supprimer, créer, éditer, compresser en .tar.gz, permissions (chmod/chown) et détails",
           "Ouvrez un fichier téléchargé dans une autre application sur les deux plateformes — sur iOS, les téléchargements apparaissent aussi dans l'app Fichiers sous « Sur mon iPhone »",
@@ -365,6 +381,7 @@ export const fr: Dict = {
         title: "Plugins",
         items: [
           "Parcourez, recherchez, installez et exécutez les extensions du catalogue. Android affiche Mettre à jour vers lorsqu'une version compatible plus récente est disponible dans le catalogue d'origine, en conservant réglages et données",
+          "Sur Android, chaque terme recherché doit figurer dans le nom, la description, la catégorie ou l’identifiant court du plugin. Vous pouvez aussi saisir l’identifiant complet exact",
           "Les plugins se téléchargent à la demande depuis un catalogue public et sont vérifiés par SHA-256 dans le stockage privé de l'app",
           "Un plugin déclare ce dont il a besoin — commandes SSH, un tunnel, du stockage — et l'application refuse tout ce qu'il n'a pas demandé",
           "Examinez et approuvez les modifications du serveur avant leur exécution. Les procédures guidées Android présentent des sections de vérification nommées avec accès aux détails bruts, et peuvent être mises en pause puis reprises",
@@ -414,6 +431,8 @@ export const fr: Dict = {
         items: [
           "Désactivé par défaut ; activez-le dans les réglages. Gemma 4 peut fonctionner sur le téléphone lui-même : téléchargez un modèle une fois depuis Hugging Face et la parole reste sur l’appareil, sans serveur vocal",
           "Posez des questions sur le serveur ou l’écran, ouvrez des serveurs et des sessions, écoutez la réponse d’un agent de programmation ou dictez-lui un prompt ; hors d’une courte liste de vérifications en lecture seule, les commandes attendent votre accord",
+          "Parlez à Gemma sans ouvrir de terminal. Une fois connecté, recherchez une session ou un socket tmux avec une partie de son nom, ou demandez à Gemma de lire l’écran sans rien saisir dans le terminal",
+          "Les commandes pour arrêter, reprendre, répéter ou passer une réponse vocale n’apparaissent que si l’action est possible",
           "Ou hébergez la voix sur votre propre serveur SSH Linux, avec des conversations Messages ou En direct et l’assistant du serveur, Codex ou Claude ; la saisie dans le terminal et les modifications des multiplexeurs nécessitent une autorisation distincte",
           "Gemma nécessite un téléphone 64 bits compatible et le téléchargement séparé d'un modèle d'environ 2.6–3.7 GB. Les téléchargements sur une connexion limitée nécessitent une confirmation ; un téléchargement Wi-Fi se met en pause s'il bascule sur une connexion limitée",
           "Reprenez une conversation en pause depuis la page Voix, la notification ou la touche Lecture du casque. Une pause causée par la prise de contrôle de l'audio par une autre app se termine quand cet audio s'arrête"
@@ -424,6 +443,7 @@ export const fr: Dict = {
         "items": [
           "Ouvrez Chat pour une conversation Claude Code ou Codex déjà active sur votre serveur ; suivez le volet tmux courant ou recherchez et sélectionnez une conversation par titre",
           "Les réponses mises en forme comprennent du code copiable, des tableaux, des listes de tâches et des liens. Vos prompts sont mis en évidence avec une navigation précédent/suivant",
+          "Faites glisser la barre de défilement ou touchez un repère pour revenir à une demande. Sélectionnez et copiez le texte des tableaux",
           "Chat et la saisie du terminal partagent un brouillon. Envoyez des prompts et joignez des fichiers après avoir installé les hooks d'agent proposés ; une autorisation du fournisseur ou un rechargement peut encore être nécessaire",
           "Chat installe un petit utilitaire sur le serveur et nécessite Python 3.8 ou ultérieur. Il ne lance ni ne redémarre jamais l'agent de programmation"
         ]
@@ -443,61 +463,79 @@ export const fr: Dict = {
       "Sécurité : l'application actuelle stocke les profils de serveur et les identifiants enregistrés localement sur l'appareil (sur iOS, les secrets sont conservés dans le trousseau système Keychain). Elle ne propose pas de synchronisation cloud. Protégez l'appareil par un verrouillage d'écran solide et évitez d'enregistrer des identifiants sur des appareils partagés."
   },
   compare: {
-    metaTitle: "Mobile SSH vs Termux vs Termius sur mobile",
+    metaTitle: "Comparatif des clients SSH mobiles | Mobile SSH",
     metaDescription:
-      "Comparaison équilibrée de Mobile SSH, Termux et Termius pour les flux SSH sur Android et iOS.",
+      "Comparez Mobile SSH à Termius, ConnectBot, ServerBox, Blink Shell et Termux. Découvrez aussi les terminaux série et les agents de programmation sur mobile.",
     eyebrow: "Options SSH mobiles",
-    h1: "Mobile SSH vs Termux vs Termius",
+    h1: "Comparatif des clients SSH mobiles",
     intro:
-      "Mobile SSH réunit SSH, SFTP, VNC et des gestionnaires de multiplexeurs sur Android et iOS, avec des clients VPN intégrés et l’authentification par clé de sécurité sur Android. Termux est un environnement Linux pour Android, et Termius est un client SSH multiplateforme avec des fonctions de productivité liées à un compte.",
-    columns: {
-      need: "Besoin",
-      mobileSsh: "Mobile SSH",
-      termux: "Termux",
-      termius: "Termius"
-    },
+      "ConnectBot sur Android et Blink Shell sur iOS prennent en charge SSH et Mosh. ServerBox surveille les serveurs, Termius permet de partager des hôtes en équipe et Termux exécute des outils Linux sur Android. Comparez chaque appli à Mobile SSH.",
+    need: "Besoin",
+    compareWith: "Comparer Mobile SSH à",
+    allApps: "Toutes les applications",
     rows: [
       {
         need: "But principal",
-        mobileSsh: "SSH, SFTP, VNC, bastions et gestionnaires de multiplexeurs ; Android propose aussi Chat avec des agents de programmation, la configuration guidée de VPN dans le cloud, les clés de sécurité ainsi que la voix facultative et les prompts planifiés.",
+        mobileSsh: "SSH, SFTP, VNC et tmux sur Android et iOS. Android propose aussi un chat avec des agents de programmation et des consoles série.",
         termux: "Émulateur de terminal et environnement Linux pour Android avec paquets APT.",
-        termius: "Client SSH moderne pour Android, iOS, bureau et flux d'équipe orientés web."
+        termius: "SSH, SFTP, Mosh et Telnet sur mobile et sur ordinateur. Mosh nécessite un serveur compatible.",
+        connectbot: "Client SSH et Mosh libre pour Android.",
+        serverbox: "Surveillance de serveurs avec terminaux SSH et Mosh.",
+        blink: "SSH, Mosh et outils Unix locaux sur iPhone et iPad."
       },
       {
         need: "Style de configuration",
         mobileSsh: "Enregistrez un serveur et ses identifiants, choisissez des hôtes de rebond si nécessaire, puis connectez-vous avec vérification de l’identité des serveurs avant l’authentification.",
         termux: "Installer des paquets comme OpenSSH, configurer des outils shell et travailler depuis une ligne de commande à la Linux.",
-        termius: "Créer ou synchroniser hôtes, clés, snippets et coffres via l'app/compte Termius."
+        termius: "Starter conserve vos connexions dans un coffre local gratuit. Pro ajoute la synchronisation entre appareils et Team un coffre partagé.",
+        connectbot: "Enregistrez l’hôte et vérifiez sa clé.",
+        serverbox: "Ajoutez un serveur via SSH ou utilisez ServerBox Monitor.",
+        blink: "Enregistrez un hôte ou lancez directement ssh."
       },
       {
         need: "Contrôles terminal mobiles",
         mobileSsh: "Touches supplémentaires, grilles, plein écran, zoom par pincement, commandes du presse-papiers et claviers externes. Android conserve les touches supplémentaires en plein écran par défaut. Sur iOS, Dictée et suggestions peut être désactivé pour la saisie directe.",
         termux: "Environnement de terminal puissant ; le comportement dépend des outils et de la configuration installés.",
-        termius: "Module clavier mobile, gestes, onglets, autocomplétion, snippets et UX de terminal soignée."
+        termius: "Module clavier mobile, gestes, onglets, autocomplétion, snippets et UX de terminal soignée.",
+        connectbot: "Gardez Ctrl, Échap et les flèches à l’écran.",
+        serverbox: "Touches à l’écran et commandes tmux.",
+        blink: "Réaffectez les touches et personnalisez les raccourcis."
       },
       {
         need: "Transfert de fichiers",
         mobileSsh: "SFTP à deux volets, historique des dossiers par tmux, partage de fichiers distants et réception de fichiers sur les deux plateformes ; iOS mémorise un dossier externe de Fichiers.",
         termux: "Utilisez des outils CLI comme scp, sftp, rsync ou des utilitaires installés.",
-        termius: "SFTP intégré et gestion des hôtes/clés."
+        termius: "SFTP intégré et gestion des hôtes/clés.",
+        connectbot: "Envoyez et recevez des fichiers via SSH avec ZMODEM.",
+        serverbox: "Parcourez et modifiez les fichiers via SFTP ou SCP.",
+        blink: "Utilisez SFTP dans l’app Fichiers ou lancez scp."
       },
       {
         need: "Travail multi-sessions",
-        mobileSsh: "Jusqu'à huit sessions SSH simultanées dans une grille.",
+        mobileSsh: "Jusqu’à huit sessions SSH en grille. Sur Android en mode paysage, touchez le nom d’un serveur pour changer de session ou en comparer deux côte à côte. Recherchez les sessions tmux par nom ou par étiquette.",
         termux: "Utilisez des multiplexeurs comme tmux dans Termux ou dans les shells distants.",
-        termius: "Onglets et vue divisée, selon la plateforme et l'offre."
+        termius: "Onglets et vue divisée, selon la plateforme et l'offre.",
+        connectbot: "Passez d’un terminal ouvert à un autre.",
+        serverbox: "Divisez l’écran et saisissez du texte dans plusieurs volets à la fois.",
+        blink: "Utilisez des onglets et plusieurs fenêtres sur iPad."
       },
       {
         need: "Modèle de données",
         mobileSsh: "Profils, identifiants, confiance SSH et réglages sur l’appareil ; sauvegardes portables facultatives de l’inventaire et des réglages. Les sauvegardes Android incluent aussi les profils VPN ; la confiance SSH reste propre à chaque appareil.",
         termux: "Système de fichiers à la Linux et paquets à l'intérieur de l'environnement Termux.",
-        termius: "Coffres chiffrés pour hôtes, clés, snippets, règles de redirection, known hosts et partage d'équipe."
+        termius: "Coffres chiffrés pour hôtes, clés, snippets, règles de redirection, known hosts et partage d'équipe.",
+        connectbot: "Les réglages locaux des hôtes peuvent figurer dans la sauvegarde Android.",
+        serverbox: "Sauvegardes chiffrées et synchronisation via WebDAV ou iCloud.",
+        blink: "Synchronisation facultative des hôtes enregistrés via iCloud."
       },
       {
         need: "Cas idéal",
         mobileSsh: "Une app simple sur Android ou iOS pour se connecter à des serveurs, transférer des fichiers et garder les sessions actives.",
         termux: "Un environnement en ligne de commande complet sur Android, avec l'aisance d'installer et configurer des paquets.",
-        termius: "Synchronisation multi-appareils, productivité soignée, coffres et collaboration."
+        termius: "Synchronisation multi-appareils, productivité soignée, coffres et collaboration.",
+        connectbot: "Vérifier un serveur et ouvrir des tunnels SSH sur Android.",
+        serverbox: "Suivre la consommation de ressources et gérer des conteneurs.",
+        blink: "Programmer sur iPad avec un clavier externe."
       }
     ],
     cards: [
@@ -514,97 +552,115 @@ export const fr: Dict = {
         body: "Vous voulez un espace de travail SSH commercial et multi-plateformes avec coffre chiffré synchronisé, partage d'équipe, gestion des trousseaux, snippets et une app cohérente sur plusieurs appareils."
       }
     ],
+    alternativesHeading: "Quel terminal choisir selon vos besoins ?",
+    hardwareHeading: "Terminaux série pour Android",
+    alternatives: {
+      connectbot: "Pour garder une session ouverte en changeant de réseau sur Android, ConnectBot propose Mosh et Mobile SSH propose Eternal Terminal. Chacun nécessite son propre logiciel serveur.",
+      serverbox: "ServerBox réunit les graphiques du processeur et de la mémoire, les journaux Docker, SSH et SFTP. Mobile SSH permet de passer d’un terminal actif à l’autre et, sur Android, de retrouver une session tmux par son étiquette.",
+      blink: "Sur iPhone et iPad, Blink Shell associe SSH et Mosh à des outils Unix locaux et intègre SFTP à Fichiers. Mobile SSH propose un navigateur SFTP à deux volets.",
+      serialUsb: "Serial USB Terminal propose une console ligne par ligne pour les microcontrôleurs reliés par USB. Sur Android, Mobile SSH prend aussi en charge USB/UART avec réglage du débit, de la parité et des bits d’arrêt.",
+      serialBluetooth: "Sur Android, Mobile SSH se connecte aux appareils Bluetooth Classic SPP associés. Pour un port UART sur BLE, vérifiez si Serial Bluetooth Terminal prend en charge votre adaptateur."
+    },
+    sources: "Sources",
+    yes: "Oui",
+    no: "Non",
     featureHeading: "Fonctionnalité par fonctionnalité",
     featureRows: [
-      { category: "Connexion",          feature: "Fonctionne sur Android et iOS",                       mobile: "yes",     termux: "Android uniquement", termius: "yes" },
-      { category: "Connexion",          feature: "Profils de serveur enregistrés",                      mobile: "yes",     termux: "via ssh config", termius: "yes" },
-      { category: "Connexion",          feature: "Recherche de serveurs enregistrés",                   mobile: "yes",     termux: "no",            termius: "yes" },
-      { category: "Connexion",          feature: "Dossiers / groupes de serveurs",                      mobile: "yes",     termux: "no",            termius: "yes" },
-      { category: "Connexion",          feature: "Sélecteur Ajouter une session avec recherche en premier", mobile: "Android", termux: "no",        termius: "no" },
-      { category: "Connexion",          feature: "Plusieurs adresses par serveur (itinérance LAN/VPN)", mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Connexion",          feature: "Enregistrements d'identifiants réutilisables",        mobile: "yes",     termux: "no",            termius: "yes" },
-      { category: "Connexion",          feature: "L'écran d'accueil liste ce qu'on peut reprendre",     mobile: "yes",     termux: "no",            termius: "partiel" },
-      { category: "Connexion",          feature: "Liste hors ligne des sessions tmux (sans connexion)", mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Connexion",          feature: "Serveurs nommés affichés à la place de l'adresse",    mobile: "yes",     termux: "no",            termius: "yes" },
-      { category: "Connexion",          feature: "Journal des connexions",                              mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Connexion",          feature: "Transport proxy Teleport (expérimental)",             mobile: "Android", termux: "no",            termius: "no" },
-      { category: "Connexion",          feature: "Hôtes et destinations de redirection IPv6",           mobile: "yes",     termux: "yes",           termius: "partiel" },
-      { category: "Terminal",           feature: "Terminal SSH",                                         mobile: "yes",     termux: "via OpenSSH",   termius: "yes" },
-      { category: "Terminal",           feature: "Émulation xterm-256color",                            mobile: "yes",     termux: "yes",           termius: "yes" },
-      { category: "Terminal",           feature: "Scrollback configurable (1k–50k lignes)",             mobile: "yes",     termux: "configurable",  termius: "partiel" },
-      { category: "Terminal",           feature: "Recherche dans le terminal (scrollback)",             mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Terminal",           feature: "Rangée de touches supplémentaires (ESC/TAB/CTRL/…)",  mobile: "yes",     termux: "yes",           termius: "yes" },
-      { category: "Terminal",           feature: "Zoom du texte par pincement",                         mobile: "yes",     termux: "yes",           termius: "yes" },
-      { category: "Terminal",           feature: "Double-tap pour passer un panneau en plein écran",    mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Terminal",           feature: "URL tapotables dans la sortie terminal",              mobile: "yes",     termux: "partiel",       termius: "yes" },
-      { category: "Terminal",           feature: "Sélection de texte : copier / partager / tout sélectionner", mobile: "yes", termux: "yes",       termius: "yes" },
-      { category: "Terminal",           feature: "Prise en charge clavier matériel / Bluetooth",        mobile: "yes",     termux: "yes",           termius: "yes" },
-      { category: "Terminal",           feature: "Intégration shell (OSC 133)",                         mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Terminal",           feature: "Images en ligne (graphiques Kitty)",                  mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Terminal",           feature: "Glyphes mosaïques dessinés par l'app (chafa, art ANSI)", mobile: "yes", termux: "selon la police", termius: "no" },
-      { category: "Terminal",           feature: "Le tap vaut un clic dans les TUI en mode souris",     mobile: "yes", termux: "yes",           termius: "no" },
-      { category: "Terminal",           feature: "Rendu des glyphes Nerd Font / powerline",             mobile: "yes",     termux: "configurable",  termius: "partiel" },
-      { category: "Sessions",           feature: "Sessions SSH simultanées multiples",                  mobile: "jusqu'à 8", termux: "jusqu'à 8",   termius: "yes" },
-      { category: "Sessions",           feature: "Disposition en grille",                               mobile: "yes",     termux: "via tmux",      termius: "onglets" },
-      { category: "Sessions",           feature: "Défilement compatible tmux",                          mobile: "yes",     termux: "yes",           termius: "no" },
-      { category: "Sessions",           feature: "Indications de reattach tmux à la reconnexion",       mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Sessions",           feature: "Alertes agent (Claude Code / Codex)",                 mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Sessions",           feature: "Notification persistante avec liste de sessions",     mobile: "Android", termux: "partiel",       termius: "no" },
-      { category: "Sessions",           feature: "Service de premier plan et wake lock",                mobile: "Android", termux: "yes",           termius: "partiel" },
-      { category: "Sessions",           feature: "Reconnexion automatique avec backoff",                mobile: "yes",     termux: "via autossh",   termius: "yes" },
-      { category: "Fichiers",           feature: "Interface de transfert SFTP intégrée",                mobile: "yes",     termux: "no",            termius: "yes" },
-      { category: "Fichiers",           feature: "Explorateur local + distant à deux panneaux",         mobile: "yes",     termux: "no",            termius: "yes" },
-      { category: "Fichiers",           feature: "File d'attente d'envois / téléchargements",           mobile: "yes",     termux: "no",            termius: "yes" },
-      { category: "Fichiers",           feature: "Renommer / supprimer / créer à distance",             mobile: "yes",     termux: "no",            termius: "yes" },
-      { category: "Fichiers",           feature: "Vue des permissions de fichiers distants",            mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Fichiers",           feature: "Tri par nom ou par date par hôte",                   mobile: "yes",     termux: "no",            termius: "partiel" },
-      { category: "Tunnels",            feature: "Redirection de ports locale",                        mobile: "yes",     termux: "via CLI",       termius: "yes" },
-      { category: "Tunnels",            feature: "Tunnels enregistrés avec le profil serveur",         mobile: "yes",     termux: "via ssh config", termius: "yes" },
-      { category: "Tunnels",            feature: "Ajout / suppression de tunnels à chaud",             mobile: "no",      termux: "no",            termius: "yes" },
-      { category: "Clés",               feature: "Authentification par mot de passe",                  mobile: "yes",     termux: "yes",           termius: "yes" },
-      { category: "Clés",               feature: "Authentification par clé privée",                    mobile: "yes",     termux: "yes",           termius: "yes" },
-      { category: "Clés",               feature: "Génération de clés sur l'appareil",                  mobile: "yes",     termux: "via ssh-keygen", termius: "yes" },
-      { category: "Clés",               feature: "Partager / enregistrer la clé publique générée",     mobile: "yes",     termux: "yes",           termius: "yes" },
-      { category: "Sauvegarde",         feature: "Exporter / importer une sauvegarde de serveurs",     mobile: "yes",     termux: "via termux-backup", termius: "coffre-fort cloud Pro" },
-      { category: "Sauvegarde",         feature: "Fichier de sauvegarde local chiffré",                mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Sauvegarde",         feature: "Aucun compte requis",                               mobile: "yes",     termux: "yes",           termius: "partiel" },
-      { category: "Confidentialité et coût", feature: "Pas de paywall Pro",                            mobile: "yes",     termux: "yes",           termius: "partiel" },
-      { category: "Confidentialité et coût", feature: "Pas de publicités",                             mobile: "yes",     termux: "yes",           termius: "yes" },
-      { category: "Confidentialité et coût", feature: "Désactivation des statistiques",               mobile: "yes", termux: "pas de statistiques", termius: "no" },
-      { category: "Confidentialité et coût", feature: "Données uniquement locales (pas de cloud sync)", mobile: "yes",  termux: "yes",           termius: "partiel" },
-      { category: "Confidentialité et coût", feature: "Écran sécurisé (bloque la capture d'écran)",     mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Sessions",           feature: "Eternal Terminal (sessions résilientes)",            mobile: "yes",     termux: "via CLI",       termius: "no" },
-      { category: "Sessions",           feature: "Installation automatique d'etserver via SSH",        mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Sessions",           feature: "Gestionnaire de sessions tmux",                      mobile: "yes",     termux: "via CLI",       termius: "no" },
-      { category: "Sessions",           feature: "Gestionnaires de sessions herdr et Zellij",          mobile: "yes"    , termux: "via CLI",       termius: "no" },
-      { category: "Sessions",           feature: "Réponses en un tap à un agent bloqué",               mobile: "yes",     termux: "no",            termius: "no" },
-      { category: "Plugins",            feature: "Prise en charge des plugins",                        mobile: "yes",     termux: "via paquets",   termius: "no" },
-      { category: "Plugins",            feature: "Catalogue de plugins à installation à la demande",   mobile: "yes",     termux: "no",            termius: "no" }
+      { category: "Connexion",          feature: "Fonctionne sur Android et iOS",                       mobile: "yes",     termux: "Android uniquement", termius: "yes", connectbot: "Android uniquement", serverbox: "yes", blink: "iOS / iPadOS" },
+      { category: "Connexion",          feature: "Profils de serveur enregistrés",                      mobile: "yes",     termux: "via ssh config", termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Connexion",          feature: "Recherche de serveurs enregistrés",                   mobile: "yes",     termux: "no",            termius: "yes", connectbot: "yes", serverbox: "yes", blink: "Non documenté" },
+      { category: "Connexion",          feature: "Dossiers / groupes de serveurs",                      mobile: "yes",     termux: "no",            termius: "yes", connectbot: "Non documenté", serverbox: "Étiquettes", blink: "Non documenté" },
+      { category: "Connexion",          feature: "Sélecteur Ajouter une session avec recherche en premier", mobile: "Android", termux: "no",        termius: "no", connectbot: "Non documenté", serverbox: "yes", blink: "Non documenté" },
+      { category: "Connexion",          feature: "Plusieurs adresses par serveur (itinérance LAN/VPN)", mobile: "yes",     termux: "no",            termius: "no", connectbot: "Non documenté", serverbox: "yes", blink: "Non documenté" },
+      { category: "Connexion",          feature: "Enregistrements d'identifiants réutilisables",        mobile: "yes",     termux: "no",            termius: "yes", connectbot: "Clés SSH", serverbox: "yes", blink: "Clés SSH" },
+      { category: "Connexion",          feature: "L'écran d'accueil liste ce qu'on peut reprendre",     mobile: "yes",     termux: "no",            termius: "partiel", connectbot: "partiel", serverbox: "Espaces de travail", blink: "Non documenté" },
+      { category: "Connexion",          feature: "Liste hors ligne des sessions tmux (sans connexion)", mobile: "yes",     termux: "no",            termius: "no", connectbot: "Non documenté", serverbox: "Non documenté", blink: "Non documenté" },
+      { category: "Connexion",          feature: "Serveurs nommés affichés à la place de l'adresse",    mobile: "yes",     termux: "via ssh config",            termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Connexion",          feature: "Journal des connexions",                              mobile: "yes",     termux: "no",            termius: "Pro", connectbot: "Non documenté", serverbox: "yes", blink: "Non documenté" },
+      { category: "Connexion",          feature: "Transport proxy Teleport (expérimental)",             mobile: "Android", termux: "no",            termius: "no", connectbot: "Non documenté", serverbox: "Non documenté", blink: "Non documenté" },
+      { category: "Connexion",          feature: "Hôtes et destinations de redirection IPv6",           mobile: "yes",     termux: "yes",           termius: "partiel", connectbot: "partiel", serverbox: "Non documenté", blink: "Non documenté" },
+      { category: "Connexion", feature: "Terminal série", mobile: "Android · USB/UART", termux: "termux-usb + outils supplémentaires", termius: "Android", connectbot: "Non documenté", serverbox: "Proxmox VE / libvirt", blink: "Non documenté" },
+      { category: "Connexion", feature: "Liaison série Bluetooth Classic (appareils associés, SPP)", mobile: "Android", termux: "Non documenté", termius: "Non documenté", connectbot: "Non documenté", serverbox: "Non documenté", blink: "Non documenté" },
+      { category: "Connexion", feature: "Telnet (sans chiffrement)", mobile: "Android", termux: "BusyBox", termius: "yes", connectbot: "yes", serverbox: "Non documenté", blink: "Non documenté" },
+      { category: "Connexion", feature: "Rapports USB HID en hexadécimal", mobile: "Android", termux: "termux-usb + outils supplémentaires", termius: "Non documenté", connectbot: "Non documenté", serverbox: "Non documenté", blink: "Non documenté" },
+      { category: "Connexion", feature: "Options pour les connexions lentes", mobile: "Mode connexion lente (activé par défaut sur Android)", termux: "ssh -C / Mosh", termius: "Mosh", connectbot: "Mosh", serverbox: "Mosh", blink: "Mosh" },
+      { category: "Terminal",           feature: "Terminal SSH",                                         mobile: "yes",     termux: "via OpenSSH",   termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Terminal",           feature: "Émulation xterm-256color",                            mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "xterm_plus", blink: "yes" },
+      { category: "Terminal",           feature: "Scrollback configurable (1k–50k lignes)",             mobile: "yes",     termux: "configurable",  termius: "partiel", connectbot: "configurable", serverbox: "Non documenté", blink: "Non documenté" },
+      { category: "Terminal",           feature: "Recherche dans le terminal (scrollback)",             mobile: "yes",     termux: "no",            termius: "no", connectbot: "partiel", serverbox: "Non documenté", blink: "Non documenté" },
+      { category: "Terminal",           feature: "Rangée de touches supplémentaires (ESC/TAB/CTRL/…)",  mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Terminal",           feature: "Zoom du texte par pincement",                         mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "Non documenté", blink: "yes" },
+      { category: "Terminal",           feature: "Double-tap pour passer un panneau en plein écran",    mobile: "yes",     termux: "no",            termius: "no", connectbot: "Non documenté", serverbox: "partiel", blink: "Non documenté" },
+      { category: "Terminal",           feature: "URL tapotables dans la sortie terminal",              mobile: "yes",     termux: "partiel",       termius: "yes", connectbot: "yes", serverbox: "Non documenté", blink: "partiel" },
+      { category: "Terminal",           feature: "Sélection de texte : copier / partager / tout sélectionner", mobile: "yes", termux: "yes",       termius: "yes", connectbot: "partiel", serverbox: "partiel", blink: "partiel" },
+      { category: "Terminal",           feature: "Prise en charge clavier matériel / Bluetooth",        mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Terminal",           feature: "Intégration shell (OSC 133)",                         mobile: "yes",     termux: "no",            termius: "no", connectbot: "Non documenté", serverbox: "yes", blink: "Non documenté" },
+      { category: "Terminal",           feature: "Images en ligne (graphiques Kitty)",                  mobile: "yes",     termux: "no",            termius: "no", connectbot: "yes", serverbox: "Non documenté", blink: "Non documenté" },
+      { category: "Terminal",           feature: "Glyphes mosaïques dessinés par l'app (chafa, art ANSI)", mobile: "yes", termux: "selon la police", termius: "no", connectbot: "Non documenté", serverbox: "Non documenté", blink: "Non documenté" },
+      { category: "Terminal",           feature: "Le tap vaut un clic dans les TUI en mode souris",     mobile: "yes", termux: "yes",           termius: "no", connectbot: "partiel", serverbox: "Non documenté", blink: "partiel" },
+      { category: "Terminal",           feature: "Rendu des glyphes Nerd Font / powerline",             mobile: "yes",     termux: "configurable",  termius: "partiel", connectbot: "configurable", serverbox: "configurable", blink: "configurable" },
+      { category: "Sessions",           feature: "Sessions SSH simultanées multiples",                  mobile: "jusqu'à 8", termux: "yes",   termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Sessions",           feature: "Disposition en grille",                               mobile: "yes",     termux: "via tmux",      termius: "Onglets et vue fractionnée", connectbot: "Non documenté", serverbox: "yes", blink: "iPadOS Split View" },
+      { category: "Sessions",           feature: "Défilement compatible tmux",                          mobile: "yes",     termux: "yes",           termius: "no", connectbot: "Non documenté", serverbox: "partiel", blink: "tmux (mouse on)" },
+      { category: "Sessions",           feature: "Indications de reattach tmux à la reconnexion",       mobile: "yes",     termux: "no",            termius: "no", connectbot: "Non documenté", serverbox: "Rattachement automatique", blink: "tmux attach" },
+      { category: "Sessions",           feature: "Alertes agent (Claude Code / Codex)",                 mobile: "yes",     termux: "no",            termius: "no", connectbot: "Non documenté", serverbox: "OSC 7501", blink: "Non documenté" },
+      { category: "Sessions",           feature: "Notification persistante avec liste de sessions",     mobile: "Android", termux: "partiel",       termius: "no", connectbot: "Android", serverbox: "Android", blink: "Non documenté" },
+      { category: "Sessions",           feature: "Service de premier plan et wake lock",                mobile: "Android", termux: "yes",           termius: "partiel", connectbot: "Android", serverbox: "Android", blink: "Non documenté" },
+      { category: "Sessions",           feature: "Reconnexion automatique avec backoff",                mobile: "yes",     termux: "via autossh",   termius: "yes", connectbot: "Reconnexion automatique", serverbox: "Reconnexion automatique", blink: "Non documenté" },
+      { category: "Fichiers",           feature: "Interface de transfert SFTP intégrée",                mobile: "yes",     termux: "no",            termius: "yes", connectbot: "Z-Modem (sans SFTP)", serverbox: "yes", blink: "Files.app" },
+      { category: "Fichiers",           feature: "Explorateur local + distant à deux panneaux",         mobile: "yes",     termux: "no",            termius: "yes", connectbot: "Non documenté", serverbox: "partiel", blink: "Non documenté" },
+      { category: "Fichiers",           feature: "File d'attente d'envois / téléchargements",           mobile: "yes",     termux: "no",            termius: "yes", connectbot: "Non documenté", serverbox: "partiel", blink: "Files.app" },
+      { category: "Fichiers",           feature: "Renommer / supprimer / créer à distance",             mobile: "yes",     termux: "sftp",            termius: "yes", connectbot: "via CLI", serverbox: "yes", blink: "Files.app" },
+      { category: "Fichiers",           feature: "Vue des permissions de fichiers distants",            mobile: "yes",     termux: "sftp (ls -l)",            termius: "Non documenté", connectbot: "via CLI", serverbox: "yes", blink: "via CLI" },
+      { category: "Fichiers",           feature: "Tri par nom ou par date par hôte",                   mobile: "yes",     termux: "no",            termius: "partiel", connectbot: "Non documenté", serverbox: "Non documenté", blink: "Non documenté" },
+      { category: "Tunnels",            feature: "Redirection de ports locale",                        mobile: "yes",     termux: "via CLI",       termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Tunnels",            feature: "Tunnels enregistrés avec le profil serveur",         mobile: "yes",     termux: "via ssh config", termius: "yes", connectbot: "yes", serverbox: "yes", blink: "LocalForward" },
+      { category: "Tunnels",            feature: "Ajout / suppression de tunnels à chaud",             mobile: "yes",      termux: "OpenSSH (ssh -O)",            termius: "yes", connectbot: "yes", serverbox: "Non documenté", blink: "ControlMaster" },
+      { category: "Clés",               feature: "Authentification par mot de passe",                  mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Clés",               feature: "Authentification par clé privée",                    mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Clés",               feature: "Génération de clés sur l'appareil",                  mobile: "yes",     termux: "via ssh-keygen", termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Clés",               feature: "Partager / enregistrer la clé publique générée",     mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "Non documenté", blink: "ssh-copy-id" },
+      { category: "Sauvegarde",         feature: "Exporter / importer une sauvegarde de serveurs",     mobile: "yes",     termux: "via termux-backup", termius: "coffre-fort cloud Pro", connectbot: "JSON", serverbox: "yes", blink: "iCloud (Synchronisation facultative)" },
+      { category: "Sauvegarde",         feature: "Fichier de sauvegarde local chiffré",                mobile: "yes",     termux: "no",            termius: "no", connectbot: "Non documenté", serverbox: "yes", blink: "Non documenté" },
+      { category: "Sauvegarde",         feature: "Aucun compte requis",                               mobile: "yes",     termux: "yes",           termius: "partiel", connectbot: "yes", serverbox: "yes", blink: "yes" },
+      { category: "Confidentialité et coût", feature: "SSH, SFTP et redirection de ports locaux gratuits",                            mobile: "yes",     termux: "OpenSSH",           termius: "Starter", connectbot: "SSH + Tunnels", serverbox: "yes", blink: "Essai gratuit" },
+      { category: "Confidentialité et coût", feature: "Pas de publicités",                             mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "Non documenté" },
+      { category: "Confidentialité et coût", feature: "Désactivation des statistiques",               mobile: "yes", termux: "pas de statistiques", termius: "partiel", connectbot: "pas de statistiques", serverbox: "yes", blink: "Non documenté" },
+      { category: "Confidentialité et coût", feature: "Données uniquement locales (pas de cloud sync)", mobile: "yes",  termux: "yes",           termius: "Starter", connectbot: "yes", serverbox: "Synchronisation facultative", blink: "Synchronisation facultative" },
+      { category: "Confidentialité et coût", feature: "Écran sécurisé (bloque la capture d'écran)",     mobile: "yes",     termux: "no",            termius: "no", connectbot: "Non documenté", serverbox: "Non documenté", blink: "Non documenté" },
+      { category: "Sessions",           feature: "Eternal Terminal (sessions résilientes)",            mobile: "yes",     termux: "via CLI",       termius: "no", connectbot: "Non documenté", serverbox: "Non documenté", blink: "Non documenté" },
+      { category: "Sessions",           feature: "Installation automatique d'etserver via SSH",        mobile: "yes",     termux: "no",            termius: "no", connectbot: "Non documenté", serverbox: "Non documenté", blink: "Non documenté" },
+      { category: "Sessions",           feature: "Gestionnaire de sessions tmux",                      mobile: "yes",     termux: "via CLI",       termius: "no", connectbot: "via CLI", serverbox: "yes", blink: "via CLI" },
+      { category: "Sessions", feature: "Recherche de sessions tmux par étiquette", mobile: "Android", termux: "Non documenté", termius: "Non documenté", connectbot: "Non documenté", serverbox: "Non documenté", blink: "Non documenté" },
+      { category: "Sessions",           feature: "Gestionnaires de sessions herdr et Zellij",          mobile: "yes"    , termux: "via CLI",       termius: "no", connectbot: "via CLI", serverbox: "via CLI", blink: "via CLI" },
+      { category: "Sessions",           feature: "Réponses en un tap à un agent bloqué",               mobile: "yes",     termux: "no",            termius: "no", connectbot: "Non documenté", serverbox: "Non documenté", blink: "Non documenté" },
+      { category: "Plugins",            feature: "Prise en charge des plugins",                        mobile: "yes",     termux: "via paquets",   termius: "no", connectbot: "Non documenté", serverbox: "yes", blink: "Non documenté" },
+      { category: "Plugins",            feature: "Catalogue de plugins à installation à la demande",   mobile: "yes",     termux: "no",            termius: "no", connectbot: "Non documenté", serverbox: "yes", blink: "Non documenté" }
     ],
     agentAppsHeading: "Mobile SSH vs les applications d'agents de codage IA",
     agentAppsIntro:
-      "Une catégorie d'applications en pleine croissance existe uniquement pour piloter des agents de codage — Claude Code, Codex et consorts — depuis votre téléphone. Certaines sont des applications SSH ou relais tierces (Onepilot, Happy, Omnara, Moshi, Orca, T3 Code, Paseo) ; OpenAI et Anthropic proposent désormais cela nativement aussi, avec Codex dans l'application ChatGPT et Claude Code dans l'application Claude, tous deux s'exécutant dans le cloud propre du fournisseur. Mobile SSH les recoupe toutes — vous pouvez exécuter ces agents via SSH et être alerté quand ils ont besoin de vous — mais il aborde la tâche par l'autre côté : c'est avant tout un client SSH généraliste et direct, et un compagnon d'agent en second lieu.",
+      "Mobile SSH se connecte directement à votre serveur en SSH. Sur Android, faites glisser la barre de défilement de Chat pour retrouver une demande envoyée à Claude Code ou Codex. Sélectionnez le texte d’un tableau pour le copier. Le gestionnaire tmux permet de rechercher une session par nom ou par étiquette.",
     agentAppsRows: [
-      { feature: "Exécute des agents de codage depuis votre téléphone",          mobile: "yes", onepilot: "yes",           happy: "yes",         omnara: "yes", moshi: "yes", orca: "yes",     t3code: "yes", paseo: "yes", chatgpt: "yes",              claude: "yes" },
-      { feature: "Compatible avec n'importe quel agent de codage (pas un seul fournisseur)", mobile: "yes", onepilot: "yes", happy: "Claude Code", omnara: "yes", moshi: "yes", orca: "yes",     t3code: "Fournisseurs pris en charge", paseo: "Fournisseurs pris en charge + ACP", chatgpt: "Codex uniquement", claude: "Claude Code uniquement" },
-      { feature: "S'exécute sur votre propre machine (pas un cloud de fournisseur)", mobile: "yes", onepilot: "yes",        happy: "yes",         omnara: "yes", moshi: "yes", orca: "yes",     t3code: "yes", paseo: "yes", chatgpt: "no",               claude: "partiel" },
-      { feature: "SSH direct — sans relais cloud",                               mobile: "yes", onepilot: "yes",           happy: "no",          omnara: "no", moshi: "yes", orca: "no",      t3code: "Sur ordinateur uniquement", paseo: "Ordinateur/CLI uniquement", chatgpt: "no",               claude: "no" },
-      { feature: "Terminal SSH généraliste (exécute n'importe quelle commande)", mobile: "yes", onepilot: "yes",           happy: "no",          omnara: "partiel", moshi: "yes", orca: "Terminal de l’ordinateur associé", t3code: "Terminal de la machine associée", paseo: "Terminal via un démon", chatgpt: "no",               claude: "no" },
-      { feature: "Transfert de fichiers SFTP",                                   mobile: "yes", onepilot: "partiel",       happy: "no",          omnara: "no", moshi: "Documentation contradictoire", orca: "Sur ordinateur uniquement",      t3code: "Non documenté", paseo: "Non documenté", chatgpt: "no",               claude: "no" },
-      { feature: "Redirection de ports locale",                                  mobile: "yes", onepilot: "yes",           happy: "no",          omnara: "no", moshi: "Aperçus de développement (Pro)", orca: "Sur ordinateur uniquement",      t3code: "Non documenté", paseo: "Aperçus de services HTTP", chatgpt: "no",               claude: "no" },
-      { feature: "Gestionnaire de sessions tmux",                                mobile: "yes", onepilot: "partiel",       happy: "no",          omnara: "no", moshi: "Pro", orca: "Non documenté",      t3code: "Non documenté", paseo: "Non documenté", chatgpt: "no",               claude: "no" },
-      { feature: "Fonctionne avec un agent que vous avez installé vous-même",    mobile: "yes", onepilot: "yes",           happy: "yes",         omnara: "yes", moshi: "yes", orca: "yes",     t3code: "yes", paseo: "yes", chatgpt: "no",               claude: "no" },
-      { feature: "Alertes d’agent (quand un agent connecté attend une réponse)",     mobile: "yes", onepilot: "yes",           happy: "yes",         omnara: "yes", moshi: "yes", orca: "yes",     t3code: "Compte T3 Connect", paseo: "yes", chatgpt: "yes",              claude: "yes" },
-      { feature: "Approuver/refuser les invites de l'agent en un tap",           mobile: "yes", onepilot: "yes",           happy: "yes",         omnara: "yes", moshi: "Pro après l’essai", orca: "Agents pris en charge",     t3code: "yes", paseo: "Agents pris en charge", chatgpt: "yes",              claude: "yes" },
-      { feature: "Aucune configuration de serveur ou de SSH",                    mobile: "no",  onepilot: "no",            happy: "partiel",     omnara: "partiel", moshi: "no", orca: "Association avec un ordinateur", t3code: "Serveur + association", paseo: "Démon + association", chatgpt: "yes",              claude: "yes" },
-      { feature: "Android et iOS",                                               mobile: "yes", onepilot: "iOS uniquement", happy: "yes",        omnara: "yes", moshi: "yes", orca: "yes",     t3code: "yes", paseo: "yes", chatgpt: "yes",              claude: "yes" },
-      { feature: "Aucun compte requis",                                          mobile: "yes", onepilot: "yes",           happy: "yes",         omnara: "no", moshi: "yes", orca: "LAN/Tailscale ; Relay exige un compte",      t3code: "LAN/Tailscale ; T3 Connect exige un compte", paseo: "yes", chatgpt: "no",               claude: "no" },
-      { feature: "Pas de paywall Pro (toutes les fonctionnalités gratuites)",    mobile: "yes", onepilot: "no",            happy: "no",          omnara: "no", moshi: "no", orca: "yes",      t3code: "yes", paseo: "yes", chatgpt: "offre gratuite",   claude: "no" },
-      { feature: "Open source",                                                  mobile: "Apache 2.0",  onepilot: "no",            happy: "MIT",         omnara: "Apache", moshi: "no", orca: "MIT",  t3code: "MIT", paseo: "Apache 2.0", chatgpt: "no",               claude: "no" }
+      { feature: "Discussion avec l’agent ou transcription en direct", mobile: "Android · Claude Code, Codex", cursor: "yes", copilot: "yes", chatgpt: "yes", claude: "yes", onepilot: "yes", happy: "yes", moshi: "Pro", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "Prise en charge de plusieurs agents de programmation", mobile: "yes", cursor: "Grok Build", copilot: "Copilot, Claude, Codex", chatgpt: "Codex uniquement", claude: "Claude Code uniquement", onepilot: "yes", happy: "Claude Code, Codex, Gemini, Grok + ACP", moshi: "yes", orca: "yes", t3code: "Fournisseurs pris en charge", paseo: "Fournisseurs pris en charge + ACP" },
+      { feature: "S'exécute sur votre propre machine (pas un cloud de fournisseur)", mobile: "yes", cursor: "Grok Build TUI", copilot: "Copilot CLI", chatgpt: "Codex Remote", claude: "Remote Control", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "SSH direct — sans relais cloud", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "yes", orca: "no", t3code: "Sur ordinateur uniquement", paseo: "Ordinateur/CLI uniquement" },
+      { feature: "Terminal SSH généraliste (exécute n'importe quelle commande)", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "yes", orca: "Terminal de l’ordinateur associé", t3code: "Terminal de la machine associée", paseo: "Terminal via un démon" },
+      { feature: "Transfert de fichiers SFTP", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "Non documenté", happy: "no", moshi: "Documentation contradictoire", orca: "Sur ordinateur uniquement", t3code: "Non documenté", paseo: "Non documenté" },
+      { feature: "Redirection de ports locale", mobile: "yes", cursor: "Non documenté", copilot: "Non documenté", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "Aperçus de développement (Pro)", orca: "Sur ordinateur uniquement", t3code: "Sur ordinateur uniquement", paseo: "Aperçus de services HTTP" },
+      { feature: "Gestionnaire de sessions tmux", mobile: "yes", cursor: "Non documenté", copilot: "Non documenté", chatgpt: "no", claude: "no", onepilot: "Non documenté", happy: "no", moshi: "Pro", orca: "Non documenté", t3code: "Non documenté", paseo: "Non documenté" },
+      { feature: "Fonctionne avec un agent que vous avez installé vous-même", mobile: "yes", cursor: "Grok Build", copilot: "Copilot CLI", chatgpt: "Codex", claude: "Claude Code", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "Alertes d’agent (quand un agent connecté attend une réponse)", mobile: "yes", cursor: "yes", copilot: "Non documenté", chatgpt: "yes", claude: "yes", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "Compte T3 Connect", paseo: "yes" },
+      { feature: "Approuver/refuser les invites de l'agent en un tap", mobile: "yes", cursor: "Autoriser une fois (TUI)", copilot: "Copilot CLI", chatgpt: "yes", claude: "yes", onepilot: "Claude Code", happy: "yes", moshi: "Pro après l’essai", orca: "Agents pris en charge", t3code: "yes", paseo: "Agents pris en charge" },
+      { feature: "Aucune configuration de serveur ou de SSH", mobile: "no", cursor: "Cloud Agents", copilot: "yes", chatgpt: "Codex Cloud", claude: "claude.ai/code", onepilot: "no", happy: "Association avec un ordinateur", moshi: "no", orca: "Association avec un ordinateur", t3code: "Serveur + association", paseo: "Démon + association" },
+      { feature: "Android et iOS", mobile: "yes", cursor: "yes", copilot: "yes", chatgpt: "yes", claude: "yes", onepilot: "iOS uniquement", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "Aucun compte requis", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "yes", moshi: "yes", orca: "LAN/Tailscale ; Relay exige un compte", t3code: "LAN/Tailscale ; T3 Connect exige un compte", paseo: "yes" },
+      { feature: "Pas de paywall Pro (toutes les fonctionnalités gratuites)", mobile: "yes", cursor: "no", copilot: "Copilot Free · Chat", chatgpt: "offre gratuite", claude: "no", onepilot: "no", happy: "offre gratuite", moshi: "no", orca: "yes", t3code: "offre gratuite", paseo: "yes" },
+      { feature: "Open source", mobile: "Apache 2.0", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "no", happy: "MIT", moshi: "no", orca: "MIT", t3code: "MIT", paseo: "Apache 2.0" }
     ],
     agentAppsNote:
-      "Les applications natives ChatGPT et Claude sont le moyen le plus fluide d'exécuter l'agent d'un seul fournisseur sans aucune configuration — pas de serveur, juste un compte — et elles ajoutent un écran soigné d'approbation/refus en un tap. Le hic : elles n'exécutent que leur propre modèle dans leur propre cloud, sans terminal généraliste, sans SFTP ni tunnels, et sans possibilité d'utiliser votre propre machine, et elles sont payantes ou nécessitent un compte. Onepilot, Happy et Omnara gardent l'agent sur du matériel que vous contrôlez (Onepilot via SSH direct ; Happy et Omnara via un relais cloud, et Omnara nécessite un compte). Mobile SSH se connecte directement à votre propre serveur sans compte ni relais du fournisseur, exécute n'importe quel agent aux côtés d'un terminal complet, du SFTP et de la redirection de ports, et toutes les fonctionnalités sont gratuites. Il répond désormais aux invites des agents de la même façon qu'elles — une liste Agents montrant chaque agent de chaque connexion, avec un bouton par choix possible — à ceci près que l'agent s'exécute sur votre machine et que la réponse voyage par votre propre connexion SSH. Le compromis reste celui qu'il a toujours été : c'est vous qui fournissez le serveur, et le hook de l'agent doit y être installé une fois.",
-    agentAppsSourcesNote: "Vérifié le 2026-09-19. Le terminal SSH direct de Moshi est distinct de son service facultatif pour les événements et approbations des agents. Sa fiche Android annonce SFTP, mais sa documentation détaillée décrit des envois SCP et des aperçus de serveurs de développement ; les cellules concernées sont donc nuancées. L’app mobile Orca s’associe à Orca sur un ordinateur : LAN/Tailscale peuvent fonctionner sans compte Orca, tandis que Relay en exige un. Les fonctions réservées à l’ordinateur et celles qui ne sont pas documentées sont signalées dans le tableau. T3 Code et Paseo vérifiés le 2026-10-05. Tous deux exécutent les agents et les terminaux via un serveur compagnon ; les connexions mobiles peuvent utiliser un réseau privé ou leurs services de relais. Les connexions SSH sont réservées à l’ordinateur (également à la CLI pour Paseo). Les notifications push de T3 Code sur mobile nécessitent un compte T3 Connect ; l’association directe n’en nécessite pas. Les deux clients sont gratuits ; les frais des fournisseurs d’agents restent applicables.",
+      "Chat nécessite Python 3.8 ou une version ultérieure sur le serveur. L’envoi de messages ou de fichiers requiert aussi les hooks de l’agent. Happy, Orca, T3 Code et Paseo se connectent à un logiciel compagnon. ChatGPT (Codex Remote) et Claude (Remote Control) permettent chacun de piloter leur propre agent sur votre ordinateur.",
+    agentAppsSourcesNote: "Grok Build (Cursor) nécessite une offre avec Cloud Agents. Remote Control peut exécuter des outils sur votre ordinateur. Dans GitHub Mobile, vous pouvez approuver les demandes d’une session locale de Copilot CLI. Selon les règles de votre organisation, les offres payantes de Copilot donnent accès aux tâches dans le cloud, aux exécuteurs GitHub Actions auto-hébergés et aux versions préliminaires de Claude et Codex. Moshi mentionne SFTP sur Google Play et décrit les envois par SCP dans sa documentation. Les fournisseurs d’agents peuvent facturer leurs services séparément. Vérifié le 26 décembre 2026.",
   },
   privacy: {
     metaTitle: "Politique de confidentialité | Mobile SSH",
@@ -623,6 +679,7 @@ export const fr: Dict = {
         heading: "Informations envoyées sur le réseau",
         body: "L’authentification SSH est envoyée aux serveurs et hôtes de rebond configurés après vérification de leur identité. Le trafic de terminal, SFTP, VNC et de redirection rejoint les destinations choisies. Les catalogues et téléchargements de plugins contactent les sources configurées. Sur Android, les profils VPN/proxy peuvent acheminer le trafic d’autres applications et le DNS via vos serveurs SSH, WireGuard, Shadowsocks ou OpenVPN selon les routes choisies. Ce trafic n’est pas envoyé aux statistiques ni à un stockage cloud Mobile SSH. Lorsque vous appuyez sur Télécharger pour un modèle vocal sur l’appareil, l’application récupère le fichier depuis Hugging Face ; Hugging Face reçoit une requête de téléchargement ordinaire, pas votre voix, vos serveurs ni vos identifiants. Avec le plugin facultatif Configuration VPN, l’application utilise les identifiants cloud que vous saisissez pour envoyer des requêtes de création, de vérification ou de suppression de serveurs directement du téléphone au fournisseur cloud choisi."
       },
+      { heading: "Connexions directes (Android)", body: "Telnet transmet les mots de passe et les données sans chiffrement. Utilisez-le uniquement sur un réseau de confiance. Les identifiants SSH enregistrés restent séparés." },
       { heading: "Assistant vocal sur Android (expérimental)", body: "L’assistant vocal est expérimental et désactivé par défaut ; il ne fait rien tant que vous ne l’activez pas dans les réglages. Le micro n’enregistre que pendant une conversation que vous avez lancée, pendant que vous maintenez un bouton micro ou pendant l’enregistrement d’un profil vocal ; Android affiche une notification tant qu’une conversation peut écouter. Avec Gemma sur ce téléphone, la parole est reconnue et traitée sur l’appareil : l’audio et les transcriptions ne sont envoyés ni à Mobile SSH, ni à un serveur vocal, ni à Google. Les commandes proposées par Gemma ne s’exécutent que sur le serveur contrôlé par la conversation et seulement après votre confirmation, sauf une courte liste de vérifications en lecture seule. Un prompt que vous dictez pour Claude Code ou Codex n’est saisi dans cet agent sur votre serveur qu’après votre confirmation ou un appui sur Envoyer ; l’agent le traite alors comme un prompt saisi dans son terminal et l’envoie à son fournisseur avec votre compte. Les réponses sont lues par les voix de synthèse installées sur votre téléphone ; s’il en manque une, l’application peut demander au moteur vocal du téléphone de la télécharger. Avec un serveur vocal que vous gérez, l’audio, les transcriptions et les réponses vont à ce serveur : par votre connexion SSH si l’application l’a installé sur l’un de vos serveurs enregistrés, ou par une connexion chiffrée (wss) si vous saisissez l’adresse d’un serveur vocal personnalisé. Ce serveur peut les transmettre aux fournisseurs de voix ou d’IA que vous y avez configurés, selon leurs conditions. Si vous utilisez la voix ElevenLabs, le téléphone utilise la clé d’API enregistrée dans le plugin ElevenLabs pour obtenir un jeton à usage unique auprès d’ElevenLabs et ne transmet que ce jeton à votre serveur vocal, qui envoie le texte de la réponse à ElevenLabs pour qu’il soit lu. La reconnaissance vocale d’Android et la saisie vocale du clavier sont gérées par le service vocal de votre téléphone, qui peut utiliser des services en ligne. Un profil vocal servant à reconnaître votre voix n’est envoyé qu’à votre serveur vocal et y est stocké. L’audio vocal n’est jamais envoyé aux statistiques ; les enregistrements de débogage ne l’incluent que si vous l’activez séparément." },
       { heading: "Modèles de prompt sur Android (expérimental)", body: "Les modèles de prompt sont une fonction expérimentale qui reste désactivée tant que vous ne l’activez pas dans les réglages. Les modèles sont stockés chiffrés sur le téléphone et ne sont pas inclus dans les sauvegardes. Lorsqu’un serveur enregistré a des modèles, l’application installe un petit programme d’aide dans votre dossier personnel sur ce serveur et ajoute à votre crontab utilisateur une ligne marquée qui le lance chaque minute. Ce programme conserve sur le serveur des copies des modèles et de leurs résultats, et les exécute avec l’outil en ligne de commande Claude Code ou Codex déjà installé et connecté sur place ; cet outil envoie le prompt et les fichiers qu’il lit à son fournisseur, avec votre compte et selon les conditions de ce fournisseur. Les exécutions sont en lecture seule. Le téléphone synchronise les modèles et lit les résultats via SSH lorsque vous vous connectez, et conserve les résultats chiffrés jusqu’à 30 jours. La rédaction ou la révision d’un modèle avec Gemma se fait sur le téléphone. « Retirer du serveur » supprime le programme d’aide et sa ligne crontab, et peut aussi supprimer les modèles et l’historique d’exécution conservés sur le serveur. Mobile SSH ne reçoit ni vos modèles, ni vos prompts, ni vos résultats." },
       { heading: "Discussion avec les agents de programmation sur Android", body: "Pour afficher les conversations de Claude Code ou Codex, l’application envoie un petit programme d’aide sur votre serveur et y lit via SSH les fichiers de session des agents. Ce programme peut mettre en cache des pages de conversation dans votre dossier personnel, et le téléphone garde les pages récentes dans le stockage privé de l’application jusqu’à 30 jours, hors sauvegardes. Si vous installez les hooks des agents, le programme ajoute des entrées Mobile SSH aux réglages de hooks des agents sur ce serveur. Le texte que vous envoyez depuis la Discussion est remis à cet agent sur votre serveur, qui le traite comme un prompt saisi dans son terminal." },
@@ -638,7 +695,7 @@ export const fr: Dict = {
       { heading: "Analyse de l'utilisation", body: "Lorsque l'analyse est activée, Mobile SSH envoie à Aptabase les interactions avec les fonctionnalités (y compris l'utilisation des VPN/proxys et le type de multiplexeur de terminal), les diagnostics de connexion, les versions de l'application et du système, le modèle de l'appareil, la langue et un identifiant de session temporaire via HTTPS afin d'améliorer l'application. Aptabase traite l'adresse IP et le User-Agent de la requête pour déterminer le pays ou la région et un identifiant pseudonyme quotidien ; l'adresse IP d'origine et le User-Agent ne sont pas conservés avec les données d'analyse. Les événements ne contiennent pas de trafic de navigation, de requêtes DNS, d'adresses de serveurs, de noms d'utilisateur, d'identifiants de connexion, de commandes, de contenu de fichiers, d'audio vocal, de transcriptions, de prompts ou de modèles de prompt. Les versions Android qui affichent la demande de consentement à l'analyse exigent un accord explicite ; les anciennes versions Android et iOS activent l'analyse par défaut. Toutes les fonctionnalités sont disponibles sans analyse. Les paramètres permettent d'arrêter la collecte ; les événements déjà en attente peuvent encore être envoyés sur iOS. Le consentement Android est propre à l'appareil et n'est pas restauré depuis les sauvegardes. Consultez l'[accord de traitement des données d'Aptabase](https://aptabase.com/legal/dpa)." },
       {
         "heading": "Sauvegardes que vous exportez",
-        "body": "Les sauvegardes complètes incluent l’inventaire et les réglages, ainsi que les profils VPN/proxy sur Android. Une phrase secrète chiffre le fichier ; sans elle, mots de passe et clés privées restent en clair. Vous choisissez où l’enregistrer ou le partager. La confiance SSH, les sessions actives et les accès aux dossiers accordés par le système sont exclus. L’aperçu d’importation montre les sections et préférences de sécurité qui seront appliquées. Les modèles de prompt, les modèles vocaux téléchargés, les réglages de l’hôte vocal, les identifiants de la Configuration VPN et l’historique en cache de la Discussion ou des exécutions ne sont pas inclus."
+        "body": "Les sauvegardes complètes incluent l’inventaire et les réglages, ainsi que les profils VPN/proxy sur Android. Une phrase secrète chiffre le fichier ; sans elle, mots de passe et clés privées restent en clair. Vous choisissez où l’enregistrer ou le partager. La confiance SSH, les sessions actives et les accès aux dossiers accordés par le système sont exclus. L’aperçu d’importation montre les sections et préférences de sécurité qui seront appliquées. Les modèles de prompt, les modèles vocaux téléchargés, les réglages de l’hôte vocal, les identifiants de la Configuration VPN et l’historique en cache de la Discussion ou des exécutions ne sont pas inclus. Les réglages du mode connexion lente et de l’USB HID restent sur l’appareil d’origine et sont exclus des sauvegardes Android."
       },
       {
         "heading": "Routage VPN sur Android",
@@ -659,6 +716,8 @@ export const fr: Dict = {
         "label": "USB et NFC (Android)",
         "body": "utilisés pour communiquer avec une clé de sécurité FIDO2 physique afin d’enregistrer une clé ou de signer pour SSH, avec autorisation USB et confirmation par contact/code PIN si nécessaire."
       },
+      { label: "USB série / UART · USB HID (Android)", body: "Android demande l’accès à chaque adaptateur USB ou appareil HID. L’application traite les rapports HID localement et efface l’historique affiché à la déconnexion." },
+      { label: "Bluetooth (Android)", body: "L’accès aux appareils à proximité permet de choisir un appareil Bluetooth Classic SPP associé et de s’y connecter. L’application ne recherche pas de nouveaux appareils et ne demande pas votre position." },
       { label: "Micro (Android)", body: "utilisé uniquement pour les conversations vocales et la parole par appui maintenu que vous lancez, ainsi que pour enregistrer un profil vocal. Une notification s’affiche tant qu’une conversation peut écouter." },
       { label: "Paramètres audio (Android)", body: "utilisés pour faire entendre l’assistant via le téléphone, le haut-parleur, le casque ou l’audio de la voiture." },
       { label: "Assistant par défaut (Android, facultatif)", body: "si vous choisissez Mobile SSH comme assistant du téléphone, un appui long sur le casque peut lancer ou reprendre une conversation, même téléphone verrouillé ; le texte de la conversation reste masqué jusqu’au déverrouillage." },
@@ -714,6 +773,7 @@ export const fr: Dict = {
     noticesIntro: "Mobile SSH s'appuie sur les bibliothèques open source et composants tiers suivants, chacun utilisé selon sa licence respective.",
     notices: [
       { name: "JSch (mwiede fork) — Android",        license: "BSD 3-clause", url: "https://github.com/mwiede/jsch", licenseUrl: "/licenses/android-third-party-notices.txt" },
+      { name: "usb-serial-for-android — Android", license: "MIT", url: "https://github.com/mik3y/usb-serial-for-android", licenseUrl: "/licenses/usb-serial-for-android-MIT.txt" },
       { name: "JZlib (bundled in JSch) — Android",   license: "BSD 3-clause", licenseUrl: "/licenses/android-third-party-notices.txt" },
       { name: "jBCrypt (bundled in JSch) — Android", license: "ISC", licenseUrl: "/licenses/android-third-party-notices.txt" },
       { name: "Ed25519 / Ed448 Java — Android",      license: "CC0 (public domain)", url: "https://github.com/str4d/ed25519-java", licenseUrl: "/licenses/android-third-party-notices.txt" },

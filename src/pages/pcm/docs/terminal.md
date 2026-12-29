@@ -20,9 +20,13 @@ Di Mobile SSH terminal na for phone and tablet operation. E dey combine terminal
 
 Mobile SSH fit run up to eight SSH sessions at di same time. Each session dey show as pane for di terminal grid. Tap one pane make you select am, or use **+ Add Session** to start anoda connection.
 
+For Android, turn your phone sideways and tap server name to change session. If two terminals dey side by side, tap the title of the pane wey you wan type inside. Once keyboard show, that terminal go get more space. Hide the keyboard make you see both terminals again.
+
 Di pane header dey name where you dey. For Android e dey show di real working directory of di pane, wey e ask tmux or wey di shell report over OSC 7, and e dey refresh am while di app dey open; for iOS e dey show di title wey di remote set, and e go fall back to `user@host:port`.
 
 If you close one pane, dat SSH session go disconnect. If you return home, live connections still dey **Active Sessions**. Di header dey show connections wey hang; Settings get transfer speed plus dimming or vibration wey you fit turn on when di link no answer.
+
+For Android, **Settings → General → Network wahala → Mode for slow connection** dey on from start. E limit how much terminal output dey wait for queue so wetin you type go show quicker if network slow. Long output fit take more time to show. If you change this setting, connect with SSH again.
 
 ## Eternal Terminal (ET)
 
@@ -140,6 +144,8 @@ tmux new -A -s work
 
 When connection drop, di app remember di tmux session and socket so reconnect fit carry you back there. Different panes for di same host keep their own attachment. If di session don disappear, shell still dey available.
 
+For Android, if you hold your phone upright and na only one tmux pane dey show, the grid for server go keep the same size when keyboard show. The view for phone go follow the cursor so tmux no need draw the whole screen again.
+
 For iOS, socket switch read di current tmux prefix instead of assuming Ctrl+B. Prefix wey no get support or lookup wey fail go stop with message. Typing, closing pane or disconnecting cancel pending attach steps; di app no send attach commands into full-screen program wey e never identify.
 
 ## Tmux manager
@@ -156,6 +162,8 @@ From di manager you fit:
 - **Create** new session or window, and **rename** dem.
 - **Split** pane horizontal or vertical, **zoom** pane, and **kill** session, window, or pane.
 - **Sort** sessions by Recent (na di default), name or creation date.
+
+For Android, tap **Add label** beside session name to describe wetin you dey work on without changing the name. You fit search by name or label. Tap **Edit label** to change or remove the label.
 
 🔔 dey mark any session wey im agent dey wait for input, so you fit spot Claude Code or Codex wey pause wit one eye and attach to am. Dis one dey complement di reattach hints on top: di reattach logic dey restore your last session automatic wen you reconnect, while di manager dey give you full manual control.
 
@@ -177,6 +185,8 @@ Every saved server get **Attach on connect**: **Auto (detect)**, **Nothing**, **
 ## Chat with coding agents for Android
 
 Chat dey read Claude Code or Codex conversation wey already dey run for your server. Replies get formatted text, code blocks wey you fit copy, tables and links. Your own prompts dey highlighted, with controls to move to previous or next prompt or newest message.
+
+Drag the scroll bar to look through long chat or tap one mark to go back to wetin you ask before. You fit select and copy text inside table too.
 
 1. Connect to server and open **Chat** from terminal toolbar.
 2. Chat dey follow current tmux pane when e fit. Otherwise, open session picker and select or search conversation by title.

@@ -56,6 +56,8 @@ A importação de chave privada é separada da transferência de arquivos e usa 
 
 Os envios seguem a rota SSH do servidor selecionado, incluindo bastiões guardados. No Android, os envios podem continuar após voltar a ligar; use os controlos de nova tentativa da fila se falharem.
 
+No Android, se o servidor demorar demais para confirmar a abertura do canal de upload SFTP, o Mobile SSH tenta mais uma vez pela mesma conexão SSH antes de gravar qualquer dado do arquivo.
+
 ## Baixar arquivos (download)
 
 1. Abra o painel remoto.
@@ -99,6 +101,8 @@ Transferências são organizadas por estado: Na fila / Falhas / Sucesso no Andro
 
 No Android, envios e transferências falhados oferecem **Retomar**, **Tentar novamente** ou **Reiniciar**, com **Tentar todas novamente** para a lista de falhas. Antes de retomar, a app verifica se o ficheiro parcial ainda corresponde; reinicie se não for seguro continuar. Puxe uma lista de ficheiros para baixo para a atualizar.
 
+No Android, com a tela na horizontal, toque na seta para cima no resumo das transferências para expandir a lista. Se houver falhas, os erros aparecerão primeiro.
+
 No iOS, a fila mantém a pasta original mesmo se você navegar para outra. Downloads terminam em armazenamento temporário antes de substituir o destino; cancelamento ou falha preserva o arquivo existente. Se o destino mudou após autorizar sobrescrita, o app para.
 
 ## Tirar arquivos de dentro do app
@@ -113,6 +117,8 @@ As duas plataformas aceitam arquivos compartilhados por outros apps e oferecem �
 No Android, compartilhar usa a sessão em execução. No iOS, o clipe oferece **Fototeca** ou **Arquivos**. A extensão de compartilhamento também envia a um servidor SSH salvo com Mobile SSH fechado; perfis Eternal Terminal não aparecem. Verifique identidades desconhecidas no app principal primeiro.
 
 No Android, um indicador de envio no cabeçalho do terminal mostra progresso, velocidade, estado de espera ou bloqueio e **Parar**. Partilhar para uma sessão aberta usa a janela do terminal existente.
+
+Em redes lentas, o Android dá mais tempo para iniciar o upload de arquivos compartilhados. Se a conexão SSH estiver sendo restabelecida, o upload aguarda o fim da autenticação.
 
 Após upload pela extensão iOS, os caminhos são copiados e ficam na fila para inserção quando houver um painel conectado àquele servidor. Não entram em um painel de outro host.
 

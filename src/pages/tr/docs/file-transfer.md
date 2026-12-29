@@ -56,6 +56,8 @@ iOS belge ve fotoğraf seçicileri birden fazla öğe aktarır. Ad çakışmalar
 
 Yüklemeler, kayıtlı atlama sunucuları dahil seçili sunucunun SSH rotasını izler. Android'de yüklemeler yeniden bağlandıktan sonra sürebilir; başarısız olurlarsa aktarım kuyruğunun yeniden deneme kontrollerini kullanın.
 
+Android'de sunucu SFTP yükleme kanalının açılmasını zamanında onaylamazsa Mobile SSH dosya verilerini yazmadan önce aynı SSH bağlantısı üzerinden bir kez daha dener.
+
 ## Dosya indirme
 
 1. Uzak bölmeyi açın.
@@ -99,6 +101,8 @@ Aktarımlar Android'de Kuyrukta / Başarısız / Başarılı; iOS'ta Etkin / Ba�
 
 Android'de başarısız yükleme ve indirmeler **Sürdür**, **Yeniden dene** veya **Baştan başlat** seçeneklerini, başarısızlar listesi için de **Tümünü yeniden dene**'yi sunar. Uygulama sürdürmeden önce kısmi dosyanın hâlâ eşleştiğini denetler; güvenle devam edemiyorsa baştan başlatın. Dosya listesini yenilemek için aşağı çekin.
 
+Android'de yatay modda listeyi genişletmek için aktarım özetindeki yukarı oka dokunun. Başarısız aktarım varsa önce hatalar gösterilir.
+
 iOS'ta kuyruk, başka yere göz atsanız da özgün klasörü korur. İndirme hedefi değiştirmeden önce geçici alanda tamamlanır; iptal veya hata eski dosyayı korur. Üzerine yazma onayından sonra hedef değiştiyse uygulama durur.
 
 ## Dosyaları uygulamadan dışarı çıkarma
@@ -113,6 +117,8 @@ iOS'ta kuyruk, başka yere göz atsanız da özgün klasörü korur. İndirme he
 Android'de paylaşım çalışan oturumu hedefler. iOS'ta ataş **Fotoğraf Arşivi** veya **Dosyalar** sunar. Paylaşım Uzantısı, Mobile SSH kapalıyken de kayıtlı SSH sunucusuna yükleyebilir; Eternal Terminal profilleri sunulmaz. Bilinmeyen kimliği önce ana uygulamada doğrulayın.
 
 Android'de terminal başlığındaki yükleme göstergesi ilerleme, hız, bekleme veya takılma durumu ve **Durdur**'u gösterir. Açık oturuma paylaşım, mevcut terminal penceresini kullanır.
+
+Yavaş bağlantılarda Android, paylaşılan dosyaların yüklenmeye başlaması için daha uzun süre tanır. SSH yeniden bağlanıyorsa yükleme, kimlik doğrulamasının tamamlanmasını bekler.
 
 iOS uzantısıyla yüklemeden sonra yollar panoya kopyalanır ve o sunucuya bağlı bölme bulunana kadar ekleme için bekler. Başka sunucunun bölmesine eklenmez.
 
