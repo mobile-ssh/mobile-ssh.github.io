@@ -128,6 +128,20 @@ const versionLine = renderVersionLine(t.home.versionLine, locale);
     </section>
   </main>
 
+  <script is:inline>
+    // A fresh www URL can still load when an old 301 is cached for the bare
+    // domain. Refresh that entry in the background without navigating the tab.
+    if (location.origin === "https://www.mobilessh.org" && location.search === "?refresh=1") {
+      fetch("https://mobilessh.org/", {
+        cache: "reload",
+        mode: "no-cors",
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+      }).catch(() => {
+        // The current page stays usable even if the browser blocks the request.
+      });
+    }
+  </script>
 </BaseLayout>
 
 <style>
