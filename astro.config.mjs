@@ -2,7 +2,7 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
-  site: "https://mobile-ssh.github.io",
+  site: "https://www.mobilessh.org",
   i18n: {
     defaultLocale: "en",
     locales: [

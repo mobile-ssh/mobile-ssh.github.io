@@ -19,8 +19,8 @@ const versionLine = renderVersionLine(t.home.versionLine, locale);
     <section class="hero">
       <div class="hero-inner">
         <div class="hero-copy">
-          <a class="qr-badge" href="https://mobile-ssh.github.io" aria-label="mobile-ssh.github.io">
-            <img src="/assets/qr-mobile-ssh.svg" alt="QR code linking to mobile-ssh.github.io" width="168" height="168" />
+          <a class="qr-badge" href={Astro.site!.href}>
+            <img src="/assets/qr-mobile-ssh.svg" alt={Astro.site!.hostname} width="168" height="168" />
           </a>
           <p class="eyebrow">{t.home.eyebrow}</p>
           <h1>{t.home.h1}</h1>

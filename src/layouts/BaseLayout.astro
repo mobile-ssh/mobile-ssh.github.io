@@ -26,6 +26,7 @@ const {
 const info = localeMap[locale];
 const t = getDict(locale);
 const currentPath = Astro.url.pathname;
+const canonicalPath = currentPath.endsWith("/") ? currentPath : currentPath + "/";
 
 // The blog is translated now, so its nav entry follows the active locale like
 // every other destination. About and Privacy moved to the footer to keep the
@@ -63,7 +64,7 @@ function localePath(targetCode: LocaleCode): string {
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-ZB5QJ5KY7K', { cookie_domain: 'mobile-ssh.github.io' });
+      gtag('config', 'G-ZB5QJ5KY7K', { cookie_domain: window.location.hostname });
     </script>
     <meta name="google-site-verification" content="Jh51fxzMWaMnb_b-e7Mq7JzsrEh0KKvCvdOkN6A4LCk" />
     <meta name="description" content={description} />
@@ -74,11 +75,12 @@ function localePath(targetCode: LocaleCode): string {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={new URL(canonicalPath, Astro.site)} />
     {localized && locales.map((l) => (
-      <link rel="alternate" hreflang={l.htmlLang} href={`https://mobile-ssh.github.io${localePath(l.code)}`} />
+      <link rel="alternate" hreflang={l.htmlLang} href={new URL(localePath(l.code), Astro.site)} />
     ))}
     {localized && (
-      <link rel="alternate" hreflang="x-default" href={`https://mobile-ssh.github.io${localePath(defaultLocale)}`} />
+      <link rel="alternate" hreflang="x-default" href={new URL(localePath(defaultLocale), Astro.site)} />
     )}
     <title>{title}</title>
   </head>

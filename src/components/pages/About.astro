@@ -13,7 +13,7 @@ function renderMd(text: string): string {
   return text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
 }
 
-const websiteUrl = "https://mobile-ssh.github.io";
+const websiteUrl = Astro.site!.href;
 ---
 
 <BaseLayout title={t.about.metaTitle} description={t.about.metaDescription} locale={locale} pathKey="about">

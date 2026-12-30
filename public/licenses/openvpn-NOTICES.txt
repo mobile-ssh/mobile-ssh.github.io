@@ -2,7 +2,7 @@ Mobile SSH — OpenVPN component notices
 
 OpenVPN 3 Core is distributed under the Mozilla Public License 2.0 option.
 Covered source, including any covered modifications, is available under MPL 2.0:
-https://mobile-ssh.github.io/about/#openvpn-sources
+https://www.mobilessh.org/about/#openvpn-sources
 https://codeload.github.com/OpenVPN/openvpn3/tar.gz/18edfae7e7fd8051c93bd4746ec69be91eb02dbb
 
 The source download contains the exact pinned upstream component sources,
