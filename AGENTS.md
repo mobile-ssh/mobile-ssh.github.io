@@ -166,21 +166,22 @@ npx vitest run      # structural parity + translation checks
 npx astro build     # 601 pages across 20 locales
 ```
 
-### Commit as the project, not as your employer
+### GitHub identity for this repository
 
-Mobile SSH is a personal open-source project. Commit it as
-**`mobile.ssh.info@gmail.com`** — the address the site, the About page and the
-store listings already give as the project contact. Never commit it under a
-work address.
+Commit as **`dkozlov <dmitry.f.kozlov@gmail.com>`** and push to GitHub as
+**`dkozlov`**. Keep `mobile.ssh.info@gmail.com` as the public project contact.
 
 ```bash
-git config --local user.email mobile.ssh.info@gmail.com   # in each Mobile SSH repo
+git config --local user.name dkozlov
+git config --local user.email dmitry.f.kozlov@gmail.com
+git config --local credential.https://github.com.username dkozlov
 ```
 
-Set this **locally in every repo** (`mobile-ssh.github.io`, `android-ssh`,
-`ios-ssh`). The global git identity on this machine has drifted between
-addresses more than once, and inheriting it is how the wrong one gets into a
-public history. A local override does not drift.
+Use repository-local settings so changes to the global Git identity do not
+affect this project. Check `git var GIT_AUTHOR_IDENT` and
+`git var GIT_COMMITTER_IDENT` before committing. When using the GitHub CLI
+credential helper, verify that `gh api user --jq .login` returns `dkozlov`
+before pushing.
 
 ### Locale codes differ from the apps
 
