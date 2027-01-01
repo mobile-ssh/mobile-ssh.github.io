@@ -28,12 +28,12 @@ export const pcm: Dict = {
   home: {
     metaTitle: "Mobile SSH — SSH client for Android & iOS",
     metaDescription:
-      "Mobile SSH for Android and iOS: SSH, SFTP, VNC and session managers. Android still get Chat with coding agents, optional voice, prompt schedules and cloud VPN setup.",
+      "Manage SSH sessions, share tmux labels and move files with SFTP for Android and iOS. Queue message for Android or use Siri open di helper for iPhone.",
     eyebrow: "SSH client for Android & iOS",
     h1: "Mobile SSH",
     intro:
-      "Use SSH, SFTP, VNC and tmux to manage your servers from phone or tablet. For Android, you fit use label find session, follow Claude Code or Codex for Chat, set up your own VPN or connect to console with USB or Bluetooth Classic.",
-    versionLine: "{count} languages · Android source {version} · iOS {iosVersion} beta",
+      "Use SSH, SFTP and VNC manage your server. Find tmux session with im label for Android or iOS. For Android, put follow-up message for Claude Code or Codex for queue. For iPhone, tell Siri make e open voice helper.",
+    versionLine: "{count} languages · Android source {version} · iOS {iosVersion} · Private beta for TestFlight",
     ctaDocs: "Read di docs",
     ctaPlay: "Get am for Google Play",
     ctaIos: "Get di iOS beta for TestFlight",
@@ -66,25 +66,25 @@ export const pcm: Dict = {
       { title: "SFTP transfer", text: "Browse files for phone and server, queue transfers, rename, delete and check permissions. For Android, you fit resume, retry or restart transfers wey fail, and follow uploads from terminal header." },
       { title: "Port forwarding", text: "Save local tunnel spec wit server profile and dem dey open automatic wen you connect — including after reconnect on new network, witout you rebuilding dem by hand." },
       { title: "Reconnect workflow", text: "Change network and di sessions go re-dial one time instead of waiting make di dead route timeout, and session wey dey backoff go wake di moment usable network show. For iOS, wen server quietly stop to answer, di app go notice am and reconnect." },
-      { title: "Backup & restore", text: "Back up servers, credentials and app settings; you fit encrypt am with passphrase and preview Merge or Replace. Android backup include VPN profiles. Current Android and iOS backups use di same format, with platform settings kept where dem support am." },
+      { title: "Backup & restore", text: "Back up servers, credentials and app settings. You fit encrypt am with passphrase and preview Merge or Replace. Android and iOS backups include VPN profiles. Current Android and iOS backups use di same format, with platform settings kept where dem support am." },
       { title: "Eternal Terminal", text: "Connect over Eternal Terminal (ET) for sessions wey dey survive network drop, sleep, and IP change — wit optional automatic etserver setup over SSH." },
       { title: "Multiplexer managers", text: "Attach, rename, create, split, zoom or kill sessions with tmux, herdr and Zellij managers for both platforms. One multiplexer toolbar button opens di managers wey dey available; saved servers let you choose wetin go attach when you connect." },
       { title: "Plugins", text: "Browse and install plugins wey checksum don verify. For Android, update dem from their original catalog without losing settings or data, and review setup changes before you approve dem." },
       {
         "title": "Server identity and jump hosts",
-        "text": "Reach servers through saved bastions for either platform. Host-key checks happen before login and block keys wey change. Android fit pin new keys automatically or ask first; iOS asks you to confirm unknown keys."
+        "text": "Reach servers through saved bastions for either platform. The app verify SSH server identity before authentication. Both platforms trust new raw host keys automatically by default, get setting to ask for approval, and reject keys wey change."
       },
       {
         "title": "Remote desktops",
         "text": "Open VNC desktop through SSH for Android and iOS, with touch controls, keyboard input, clipboard and remote screen sizing if di server supports am."
       },
       {
-        "title": "VPN clients for Android",
-        "text": "Manage SSH VPN, SOCKS5, WireGuard, Shadowsocks and OpenVPN profiles, with Quick Settings tile to control VPN. The optional VPN Setup plugin dey guide you to create your own WireGuard server for cloud."
+        "title": "VPN and proxy clients",
+        "text": "Manage SSH VPN, SOCKS5 proxy, WireGuard, Shadowsocks and OpenVPN profiles from home screen for Android and iOS. For Android, you fit still use Quick Settings tile and VPN Setup plugin for your own WireGuard server."
       },
       {
         "title": "Chat with coding agents for Android",
-        "text": "Read and reply inside existing Claude Code or Codex conversation, with formatted replies, code wey you fit copy and attachments. Chat share draft with terminal; e no dey start or restart the agent."
+        "text": "Read and reply inside existing Claude Code or Codex conversation, with formatted replies, code wey you fit copy and attachments. Chat share draft with terminal; e no dey start or restart the agent. You fit line up more messages while the agent dey work."
       },
       {
         "title": "Prompt templates with schedule",
@@ -92,7 +92,7 @@ export const pcm: Dict = {
       },
       {
         "title": "Voice as you want am",
-        "text": "Experimental Android voice get Messages wey you review before sending, or Live conversation. Use Gemma 4 for supported phone, or run voice service for your own Linux SSH server."
+        "text": "Use Gemma 4 for Android or Apple Intelligence for iPhone wey support am. Both apps fit also connect to voice service wey dey run for your own SSH server."
       }
     ],
     multiHead: "One screen, plenty live shell",
@@ -228,11 +228,11 @@ export const pcm: Dict = {
   features: {
     metaTitle: "Features | Mobile SSH",
     metaDescription:
-      "Mobile SSH terminals, Chat with coding agents, file transfers, VPN setup and session managers, plus experimental Android voice and prompt templates wey get schedule.",
+      "Connect to your servers with SSH, remote Git tools, SFTP, VNC, VPN clients and session managers.",
     eyebrow: "Feature list",
     h1: "Mobile SSH features",
     intro:
-      "Connect to your servers with SSH, remote Git tools, SFTP, VNC, VPN clients and session managers. Android still offer Chat with coding agents, guided cloud VPN setup and experimental voice and prompt schedules. We mark platform features and wetin dem need below.",
+      "Connect to your servers with SSH, remote Git tools, SFTP, VNC, VPN clients and session managers. Use Gemma 4 for Android or Apple Intelligence for iPhone wey support am. Both apps fit also connect to voice service wey dey run for your own SSH server.",
     groups: [
       {
         title: "Platforms",
@@ -279,13 +279,14 @@ export const pcm: Dict = {
         title: "Terminal",
         items: [
           "VT100/xterm-256color style terminal behavior wit 24-bit true color and italics — di app dey tell di shell say TERM=xterm-256color and COLORTERM=truecolor",
-          "Choose 1,000, 5,000, 10,000 or 50,000 scrollback lines; default na 5,000. Android still limit memory for each pane history, so big settings fit keep fewer lines; changes dey work for new panes",
+          "Choose 1,000, 5,000, 10,000 or 50,000 scrollback lines; default na 5,000. For Android, SSH and direct terminals share one memory limit. If space don low, dem go keep di newest lines. Di change na for new panes.",
           "Find for di terminal — search di scrollback and di visible screen and jump between di matches (Android and iOS)",
           "Shell integration (OSC 133): step between prompts, select di whole output of one command — di build error wey happen 300 lines back, no be just di last one — and get alert wen long-running command finish (Android and iOS)",
           "Inline images for di terminal via di Kitty graphics protocol, wey dey survive pinch-zoom and re-wrap instead of make dem just disappear (Android and iOS)",
           "Di app itself draws block, braille and sextant mosaic symbols, so chafa, timg and ANSI art fit tile correctly for Android and iOS",
           "Touch dey send mouse clicks to terminal programs wey track mouse for both platforms, and you fit enable dragging; iOS still get setting to place cursor instead",
-          "Di pane header dey name di real working directory of di pane, wey e ask tmux or wey di shell report over OSC 7 (Android)",
+          "For iOS, swipe inside tmux to scroll fullscreen program wey ask for mouse input. For shell prompt, di same swipe go open tmux copy mode.",
+          "Di pane header dey name di real working directory of di pane, wey e ask tmux or wey di shell report over OSC 7 (Android / iOS)",
           "Extra key row of thirteen key — ESC, TAB, CTRL, arrows, Home, End, PgUp, PgDn, keyboard toggle — wey dey wrap go second row instead of scroll, and any remainder dey fold enter overflow menu so no key dey comot for screen",
           "Customize di row for Android and iOS: add from palette of about 45 preset wey include F1–F12, Ctrl combos, and symbols; remove, reorder, hide, define your own escape-sequence keys, and reset to defaults, wit live preview",
           "Tap to focus, optional tap-to-show-keyboard setting, copy and copy-all action",
@@ -300,12 +301,12 @@ export const pcm: Dict = {
           "Bundled Nerd Font dey render powerline, starship, devicon, and Material Design icon glyphs for Android and iOS wey di system font for don show as empty boxes",
           "Wide CJK, emoji, and combining characters dey measured and drawn correctly for Android and iOS, including grapheme clusters and zero-width joiners",
           "Terminal font wey you fit configure (system monospace, JetBrains Mono, or Source Code Pro) and ANSI color scheme (Solarized, Gruvbox, Dracula, Nord) for Android and iOS, wey dey apply live to open panes",
-          "Change terminal text size for Settings or with pinch gesture. For Android, terminal colors dey follow app theme by default; turn off Match terminal to app theme if you want keep one color scheme",
+          "Change terminal text size for Settings or with pinch gesture. For Android and recent iOS beta versions, terminal colors dey follow app theme by default. Solarized dey switch between light and dark colors. Turn am off if you want keep one palette.",
           "Connection speed and stalled-link indicators help you know whether remote command dey busy or connection no dey answer; dimming and vibration na optional",
           "Mode for slow connection dey on by default for Android so typing no go delay too much. Plenty output fit take longer to show. Connect again if you change dis setting",
           "Settings controls remote notifications, command-finished alerts and remote clipboard reads; these permissions dey off by default",
           "Terminal games fit enable directional swipes wey send arrow keys for Android and iOS; normal scrolling na still the default",
-          "For Android Top icons, rearrange or hide toolbar actions and add shortcuts for installed plugins. Search and Remote desktop dey hidden by default. For fullscreen, toolbar dey hide by default but extra keys stay visible; set each one separately"
+          "For Android Top icons, rearrange or hide toolbar actions and add shortcuts for installed plugins. Search and Remote desktop dey hidden by default. For Android and recent iOS beta versions, you fit choose separately if toolbar and extra keys go hide for fullscreen. By default, toolbar go hide and extra keys go still show."
         ]
       },
       {
@@ -324,16 +325,18 @@ export const pcm: Dict = {
           "Agent integration dey run for your server. Android Chat fit install Claude Code or Codex lifecycle hooks; iOS get Install Agent Hook for Agent alerts settings",
           "Eternal Terminal (ET) transport for sessions wey dey survive network drop, sleep, and IP change, wit optional automatic etserver setup over SSH",
           "Tmux manager: list and switch sessions, windows, and panes — attach, rename, create, split, zoom, or kill, wit name/date sorting and 🔔 for agents wey dey wait for input",
-          "For Android, give tmux session label without changing di name. You fit find am by name or label",
+          "Give tmux session label without changing im name. If Android and iOS use di same tmux socket, you fit search di same labels for both.",
           "One multiplexer toolbar button opens tmux, herdr and Zellij managers; Herdr get pane preview, focus and replies, while Zellij handles sessions wey dey live or don exit",
           "Search tmux, herdr and Zellij sessions, sockets, windows/tabs and panes wey don load, with matching results still under their parent; search no go enter remote branches wey you never open",
-          "Android tmux cleanup dey remove leftover sockets from servers wey don stop, and forget saved sockets if their files don disappear; e keep sockets wey listening tmux server still dey use"
+          "Android tmux cleanup dey remove leftover sockets from servers wey don stop, and forget saved sockets if their files don disappear; e keep sockets wey listening tmux server still dey use",
+          "For Android and private iOS beta, new SSH shell no dey collect key or paste wey still dey wait. Refresh di list before you try switch session again."
         ]
       },
       {
         title: "Files and tunnels",
         items: [
           "Dual-pane SFTP browser for local and remote file, wit transfer log wey dey show every transfer and dey scroll",
+          "For iOS, tap My phone to pick folder. Use Waka go folder… for remote menu to type path. Pull any pane down to refresh am",
           "Queue uploads and downloads, and share files into Mobile SSH. Android dey use the open terminal and fit continue uploads after reconnect; iOS Share Extension dey upload to the last server wey connect successfully",
           "For Android, if SFTP upload channel take too long to open, di app go try one more time before e write any data",
           "Recursive folder upload and download between phone and remote host",
@@ -361,6 +364,7 @@ export const pcm: Dict = {
         title: "Keys and backup",
         items: [
           "Generate new Ed25519 or ECDSA keys for di device (RSA too for Android), wit optional passphrase",
+          "Android and iOS dey accept private key file up to 64 KiB. If you pick bigger file for iOS, your old key go still dey",
           "Copy, share, or save di public key wey you generate to add am to di server authorized_keys",
           "Full backups include servers, credentials, app settings, language, multiplexer sorting and VPN profiles for both platforms; Android no preserve managed iOS VPN profiles when you export the backup again",
           "Use selected or inventory-only exports if you want smaller scope; preview full backup and choose Merge or Replace, with passphrase encryption if you want",
@@ -381,6 +385,7 @@ export const pcm: Dict = {
         title: "Plugins",
         items: [
           "Browse, search, install and run catalog plugins. Android dey show Update to when newer compatible version dey the original catalog, and e keep plugin settings and data",
+          "iOS dey check whether plugin fit work before e install or update am. VPN Setup no fit create cloud server for iOS",
           "For Android, every word wey you search for must dey inside di plugin name, description, category or short ID. You fit still type di full ID exactly as e be",
           "Plugins dey download as you need dem from public catalog and dem dey SHA-256 verified enter app-private storage",
           "Plugin dey declare wetin e need — SSH commands, tunnel, storage — and di app dey refuse anything wey e no ask for",
@@ -396,7 +401,8 @@ export const pcm: Dict = {
           "VNC desktop through SSH tunnel for Android and iOS, without exposing VNC port to public internet",
           "Touch pointer controls, hardware and on-screen keyboard input, clipboard exchange and desktop bell support dey available",
           "Choose remote screen-size preset or custom dimensions if di VNC server supports resize; di app reports resize requests wey no dey supported",
-          "iOS support Mac Screen Sharing account authentication with desktop credentials wey separate from SSH, and use your saved extra-key layout"
+          "iOS support Mac Screen Sharing account authentication with desktop credentials wey separate from SSH, and use your saved extra-key layout",
+          "For Android, the VNC screen sizes wey you fit choose depend on your device memory. Desktop wey hide go free the memory wey e dey use show picture and build the picture again when you come back"
         ]
       },
       {
@@ -435,7 +441,10 @@ export const pcm: Dict = {
           "As Gemma dey read reply, di buttons to stop, continue, repeat or skip go show only when you fit use dem",
           "Or host voice for your own Linux SSH server, with Messages or Live conversation and di server assistant, Codex or Claude; terminal input and multiplexer changes need separate permission",
           "Gemma need supported 64-bit phone and separate model download of about 2.6–3.7 GB. Metered downloads need confirmation; Wi-Fi download dey pause if connection switch to metered network",
-          "Continue paused conversation from Voice page, notification or headset Play. If another app audio cause the pause, conversation go resume when that audio finish"
+          "Continue paused conversation from Voice page, notification or headset Play. If another app audio cause the pause, conversation go resume when that audio finish",
+          "Ask Gemma make e read your draft, tell you the name of the current tmux socket or read wetin another session show without switching session",
+          "If Voice hold Enter back, tap “Check am and send” before one minute pass. E go check the agent, terminal and draft before e send Enter without typing the text again",
+          "Gemma go leave memory after five minutes wey e no work, or one minute if Android need memory. Your next request go load am again by itself"
         ]
       },
       {
@@ -445,7 +454,10 @@ export const pcm: Dict = {
           "Formatted replies get code wey you fit copy, tables, task lists and links. Your prompts dey highlighted, with previous/next controls",
           "Drag di scrollbar or tap one mark to go back to a prompt. You fit select and copy text from table",
           "Chat and terminal input share one draft. Send prompts and attach files after installing the agent hooks wey app offer; provider trust approval or reload fit still dey necessary",
-          "Chat dey install small helper for server and need Python 3.8 or newer. E no dey launch or restart the coding agent"
+          "Chat dey install small helper for server and need Python 3.8 or newer. E no dey launch or restart the coding agent",
+          "You fit put up to 16 prompts for each pane while the agent dey work or dey wait for approval. Chat go send dem one by one to the original conversation",
+          "If you change conversation or connection cut, Chat go pause the queue. Check the conversation and remove any prompt wey you no sure say e reach before you continue. If you close the pane or stop the app, the queue go clear",
+          "Once you open Chat or Voice, keyboard corrections wey come late no go enter terminal"
         ]
       },
       {
@@ -456,6 +468,15 @@ export const pcm: Dict = {
           "Runs na read-only, and dem need Python 3.8 or newer, cron and agent wey don sign in for server. App dey install helper and one crontab entry",
           "Sync templates and results through SSH, check output and status, or choose Run now, Pause and Remove from server. Gemma model wey you download fit draft or revise prompt",
           "Templates dey encrypted for phone and dem no enter backups. Turning feature off no dey stop server schedules; remove dem from server first"
+        ]
+      },
+      {
+        title: "Voice helper (iOS)",
+        items: [
+          "SSH voice service wey dey server · E dey use Mobile SSH voice service for this terminal server. If you enable am, the helper fit read this terminal, but for this version e no fit type commands or change server.",
+          "For this device · For iOS 26 or newer, once you download di model, Apple Intelligence fit answer for your device for languages wey e support. You fit stop di reply anytime. Follow-up fit use up to six complete questions and answers.",
+          "Ask offline helper · Siri fit open di helper. Di separate action for offline question no fit see your terminal. Siri fit process wetin you talk online.",
+          "Private beta for TestFlight · Show wetin dey for terminal → Read am out loud. Read or select di latest text wey show for screen without language model or voice server. Open di helper again after you reconnect."
         ]
       }
     ],
@@ -494,11 +515,11 @@ export const pcm: Dict = {
       },
       {
         need: "Mobile terminal control",
-        mobileSsh: "Extra keys, grids, fullscreen, pinch zoom, clipboard controls and external keyboards. Android dey keep extra keys visible for fullscreen by default. For iOS, you fit turn off Dictation & suggestions for direct input.",
+        mobileSsh: "Use two fingers zoom or use external keyboard. For Android and recent iOS beta, you fit hide toolbar and extra keys one by one for full screen.",
         termux: "Powerful terminal environment; behavior depend on di tool and config wey you install.",
         termius: "Mobile keyboard add-on, gesture, tab, autocomplete, snippet and polished terminal UX.",
         connectbot: "Make Ctrl, Esc and arrow keys stay for screen.",
-        serverbox: "Keys for screen and buttons to control tmux.",
+        serverbox: "Tap modifier key twice to lock am. You fit set how much terminal history to keep.",
         blink: "Change wetin keys dey do and set your own shortcuts."
       },
       {
@@ -507,12 +528,12 @@ export const pcm: Dict = {
         termux: "Use command-line tool like scp, sftp, rsync, or installed file utility.",
         termius: "Built-in SFTP and host/key management.",
         connectbot: "Use ZMODEM send and receive files through SSH.",
-        serverbox: "Use SFTP or SCP find and edit files.",
+        serverbox: "Paste picture to upload am and put di path for terminal, or use SFTP browse files.",
         blink: "Use SFTP inside Files app or run scp."
       },
       {
         need: "Multi-session work",
-        mobileSsh: "You fit see up to eight SSH sessions for one grid. If you turn your Android phone sideways, tap server name to switch session or compare two side by side. You fit search for tmux session by name or label.",
+        mobileSsh: "Up to eight panes. Turn Android phone sideways to compare sessions. When SSH connect again, Android and private iOS beta go drop keys wey never send.",
         termux: "Use multiplexer like tmux inside Termux or remote shell.",
         termius: "Tab and split-view workflow, depending on platform and plan.",
         connectbot: "Switch between terminals wey you don open.",
@@ -521,7 +542,7 @@ export const pcm: Dict = {
       },
       {
         need: "Data model",
-        mobileSsh: "Profiles, credentials, host trust and settings stay for device; you fit export portable inventory/settings backups. Android backups include VPN profiles too; SSH trust stays for each device.",
+        mobileSsh: "Profiles and login details dey your device. Both apps fit back up settings and VPN profiles. Di list of SSH hosts wey you trust stays for di device.",
         termux: "Linux-like file system and package inside di Termux app environment.",
         termius: "Encrypted vault for host, key, snippet, forwarding rule, known hosts and team sharing.",
         connectbot: "Server settings dey your phone and Android fit back them up.",
@@ -556,8 +577,8 @@ export const pcm: Dict = {
     hardwareHeading: "Serial terminals for Android",
     alternatives: {
       connectbot: "For Android, ConnectBot get Mosh and Mobile SSH get Eternal Terminal to keep session alive when you change network. Each one need im own software for server.",
-      serverbox: "For ServerBox you fit see CPU and memory charts, read Docker logs and use SSH and SFTP. For Mobile SSH you fit switch between terminals wey dey run and use label find tmux session for Android.",
-      blink: "For iPhone and iPad, Blink Shell get SSH, Mosh, local Unix tools and SFTP inside Files. Mobile SSH get SFTP browser wey show two panes.",
+      serverbox: "ServerBox get monitoring, Docker and controls for tmux panes. For Mobile SSH, Android and recent iOS beta fit share session labels wey you fit search if dem use di same tmux socket.",
+      blink: "Blink Shell dey sync SFTP locations with Files for iPhone and iPad. For recent Mobile SSH beta, pull down one SFTP pane to refresh only dat side.",
       serialUsb: "Serial USB Terminal get console wey dey work line by line for microcontroller wey you connect with USB. Mobile SSH sef support USB/UART for Android. You fit set baud rate, parity and stop bits.",
       serialBluetooth: "Mobile SSH fit connect to Bluetooth Classic SPP device wey you don pair for Android. For BLE UART, check if Serial Bluetooth Terminal support your adapter."
     },
@@ -586,7 +607,8 @@ export const pcm: Dict = {
       { category: "Connection", feature: "Wetin you fit use if network slow", mobile: "Mode for slow connection (e dey on by default for Android)", termux: "ssh -C / Mosh", termius: "Mosh", connectbot: "Mosh", serverbox: "Mosh", blink: "Mosh" },
       { category: "Terminal",         feature: "SSH terminal",                                mobile: "yes",     termux: "via OpenSSH",   termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
       { category: "Terminal",         feature: "xterm-256color emulation",                    mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "xterm_plus", blink: "yes" },
-      { category: "Terminal",         feature: "Scrollback wey you fit set (1k–50k lines)",   mobile: "yes",     termux: "you fit configure am", termius: "partial", connectbot: "you fit configure am", serverbox: "Dem no mention am", blink: "Dem no mention am" },
+      { category: "Terminal",         feature: "Scrollback wey you fit set (1k–50k lines)",   mobile: "you fit configure am · Terminals share memory limit for Android",     termux: "you fit configure am", termius: "partial", connectbot: "you fit configure am", serverbox: "you fit configure am", blink: "Dem no mention am" },
+      { category: "Terminal", feature: "Read terminal output aloud", mobile: "Gemma (Android) · private iOS beta", termux: "termux-tts-speak", termius: "Dem no mention am", connectbot: "Dem no mention am", serverbox: "Screen reader", blink: "Dem no mention am" },
       { category: "Terminal",         feature: "Search inside terminal (scrollback)",         mobile: "yes",     termux: "no",            termius: "no", connectbot: "partial", serverbox: "Dem no mention am", blink: "Dem no mention am" },
       { category: "Terminal",         feature: "Extra key row (ESC/TAB/CTRL/…)",              mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
       { category: "Terminal",         feature: "Pinch-to-zoom text sizing",                   mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "Dem no mention am", blink: "yes" },
@@ -604,6 +626,7 @@ export const pcm: Dict = {
       { category: "Sessions",         feature: "tmux-friendly scroll",                        mobile: "yes",     termux: "yes",           termius: "no", connectbot: "Dem no mention am", serverbox: "partial", blink: "tmux (mouse on)" },
       { category: "Sessions",         feature: "tmux reattach hint on reconnect",             mobile: "yes",     termux: "no",            termius: "no", connectbot: "Dem no mention am", serverbox: "E dey attach by itself", blink: "tmux attach" },
       { category: "Sessions",         feature: "Agent alerts (Claude Code / Codex)",          mobile: "yes",     termux: "no",            termius: "no", connectbot: "Dem no mention am", serverbox: "OSC 7501", blink: "Dem no mention am" },
+      { category: "Sessions", feature: "Queue follow-up messages for Claude Code or Codex inside Chat", mobile: "Android · 16 for each pane", termux: "Dem no mention am", termius: "Dem no mention am", connectbot: "Dem no mention am", serverbox: "Dem no mention am", blink: "Dem no mention am" },
       { category: "Sessions",         feature: "Ongoing notification wit session list",       mobile: "Android", termux: "partial",       termius: "no", connectbot: "Android", serverbox: "Android", blink: "Dem no mention am" },
       { category: "Sessions",         feature: "Foreground service & wake lock",              mobile: "Android", termux: "yes",           termius: "partial", connectbot: "Android", serverbox: "Android", blink: "Dem no mention am" },
       { category: "Sessions",         feature: "Auto-reconnect wit backoff",                  mobile: "yes",     termux: "via autossh",   termius: "yes", connectbot: "E dey connect again by itself", serverbox: "E dey connect again by itself", blink: "Dem no mention am" },
@@ -625,13 +648,13 @@ export const pcm: Dict = {
       { category: "Backup",           feature: "No account needed",                           mobile: "yes",     termux: "yes",           termius: "partial", connectbot: "yes", serverbox: "yes", blink: "yes" },
       { category: "Privacy & cost",   feature: "Free SSH, SFTP and local port forwarding",                              mobile: "yes",     termux: "OpenSSH",           termius: "Starter", connectbot: "SSH + Tunnels", serverbox: "yes", blink: "Try am for free" },
       { category: "Privacy & cost",   feature: "No ads",                                      mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "Dem no mention am" },
-      { category: "Privacy & cost",   feature: "Analytics opt-out",                           mobile: "yes", termux: "no analytics",  termius: "partial", connectbot: "no analytics", serverbox: "yes", blink: "Dem no mention am" },
-      { category: "Privacy & cost",   feature: "Local-only data (no cloud sync)",             mobile: "yes",     termux: "yes",           termius: "Starter", connectbot: "yes", serverbox: "Sync if you like", blink: "Sync if you like" },
-      { category: "Privacy & cost",   feature: "Secure screen (block screen capture)",        mobile: "yes",     termux: "no",            termius: "no", connectbot: "Dem no mention am", serverbox: "Dem no mention am", blink: "Dem no mention am" },
+      { category: "Privacy & cost",   feature: "Analytics opt-out",                           mobile: "yes", termux: "no analytics",  termius: "partial", connectbot: "GitHub · no analytics", serverbox: "yes", blink: "Dem no mention am" },
+      { category: "Privacy & cost",   feature: "Local-only data (no cloud sync)",             mobile: "yes",     termux: "yes",           termius: "Starter", connectbot: "Backup (Android)", serverbox: "Sync if you like", blink: "Sync if you like" },
+      { category: "Privacy & cost",   feature: "Secure screen (block screen capture)",        mobile: "Android · iOS (recording and mirroring)",     termux: "no",            termius: "no", connectbot: "Dem no mention am", serverbox: "Dem no mention am", blink: "Dem no mention am" },
       { category: "Sessions",         feature: "Eternal Terminal (sessions wey no dey die)",  mobile: "yes",     termux: "via CLI",       termius: "no", connectbot: "Dem no mention am", serverbox: "Dem no mention am", blink: "Dem no mention am" },
       { category: "Sessions",         feature: "Auto-install etserver over SSH",              mobile: "yes",     termux: "no",            termius: "no", connectbot: "Dem no mention am", serverbox: "Dem no mention am", blink: "Dem no mention am" },
       { category: "Sessions",         feature: "tmux session manager",                        mobile: "yes",     termux: "via CLI",       termius: "no", connectbot: "via CLI", serverbox: "yes", blink: "via CLI" },
-      { category: "Sessions", feature: "Find tmux session by label", mobile: "Android", termux: "Dem no mention am", termius: "Dem no mention am", connectbot: "Dem no mention am", serverbox: "Dem no mention am", blink: "Dem no mention am" },
+      { category: "Sessions", feature: "Find tmux session by label", mobile: "Android · iOS (TestFlight)", termux: "Dem no mention am", termius: "Dem no mention am", connectbot: "Dem no mention am", serverbox: "Dem no mention am", blink: "Dem no mention am" },
       { category: "Sessions",         feature: "herdr and Zellij session manager",            mobile: "yes"    , termux: "via CLI",       termius: "no", connectbot: "via CLI", serverbox: "via CLI", blink: "via CLI" },
       { category: "Sessions",         feature: "One-tap reply to agent wey block",            mobile: "yes",     termux: "no",            termius: "no", connectbot: "Dem no mention am", serverbox: "Dem no mention am", blink: "Dem no mention am" },
       { category: "Plugins",          feature: "Plugin support",                              mobile: "yes",     termux: "via packages",  termius: "no", connectbot: "Dem no mention am", serverbox: "yes", blink: "Dem no mention am" },
@@ -639,9 +662,10 @@ export const pcm: Dict = {
     ],
     agentAppsHeading: "Mobile SSH vs AI coding-agent app dem",
     agentAppsIntro:
-      "Mobile SSH dey connect straight to your server through SSH. For Android, drag the scroll bar for Chat to go back to wetin you ask Claude Code or Codex before. Select text inside table to copy am. For tmux manager, you fit use name or label find session.",
+      "Mobile SSH dey connect straight through SSH. Android and iOS dey share tmux session labels if dem use the same server and socket. For Android Chat, you fit line up more messages while Claude Code or Codex dey work or wait for you to approve something. Chat dey send dem one by one to the same conversation. If you change conversation or connection cut, the queue go pause.",
     agentAppsRows: [
       { feature: "Chat with agent or follow wetin e dey do live", mobile: "Android · Claude Code, Codex", cursor: "yes", copilot: "yes", chatgpt: "yes", claude: "yes", onepilot: "yes", happy: "yes", moshi: "Pro", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "Line up more messages while agent dey busy", mobile: "Android · 16 for each pane", cursor: "Grok Build TUI", copilot: "Copilot CLI", chatgpt: "Codex Remote", claude: "claude.ai/code", onepilot: "Docs no talk am", happy: "Happy Agent", moshi: "Cursor CLI · Pro", orca: "Chat", t3code: "yes", paseo: "yes" },
       { feature: "E dey work with different coding agents", mobile: "yes", cursor: "Grok Build", copilot: "Copilot, Claude, Codex", chatgpt: "Codex just", claude: "Claude Code just", onepilot: "yes", happy: "Claude Code, Codex, Gemini, Grok + ACP", moshi: "yes", orca: "yes", t3code: "Providers wey e support", paseo: "Providers wey e support + ACP" },
       { feature: "E dey run for your own machine (no be vendor cloud)", mobile: "yes", cursor: "Grok Build TUI", copilot: "Copilot CLI", chatgpt: "Codex Remote", claude: "Remote Control", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
       { feature: "Direct SSH — no cloud relay", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "yes", orca: "no", t3code: "Only for computer", paseo: "Only for computer/CLI" },
@@ -660,7 +684,7 @@ export const pcm: Dict = {
     ],
     agentAppsNote:
       "Chat need Python 3.8 or newer for your server. If you wan send message or file, you go need agent hooks too. Happy, Orca, T3 Code and Paseo dey connect to another program wey you install. With ChatGPT (Codex Remote) or Claude (Remote Control), you fit control that app own agent as e dey run for your computer.",
-    agentAppsSourcesNote: "Grok Build (Cursor) need plan wey get Cloud Agents. Remote Control fit run tools for your computer. For GitHub Mobile, you fit approve request wey come from Copilot CLI session for your computer. If your organisation allow am, paid Copilot plan fit run tasks for cloud, use GitHub Actions runner wey you host yourself and let you try Claude and Codex before dem fully launch. Moshi list SFTP for Google Play, and their docs show how to upload with SCP. People wey provide the agents fit charge you separately. We check am on 26 December 2026.",
+    agentAppsSourcesNote: "Grok Build (Cursor) need plan wey get Cloud Agents. Remote Control fit run tools for your computer. For GitHub Mobile, you fit approve request wey come from Copilot CLI session for your computer. If your organisation allow am, paid Copilot plan fit run tasks for cloud, use GitHub Actions runner wey you host yourself and let you try Claude and Codex before dem fully launch. Moshi list SFTP for Google Play, and their docs show how to upload with SCP. People wey provide the agents fit charge you separately. We check am on 31 December 2026.",
   },
   privacy: {
     metaTitle: "Privacy Policy | Mobile SSH",
@@ -669,20 +693,20 @@ export const pcm: Dict = {
     eyebrow: "Privacy",
     h1: "Privacy Policy",
     intro:
-      "Mobile SSH stores its setup for your device and connects to servers and services wey you choose. E no need Mobile SSH account or cloud sync. Android optional VPN clients still route selected device traffic through di servers wey you configure. For Android, di experimental voice assistant fit run speech model for your phone, and experimental prompt templates fit run for your own servers on schedule; both of dem go stay off until you turn dem on.",
+      "Mobile SSH stores its setup for your device and connects to servers and services wey you choose. E no need Mobile SSH account or cloud sync. Optional VPN clients for Android and iOS still route selected device traffic through di servers wey you configure. For Android, di experimental voice assistant fit run speech model for your phone, and experimental prompt templates fit run for your own servers on schedule; both of dem go stay off until you turn dem on.",
     sections: [
       {
         heading: "Information wey dey store on your device",
-        body: "Saved data include server profiles, credentials, private keys, host identities, jump hosts, tunnel rules, session snapshots, login history, file paths, folder-access grants and app settings. Android still stores VPN/proxy setup and their secrets. iOS dey use Keychain for secrets. Android dey encrypt inventory with key wey Keystore protects, but e fit save am as plain text if encryption no dey available; WireGuard, Shadowsocks and OpenVPN profile storage must use encryption. Android cloud backup dey disabled. Optional debug logs dey stay local. Android still dey store prompt templates and drafts (encrypted), recent coding-agent Chat pages and prompt-run results (e dey keep dem reach 30 days, dem no dey enter backups), in-app browser bookmarks and history, cloud credentials wey you ask VPN setup make e remember (Keystore-encrypted, dem no dey give am to plugins), and any speech model wey you download."
+        body: "Saved data include server profiles, credentials, private keys, host identities, jump hosts, tunnel rules, session snapshots, login history, file paths, folder-access grants and app settings. Android and iOS still dey store VPN/proxy setup and their secrets. iOS dey use Keychain for secrets. Android dey encrypt inventory with key wey Keystore protects, but e fit save am as plain text if encryption no dey available; WireGuard, Shadowsocks and OpenVPN profile storage must use encryption. Android cloud backup dey disabled. Optional debug logs dey stay local. Android still dey store prompt templates and drafts (encrypted), recent coding-agent Chat pages and prompt-run results (e dey keep dem reach 30 days, dem no dey enter backups), in-app browser bookmarks and history, cloud credentials wey you ask VPN setup make e remember (Keystore-encrypted, dem no dey give am to plugins), and any speech model wey you download."
       },
       {
         heading: "Information wey dey send over network",
-        body: "SSH login goes to your configured servers and jump hosts after their identity checks. Terminal, SFTP, VNC and forwarded traffic go to endpoints wey you choose. Plugin catalogs and downloads contact their configured sources. Android VPN/proxy profiles fit send other apps traffic and DNS through your SSH, WireGuard, Shadowsocks or OpenVPN servers, based on di routes wey you choose. This traffic no dey go to Mobile SSH analytics or cloud storage. When you tap Download for on-device speech model, di app go collect di file from Hugging Face; Hugging Face go only receive normal download request, no be your voice, servers or credentials. With di optional VPN setup plugin, di app dey use di cloud credentials wey you enter to send requests wey dey create, check or delete servers straight from di phone go di cloud provider wey you choose."
+        body: "SSH login goes to your configured servers and jump hosts after their identity checks. Terminal, SFTP, VNC and forwarded traffic go to endpoints wey you choose. Plugin catalogs and downloads contact their configured sources. Android and iOS VPN/proxy profiles fit send other apps traffic and DNS through your SSH, WireGuard, Shadowsocks or OpenVPN servers, based on di routes wey you choose. This traffic no dey go to Mobile SSH analytics or cloud storage. When you tap Download for on-device speech model, di app go collect di file from Hugging Face; Hugging Face go only receive normal download request, no be your voice, servers or credentials. With di optional VPN setup plugin, di app dey use di cloud credentials wey you enter to send requests wey dey create, check or delete servers straight from di phone go di cloud provider wey you choose."
       },
       { heading: "Direct connection dem (Android)", body: "Telnet dey send password and data without encryption. Use am only for network wey you trust. Di app no go use SSH login details wey you save." },
       { heading: "Voice assistant for Android (experimental)", body: "Di voice assistant na experimental and e dey off by default; e no go do anything until you enable am for Settings. Di microphone dey record only when conversation wey you start dey active, when you hold microphone button, or when you dey record voice profile; Android go show notification as long as conversation fit listen. With Gemma for dis phone, di phone itself dey recognise and answer speech: audio and transcripts no dey go Mobile SSH, voice server or Google. Commands wey Gemma suggest go run only for di server wey di conversation dey control, and only after you confirm dem, except one short list of read-only checks. Prompt wey you talk out for Claude Code or Codex go enter dat agent for your server only after you confirm am or tap Send; then di agent go handle am like prompt wey person type for im terminal, and e go send am to im provider under your account. Na text-to-speech voices wey dey your phone dey talk di replies; if one no dey, di app fit ask your phone speech engine make e download am. With voice server wey you run, audio, transcripts and replies dey go dat server: through your SSH connection if na di app set am up for one of your saved servers, or through encrypted (wss) connection if you type di address of custom voice server. Dat server fit send dem to speech or AI providers wey you configure there, under their own terms. If you use ElevenLabs speech, di phone dey use di API key wey you save for di ElevenLabs plugin to collect one-time token from ElevenLabs, and na only dat token e dey pass to your voice server, wey go send di reply text to ElevenLabs make e talk am. Android speech recognition and keyboard voice typing na your phone speech provider dey handle dem, and e fit use online services. Voice profile for voice matching dey go only your voice server and na there e dey stay. Voice audio no dey ever go analytics; debug recordings go include am only if you turn am on separately." },
       { heading: "Prompt templates for Android (experimental)", body: "Prompt templates na experimental feature wey go stay off until you turn am on for Settings. Di phone dey store templates encrypted and dem no dey enter backups. When saved server get templates, di app go install small helper for your home folder for dat server and add one marked line to your user crontab, wey dey run di helper every minute. Di helper dey keep copies of di templates and their run results for di server, and e dey run dem with di Claude Code or Codex command-line tool wey don already install and sign in there; dat tool dey send di prompt and di files wey e read to im provider under your account and dat provider terms. Runs na read-only. Di phone dey sync templates and read results over SSH when you connect, and e dey keep results encrypted reach 30 days. If you use Gemma write or change template, e dey happen for di phone. Remove am from server dey delete di helper and im crontab line, and e fit also delete di templates and run history wey dey di server. Mobile SSH no dey receive your templates, prompts or results." },
-      { heading: "Coding-agent Chat for Android", body: "To show Claude Code or Codex conversations, di app dey upload small helper to your server and read di agents session files there over SSH. Di helper fit cache conversation pages for your home folder, and di phone dey keep recent pages for private app storage reach 30 days, outside backups. If you install agent hooks, di helper go add Mobile SSH entries to di agents hook settings for dat server. Text wey you send from Chat dey go dat agent for your server, and e go handle am like prompt wey person type for im terminal." },
+      { heading: "Coding-agent Chat for Android", body: "To show Claude Code or Codex conversations, di app dey upload small helper to your server and read di agents session files there over SSH. Di helper fit cache conversation pages for your home folder, and di phone dey keep recent pages for private app storage reach 30 days, outside backups. If you install agent hooks, di helper go add Mobile SSH entries to di agents hook settings for dat server. Text wey you send from Chat dey go dat agent for your server, and e go handle am like prompt wey person type for im terminal. Di message dem dey wait for pane memory until dem send or you remove dem. If you close di pane, di queue go clear." },
       { heading: "Cloud VPN setup for Android", body: "Di optional VPN setup plugin dey create WireGuard server for cloud account wey be your own. Na di app itself dey use di credentials wey you enter to sign requests to dat provider only; plugins no dey receive dem. If you choose make e remember dem, dem go dey stored with Android Keystore encryption for dis device. Di server, im configuration and any charges na your cloud account own until you delete dem. Exported client configuration or QR code get private key inside." },
       {
         heading: "File transfer and storage access",
@@ -692,15 +716,16 @@ export const pcm: Dict = {
         heading: "Log and troubleshooting",
         body: "Di app records login attempts locally as you connect. Debug recording na optional: Android recorder warns say terminal diagnostics include every key wey you type, passwords too, and exports archive. iOS debug logs record connection addresses, failures, reconnects, network changes and tmux diagnostics. Check logs before you share dem; dem fit reveal server details and, for Android, secrets wey you type."
       },
-      { heading: "Usage analytics", body: "When you enable am, Mobile SSH dey send feature interactions (including VPN/proxy use and terminal multiplexer type), connection diagnostics, app/OS versions, device model, language and temporary session ID through HTTPS to Aptabase to improve the app. Aptabase dey process the request IP address and User-Agent to get country/region and daily identifier wey use alias; e no dey store the original IP address or User-Agent with analytics. Events no include browsing traffic, DNS queries, server addresses, usernames, login credentials, commands, file contents, voice audio, transcripts, prompts or templates. Android builds wey get analytics consent prompt need you to agree first; older Android builds and iOS dey enable analytics by default. All features dey work without analytics. Settings fit stop collection; events wey don enter queue before fit still send for iOS. Android consent dey stay only for that device, and backup restore no dey bring am back. See [Aptabase data processing agreement](https://aptabase.com/legal/dpa)." },
+      { heading: "Usage analytics", body: "For Android and iOS, you must agree first for each device. Backup no fit give permission. When you enable am, Mobile SSH for Android dey send feature interactions (including VPN/proxy use and terminal multiplexer type), connection diagnostics, app/OS versions, device model, language and temporary session ID through HTTPS to Aptabase to improve the app. iOS dey send similar device and session details when you open app, start connection, make key, change multiplexer or open remote desktop. E no report VPN use. Aptabase dey process the request IP address and User-Agent to get country/region and daily identifier wey use alias; e no dey store the original IP address or User-Agent with analytics. Events no include browsing traffic, DNS queries, server addresses, usernames, login credentials, commands, file contents, voice audio, transcripts, prompts or templates. All features dey work without analytics. If you switch analytics off for Settings, collection go stop, pending events go clear and di app go try cancel requests wey still dey go. Data wey Aptabase don receive go remain. See [Aptabase data processing agreement](https://aptabase.com/legal/dpa)." },
       {
         "heading": "Backups wey you export",
-        "body": "Full backups include inventory and app settings, plus VPN/proxy profiles for Android. Passphrase encrypts di file; without am, passwords and private keys dey plain text. You choose where to save or share am. SSH host trust, active sessions and system folder grants no dey included. Import preview shows di sections and security preferences wey go apply. Prompt templates, downloaded speech models, voice host settings, VPN setup credentials and cached Chat or run history no dey inside. Settings for slow connection mode and USB HID dey stay for di first phone. Android backup no carry dem."
+        "body": "Full backups for Android and iOS include inventory, app settings, VPN and proxy profiles and their secrets. Passphrase encrypts di file; without am, passwords and private keys dey plain text. You choose where to save or share am. SSH host trust, active sessions and system folder grants no dey included. Import preview shows di sections and security preferences wey go apply. Prompt templates, downloaded speech models, voice host settings, VPN setup credentials and cached Chat or run history no dey inside. Settings for slow connection mode and USB HID dey stay for di first phone. Android backup no carry dem."
       },
       {
         "heading": "VPN routing for Android",
         "body": "Device VPN routing needs Android consent and continues until you stop am or system ends am. Only one device VPN fit run at a time; local SOCKS proxy fit work with another VPN. SSH routing carries TCP and DNS, while other UDP assigned to SSH gets blocked. Stopping, switching or terminating di app ends di old VPN protection; Mobile SSH no provide always-on or lockdown guarantees."
-      }
+      },
+      { heading: "Voice helper (iOS)", body: "For local mode, wetin you talk and di replies stay for your device. Server mode dey send your message through SSH to your voice service. Sharing for wetin show for terminal dey on from start. Switch am off for private things. Siri fit open di helper. Di separate action for offline question no fit see your terminal. Siri fit process wetin you talk online." }
     ],
     permissionsHeading: "Permissions",
     permissions: [
@@ -709,8 +734,8 @@ export const pcm: Dict = {
       { label: "Foreground service and notifications", body: "use for Android to handle active connection for background; for iOS, notifications na for agent alerts." },
       { label: "File access", body: "you grant am through system folder, document and photo pickers; iOS fit remember external Files folder. Neither platform asks for blanket storage access." },
       {
-        "label": "VPN consent (Android)",
-        "body": "Android must grant am before built-in VPN client fit route device traffic. SOCKS-only proxy no occupy di device VPN slot."
+        "label": "VPN consent (Android / iOS)",
+        "body": "You must agree before built-in VPN client fit route device traffic. SOCKS-only proxy no occupy di device VPN slot. iOS go ask you separately before e install VPN setup. To restore backup no mean say you don agree to use VPN."
       },
       {
         "label": "USB and NFC (Android)",
@@ -721,11 +746,12 @@ export const pcm: Dict = {
       { label: "Microphone (Android)", body: "na only for voice conversations and push-to-talk wey you start, and to record voice profile. Notification go show as long as conversation fit listen." },
       { label: "Audio settings (Android)", body: "e dey use am play di assistant through di phone, speaker, headset or car audio." },
       { label: "Default assistant (Android, optional)", body: "if you choose Mobile SSH as di phone assistant, long press for headset fit start or continue conversation, even when di phone lock; conversation text go hide until you unlock." },
-      { label: "Background data transfer (Android)", body: "e dey keep guided VPN setup running when you comot from im screen." }
+      { label: "Background data transfer (Android)", body: "e dey keep guided VPN setup running when you comot from im screen." },
+      { label: "Microphone (iOS)", body: "Allow microphone and speech recognition for iOS Settings to use dictation, or type your message. SSH voice service wey dey server · Check the text before you send am. Dictation dey use Apple speech recognition and e fit send audio to Apple." }
     ],
     securityHeading: "Security responsibilities",
     securityBody:
-      "Protect your device and exported backups. Compare unknown SSH fingerprints through trusted channel: disable Android automatic acceptance of new identities if you want approve first use; iOS asks by default. Find why key change before you replace saved identity. Secure screen blocks screenshots and recording for Android; iOS hides app-switcher preview and recording/mirroring, but e no fit block manual screenshots.",
+      "Protect your device and exported backups. If you wan check new SSH host key yourself, turn off automatic trust for Android or iOS before you first connect. Check di fingerprint with your admin through channel wey you trust. Find why key change before you replace saved identity. Secure screen blocks screenshots and recording for Android; iOS hides app-switcher preview and recording/mirroring, but e no fit block manual screenshots.",
     contactHeading: "Contact",
     contactBody: "Support contact: [mobile.ssh.info@gmail.com](mailto:mobile.ssh.info@gmail.com)."
   },
@@ -759,9 +785,10 @@ export const pcm: Dict = {
     metaDescription: "About Mobile SSH: version, author, license, and open-source notice for di Android and iOS SSH client.",
     eyebrow: "About",
     h1: "About Mobile SSH",
-    intro: "SSH, SFTP, VNC and multiplexer managers for Android and iOS, with local backups, checked server identities and jump hosts. Android still get VPN clients and hardware security-key support.",
+    intro: "SSH, SFTP, VPN, VNC and multiplexer managers for Android and iOS, with local backups, checked server identities and jump hosts. Android still get hardware security-key support.",
     appHeading: "About di app",
     versionLabel: "Version",
+    iosChannel: "Private beta for TestFlight",
     authorLabel: "Author",
     authorValue: "Dmitry Kozlov",
     licenseLabel: "License",

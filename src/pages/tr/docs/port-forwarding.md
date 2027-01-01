@@ -8,7 +8,9 @@ description: "Android/iOS'ta SSH tünelleri ve atlama sunucuları; Android'de VP
 
 Mobile SSH hem Android hem de iOS'ta yerel SSH port yönlendirmeyi destekler. Cihazdaki yerel bir port `127.0.0.1` üzerinde dinler ve trafiği SSH bağlantısı aracılığıyla uzak bir ana bilgisayara ve porta yönlendirir.
 
-Android'de SSH VPN, yerel SOCKS5 proxy, WireGuard, Shadowsocks ve OpenVPN için ayrıca **VPN** sayfası vardır. Bu profiller aşağıdaki yerel yönlendirmelerden ayrıdır.
+Android ve iOS üzerinde ana ekrandan SSH VPN, SOCKS5 proxy, WireGuard, Shadowsocks ve OpenVPN profillerini yönetin. Bu profiller aşağıdaki yerel yönlendirmelerden ayrıdır.
+
+SOCKS5, yerel proxy kullanacak şekilde yapılandırılan uygulamalara hizmet verir. Android bunu başka bir VPN ile birlikte çalıştırabilir; iOS üzerinde Mobile SSH arka plana geçtiğinde durur. Android uygulama seçimini destekler; iOS üzerinde uygulama başına VPN, cihaz yönetimi gerektirir. Android uygulama seçimleri doğrudan iOS uygulamalarını seçemez. İçe aktarılan VPN profilleri bağlı kalmaz. Başlatmadan önce yönlendirme kapsamlarını gözden geçirin.
 
 ## Kayıtlı tünel söz dizimi
 
@@ -56,6 +58,8 @@ Uygulama, kaydedilen yönlendirmeleri SSH oturumu bağlandıktan sonra uygular.
 Yerel yönlendirmeler sunucu profiline kaydedilir ve bağlantıyla başlar. Değiştirmek için profili düzenleyip yeniden bağlanın.
 
 Kayıtlı tünel yeni ağda yeniden bağlantı dahil her bağlantıda geri gelir.
+
+Android ve iOS üzerinde etkin oturumlarda yerel port yönlendirmelerini ekleyin, düzenleyin veya kaldırın; değişiklikler kayıtlı sunucu profili yeniden yazılmadan tekrar bağlanmalarda korunur.
 
 ## IPv6 hedefleri
 

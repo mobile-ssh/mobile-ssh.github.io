@@ -26,6 +26,8 @@ A tela de transferência de arquivos tem dois painéis de navegação:
 
 O app lembra caminhos remotos recentes e ordenação por host. Abra-os pelo cabeçalho remoto no Android ou relógio no iOS. O painel local mostra a pasta escolhida; iOS usa Documentos do app até você escolher outra.
 
+No iOS, toque em **Meu telefone** para escolher a pasta. Digite o caminho em **Ir para a pasta…** no menu remoto. Puxe cada painel para baixo para atualizá-lo.
+
 A tela de transferência de arquivos segue o tema claro ou escuro do seu sistema, para que combine com o restante do Mobile SSH.
 
 ### Onde cada sessão abre
@@ -120,7 +122,7 @@ No Android, um indicador de envio no cabeçalho do terminal mostra progresso, ve
 
 Em redes lentas, o Android dá mais tempo para iniciar o upload de arquivos compartilhados. Se a conexão SSH estiver sendo restabelecida, o upload aguarda o fim da autenticação.
 
-Após upload pela extensão iOS, os caminhos são copiados e ficam na fila para inserção quando houver um painel conectado àquele servidor. Não entram em um painel de outro host.
+Depois de compartilhar com sucesso no iOS, volte ao Mobile SSH. A extensão copia os caminhos para a área de transferência e espera até dez minutos para que o terminal selecionado se reconecte ou volte à sessão antes de inseri-los.
 
 ## Dicas práticas
 

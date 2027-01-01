@@ -24,11 +24,15 @@ Di Android, jika SSH berhenti mencoba menyambung kembali setelah jaringan atau V
 
 ## Identitas server memerlukan perhatian
 
-Kedua platform memeriksa identitas SSH sebelum mengirim kredensial. Di iOS, kunci asing perlu konfirmasi sidik jari dan **Percayai dan hubungkan ulang**. Di Android, **Pengaturan → Umum → Keamanan → Terima identitas SSH baru secara otomatis** aktif secara bawaan: kunci mentah pertama disimpan, koneksi berikutnya harus cocok. Matikan untuk memeriksa sidik jari baru sebelum menyambung.
+Kedua platform memeriksa identitas SSH sebelum mengirim kredensial. Di Android, **Pengaturan → Umum → Keamanan → Terima identitas SSH baru secara otomatis** aktif secara bawaan: kunci mentah pertama disimpan, koneksi berikutnya harus cocok. Matikan untuk memeriksa sidik jari baru sebelum menyambung.
+
+**iOS** — Kunci baru tanpa sertifikat disimpan secara bawaan. Matikan **Pengaturan → Keamanan → Percayai server baru secara otomatis** untuk memeriksa sidik jari terlebih dahulu.
 
 Bandingkan sidik jari SHA-256 baru atau berubah dengan administrator melalui saluran tepercaya. Perubahan bisa berarti server diganti atau server tak terduga; jangan hapus identitas lama sebelum memastikan alasannya. Tinjau identitas di Pengaturan. Alamat alternatif dan bastion tidak melewati pemeriksaan.
 
-Android juga mendukung otoritas sertifikat host dengan lingkup tertentu dan pencabutan. Otoritas asing, sertifikat kedaluwarsa atau tidak valid, dan kunci yang dicabut tetap diblokir meskipun penerimaan otomatis saat pertama digunakan aktif. Di iOS, **Pengaturan → Identitas server → Impor kunci yang dicabut** menerima entri OpenSSH `@revoked` Ed25519/ECDSA dengan lingkup tertentu. Tempelan yang memuat entri tidak didukung ditolak seluruhnya; entri CA, sertifikat, kunci RSA, dan nama host yang di-hash tidak didukung. Pencabutan mengesampingkan kepercayaan sebelumnya saat koneksi baru dan koneksi ulang, tetapi tidak menutup koneksi yang sudah ada. Identitas dan pencabutan tidak disertakan dalam cadangan. Di iOS, verifikasi server asing di aplikasi utama sebelum mengunggah melalui Ekstensi Berbagi.
+Kedua platform mengimpor otoritas sertifikat host dan pencabutan kunci host OpenSSH dengan cakupan terbatas. Otoritas asing, sertifikat kedaluwarsa atau tidak valid, dan kunci yang dicabut tetap diblokir meskipun penerimaan otomatis saat pertama digunakan aktif. Di iOS, **Pengaturan → Identitas server → Impor kunci yang dicabut** menerima entri OpenSSH `@revoked` Ed25519/ECDSA dengan lingkup tertentu. Pencabutan mengesampingkan kepercayaan sebelumnya saat koneksi baru dan koneksi ulang, tetapi tidak menutup koneksi yang sudah ada. Identitas dan pencabutan tidak disertakan dalam cadangan. Di iOS, verifikasi server asing di aplikasi utama sebelum mengunggah melalui Ekstensi Berbagi.
+
+**iOS** · **Pengaturan → Identitas server** — Tempel entri OpenSSH `@cert-authority` untuk otoritas sertifikat Ed25519 atau ECDSA. Semua entri harus valid sebelum ada yang diimpor.
 
 ## Tidak dapat terhubung melalui host perantara
 
@@ -56,7 +60,7 @@ Impor kunci privat menggunakan pemilih berkas sistem. Jika impor gagal:
 
 - Pastikan file terpilih adalah kunci privat, bukan file publik `.pub`.
 - Buka file di editor teks tepercaya dan pastikan blok kuncinya lengkap.
-- Di Android, file kunci yang diimpor tidak boleh lebih besar dari 64 KB; pilih kuncinya sendiri, bukan arsip atau file lain.
+- Di Android dan iOS, file kunci yang diimpor tidak boleh lebih besar dari 64 KiB; pilih kuncinya sendiri, bukan arsip atau file lain.
 - Coba tempel kunci secara manual ke kolom kunci privat.
 - Pastikan jenis kunci didukung: Ed25519, ECDSA (P-256/384/521), atau RSA di Android; Ed25519 atau ECDSA di iOS. DSA (`ssh-dss`) tidak berfungsi di keduanya, dan iOS tidak mendukung RSA — buat kunci Ed25519 sebagai gantinya.
 
@@ -71,6 +75,8 @@ Server memerlukan OpenSSH 8.2+ dengan algoritme `sk-*` yang diizinkan. Kunci U2F
 Android mengirim tombol langsung tanpa koreksi otomatis/prediksi. Di iOS, **Dikte dan saran** aktif secara bawaan untuk suara dan koreksi baris. Jika mengubah masukan shell tak terduga, matikan, tinjau **Saran papan ketik**, lalu buka panel baru.
 
 Gunakan baris tambahan untuk `ESC`, `TAB`, `CTRL`, panah, `HOME`, `END`, `PGUP` dan `PGDN`. Jaringan macet juga menunda masukan. Header Android menunjukkan **tidak ada balasan** atau **tidak terkirim**; ketikan saat menyambung ulang dibuang, tidak diulang di shell baru. Tunggu, periksa prompt dan ketik ulang yang perlu saja.
+
+Android dan versi uji iOS terbaru membuang ketukan tombol yang tertunda saat SSH tersambung kembali. Segarkan daftar tmux, Zellij atau herdr sebelum mengulangi perpindahan yang terputus.
 
 ## Chat hanya-baca di Android
 
@@ -148,7 +154,7 @@ SSH VPN, Shadowsocks dan OpenVPN dapat menahan trafik selama menyambung ulang ta
 
 ## Cadangan tidak memulihkan semuanya
 
-Tinjau pratinjau dan pilihan **Gabungkan** atau **Ganti**. Bagian yang tidak ada pada cadangan lama/parsial tetap tak berubah. Cadangan lengkap memuat preferensi yang didukung; Android juga menyertakan VPN/proxy. Tidak semua fitur platform dapat dibawa ke iOS; versi lama dapat menolak format cadangan baru.
+Tinjau pratinjau dan pilihan **Gabungkan** atau **Ganti**. Bagian yang tidak ada pada cadangan lama/parsial tetap tak berubah. Cadangan lengkap mencakup server, kredensial, pengaturan aplikasi, bahasa, urutan multiplexer, dan profil VPN pada kedua platform; Android tidak mempertahankan profil VPN iOS yang dikelola saat mengekspor ulang cadangan. Tidak semua fitur platform dapat dibawa ke iOS; versi lama dapat menolak format cadangan baru.
 
 Identitas, izin sistem dan akses folder tetap lokal. Verifikasi host dan beri izin folder/VPN pada perangkat baru. Kredensial perangkat keras tetap memerlukan kunci fisik. Impor tidak menjalankan VPN; tinjau profil sebelum memulainya.
 
@@ -158,7 +164,7 @@ Android juga tidak menyertakan templat prompt dan draf editor, model yang diundu
 
 Buka dari sesi SSH terhubung dan periksa izin penerusan TCP lokal. Di Linux, ikuti pesan paket yang kurang untuk memasang desktop/VNC. Android tidak mencerminkan konsol Wayland; gunakan desktop virtual yang didukung.
 
-Di macOS, aktifkan Berbagi Layar di pengaturan Mac. Android mendukung autentikasi akun Mac; iOS memerlukan akses kata sandi VNC klasik yang diaktifkan dalam Berbagi Layar, menggunakan kata sandi berbagi layar, bukan kata sandi akun Mac. Penampil menunjukkan layar Mac yang sudah ada. Resolusinya mungkin perlu diubah pada Mac. Desktop virtual hanya dapat diubah ukurannya langsung jika server mendukung; memulai ulang desktop buatan aplikasi memerlukan konfirmasi dan menutup programnya. Keluar dari penampil membiarkan desktop jarak jauh tetap berjalan.
+Di macOS, aktifkan Berbagi Layar di pengaturan Mac. Di kedua platform, pilih **Akun Mac** atau **Kata sandi VNC** jika diaktifkan terpisah di Mac. Kata sandi desktop terpisah dari SSH. Penampil menunjukkan layar Mac yang sudah ada. Resolusinya mungkin perlu diubah pada Mac. Desktop virtual hanya dapat diubah ukurannya langsung jika server mendukung; memulai ulang desktop buatan aplikasi memerlukan konfirmasi dan menutup programnya. Keluar dari penampil membiarkan desktop jarak jauh tetap berjalan.
 
 ## Log debug
 

@@ -35,9 +35,9 @@ A porta SSH padrão é `22`. Se o seu servidor usar outra porta, informe-a no pe
 Ambos verificam a identidade SSH antes de enviar credenciais. Chaves alteradas bloqueiam a conexão, inclusive em endereços alternativos e bastiões.
 
 - **Android:** **Aceitar automaticamente novas identidades SSH** vem ativado. Salva a primeira chave sem certificado e exige correspondência depois. Desative em **Configurações → Geral → Segurança** para comparar novas impressões SHA-256 com o administrador antes de aceitar e reconectar.
-- **iOS:** chave desconhecida exige confirmação. Compare a impressão SHA-256 por canal confiável e escolha **Confiar e reconectar**.
+- **iOS** — As novas chaves sem certificado são salvas por padrão. Desative **Configurações → Segurança → Confiar automaticamente em novos servidores** para conferir a impressão digital antes.
 
-Revise as identidades salvas em Configurações. As duas plataformas aceitam revogações de chaves de host fornecidas pelo administrador; o Android também suporta autoridades certificadoras de hosts. No iOS, use **Configurações → Identidades de servidores → Importar chaves revogadas** para entradas OpenSSH `@revoked` Ed25519/ECDSA com escopo definido. Chaves revogadas são bloqueadas em novas conexões e reconexões, mesmo quando já eram confiáveis; importar uma revogação não encerra conexões existentes. O iOS não suporta certificados de host nem importação de CAs. A confiança permanece em cada dispositivo e não é importada de backups. Não remova uma chave alterada ou revogada sem verificar por que ela foi bloqueada.
+As duas plataformas importam autoridades certificadoras de hosts e revogações de chaves de host OpenSSH com escopo limitado. O iOS aceita certificados de host Ed25519/ECDSA e um nome de host explícito para o certificado ao conectar por IP. A confiança SSH permanece em cada dispositivo e fica fora dos backups. No iOS, use **Configurações → Identidades de servidores → Importar chaves revogadas** para entradas OpenSSH `@revoked` Ed25519/ECDSA com escopo definido. Chaves revogadas são bloqueadas em novas conexões e reconexões, mesmo quando já eram confiáveis; importar uma revogação não encerra conexões existentes. Não remova uma chave alterada ou revogada sem verificar por que ela foi bloqueada.
 
 ## Escolher um transporte
 
@@ -107,7 +107,7 @@ Para usar uma chave privada:
 3. Informe a frase-senha da chave no campo de senha/frase-senha se a chave estiver criptografada.
 4. Salve a credencial ou o servidor.
 
-A importação de chaves privadas usa o seletor de ficheiros do sistema. O Android recusa ficheiros de chaves superiores a 64 KB. A importação não dá acesso ao restante armazenamento; a transferência de ficheiros tem as suas próprias seleções de pastas e ficheiros.
+A importação de chaves privadas usa o seletor de ficheiros do sistema. Android e iOS recusam ficheiros de chaves superiores a 64 KiB. A importação não dá acesso ao restante armazenamento; a transferência de ficheiros tem as suas próprias seleções de pastas e ficheiros.
 
 Android aceita **chaves FIDO2** por USB/NFC: cadastre ou importe credencial OpenSSH e siga os pedidos de toque/PIN. A chave física continua necessária após exportar/restaurar. **Encaminhamento de agente SSH** é ativado por servidor; chaves salvas respondem assinaturas com aprovação opcional por uso. Ative apenas em servidores confiáveis para pedir assinaturas. iOS não aceita chave física nem encaminhamento de agente.
 
@@ -135,7 +135,7 @@ Os servidores podem ser organizados em pastas. Uma pasta se recolhe, lembra que 
 
 **Export selected…** nas telas Servers e Credentials transforma a lista em um seletor com caixas de marcação, para que você entregue três servidores sem exportar tudo. Tocar no cabeçalho de uma pasta leva a pasta inteira. As exportações são criptografadas se você definir uma frase-senha — sem ela, o arquivo guarda senhas e chaves privadas em texto puro, e o app avisa isso antes de gravar.
 
-Para backup completo, escolha **Exportar tudo (backup)** no Android ou **Backup e restauração** no iOS. Inclui servidores, credenciais e preferências como idioma, teclas e ordenação dos multiplexadores. Android inclui VPN/SOCKS. Use uma frase secreta para proteger todo o arquivo.
+Para backup completo, escolha **Exportar tudo (backup)** no Android ou **Backup e restauração** no iOS. Backups completos incluem servidores, credenciais, configurações, idioma, ordenação dos multiplexadores e perfis VPN nas duas plataformas; o Android não preserva perfis VPN gerenciados do iOS ao exportar um backup novamente. Use uma frase secreta para proteger todo o arquivo.
 
 Ambos leem formato 2 e inventários antigos. Veja a prévia: **Mesclar** aplica seções mantendo itens existentes; **Substituir** troca seções presentes e redefine ajustes omitidos dentro da seção de configurações fornecida. Seções ausentes ficam intactas. Opções incompatíveis são identificadas; importar não cria funções na outra plataforma. Importar backup não inicia VPN.
 
@@ -175,9 +175,19 @@ O assistente de voz é experimental e está desativado por predefinição. Pode 
 
 Com o terminal conectado, peça ao Gemma para ler em voz alta a saída visível sem digitar nada no painel. Você também pode encontrar uma sessão ou um socket do tmux dizendo parte do nome.
 
+A Gemma pode ler outra sessão do tmux ou seu rascunho. Se não pressionou Enter, confira o texto e o destino antes de tocar em **Revisar e enviar** em até um minuto. Após cinco minutos de inatividade, a Gemma pode demorar um pouco para recarregar.
+
 Os modelos para telemóvel transferem cerca de 2.6–3.7 GB do Hugging Face apenas depois de tocar em Transferir. As transferências em ligações com tráfego limitado exigem confirmação, e uma transferência iniciada por Wi-Fi pausa se a ligação passar a ter tráfego limitado. Com o Gemma, a fala permanece no telemóvel; a opção de servidor envia o áudio para o serviço de voz configurado. A permissão do microfone é solicitada ao usar uma função de voz. Se faltar uma voz de síntese offline, a app oferece a sua transferência através do motor de voz do telemóvel.
 
 Se outra app assumir o áudio ou os auscultadores enviarem Parar, a conversa pausa preservando o modo e o contexto. Use **Continuar conversa** na página Voz ou na notificação, ou prima Reproduzir nos auscultadores. Uma pausa causada pelo áudio de outra app termina quando esse áudio acaba.
+
+## iOS — Assistente de voz
+
+Abra **Assistente de voz** na tela inicial ou no terminal. Escolha um serviço de voz SSH já instalado ou **Neste dispositivo**. As respostas locais exigem iOS 26 ou posterior, Apple Intelligence ativada, idioma compatível e modelos baixados. A ação da Siri **Perguntar ao assistente offline** responde a perguntas avulsas.
+
+Digite ou dite e confira antes de enviar. O compartilhamento do terminal é opcional e somente para leitura. As respostas locais podem usar até seis trocas completas.
+
+Nas versões com **Mostrar saída do terminal**, use **Ler em voz alta** para ouvir a tela compartilhada sem Apple Intelligence. Reabra o assistente após reconectar.
 
 ## Modelos de prompts no Android
 
@@ -202,6 +212,8 @@ Os plugins ampliam o Mobile SSH com fluxos de trabalho adicionais. Abra **Plugin
 Os plugins são obtidos de um catálogo público por padrão. Se você mantiver o seu próprio, pode apontar o Mobile SSH para uma origem de catálogo personalizada ou privada. Instale apenas plugins de origens em que você confia.
 
 No Android, os plugins do catálogo mostram **Atualizar para** quando existe uma versão mais recente. As atualizações usam o catálogo original, preservam as definições e os dados e pedem aprovação caso necessitem de acesso adicional. Não instalam uma versão anterior à instalada.
+
+O iOS verifica a compatibilidade dos plugins antes de instalar ou atualizar. O VPN Setup não cria servidores na nuvem no iOS.
 
 ## Idiomas
 

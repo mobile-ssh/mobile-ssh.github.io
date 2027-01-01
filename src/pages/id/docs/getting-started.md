@@ -35,9 +35,9 @@ Port SSH default adalah `22`. Jika server Anda memakai port lain, masukkan port 
 Kedua aplikasi memeriksa identitas SSH sebelum kredensial. Kunci berubah menghentikan koneksi, termasuk alamat alternatif dan host perantara.
 
 - **Android:** **Terima identitas SSH baru secara otomatis** aktif secara bawaan. Kunci mentah pertama disimpan, berikutnya harus cocok. Matikan di **Pengaturan → Umum → Keamanan** untuk membandingkan sidik jari SHA-256 baru dengan administrator sebelum menerima dan menyambung ulang.
-- **iOS:** kunci asing perlu konfirmasi. Bandingkan SHA-256 melalui saluran tepercaya lalu pilih **Percayai dan hubungkan ulang**.
+- **iOS** — Kunci baru tanpa sertifikat disimpan secara bawaan. Matikan **Pengaturan → Keamanan → Percayai server baru secara otomatis** untuk memeriksa sidik jari terlebih dahulu.
 
-Tinjau identitas tersimpan di Pengaturan. Kedua platform mendukung pencabutan kunci host dari administrator; Android juga mendukung otoritas sertifikat host. Di iOS, gunakan **Pengaturan → Identitas server → Impor kunci yang dicabut** untuk entri OpenSSH `@revoked` Ed25519/ECDSA dengan lingkup tertentu. Kunci yang dicabut diblokir saat koneksi baru dan koneksi ulang, termasuk kunci yang sebelumnya dipercaya; mengimpor pencabutan tidak menutup koneksi yang sudah ada. iOS tidak mendukung sertifikat host atau impor CA. Kepercayaan tetap pada tiap perangkat dan tidak diimpor dari cadangan. Jangan hapus kunci yang berubah atau dicabut sebelum memeriksa alasan pemblokirannya.
+Kedua platform mengimpor otoritas sertifikat host dan pencabutan kunci host OpenSSH dengan cakupan terbatas. iOS mendukung sertifikat host Ed25519/ECDSA serta nama host sertifikat eksplisit untuk koneksi melalui IP. Kepercayaan SSH tetap pada setiap perangkat dan tidak disertakan dalam cadangan. Di iOS, gunakan **Pengaturan → Identitas server → Impor kunci yang dicabut** untuk entri OpenSSH `@revoked` Ed25519/ECDSA dengan lingkup tertentu. Kunci yang dicabut diblokir saat koneksi baru dan koneksi ulang, termasuk kunci yang sebelumnya dipercaya; mengimpor pencabutan tidak menutup koneksi yang sudah ada. Jangan hapus kunci yang berubah atau dicabut sebelum memeriksa alasan pemblokirannya.
 
 ## Memilih transport
 
@@ -107,7 +107,7 @@ Untuk menggunakan kunci privat:
 3. Masukkan frasa sandi kunci di kolom kata sandi/frasa sandi jika kunci terenkripsi.
 4. Simpan kredensial atau server.
 
-Impor kunci privat menggunakan pemilih file sistem. Android menolak file kunci yang lebih besar dari 64 KB. Impor tidak memberikan akses ke penyimpanan lainnya; transfer file memiliki pilihan folder dan filenya sendiri.
+Impor kunci privat menggunakan pemilih file sistem. Android dan iOS menolak file kunci yang lebih besar dari 64 KiB. Impor tidak memberikan akses ke penyimpanan lainnya; transfer file memiliki pilihan folder dan filenya sendiri.
 
 Android mendukung **kunci FIDO2** lewat USB/NFC: daftarkan atau impor kredensial OpenSSH lalu ikuti sentuhan/PIN. Kunci fisik masih diperlukan setelah ekspor/pemulihan. **Penerusan agen SSH** diaktifkan per server: kredensial tersimpan menjawab permintaan tanda tangan dengan persetujuan opsional tiap penggunaan. Aktifkan hanya bagi server yang dipercaya meminta tanda tangan. iOS tidak mendukung autentikasi kunci fisik atau penerusan agen.
 
@@ -135,7 +135,7 @@ Server dapat disusun ke dalam folder. Folder dapat diciutkan, mengingat bahwa ia
 
 **Export selected…** di layar Servers dan Credentials mengubah daftar menjadi pemilih dengan kotak centang, sehingga Anda dapat menyerahkan tiga server tanpa mengekspor semuanya. Mengetuk header folder mengambil seluruh isi folder. Ekspor terenkripsi jika Anda memberinya frasa sandi — tanpa frasa sandi, berkasnya memuat kata sandi dan kunci privat dalam teks biasa, dan aplikasi menyatakan hal itu sebelum menulisnya.
 
-Untuk cadangan lengkap pilih **Ekspor semua (cadangan)** di Android atau **Cadangkan dan Pulihkan** di iOS. Memuat server, kredensial dan preferensi seperti bahasa, tombol tambahan dan urutan multiplexer. Android menambah profil VPN/SOCKS. Lindungi seluruh berkas dengan frasa sandi.
+Untuk cadangan lengkap pilih **Ekspor semua (cadangan)** di Android atau **Cadangkan dan Pulihkan** di iOS. Cadangan lengkap mencakup server, kredensial, pengaturan aplikasi, bahasa, urutan multiplexer, dan profil VPN pada kedua platform; Android tidak mempertahankan profil VPN iOS yang dikelola saat mengekspor ulang cadangan. Lindungi seluruh berkas dengan frasa sandi.
 
 Keduanya membaca format 2 dan inventaris lama. Tinjau pratinjau: **Gabungkan** menerapkan bagian sambil mempertahankan item; **Ganti** mengganti bagian yang ada dan mereset preferensi yang tidak disebut dalam bagian pengaturan ke bawaan. Bagian yang hilang tetap utuh. Opsi tak didukung ditandai; impor tidak membuat fitur itu tersedia pada aplikasi lain. Impor tidak menjalankan VPN.
 
@@ -175,9 +175,19 @@ Asisten suara bersifat eksperimental dan nonaktif secara bawaan. Asisten dapat m
 
 Saat terminal terhubung, minta Gemma membacakan keluaran yang terlihat tanpa mengetik apa pun di panel. Anda juga dapat menemukan sesi atau soket tmux dengan menyebutkan sebagian namanya.
 
+Gemma dapat membacakan sesi tmux lain atau draf Anda. Jika Enter tertunda, periksa teks dan tujuan lalu ketuk **Tinjau dan kirim** dalam waktu satu menit. Setelah lima menit tidak aktif, Gemma mungkin perlu waktu sebentar untuk dimuat ulang.
+
 Model ponsel mengunduh sekitar 2.6–3.7 GB dari Hugging Face hanya setelah Anda mengetuk Unduh. Unduhan melalui koneksi berkuota memerlukan konfirmasi, dan unduhan yang dimulai lewat Wi-Fi dijeda jika koneksi menjadi berkuota. Dengan Gemma, ucapan tetap di ponsel; opsi server mengirim audio ke layanan suara yang dikonfigurasi. Izin mikrofon diminta saat Anda menggunakan fitur suara. Jika suara sintesis offline belum tersedia, aplikasi menawarkan pengunduhannya melalui mesin suara ponsel.
 
 Jika aplikasi lain mengambil alih fokus audio atau headset mengirim Hentikan, percakapan dijeda dengan mode dan konteks tetap tersimpan. Gunakan **Lanjutkan percakapan** di halaman Suara atau notifikasi, atau tekan Putar pada headset. Jeda yang disebabkan audio aplikasi lain berakhir saat audio tersebut selesai.
+
+## iOS — Asisten suara
+
+Buka **Asisten suara** dari beranda atau terminal. Pilih layanan suara SSH yang sudah ada atau **Di perangkat ini**. Jawaban lokal memerlukan iOS 26 atau lebih baru, Apple Intelligence aktif, bahasa yang didukung dan model yang sudah diunduh. Tindakan Siri **Tanya asisten offline** menjawab pertanyaan tersendiri.
+
+Ketik atau diktekan pesan lalu periksa sebelum mengirim. Berbagi terminal bersifat opsional dan hanya untuk dibaca. Jawaban lokal dapat menggunakan hingga enam pasangan tanya jawab yang sudah selesai.
+
+Pada versi dengan **Tampilkan keluaran terminal**, gunakan **Bacakan** untuk mendengarkan isi layar yang dibagikan tanpa Apple Intelligence. Buka kembali asisten setelah tersambung ulang.
 
 ## Templat prompt di Android
 
@@ -202,6 +212,8 @@ Plugin memperluas Mobile SSH dengan alur kerja tambahan. Buka **Plugins** dari l
 Secara bawaan plugin diambil dari katalog publik. Jika Anda mengelola katalog sendiri, Anda dapat mengarahkan Mobile SSH ke sumber katalog khusus atau privat. Hanya pasang plugin dari sumber yang Anda percayai.
 
 Di Android, plugin katalog menampilkan **Perbarui ke** saat versi lebih baru tersedia. Pembaruan menggunakan katalog asal, mempertahankan pengaturan dan data plugin, serta meminta persetujuan jika memerlukan akses tambahan. Pembaruan tidak menurunkan versi yang sudah terpasang.
+
+iOS memeriksa kompatibilitas plugin sebelum instalasi atau pembaruan. VPN Setup tidak bisa membuat server cloud di iOS.
 
 ## Bahasa
 

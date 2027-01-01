@@ -11,7 +11,7 @@ The Mobile SSH terminal is built for phone and tablet operation. It combines a t
 ## Terminal basics
 
 - The terminal uses xterm-style behavior with color support and cursor-key handling.
-- The scrollback buffer defaults to 5,000 lines, with settings for 1,000, 5,000, 10,000 or 50,000. Android also caps each pane's history to the memory available to the app, so the largest settings may retain fewer lines.
+- The scrollback buffer defaults to 5,000 lines, with settings for 1,000, 5,000, 10,000 or 50,000. On Android, SSH and direct terminals share a memory limit. Older lines go first.
 - Tap a pane to select it before typing.
 - Pinch a terminal pane to change text size. Mobile SSH resizes the remote PTY after the gesture settles.
 - Double-tap a pane (or use its expand control) to enter fullscreen mode. Use Back on Android, or the collapse control on iOS, to return to the grid.
@@ -22,7 +22,7 @@ Mobile SSH can run up to eight SSH sessions at the same time. Each session appea
 
 On Android in landscape, tap a server name to switch sessions. With two terminals side by side, tap a pane’s title to choose where to type. Opening the keyboard gives that terminal more room. Hide the keyboard to see both terminals again.
 
-The pane header names where you are. On Android it shows the pane's real working directory, asked from tmux or reported by the shell over OSC 7 and refreshed while the app is open; on iOS it shows the title the remote sets, falling back to `user@host:port`.
+Both apps show the working directory from tmux or OSC 7 in the pane header when available.
 
 Closing a pane disconnects that SSH session. Returning to the start screen keeps live sessions available through **Active Sessions**. The header reports stalled connections; Settings offers transfer rates and optional dimming or vibration when the link stops answering.
 
@@ -100,7 +100,7 @@ Search the whole terminal buffer — scrollback and the visible screen — and j
 - **Inline images:** programs that use the Kitty graphics protocol draw images directly in the terminal, on Android and iOS. Images survive pinch-zoom and re-wrap: they are measured in cells and follow their line, instead of being dropped and leaving a gap. They also render in full-screen applications, with placements kept separate from normal scrollback.
 - **Mosaic glyphs:** block, braille, sextant, and octant characters are drawn by the app itself rather than requested from a font, so `chafa`, `timg`, and ANSI art tile the grid exactly — no seams, no empty boxes, whatever font you picked.
 - **Image resolution:** the Images setting can report Full, Half, or A third of the display resolution to terminal image programs, reducing the pixels sent over a mobile connection.
-- **Real working directory (Android):** the pane header shows where the pane actually is, asked from tmux or reported by the shell over OSC 7, rather than whatever the last prompt happened to print.
+- **Real working directory (Android and iOS):** the pane header shows where the pane actually is, asked from tmux or reported by the shell over OSC 7, rather than whatever the last prompt happened to print.
 
 ## Appearance and keys
 
@@ -118,6 +118,8 @@ Reset restores the shipped defaults rather than freezing today's list, so a late
 
 On Android, terminal colors follow the app's light or dark theme by default. Turn off **Match terminal to app theme** under **Settings → General → Appearance** to keep a fixed scheme. The same page controls fullscreen hiding separately for the toolbar and extra keys; the toolbar hides by default while the extra keys stay visible.
 
+On iOS, turn off **Match terminal to app theme** for fixed colors. Fullscreen can hide the toolbar and extra keys independently.
+
 Android's **Settings → Top icons** reorders, shows or hides toolbar actions and adds installed-plugin shortcuts. Chat and Port forwards are shown by default; Search and Remote desktop are hidden until enabled.
 
 ## Scrolling
@@ -126,7 +128,7 @@ Mobile SSH routes scroll gestures based on terminal state:
 
 - In normal shell output, swiping scrolls the local scrollback buffer.
 - In mouse-mode terminal apps, scrolling sends mouse-wheel escape sequences.
-- In alternate-screen apps without mouse mode, such as many tmux sessions, scrolling enters tmux copy mode and sends line scroll commands.
+- In alternate-screen apps without mouse mode, such as many tmux sessions, scrolling enters tmux copy mode and sends line scroll commands. On iOS, a swipe can still scroll the program inside tmux if it requested mouse input.
 
 On both platforms, a tap inside a mouse-tracking program normally sends a left click. On iOS, **Tap places the cursor** swaps this with cursor movement; Shift-tap performs the other action. Optional hold-then-drag mouse input is off by default, so an ordinary swipe scrolls.
 
@@ -163,7 +165,7 @@ From the manager you can:
 - **Split** a pane horizontally or vertically, **zoom** a pane, and **kill** sessions, windows, or panes.
 - **Sort** sessions by Recent (the default), name, or creation date.
 
-On Android, tap **Add label** next to a session name to describe the task without renaming the session. Search by name or label. Use **Edit label** to change or remove the label.
+On Android, tap **Add label** next to a session name to describe the task without renaming the session. Search by name or label. Use **Edit label** to change or remove the label. On iOS, tap **Label**. Both apps share labels on the same tmux server and socket.
 
 A 🔔 marks any session whose agent is awaiting input, so you can spot a paused Claude Code or Codex run at a glance and attach to it. This complements the reattach hints above: the reattach logic restores your last session automatically on reconnect, while the manager gives you full manual control.
 
@@ -194,6 +196,10 @@ Drag the scrollbar to browse a long conversation or tap a marker to jump to an e
 4. Compose a prompt, attach files if needed, and send when the selected session allows it. Chat and the terminal input box share the same draft.
 
 Chat installs a small helper under `~/.mobile-ssh` and needs Python 3.8 or newer on the server. A conversation can remain read-only until its running agent has loaded the required hooks.
+
+When the agent is busy, tap **Queue**. Chat sends up to 16 waiting prompts per pane in order. Closing the pane or stopping the app clears them.
+
+Switching conversations or losing SSH pauses delivery. Check the original chat and use **Remove from queue** for uncertain deliveries before tapping **Resume queue**.
 
 ## Agent alerts
 
@@ -250,3 +256,5 @@ Both platforms can open a remote desktop over a VNC connection carried through S
 Use touch to click, drag, and zoom, and the on-screen or hardware keyboard to type. Clipboard controls let you paste phone text into the desktop. The desktop can also copy text back to the phone.
 
 **Screen Size** offers presets and custom dimensions, remembered per server. On iOS each edge must be between 320 and 5120 pixels. Live resizing preserves applications when the server supports it. A restart fallback requires confirmation and is offered only for a private desktop created by the app. Reused desktops and shared console screens are not restarted to resize them; change a Mac's resolution in its Displays settings when live resizing is unavailable.
+
+On Android, available memory limits VNC resolutions. Hidden terminals may discard cached images. Resend missing images when you return.

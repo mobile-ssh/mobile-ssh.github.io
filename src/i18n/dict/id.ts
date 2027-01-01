@@ -28,12 +28,12 @@ export const id: Dict = {
   home: {
     metaTitle: "Mobile SSH — Klien SSH untuk Android & iOS",
     metaDescription:
-      "Mobile SSH untuk Android dan iOS: SSH, SFTP, VNC, dan pengelola sesi. Android menambahkan Chat agen pemrograman, suara opsional, penjadwalan prompt, dan penyiapan VPN cloud.",
+      "Kelola sesi SSH, bagikan label tmux, dan transfer berkas melalui SFTP di Android dan iOS. Antrekan pesan di Android atau buka asisten dengan Siri di iPhone.",
     eyebrow: "Klien SSH untuk Android & iOS",
     h1: "Mobile SSH",
     intro:
-      "Kelola server dari ponsel atau tablet dengan SSH, SFTP, VNC, dan tmux. Di Android, cari sesi berdasarkan label, ikuti Claude Code atau Codex di Chat, siapkan VPN sendiri, atau akses konsol lewat USB atau Bluetooth Classic.",
-    versionLine: "{count} bahasa · Kode sumber Android {version} · iOS {iosVersion} beta",
+      "Kelola server dengan SSH, SFTP, dan VNC. Temukan sesi tmux berdasarkan label di Android atau iOS. Antrekan pesan lanjutan untuk Claude Code atau Codex di Android, atau minta Siri membuka asisten suara di iPhone.",
+    versionLine: "{count} bahasa · Kode sumber Android {version} · iOS {iosVersion} · Beta privat TestFlight",
     ctaDocs: "Baca dokumentasi",
     ctaPlay: "Dapatkan di Google Play",
     ctaIos: "Dapatkan beta iOS di TestFlight",
@@ -66,25 +66,25 @@ export const id: Dict = {
       { title: "Transfer SFTP", text: "Jelajahi file lokal dan jarak jauh, antrekan transfer, ubah nama, hapus, dan periksa izin. Di Android, lanjutkan, coba lagi, atau mulai ulang transfer yang gagal dan pantau unggahan melalui header terminal." },
       { title: "Penerusan port", text: "Simpan spesifikasi tunnel lokal bersama profil server dan tunnel itu terbuka otomatis saat tersambung — termasuk setelah penyambungan ulang di jaringan baru, tanpa perlu Anda bangun ulang secara manual." },
       { title: "Alur penyambungan ulang", text: "Ganti jaringan dan semua sesi langsung menghubungi ulang alih-alih menunggu rute mati kehabisan waktu, dan sesi yang sedang dalam backoff bangun begitu jaringan yang dapat dipakai muncul. Di iOS, server yang diam-diam berhenti menjawab akan terdeteksi dan disambungkan ulang." },
-      { title: "Cadangan & pemulihan", text: "Cadangkan server, kredensial dan pengaturan dengan enkripsi frasa sandi opsional serta pratinjau Gabungkan/Ganti. Android menyertakan profil VPN; cadangan terbaru Android/iOS berbagi format dan mempertahankan pengaturan khusus platform yang didukung." },
+      { title: "Cadangan & pemulihan", text: "Cadangkan server, kredensial dan pengaturan dengan enkripsi frasa sandi opsional serta pratinjau Gabungkan/Ganti. Android dan iOS menyertakan profil VPN. Cadangan terbaru Android/iOS berbagi format dan mempertahankan pengaturan khusus platform yang didukung." },
       { title: "Eternal Terminal", text: "Sambung melalui Eternal Terminal (ET) untuk sesi yang bertahan saat koneksi jaringan terputus, perangkat tidur, dan IP berubah — dengan opsi penyiapan etserver otomatis melalui SSH." },
       { title: "Pengelola multiplexer", text: "Lampirkan, ganti nama, buat, bagi, perbesar atau hentikan sesi lewat pengelola tmux, herdr dan Zellij pada kedua platform. Satu tombol multiplexer membuka pengelola yang tersedia; server tersimpan menentukan lampiran saat terhubung." },
       { title: "Plugin", text: "Jelajahi dan pasang plugin yang diverifikasi dengan checksum. Di Android, perbarui plugin dari katalog asalnya dengan mempertahankan pengaturan dan data, lalu tinjau perubahan penyiapan terpandu sebelum menyetujuinya." },
       {
         "title": "Identitas server dan host perantara",
-        "text": "Capai server lewat bastion tersimpan pada kedua platform. Verifikasi kunci sebelum autentikasi memblokir perubahan. Android dapat menyimpan otomatis atau bertanya; iOS meminta persetujuan kunci asing."
+        "text": "Capai server lewat bastion tersimpan pada kedua platform. Identitas host SSH diverifikasi sebelum autentikasi. Kedua platform secara bawaan otomatis memercayai kunci host baru tanpa sertifikat, menyediakan pengaturan untuk meminta persetujuan, dan menolak kunci yang berubah."
       },
       {
         "title": "Desktop jarak jauh",
         "text": "Buka VNC melalui SSH pada Android/iOS, dengan sentuhan, papan ketik, papan klip dan ukuran layar jarak jauh jika didukung server."
       },
       {
-        "title": "Klien VPN di Android",
-        "text": "Kelola profil SSH VPN, SOCKS5, WireGuard, Shadowsocks, dan OpenVPN, dengan ubin Setelan Cepat untuk mengendalikan VPN. Plugin VPN Setup opsional memandu Anda membuat server WireGuard sendiri di cloud."
+        "title": "Klien VPN dan proxy",
+        "text": "Kelola profil SSH VPN, proxy SOCKS5, WireGuard, Shadowsocks, dan OpenVPN dari layar utama di Android dan iOS. Android juga menyediakan ubin Setelan Cepat dan plugin VPN Setup untuk server WireGuard Anda sendiri."
       },
       {
         "title": "Chat agen pemrograman di Android",
-        "text": "Baca dan balas percakapan Claude Code atau Codex yang sudah ada dengan balasan berformat, kode yang dapat disalin, dan lampiran. Chat berbagi draf terminal dan tidak pernah memulai atau memulai ulang agen."
+        "text": "Baca dan balas percakapan Claude Code atau Codex yang sudah ada dengan balasan berformat, kode yang dapat disalin, dan lampiran. Chat berbagi draf terminal dan tidak pernah memulai atau memulai ulang agen. Antrekan pesan berikutnya saat agen bekerja."
       },
       {
         "title": "Templat prompt terjadwal",
@@ -92,7 +92,7 @@ export const id: Dict = {
       },
       {
         "title": "Suara sesuai pilihan Anda",
-        "text": "Suara eksperimental Android menawarkan Pesan dengan tinjauan sebelum dikirim atau Percakapan langsung. Gunakan Gemma 4 di ponsel yang didukung, atau jalankan layanan suara di server SSH Linux milik Anda sendiri."
+        "text": "Gunakan Gemma 4 di Android atau Apple Intelligence di iPhone yang didukung. Kedua aplikasi juga dapat memakai layanan suara di server SSH Anda sendiri."
       }
     ],
     multiHead: "Satu layar, beberapa shell aktif",
@@ -228,11 +228,11 @@ export const id: Dict = {
   features: {
     metaTitle: "Fitur | Mobile SSH",
     metaDescription:
-      "Terminal Mobile SSH, Chat agen pemrograman, transfer file, penyiapan VPN, dan pengelola sesi, dengan suara eksperimental Android dan templat prompt terjadwal.",
+      "Hubungkan ke server Anda melalui SSH, alat Git jarak jauh, SFTP, VNC, klien VPN, dan pengelola sesi.",
     eyebrow: "Daftar fitur",
     h1: "Fitur Mobile SSH",
     intro:
-      "Hubungkan ke server Anda melalui SSH, alat Git jarak jauh, SFTP, VNC, klien VPN, dan pengelola sesi. Android juga menawarkan Chat agen pemrograman, penyiapan VPN cloud terpandu, serta suara dan penjadwalan prompt eksperimental. Fitur dan persyaratan khusus platform ditandai di bawah.",
+      "Hubungkan ke server Anda melalui SSH, alat Git jarak jauh, SFTP, VNC, klien VPN, dan pengelola sesi. Gunakan Gemma 4 di Android atau Apple Intelligence di iPhone yang didukung. Kedua aplikasi juga dapat memakai layanan suara di server SSH Anda sendiri.",
     groups: [
       {
         title: "Platform",
@@ -279,13 +279,14 @@ export const id: Dict = {
         title: "Terminal",
         items: [
           "Perilaku terminal bergaya VT100/xterm-256color dengan warna sejati 24-bit dan huruf miring — shell diberi tahu TERM=xterm-256color dan COLORTERM=truecolor",
-          "Pilih 1,000, 5,000, 10,000, atau 50,000 baris riwayat gulir, dengan bawaan 5,000. Android juga menerapkan batas memori per panel sehingga pengaturan besar mungkin menyimpan lebih sedikit baris; perubahan berlaku untuk panel baru",
+          "Pilih 1,000, 5,000, 10,000, atau 50,000 baris riwayat gulir, dengan bawaan 5,000. Di Android, terminal SSH dan terminal langsung berbagi batas memori. Saat ruang menipis, baris terbaru dipertahankan. Perubahan berlaku untuk panel baru.",
           "Cari di terminal — telusuri buffer scrollback dan layar yang terlihat serta lompat antar kecocokan (Android dan iOS)",
           "Integrasi shell (OSC 133): melangkah antar prompt, pilih seluruh keluaran sebuah perintah — galat build dari 300 baris ke belakang, bukan hanya yang terakhir — dan dapatkan peringatan saat perintah yang berjalan lama selesai (Android dan iOS)",
           "Gambar inline di terminal melalui protokol grafis Kitty, yang bertahan saat zoom cubit dan pembungkusan ulang alih-alih lenyap (Android dan iOS)",
           "Aplikasi menggambar blok, braille dan glif mosaik sekstan sendiri sehingga chafa, timg dan seni ANSI pas di Android/iOS",
           "Sentuhan mengirim klik ke program terminal yang melacak tetikus di kedua platform, dengan seret opsional; iOS juga menawarkan pengaturan untuk menempatkan kursor sebagai gantinya",
-          "Header panel menyebutkan direktori kerja sebenarnya dari panel itu, ditanyakan ke tmux atau dilaporkan shell melalui OSC 7 (Android)",
+          "Di iOS, usap di dalam tmux untuk menggulir program layar penuh yang meminta masukan tetikus. Di prompt shell, usapan membuka mode salin tmux.",
+          "Header panel menyebutkan direktori kerja sebenarnya dari panel itu, ditanyakan ke tmux atau dilaporkan shell melalui OSC 7 (Android / iOS)",
           "Baris tombol tambahan berisi tiga belas tombol — ESC, TAB, CTRL, panah, Home, End, PgUp, PgDn, toggle keyboard — yang membungkus ke baris kedua alih-alih digulir, dan melipat sisanya ke menu luapan sehingga tidak ada tombol yang berada di luar layar",
           "Sesuaikan barisnya di Android dan iOS: tambahkan dari palet berisi sekitar 45 preset termasuk F1–F12, kombinasi Ctrl, dan simbol; hapus, susun ulang, sembunyikan, tentukan tombol escape sequence Anda sendiri, dan reset ke default, dengan pratinjau langsung",
           "Sentuh untuk fokus, opsi sentuh-untuk-tampilkan-keyboard, aksi salin dan salin semua",
@@ -300,12 +301,12 @@ export const id: Dict = {
           "Nerd Font bawaan menampilkan glyph ikon powerline, starship, devicon, dan Material Design di Android dan iOS yang jika tidak akan ditampilkan sebagai kotak kosong oleh font sistem",
           "Karakter CJK lebar, emoji, dan karakter penggabung diukur dan digambar dengan benar di Android dan iOS, termasuk klaster grafem dan zero-width joiner",
           "Font terminal yang dapat dikonfigurasi (monospace sistem, JetBrains Mono, atau Source Code Pro) dan skema warna ANSI (Solarized, Gruvbox, Dracula, Nord) di Android dan iOS, diterapkan secara langsung ke panel yang terbuka",
-          "Atur ukuran teks terminal di Setelan atau dengan gerakan mencubit. Secara bawaan, warna terminal Android mengikuti tema aplikasi; nonaktifkan Sesuaikan terminal dengan tema aplikasi untuk mempertahankan skema tetap",
+          "Atur ukuran teks terminal di Setelan atau dengan gerakan mencubit. Di Android dan versi beta iOS terbaru, warna terminal mengikuti tema aplikasi secara bawaan. Solarized beralih antara palet terang dan gelap. Matikan opsi ini untuk mempertahankan palet tetap.",
           "Laju trafik dan indikator koneksi macet membedakan perintah sibuk dari koneksi tanpa respons; peredupan/getaran opsional",
           "Di Android, mode koneksi lambat aktif secara bawaan untuk mengurangi jeda saat mengetik. Keluaran yang panjang bisa lebih lama ditampilkan. Hubungkan ulang setelah mengubah pengaturan ini",
           "Pengaturan mengontrol notifikasi jarak jauh, perintah selesai dan pembacaan papan klip jarak jauh; izin tersebut nonaktif secara bawaan",
           "Gim terminal dapat mengaktifkan usapan berarah yang mengirim tombol panah di Android dan iOS; pengguliran biasa tetap menjadi perilaku bawaan",
-          "Di Android, urutkan ulang atau sembunyikan tindakan bilah alat dan tambahkan pintasan plugin terpasang di Ikon atas. Pencarian dan Desktop jarak jauh disembunyikan secara bawaan. Dalam layar penuh, bilah alat tersembunyi secara bawaan sementara tombol tambahan tetap terlihat; atur keduanya secara terpisah"
+          "Di Android, urutkan ulang atau sembunyikan tindakan bilah alat dan tambahkan pintasan plugin terpasang di Ikon atas. Pencarian dan Desktop jarak jauh disembunyikan secara bawaan. Di Android dan versi beta iOS terbaru, atur secara terpisah apakah bilah alat dan tombol tambahan disembunyikan dalam layar penuh. Secara bawaan, bilah disembunyikan dan tombol tetap terlihat."
         ]
       },
       {
@@ -324,16 +325,18 @@ export const id: Dict = {
           "Integrasi agen berjalan di server Anda. Chat Android menawarkan pemasangan hook siklus hidup Claude Code atau Codex; iOS menyediakan Pasang Hook Agen di setelan Peringatan agen",
           "Transport Eternal Terminal (ET) untuk sesi yang bertahan saat koneksi jaringan terputus, perangkat tidur, dan IP berubah, dengan opsi penyiapan etserver otomatis melalui SSH",
           "Pengelola tmux: lihat daftar dan beralih antar sesi, jendela, dan panel — attach, ganti nama, buat, pisah, zoom, atau kill, dengan pengurutan nama/tanggal dan 🔔 untuk agen yang menunggu input",
-          "Di Android, tambahkan label ke sesi tmux tanpa mengubah namanya, lalu cari berdasarkan nama atau label",
+          "Beri label pada sesi tmux tanpa mengubah namanya. Android dan iOS dapat mencari label yang sama jika terhubung ke soket tmux yang sama.",
           "Satu tombol multiplexer membuka tmux, herdr dan Zellij; Herdr mendukung pratinjau panel, fokus dan balasan, Zellij sesi aktif maupun berhenti",
           "Cari sesi, soket, jendela/tab, dan panel tmux, herdr, serta Zellij yang sudah dimuat sambil mempertahankan hasil dalam hierarki induknya; cabang jarak jauh yang belum dibuka tidak dicari",
-          "Pembersihan tmux Android menghapus socket sisa server yang berhenti dan melupakan socket tersimpan yang filenya sudah hilang; socket yang digunakan server tmux yang masih mendengarkan tetap dipertahankan"
+          "Pembersihan tmux Android menghapus socket sisa server yang berhenti dan melupakan socket tersimpan yang filenya sudah hilang; socket yang digunakan server tmux yang masih mendengarkan tetap dipertahankan",
+          "Di Android dan beta privat iOS, shell SSH baru membuang ketikan dan tempelan yang tertunda. Segarkan daftar sebelum mencoba berpindah sesi lagi."
         ]
       },
       {
         title: "Berkas dan tunnel",
         items: [
           "Penjelajah SFTP dua panel untuk berkas lokal dan jarak jauh, dengan log transfer yang menampilkan setiap transfer dan dapat digulir",
+          "Di iOS, ketuk Ponsel saya untuk memilih folder. Masukkan jalur melalui Pergi ke Folder… di menu jarak jauh. Tarik panel ke bawah untuk menyegarkannya",
           "Antrekan unggahan dan unduhan serta bagikan file ke Mobile SSH. Android menggunakan terminal yang terbuka dan dapat melanjutkan unggahan setelah tersambung kembali; unggahan Ekstensi Berbagi iOS menuju server terakhir yang berhasil tersambung",
           "Di Android, jika waktu tunggu untuk membuka kanal unggahan SFTP habis, aplikasi mencoba sekali lagi sebelum menulis data",
           "Unggah dan unduh folder rekursif antara ponsel dan host jarak jauh",
@@ -361,6 +364,7 @@ export const id: Dict = {
         title: "Kunci dan cadangan",
         items: [
           "Buat kunci Ed25519 atau ECDSA baru di perangkat (RSA juga di Android), dengan frasa sandi opsional",
+          "Android dan iOS menerima berkas kunci privat hingga 64 KiB. Di iOS, memilih berkas lebih besar tidak mengubah kunci saat ini",
           "Salin, bagikan, atau simpan kunci publik yang dibuat untuk ditambahkan ke authorized_keys server",
           "Cadangan lengkap mencakup server, kredensial, pengaturan aplikasi, bahasa, urutan multiplexer, dan profil VPN pada kedua platform; Android tidak mempertahankan profil VPN iOS yang dikelola saat mengekspor ulang cadangan",
           "Pilih ekspor sebagian atau inventaris saja untuk lingkup lebih kecil; pratinjau cadangan lengkap lalu Gabungkan/Ganti, dengan enkripsi frasa sandi opsional",
@@ -381,6 +385,7 @@ export const id: Dict = {
         title: "Plugin",
         items: [
           "Jelajahi, cari, pasang, dan jalankan plugin katalog. Android menampilkan Perbarui ke saat versi kompatibel yang lebih baru tersedia dari katalog asal, sambil mempertahankan pengaturan dan data plugin",
+          "iOS memeriksa kompatibilitas plugin sebelum instalasi atau pembaruan. VPN Setup tidak bisa membuat server cloud di iOS",
           "Di Android, setiap kata pencarian harus ada di nama, deskripsi, kategori, atau ID singkat plugin. Anda juga bisa memasukkan ID lengkap yang persis sama",
           "Plugin diunduh sesuai kebutuhan dari katalog publik dan diverifikasi SHA-256 ke penyimpanan privat aplikasi",
           "Sebuah plugin mendeklarasikan apa yang dibutuhkannya — perintah SSH, sebuah tunnel, penyimpanan — dan aplikasi menolak apa pun yang tidak dimintanya",
@@ -396,7 +401,8 @@ export const id: Dict = {
           "Desktop VNC lewat terowongan SSH Android/iOS tanpa membuka port VNC ke internet publik",
           "Kontrol penunjuk sentuh, papan ketik fisik/layar, pertukaran papan klip dan bel desktop",
           "Pilih ukuran layar siap pakai atau khusus jika server VNC mendukungnya; permintaan tak didukung dilaporkan",
-          "iOS mendukung autentikasi akun Berbagi Layar Mac dengan kredensial desktop yang terpisah dari SSH, serta menggunakan tata letak tombol tambahan yang Anda simpan"
+          "iOS mendukung autentikasi akun Berbagi Layar Mac dengan kredensial desktop yang terpisah dari SSH, serta menggunakan tata letak tombol tambahan yang Anda simpan",
+          "Di Android, pilihan resolusi VNC mengikuti kapasitas memori perangkat. Desktop tersembunyi melepas penyangga tampilan dan membuatnya lagi saat Anda kembali"
         ]
       },
       {
@@ -435,7 +441,10 @@ export const id: Dict = {
           "Tombol untuk menghentikan, melanjutkan, mengulang, atau melewati balasan suara hanya muncul saat tindakannya tersedia",
           "Atau jalankan suara di server SSH Linux Anda sendiri, dengan percakapan Pesan atau Langsung dan asisten server, Codex, atau Claude; masukan terminal dan perubahan multiplexer memerlukan izin terpisah",
           "Gemma memerlukan ponsel 64-bit yang didukung dan unduhan model terpisah sekitar 2.6–3.7 GB. Unduhan melalui koneksi berkuota memerlukan konfirmasi, dan unduhan Wi-Fi dijeda jika berpindah ke koneksi berkuota",
-          "Lanjutkan percakapan yang dijeda melalui halaman Suara, notifikasi, atau tombol Putar headset. Jeda karena aplikasi lain mengambil alih audio akan berakhir saat audio tersebut selesai"
+          "Lanjutkan percakapan yang dijeda melalui halaman Suara, notifikasi, atau tombol Putar headset. Jeda karena aplikasi lain mengambil alih audio akan berakhir saat audio tersebut selesai",
+          "Minta Gemma membacakan draf, menyebutkan nama soket tmux saat ini, atau membacakan keluaran sesi lain tanpa berpindah sesi",
+          "Jika asisten suara menahan Enter, pilih “Tinjau dan kirim” dalam satu menit. Asisten memeriksa agen, terminal, dan draf sebelum mengirim Enter tanpa mengetik ulang teks",
+          "Gemma keluar dari memori setelah lima menit tidak aktif, atau satu menit jika Android membutuhkan memori. Permintaan berikutnya otomatis memuat ulang model"
         ]
       },
       {
@@ -445,7 +454,10 @@ export const id: Dict = {
           "Balasan berformat mencakup kode yang dapat disalin, tabel, daftar tugas, dan tautan. Prompt Anda disorot dengan navigasi sebelumnya/berikutnya",
           "Seret bilah gulir atau ketuk penanda untuk kembali ke perintah sebelumnya. Pilih dan salin teks dari tabel",
           "Chat dan input terminal berbagi draf. Kirim prompt dan lampirkan file setelah memasang hook agen yang ditawarkan; persetujuan kepercayaan penyedia atau pemuatan ulang mungkin masih diperlukan",
-          "Chat memasang helper kecil di server dan memerlukan Python 3.8 atau lebih baru. Chat tidak pernah menjalankan atau memulai ulang agen pemrograman"
+          "Chat memasang helper kecil di server dan memerlukan Python 3.8 atau lebih baru. Chat tidak pernah menjalankan atau memulai ulang agen pemrograman",
+          "Antrekan hingga 16 perintah per panel saat agen bekerja atau menunggu persetujuan. Chat mengirimnya berurutan ke percakapan semula",
+          "Berpindah percakapan atau kehilangan koneksi menjeda pengiriman. Periksa percakapan dan hapus perintah yang status pengirimannya belum jelas sebelum melanjutkan. Menutup panel atau menghentikan aplikasi mengosongkan antrean",
+          "Saat Chat atau asisten suara dibuka, koreksi papan ketik yang terlambat tidak lagi diteruskan ke terminal"
         ]
       },
       {
@@ -456,6 +468,15 @@ export const id: Dict = {
           "Eksekusi bersifat hanya-baca dan memerlukan Python 3.8 atau lebih baru, cron, serta agen yang sudah masuk ke akun di server. Aplikasi memasang helper dan satu entri crontab",
           "Sinkronkan templat dan hasil melalui SSH, periksa keluaran dan status, atau pilih Jalankan sekarang, Jeda, dan Hapus dari server. Model Gemma yang sudah diunduh dapat membuat atau merevisi prompt",
           "Templat dienkripsi di ponsel dan tidak disertakan dalam cadangan. Menonaktifkan fitur tidak menghentikan jadwal server; hapus jadwal tersebut dari server terlebih dahulu"
+        ]
+      },
+      {
+        title: "Asisten suara (iOS)",
+        items: [
+          "Layanan suara SSH · Menggunakan layanan suara Mobile SSH di server terminal ini. Jika diaktifkan, asisten dapat membaca terminal saat ini, tetapi tidak dapat mengetik perintah atau mengganti server dalam versi ini.",
+          "Di perangkat ini · Di iOS 26 atau lebih baru, Apple Intelligence dapat menjawab secara lokal dalam bahasa yang didukung setelah model diunduh. Hentikan jawaban kapan saja. Pertanyaan lanjutan dapat memakai hingga enam pasang tanya jawab yang selesai.",
+          "Tanya asisten offline · Siri dapat membuka asisten. Tindakan terpisah untuk pertanyaan luring tidak mengakses terminal. Siri mungkin memproses suara secara daring.",
+          "Beta privat TestFlight · Tampilkan keluaran terminal → Bacakan. Baca atau pilih teks terbaru yang terlihat tanpa model bahasa atau server suara. Buka kembali asisten setelah tersambung lagi."
         ]
       }
     ],
@@ -494,11 +515,11 @@ export const id: Dict = {
       },
       {
         need: "Kontrol terminal seluler",
-        mobileSsh: "Tombol tambahan, kisi, layar penuh, zoom dengan cubitan, kontrol papan klip, dan keyboard eksternal. Secara bawaan, Android mempertahankan tombol tambahan dalam layar penuh. Dikte & saran di iOS dapat dinonaktifkan untuk input langsung.",
+        mobileSsh: "Cubit untuk memperbesar atau gunakan papan ketik eksternal. Di Android dan beta iOS terbaru, sembunyikan bilah alat dan tombol tambahan secara terpisah dalam layar penuh.",
         termux: "Lingkungan terminal yang kuat; perilakunya tergantung pada alat dan konfigurasi terpasang.",
         termius: "Add-on keyboard seluler, gestur, tab, autocomplete, snippet, dan UX terminal yang rapi.",
         connectbot: "Biarkan Ctrl, Esc, dan tombol panah terlihat.",
-        serverbox: "Tombol di layar dan kontrol tmux.",
+        serverbox: "Ketuk dua kali tombol pengubah untuk menguncinya. Atur batas riwayat gulir.",
         blink: "Atur ulang fungsi tombol dan sesuaikan pintasan."
       },
       {
@@ -507,12 +528,12 @@ export const id: Dict = {
         termux: "Gunakan alat baris perintah seperti scp, sftp, rsync, atau utilitas berkas yang terpasang.",
         termius: "Fitur SFTP bawaan dan manajemen host/kunci.",
         connectbot: "Kirim dan terima berkas melalui SSH dengan ZMODEM.",
-        serverbox: "Telusuri dan sunting berkas melalui SFTP atau SCP.",
+        serverbox: "Tempel gambar untuk mengunggahnya dan menyisipkan jalurnya, atau telusuri file melalui SFTP.",
         blink: "Gunakan SFTP di aplikasi File atau jalankan scp."
       },
       {
         need: "Kerja multi-sesi",
-        mobileSsh: "Hingga delapan sesi SSH dalam kisi. Di Android dalam mode lanskap, ketuk nama server untuk beralih sesi atau membandingkan dua sesi berdampingan. Cari sesi tmux berdasarkan nama atau label.",
+        mobileSsh: "Hingga delapan panel. Di Android, bandingkan sesi dalam mode lanskap. Saat SSH tersambung kembali, Android dan beta privat iOS membuang ketikan yang belum terkirim.",
         termux: "Gunakan multiplexer seperti tmux di dalam Termux atau shell jarak jauh.",
         termius: "Tab dan tampilan terbagi tergantung platform dan paket.",
         connectbot: "Beralih di antara terminal yang terbuka.",
@@ -521,7 +542,7 @@ export const id: Dict = {
       },
       {
         need: "Model data",
-        mobileSsh: "Profil, kredensial, kepercayaan host dan pengaturan di perangkat; cadangan inventaris/pengaturan portabel opsional. Android juga menyertakan VPN; kepercayaan SSH tetap per perangkat.",
+        mobileSsh: "Profil dan kredensial disimpan di perangkat. Kedua aplikasi dapat mencadangkan pengaturan dan profil VPN. Daftar host SSH tepercaya tetap lokal.",
         termux: "Sistem berkas ala Linux dan paket di dalam lingkungan aplikasi Termux.",
         termius: "Brankas terenkripsi untuk host, kunci, snippet, aturan penerusan, known hosts, dan berbagi tim.",
         connectbot: "Pengaturan server tersimpan di perangkat dan bisa masuk cadangan Android.",
@@ -556,8 +577,8 @@ export const id: Dict = {
     hardwareHeading: "Terminal serial untuk Android",
     alternatives: {
       connectbot: "Agar sesi tetap aktif saat berganti jaringan di Android, ConnectBot menawarkan Mosh dan Mobile SSH menawarkan Eternal Terminal. Masing-masing memerlukan perangkat lunak tersendiri di server.",
-      serverbox: "ServerBox menyatukan grafik CPU dan memori, log Docker, SSH, dan SFTP. Mobile SSH memungkinkan Anda beralih antarterminal aktif dan mencari sesi tmux berdasarkan label di Android.",
-      blink: "Di iPhone dan iPad, Blink Shell memadukan SSH dan Mosh dengan alat Unix lokal serta SFTP di app File. Mobile SSH memiliki peramban SFTP dua panel.",
+      serverbox: "ServerBox memadukan pemantauan, Docker, dan kontrol panel tmux. Di Mobile SSH, Android dan beta iOS terbaru berbagi label sesi yang dapat dicari bila keduanya memakai soket tmux yang sama.",
+      blink: "Blink Shell menyinkronkan lokasi SFTP dengan File di iPhone dan iPad. Di Mobile SSH beta terbaru, tarik salah satu panel SFTP ke bawah untuk menyegarkan sisi itu saja.",
       serialUsb: "Serial USB Terminal menyediakan konsol berbasis baris untuk mikrokontroler yang tersambung lewat USB. Mobile SSH juga mendukung USB/UART di Android dengan laju baud, paritas, dan bit stop yang bisa diatur.",
       serialBluetooth: "Mobile SSH terhubung ke perangkat Bluetooth Classic SPP yang disandingkan di Android. Untuk UART lewat BLE, periksa apakah Serial Bluetooth Terminal mendukung adaptor Anda."
     },
@@ -586,7 +607,8 @@ export const id: Dict = {
       { category: "Koneksi", feature: "Opsi untuk koneksi lambat", mobile: "Mode koneksi lambat (aktif secara bawaan di Android)", termux: "ssh -C / Mosh", termius: "Mosh", connectbot: "Mosh", serverbox: "Mosh", blink: "Mosh" },
       { category: "Terminal",         feature: "Terminal SSH",                                   mobile: "yes",     termux: "melalui OpenSSH",   termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
       { category: "Terminal",         feature: "Emulasi xterm-256color",                         mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "xterm_plus", blink: "yes" },
-      { category: "Terminal",         feature: "Scrollback dapat dikonfigurasi (1.000–50.000 baris)", mobile: "yes", termux: "dapat dikonfigurasi", termius: "sebagian", connectbot: "dapat dikonfigurasi", serverbox: "Tidak didokumentasikan", blink: "Tidak didokumentasikan" },
+      { category: "Terminal",         feature: "Scrollback dapat dikonfigurasi (1.000–50.000 baris)", mobile: "dapat dikonfigurasi · Batas memori bersama di Android", termux: "dapat dikonfigurasi", termius: "sebagian", connectbot: "dapat dikonfigurasi", serverbox: "dapat dikonfigurasi", blink: "Tidak didokumentasikan" },
+      { category: "Terminal", feature: "Membacakan keluaran terminal", mobile: "Gemma (Android) · beta privat iOS", termux: "termux-tts-speak", termius: "Tidak didokumentasikan", connectbot: "Tidak didokumentasikan", serverbox: "Pembaca layar", blink: "Tidak didokumentasikan" },
       { category: "Terminal",         feature: "Pencarian di terminal (scrollback)",             mobile: "yes",     termux: "no",            termius: "no", connectbot: "sebagian", serverbox: "Tidak didokumentasikan", blink: "Tidak didokumentasikan" },
       { category: "Terminal",         feature: "Baris tombol tambahan (ESC/TAB/CTRL/…)",         mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
       { category: "Terminal",         feature: "Ukuran teks dengan cubit",                       mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "Tidak didokumentasikan", blink: "yes" },
@@ -604,6 +626,7 @@ export const id: Dict = {
       { category: "Sesi",             feature: "Gulir ramah tmux",                               mobile: "yes",     termux: "yes",           termius: "no", connectbot: "Tidak didokumentasikan", serverbox: "sebagian", blink: "tmux (mouse on)" },
       { category: "Sesi",             feature: "Petunjuk reattach tmux saat penyambungan ulang", mobile: "yes",     termux: "no",            termius: "no", connectbot: "Tidak didokumentasikan", serverbox: "Otomatis bergabung ke sesi", blink: "tmux attach" },
       { category: "Sesi",             feature: "Peringatan agen (Claude Code / Codex)",          mobile: "yes",     termux: "no",            termius: "no", connectbot: "Tidak didokumentasikan", serverbox: "OSC 7501", blink: "Tidak didokumentasikan" },
+      { category: "Sesi", feature: "Antrekan pesan lanjutan di Chat untuk Claude Code atau Codex", mobile: "Android · 16 per panel", termux: "Tidak didokumentasikan", termius: "Tidak didokumentasikan", connectbot: "Tidak didokumentasikan", serverbox: "Tidak didokumentasikan", blink: "Tidak didokumentasikan" },
       { category: "Sesi",             feature: "Notifikasi berkelanjutan dengan daftar sesi",    mobile: "Android", termux: "sebagian",      termius: "no", connectbot: "Android", serverbox: "Android", blink: "Tidak didokumentasikan" },
       { category: "Sesi",             feature: "Layanan latar depan & wake lock",                mobile: "Android", termux: "yes",           termius: "sebagian", connectbot: "Android", serverbox: "Android", blink: "Tidak didokumentasikan" },
       { category: "Sesi",             feature: "Penyambungan ulang otomatis dengan backoff",     mobile: "yes",     termux: "melalui autossh", termius: "yes", connectbot: "Koneksi ulang otomatis", serverbox: "Koneksi ulang otomatis", blink: "Tidak didokumentasikan" },
@@ -625,13 +648,13 @@ export const id: Dict = {
       { category: "Cadangan",         feature: "Tidak perlu akun",                               mobile: "yes",     termux: "yes",           termius: "sebagian", connectbot: "yes", serverbox: "yes", blink: "yes" },
       { category: "Privasi & biaya",  feature: "SSH, SFTP, dan penerusan port lokal gratis",                              mobile: "yes",     termux: "OpenSSH",           termius: "Starter", connectbot: "SSH + Tunnel", serverbox: "yes", blink: "Uji coba gratis" },
       { category: "Privasi & biaya",  feature: "Tanpa iklan",                                   mobile: "yes",     termux: "yes",           termius: "yes", connectbot: "yes", serverbox: "yes", blink: "Tidak didokumentasikan" },
-      { category: "Privasi & biaya",  feature: "Opsi keluar analitik",                           mobile: "yes", termux: "tanpa analitik", termius: "sebagian", connectbot: "tanpa analitik", serverbox: "yes", blink: "Tidak didokumentasikan" },
-      { category: "Privasi & biaya",  feature: "Data hanya lokal (tanpa sinkronisasi awan)",     mobile: "yes",     termux: "yes",           termius: "Starter", connectbot: "yes", serverbox: "Sinkronisasi opsional", blink: "Sinkronisasi opsional" },
-      { category: "Privasi & biaya",  feature: "Layar aman (blokir penangkapan layar)",          mobile: "yes",     termux: "no",            termius: "no", connectbot: "Tidak didokumentasikan", serverbox: "Tidak didokumentasikan", blink: "Tidak didokumentasikan" },
+      { category: "Privasi & biaya",  feature: "Opsi keluar analitik",                           mobile: "yes", termux: "tanpa analitik", termius: "sebagian", connectbot: "GitHub · tanpa analitik", serverbox: "yes", blink: "Tidak didokumentasikan" },
+      { category: "Privasi & biaya",  feature: "Data hanya lokal (tanpa sinkronisasi awan)",     mobile: "yes",     termux: "yes",           termius: "Starter", connectbot: "Cadangan (Android)", serverbox: "Sinkronisasi opsional", blink: "Sinkronisasi opsional" },
+      { category: "Privasi & biaya",  feature: "Layar aman (blokir penangkapan layar)",          mobile: "Android · iOS (perekaman dan pencerminan)",     termux: "no",            termius: "no", connectbot: "Tidak didokumentasikan", serverbox: "Tidak didokumentasikan", blink: "Tidak didokumentasikan" },
       { category: "Sesi",             feature: "Eternal Terminal (sesi tangguh)",                mobile: "yes",     termux: "melalui CLI",   termius: "no", connectbot: "Tidak didokumentasikan", serverbox: "Tidak didokumentasikan", blink: "Tidak didokumentasikan" },
       { category: "Sesi",             feature: "Pasang etserver otomatis melalui SSH",           mobile: "yes",     termux: "no",            termius: "no", connectbot: "Tidak didokumentasikan", serverbox: "Tidak didokumentasikan", blink: "Tidak didokumentasikan" },
       { category: "Sesi",             feature: "Pengelola sesi tmux",                            mobile: "yes",     termux: "melalui CLI",   termius: "no", connectbot: "melalui CLI", serverbox: "yes", blink: "melalui CLI" },
-      { category: "Sesi", feature: "Pencarian sesi tmux berdasarkan label", mobile: "Android", termux: "Tidak didokumentasikan", termius: "Tidak didokumentasikan", connectbot: "Tidak didokumentasikan", serverbox: "Tidak didokumentasikan", blink: "Tidak didokumentasikan" },
+      { category: "Sesi", feature: "Pencarian sesi tmux berdasarkan label", mobile: "Android · iOS (TestFlight)", termux: "Tidak didokumentasikan", termius: "Tidak didokumentasikan", connectbot: "Tidak didokumentasikan", serverbox: "Tidak didokumentasikan", blink: "Tidak didokumentasikan" },
       { category: "Sesi",             feature: "Pengelola sesi herdr dan Zellij",                mobile: "yes"    , termux: "melalui CLI",   termius: "no", connectbot: "melalui CLI", serverbox: "melalui CLI", blink: "melalui CLI" },
       { category: "Sesi",             feature: "Balasan satu ketuk untuk agen yang tertahan",    mobile: "yes",     termux: "no",            termius: "no", connectbot: "Tidak didokumentasikan", serverbox: "Tidak didokumentasikan", blink: "Tidak didokumentasikan" },
       { category: "Plugin",           feature: "Dukungan plugin",                                mobile: "yes",     termux: "melalui paket", termius: "no", connectbot: "Tidak didokumentasikan", serverbox: "yes", blink: "Tidak didokumentasikan" },
@@ -639,9 +662,10 @@ export const id: Dict = {
     ],
     agentAppsHeading: "Mobile SSH vs aplikasi agen pemrograman AI",
     agentAppsIntro:
-      "Mobile SSH terhubung langsung ke server Anda melalui SSH. Di Android, seret bilah gulir di Chat untuk kembali ke perintah yang Anda kirim ke Claude Code atau Codex. Pilih teks dalam tabel untuk menyalinnya. Di pengelola tmux, cari sesi berdasarkan nama atau label.",
+      "Mobile SSH terhubung langsung melalui SSH. Android dan iOS berbagi label sesi tmux saat menggunakan server dan soket yang sama. Di Chat pada Android, Anda dapat mengantrekan pesan saat Claude Code atau Codex bekerja atau menunggu persetujuan. Chat mengirimnya secara berurutan ke percakapan semula dan menjeda antrean jika Anda berpindah percakapan atau koneksi terputus.",
     agentAppsRows: [
       { feature: "Obrolan agen atau transkrip langsung", mobile: "Android · Claude Code, Codex", cursor: "yes", copilot: "yes", chatgpt: "yes", claude: "yes", onepilot: "yes", happy: "yes", moshi: "Pro", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "Antrekan pesan saat agen sibuk", mobile: "Android · 16 per panel", cursor: "Grok Build TUI", copilot: "Copilot CLI", chatgpt: "Codex Remote", claude: "claude.ai/code", onepilot: "Tidak didokumentasikan", happy: "Happy Agent", moshi: "Cursor CLI · Pro", orca: "Chat", t3code: "yes", paseo: "yes" },
       { feature: "Mendukung beberapa agen pemrograman", mobile: "yes", cursor: "Grok Build", copilot: "Copilot, Claude, Codex", chatgpt: "Codex saja", claude: "Claude Code saja", onepilot: "yes", happy: "Claude Code, Codex, Gemini, Grok + ACP", moshi: "yes", orca: "yes", t3code: "Penyedia yang didukung", paseo: "Penyedia yang didukung + ACP" },
       { feature: "Berjalan di mesin Anda sendiri (bukan awan vendor)", mobile: "yes", cursor: "Grok Build TUI", copilot: "Copilot CLI", chatgpt: "Codex Remote", claude: "Remote Control", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
       { feature: "SSH langsung — tanpa relay awan", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "yes", orca: "no", t3code: "Hanya di komputer", paseo: "Hanya di komputer/CLI" },
@@ -660,7 +684,7 @@ export const id: Dict = {
     ],
     agentAppsNote:
       "Chat memerlukan Python 3.8 atau yang lebih baru di server. Untuk mengirim pesan atau berkas, Anda juga memerlukan hook agen. Happy, Orca, T3 Code, dan Paseo terhubung ke perangkat lunak pendamping. ChatGPT (Codex Remote) dan Claude (Remote Control) dapat mengendalikan agen masing-masing yang berjalan di komputer Anda.",
-    agentAppsSourcesNote: "Grok Build (Cursor) memerlukan paket dengan Cloud Agents. Remote Control dapat menjalankan alat di komputer Anda. Di GitHub Mobile, Anda dapat menyetujui permintaan dari sesi Copilot CLI lokal. Jika kebijakan organisasi mengizinkan, paket Copilot berbayar mendukung tugas di cloud, runner GitHub Actions di server sendiri, serta pratinjau Claude dan Codex. Moshi mencantumkan SFTP di Google Play dan menjelaskan pengunggahan melalui SCP dalam dokumentasinya. Penyedia agen mungkin mengenakan biaya terpisah. Diperiksa pada 26 Desember 2026.",
+    agentAppsSourcesNote: "Grok Build (Cursor) memerlukan paket dengan Cloud Agents. Remote Control dapat menjalankan alat di komputer Anda. Di GitHub Mobile, Anda dapat menyetujui permintaan dari sesi Copilot CLI lokal. Jika kebijakan organisasi mengizinkan, paket Copilot berbayar mendukung tugas di cloud, runner GitHub Actions di server sendiri, serta pratinjau Claude dan Codex. Moshi mencantumkan SFTP di Google Play dan menjelaskan pengunggahan melalui SCP dalam dokumentasinya. Penyedia agen mungkin mengenakan biaya terpisah. Diperiksa pada 31 Desember 2026.",
   },
   privacy: {
     metaTitle: "Kebijakan Privasi | Mobile SSH",
@@ -669,20 +693,20 @@ export const id: Dict = {
     eyebrow: "Privasi",
     h1: "Kebijakan Privasi",
     intro:
-      "Mobile SSH menyimpan konfigurasi di perangkat dan menghubungi server/layanan pilihan Anda. Tidak perlu akun Mobile SSH atau sinkronisasi awan. VPN opsional Android merutekan trafik perangkat terpilih melalui server yang diatur. Di Android, asisten suara eksperimental dapat menjalankan model ucapan di ponsel Anda, dan templat prompt eksperimental dapat berjalan terjadwal di server Anda sendiri; keduanya tetap mati sampai Anda menyalakannya.",
+      "Mobile SSH menyimpan konfigurasi di perangkat dan menghubungi server/layanan pilihan Anda. Tidak perlu akun Mobile SSH atau sinkronisasi awan. VPN opsional Android dan iOS merutekan trafik perangkat terpilih melalui server yang diatur. Di Android, asisten suara eksperimental dapat menjalankan model ucapan di ponsel Anda, dan templat prompt eksperimental dapat berjalan terjadwal di server Anda sendiri; keduanya tetap mati sampai Anda menyalakannya.",
     sections: [
       {
         heading: "Informasi yang tersimpan di perangkat Anda",
-        body: "Data tersimpan mencakup profil server, kredensial, kunci privat, identitas host, host perantara, aturan terowongan, snapshot sesi, riwayat login, jalur berkas, izin akses folder, dan pengaturan aplikasi. Android juga menyimpan konfigurasi VPN/proxy beserta rahasianya. Rahasia iOS memakai Keychain. Android mengenkripsi inventaris dengan kunci yang dilindungi Keystore, tetapi dapat menyimpannya sebagai teks biasa jika enkripsi tidak tersedia; penyimpanan profil WireGuard, Shadowsocks, dan OpenVPN mewajibkan enkripsi. Cadangan awan Android dinonaktifkan. Log debug opsional disimpan secara lokal. Android juga menyimpan templat prompt dan draf (terenkripsi), halaman Chat agen pemrograman terbaru dan hasil eksekusi prompt (disimpan hingga 30 hari, tidak masuk cadangan), markah dan riwayat peramban dalam aplikasi, kredensial awan yang Anda minta diingat oleh Penyiapan VPN (dienkripsi Keystore, tidak pernah diberikan ke plugin), serta model ucapan yang Anda unduh."
+        body: "Data tersimpan mencakup profil server, kredensial, kunci privat, identitas host, host perantara, aturan terowongan, snapshot sesi, riwayat login, jalur berkas, izin akses folder, dan pengaturan aplikasi. Android dan iOS juga menyimpan konfigurasi VPN/proxy beserta rahasianya. Rahasia iOS memakai Keychain. Android mengenkripsi inventaris dengan kunci yang dilindungi Keystore, tetapi dapat menyimpannya sebagai teks biasa jika enkripsi tidak tersedia; penyimpanan profil WireGuard, Shadowsocks, dan OpenVPN mewajibkan enkripsi. Cadangan awan Android dinonaktifkan. Log debug opsional disimpan secara lokal. Android juga menyimpan templat prompt dan draf (terenkripsi), halaman Chat agen pemrograman terbaru dan hasil eksekusi prompt (disimpan hingga 30 hari, tidak masuk cadangan), markah dan riwayat peramban dalam aplikasi, kredensial awan yang Anda minta diingat oleh Penyiapan VPN (dienkripsi Keystore, tidak pernah diberikan ke plugin), serta model ucapan yang Anda unduh."
       },
       {
         heading: "Informasi yang dikirim melalui jaringan",
-        body: "Autentikasi SSH menuju server/bastion pilihan setelah verifikasi identitas. Trafik terminal, SFTP, VNC dan penerusan menuju titik akhir pilihan. Katalog dan unduhan plugin menghubungi sumbernya. Profil VPN/proxy Android dapat membawa trafik aplikasi lain dan DNS melalui SSH, WireGuard, Shadowsocks atau OpenVPN sesuai rute. Trafik ini tidak dikirim ke analitik atau penyimpanan awan Mobile SSH. Saat Anda mengetuk Unduh untuk model ucapan di perangkat, aplikasi mengambil berkas dari Hugging Face; Hugging Face menerima permintaan unduhan biasa, bukan suara, server, atau kredensial Anda. Dengan plugin opsional Penyiapan VPN, aplikasi memakai kredensial awan yang Anda masukkan untuk mengirim permintaan membuat, memeriksa, atau menghapus server langsung dari ponsel ke penyedia awan yang Anda pilih."
+        body: "Autentikasi SSH menuju server/bastion pilihan setelah verifikasi identitas. Trafik terminal, SFTP, VNC dan penerusan menuju titik akhir pilihan. Katalog dan unduhan plugin menghubungi sumbernya. Profil VPN/proxy Android dan iOS dapat membawa trafik aplikasi lain dan DNS melalui SSH, WireGuard, Shadowsocks atau OpenVPN sesuai rute. Trafik ini tidak dikirim ke analitik atau penyimpanan awan Mobile SSH. Saat Anda mengetuk Unduh untuk model ucapan di perangkat, aplikasi mengambil berkas dari Hugging Face; Hugging Face menerima permintaan unduhan biasa, bukan suara, server, atau kredensial Anda. Dengan plugin opsional Penyiapan VPN, aplikasi memakai kredensial awan yang Anda masukkan untuk mengirim permintaan membuat, memeriksa, atau menghapus server langsung dari ponsel ke penyedia awan yang Anda pilih."
       },
       { heading: "Koneksi langsung (Android)", body: "Telnet mengirim sandi dan data tanpa enkripsi. Gunakan hanya di jaringan tepercaya. Kredensial SSH tersimpan tetap terpisah." },
       { heading: "Asisten suara di Android (eksperimental)", body: "Asisten suara bersifat eksperimental dan mati secara bawaan; asisten ini tidak melakukan apa pun sampai Anda mengaktifkannya di Pengaturan. Mikrofon hanya merekam selama percakapan yang Anda mulai sedang aktif, selama Anda menahan tombol mikrofon, atau selama Anda merekam profil suara; Android menampilkan notifikasi selama percakapan dapat mendengarkan. Dengan Gemma di ponsel ini, ucapan dikenali dan dijawab di perangkat: audio dan transkrip tidak dikirim ke Mobile SSH, ke server suara, atau ke Google. Perintah yang diusulkan Gemma hanya berjalan di server yang dikendalikan percakapan dan hanya setelah Anda mengonfirmasinya, kecuali daftar pendek pemeriksaan hanya-baca. Prompt yang Anda diktekan untuk Claude Code atau Codex baru diketik ke agen itu di server Anda setelah Anda mengonfirmasinya atau mengetuk Kirim; agen lalu memperlakukannya seperti prompt yang diketik di terminalnya dan mengirimkannya ke penyedianya dengan akun Anda. Balasan diucapkan oleh suara teks-ke-ucapan yang terpasang di ponsel Anda; jika ada yang belum terpasang, aplikasi dapat meminta mesin ucapan ponsel untuk mengunduhnya. Dengan server suara milik Anda, audio, transkrip, dan balasan dikirim ke server itu: melalui koneksi SSH Anda jika aplikasi memasangnya di salah satu server tersimpan Anda, atau melalui koneksi terenkripsi (wss) jika Anda memasukkan alamat server suara kustom. Server itu dapat meneruskannya ke penyedia ucapan atau AI yang Anda atur di sana, sesuai ketentuan mereka. Jika Anda memakai suara ElevenLabs, ponsel memakai kunci API yang tersimpan di plugin ElevenLabs untuk mendapatkan token sekali pakai dari ElevenLabs dan hanya meneruskan token itu ke server suara Anda, yang mengirim teks balasan ke ElevenLabs untuk diucapkan. Pengenalan ucapan Android dan pengetikan suara keyboard ditangani oleh penyedia ucapan ponsel Anda, yang mungkin memakai layanan online. Profil suara untuk pencocokan suara hanya dikirim ke server suara Anda dan disimpan di sana. Audio suara tidak pernah dikirim ke analitik; rekaman debug hanya menyertakannya jika Anda menyalakannya secara terpisah." },
       { heading: "Templat prompt di Android (eksperimental)", body: "Templat prompt adalah fitur eksperimental yang tetap mati sampai Anda menyalakannya di Pengaturan. Templat disimpan terenkripsi di ponsel dan tidak masuk cadangan. Jika server tersimpan memiliki templat, aplikasi memasang program pembantu kecil di folder home Anda di server itu dan menambahkan satu baris bertanda ke crontab pengguna Anda, yang menjalankan pembantu setiap menit. Pembantu menyimpan salinan templat dan hasil eksekusinya di server, lalu menjalankannya dengan alat baris perintah Claude Code atau Codex yang sudah terpasang dan masuk di sana; alat itu mengirim prompt dan berkas yang dibacanya ke penyedianya dengan akun Anda dan sesuai ketentuan penyedia tersebut. Eksekusi bersifat hanya-baca. Ponsel menyinkronkan templat dan membaca hasil melalui SSH saat Anda terhubung, dan menyimpan hasil terenkripsi hingga 30 hari. Menulis atau merevisi templat dengan Gemma dilakukan di ponsel. Hapus dari server menghapus pembantu dan baris crontab-nya, dan juga dapat menghapus templat serta riwayat eksekusi yang disimpan di server. Mobile SSH tidak menerima templat, prompt, atau hasil Anda." },
-      { heading: "Chat agen pemrograman di Android", body: "Untuk menampilkan percakapan Claude Code atau Codex, aplikasi mengunggah program pembantu kecil ke server Anda dan membaca berkas sesi agen di sana melalui SSH. Pembantu dapat menyimpan cache halaman percakapan di folder home Anda, dan ponsel menyimpan halaman terbaru di penyimpanan pribadi aplikasi hingga 30 hari, tidak masuk cadangan. Jika Anda memasang hook agen, pembantu menambahkan entri Mobile SSH ke pengaturan hook agen di server itu. Teks yang Anda kirim dari Chat dikirim ke agen tersebut di server Anda, yang memperlakukannya seperti prompt yang diketik di terminalnya." },
+      { heading: "Chat agen pemrograman di Android", body: "Untuk menampilkan percakapan Claude Code atau Codex, aplikasi mengunggah program pembantu kecil ke server Anda dan membaca berkas sesi agen di sana melalui SSH. Pembantu dapat menyimpan cache halaman percakapan di folder home Anda, dan ponsel menyimpan halaman terbaru di penyimpanan pribadi aplikasi hingga 30 hari, tidak masuk cadangan. Jika Anda memasang hook agen, pembantu menambahkan entri Mobile SSH ke pengaturan hook agen di server itu. Teks yang Anda kirim dari Chat dikirim ke agen tersebut di server Anda, yang memperlakukannya seperti prompt yang diketik di terminalnya. Pesan antrean disimpan di memori panel sampai dikirim atau dihapus. Menutup panel mengosongkan antreannya." },
       { heading: "Penyiapan VPN awan di Android", body: "Plugin opsional Penyiapan VPN membuat server WireGuard di akun awan milik Anda. Kredensial yang Anda masukkan dipakai oleh aplikasi itu sendiri untuk menandatangani permintaan hanya ke penyedia tersebut; plugin tidak menerimanya. Jika Anda memilih untuk mengingatnya, kredensial disimpan di perangkat ini dengan enkripsi Android Keystore. Server, konfigurasinya, dan biaya apa pun menjadi milik akun awan Anda sampai Anda menghapusnya. Konfigurasi klien yang diekspor atau kode QR berisi kunci privat." },
       {
         heading: "Transfer berkas dan akses penyimpanan",
@@ -692,15 +716,16 @@ export const id: Dict = {
         heading: "Log dan pemecahan masalah",
         body: "Percobaan login dicatat lokal saat menyambung. Perekaman debug opsional: Android memperingatkan diagnostik memuat setiap tombol termasuk sandi, lalu mengekspor arsip. Log iOS mencatat alamat, kegagalan, penyambungan ulang, pergantian jaringan dan diagnostik tmux. Periksa sebelum berbagi karena dapat mengungkap detail server dan rahasia ketikan Android."
       },
-      { heading: "Analitik penggunaan", body: "Saat diaktifkan, Mobile SSH mengirim interaksi fitur (termasuk penggunaan VPN/proksi dan jenis multiplekser terminal), diagnostik koneksi, versi aplikasi/OS, model perangkat, bahasa, dan ID sesi sementara melalui HTTPS ke Aptabase untuk meningkatkan aplikasi. Aptabase memproses alamat IP permintaan dan User-Agent untuk memperoleh negara/wilayah dan pengenal pseudonim harian; alamat IP asli atau User-Agent tidak disimpan bersama analitik. Peristiwa tidak mencakup lalu lintas penelusuran, kueri DNS, alamat server, nama pengguna, kredensial, perintah, isi berkas, audio suara, transkrip, prompt, dan templat. Build Android yang memiliki permintaan persetujuan analitik memerlukan persetujuan aktif; build Android lama dan iOS mengaktifkan analitik secara bawaan. Semua fitur berfungsi tanpa analitik. Pengaturan dapat menghentikan pengumpulan; peristiwa yang sudah mengantre mungkin masih dikirim di iOS. Persetujuan Android disimpan hanya di perangkat dan tidak dipulihkan dari cadangan. Lihat [perjanjian pemrosesan data Aptabase](https://aptabase.com/legal/dpa)." },
+      { heading: "Analitik penggunaan", body: "Android dan iOS memerlukan persetujuan tegas di tiap perangkat. Cadangan tidak memindahkan persetujuan. Saat diaktifkan, Mobile SSH di Android mengirim interaksi fitur (termasuk penggunaan VPN/proksi dan jenis multiplekser terminal), diagnostik koneksi, versi aplikasi/OS, model perangkat, bahasa, dan ID sesi sementara melalui HTTPS ke Aptabase untuk meningkatkan aplikasi. iOS mengirim data perangkat dan sesi serupa saat aplikasi dibuka, koneksi dimulai, kunci dibuat, multiplekser diganti, atau desktop jarak jauh dibuka. Aktivitas VPN dikecualikan. Aptabase memproses alamat IP permintaan dan User-Agent untuk memperoleh negara/wilayah dan pengenal pseudonim harian; alamat IP asli atau User-Agent tidak disimpan bersama analitik. Peristiwa tidak mencakup lalu lintas penelusuran, kueri DNS, alamat server, nama pengguna, kredensial, perintah, isi berkas, audio suara, transkrip, prompt, dan templat. Semua fitur berfungsi tanpa analitik. Menonaktifkan analitik di Pengaturan menghentikan pengumpulan, menghapus peristiwa tertunda dan mencoba membatalkan permintaan aktif. Data yang telah diterima Aptabase tetap tersimpan. Lihat [perjanjian pemrosesan data Aptabase](https://aptabase.com/legal/dpa)." },
       {
         "heading": "Cadangan yang Anda ekspor",
-        "body": "Cadangan lengkap memuat inventaris dan pengaturan, ditambah VPN/proxy Android. Frasa sandi mengenkripsi berkas; tanpa itu sandi dan kunci privat berupa teks biasa. Anda memilih lokasi simpan/bagikan. Kepercayaan SSH, sesi aktif dan izin folder sistem dikecualikan. Pratinjau impor menunjukkan bagian dan preferensi keamanan yang diterapkan. Templat prompt, model ucapan yang diunduh, pengaturan host suara, kredensial Penyiapan VPN, serta riwayat Chat atau eksekusi yang di-cache tidak disertakan. Setelan mode koneksi lambat dan USB HID tetap di perangkat asal dan tidak masuk dalam cadangan Android."
+        "body": "Di Android dan iOS, cadangan lengkap memuat inventaris, pengaturan, profil VPN dan proxy beserta rahasianya. Frasa sandi mengenkripsi berkas; tanpa itu sandi dan kunci privat berupa teks biasa. Anda memilih lokasi simpan/bagikan. Kepercayaan SSH, sesi aktif dan izin folder sistem dikecualikan. Pratinjau impor menunjukkan bagian dan preferensi keamanan yang diterapkan. Templat prompt, model ucapan yang diunduh, pengaturan host suara, kredensial Penyiapan VPN, serta riwayat Chat atau eksekusi yang di-cache tidak disertakan. Setelan mode koneksi lambat dan USB HID tetap di perangkat asal dan tidak masuk dalam cadangan Android."
       },
       {
         "heading": "Perutean VPN di Android",
         "body": "VPN perangkat memerlukan persetujuan Android dan berlanjut sampai dihentikan atau diakhiri sistem. Satu VPN perangkat sekaligus; proxy SOCKS lokal dapat bersama VPN lain. SSH membawa TCP/DNS, UDP lain yang ditugaskan diblokir. Berhenti, berganti atau mengakhiri aplikasi mengakhiri perlindungan VPN lama; tanpa jaminan selalu aktif/penguncian."
-      }
+      },
+      { heading: "Asisten suara (iOS)", body: "Dalam mode lokal, dikte dan jawaban tetap di perangkat. Mode server mengirim pesan lewat SSH ke layanan suara Anda. Berbagi keluaran terminal yang terlihat aktif secara bawaan. Nonaktifkan untuk data sensitif. Siri dapat membuka asisten. Tindakan terpisah untuk pertanyaan luring tidak mengakses terminal. Siri mungkin memproses suara secara daring." }
     ],
     permissionsHeading: "Izin",
     permissions: [
@@ -709,8 +734,8 @@ export const id: Dict = {
       { label: "Layanan latar depan dan notifikasi", body: "digunakan di Android untuk menangani koneksi aktif di latar belakang; di iOS, notifikasi digunakan untuk peringatan agen." },
       { label: "Akses berkas", body: "diberikan lewat pemilih folder, dokumen dan foto sistem; iOS dapat mengingat folder Files eksternal. Tidak ada permintaan izin penyimpanan menyeluruh." },
       {
-        "label": "Persetujuan VPN (Android)",
-        "body": "diperlukan sebelum klien VPN bawaan merutekan trafik perangkat. Proxy SOCKS saja tidak menempati slot VPN."
+        "label": "Persetujuan VPN (Android / iOS)",
+        "body": "diperlukan sebelum klien VPN bawaan merutekan trafik perangkat. Proxy SOCKS saja tidak menempati slot VPN. iOS meminta izin terpisah untuk memasang konfigurasi VPN. Memulihkan cadangan tidak memberikan persetujuan VPN."
       },
       {
         "label": "USB dan NFC (Android)",
@@ -721,11 +746,12 @@ export const id: Dict = {
       { label: "Mikrofon (Android)", body: "hanya dipakai untuk percakapan suara dan tekan-untuk-bicara yang Anda mulai, serta untuk merekam profil suara. Notifikasi ditampilkan selama percakapan dapat mendengarkan." },
       { label: "Pengaturan audio (Android)", body: "dipakai untuk memutar asisten melalui ponsel, speaker, headset, atau audio mobil." },
       { label: "Asisten default (Android, opsional)", body: "jika Anda memilih Mobile SSH sebagai asisten ponsel, tekan lama pada headset dapat memulai atau melanjutkan percakapan, juga saat ponsel terkunci; teks percakapan tetap tersembunyi sampai Anda membuka kunci." },
-      { label: "Transfer data di latar belakang (Android)", body: "menjaga penyiapan VPN terpandu tetap berjalan saat Anda meninggalkan layarnya." }
+      { label: "Transfer data di latar belakang (Android)", body: "menjaga penyiapan VPN terpandu tetap berjalan saat Anda meninggalkan layarnya." },
+      { label: "Mikrofon (iOS)", body: "Izinkan akses mikrofon dan pengenalan ucapan di Pengaturan iOS untuk menggunakan dikte, atau ketik pesan Anda. Layanan suara SSH · Periksa teks sebelum mengirimnya. Dikte menggunakan pengenalan ucapan Apple dan dapat mengirim audio ke Apple." }
     ],
     securityHeading: "Tanggung jawab keamanan",
     securityBody:
-      "Lindungi perangkat dan cadangan ekspor. Bandingkan sidik jari asing melalui saluran tepercaya: matikan penerimaan otomatis Android untuk menyetujui penggunaan pertama; iOS selalu meminta secara bawaan. Periksa perubahan sebelum mengganti identitas. Layar aman memblokir tangkapan/rekaman Android; iOS menyembunyikan pratinjau pengalih serta rekaman/pencerminan, tetapi tidak dapat memblokir tangkapan manual.",
+      "Lindungi perangkat dan cadangan ekspor. Untuk memeriksa sendiri kunci host SSH baru, matikan kepercayaan otomatis di Android atau iOS sebelum koneksi pertama. Konfirmasikan sidik jari dengan administrator lewat saluran tepercaya. Periksa perubahan sebelum mengganti identitas. Layar aman memblokir tangkapan/rekaman Android; iOS menyembunyikan pratinjau pengalih serta rekaman/pencerminan, tetapi tidak dapat memblokir tangkapan manual.",
     contactHeading: "Kontak",
     contactBody: "Kontak dukungan: [mobile.ssh.info@gmail.com](mailto:mobile.ssh.info@gmail.com)."
   },
@@ -759,9 +785,10 @@ export const id: Dict = {
     metaDescription: "Tentang Mobile SSH: versi, penulis, lisensi, dan pemberitahuan open-source untuk klien SSH Android dan iOS.",
     eyebrow: "Tentang",
     h1: "Tentang Mobile SSH",
-    intro: "SSH, SFTP, VNC dan multiplexer Android/iOS, dengan cadangan lokal, identitas terverifikasi dan host perantara. Android juga memiliki VPN serta kunci keamanan fisik.",
+    intro: "SSH, SFTP, VPN, VNC dan multiplexer Android/iOS, dengan cadangan lokal, identitas terverifikasi dan host perantara. Android juga memiliki kunci keamanan fisik.",
     appHeading: "Tentang aplikasi",
     versionLabel: "Versi",
+    iosChannel: "Beta privat TestFlight",
     authorLabel: "Penulis",
     authorValue: "Dmitry Kozlov",
     licenseLabel: "Lisensi",

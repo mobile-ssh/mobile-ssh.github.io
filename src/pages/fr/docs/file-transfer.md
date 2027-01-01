@@ -26,6 +26,8 @@ L'écran de transfert de fichiers comporte deux volets de navigation :
 
 L'app mémorise les chemins distants récents et le tri par hôte. Ouvrez ces chemins depuis l'en-tête distant sur Android ou l'horloge sur iOS. Le volet local montre le dossier choisi ; iOS utilise Documents de l'app jusqu'à ce que vous en choisissiez un autre.
 
+Sur iOS, touchez **Mon téléphone** pour choisir un dossier. Saisissez un chemin via **Aller au dossier…** dans le menu distant. Tirez chaque volet vers le bas pour l’actualiser.
+
 L'écran de transfert de fichiers suit le thème clair ou sombre de votre système, pour rester cohérent avec le reste de Mobile SSH.
 
 ### Où chaque session s'ouvre
@@ -120,7 +122,7 @@ Sur Android, un indicateur d'envoi dans l'en-tête du terminal affiche la progre
 
 Sur les réseaux lents, Android accorde plus de temps au démarrage de l’envoi des fichiers partagés. Si la connexion SSH se rétablit, l’envoi attend la fin de l’authentification.
 
-Après un envoi par l'extension iOS, les chemins sont copiés au presse-papiers et attendent un volet connecté à ce serveur pour être insérés. Ils ne sont jamais insérés dans un volet connecté à un autre hôte.
+Après un partage réussi sur iOS, revenez à Mobile SSH. L’extension copie les chemins dans le presse-papiers et attend jusqu’à dix minutes que le terminal choisi se reconnecte ou se rattache à la session avant de les insérer.
 
 ## Conseils pratiques
 

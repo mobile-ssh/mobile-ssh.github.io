@@ -35,9 +35,9 @@ Le port SSH par défaut est `22`. Si votre serveur utilise un autre port, indiqu
 Les deux apps vérifient l'identité SSH avant les identifiants. Une clé modifiée bloque la connexion, y compris avec adresses alternatives et bastions.
 
 - **Android :** **Accepter automatiquement les nouvelles identités SSH** est activé par défaut. La première clé brute est enregistrée ; les suivantes doivent correspondre. Désactivez-le dans **Réglages → Général → Sécurité** pour comparer chaque nouvelle empreinte SHA-256 avec l'administrateur avant acceptation et reconnexion.
-- **iOS :** une clé inconnue exige confirmation. Comparez son empreinte SHA-256 par un canal fiable, puis choisissez **Faire confiance et reconnecter**.
+- **iOS** — Les nouvelles clés sans certificat sont enregistrées par défaut. Pour vérifier d’abord leur empreinte, désactivez **Réglages → Sécurité → Faire automatiquement confiance aux nouveaux serveurs**.
 
-Consultez les identités enregistrées dans les réglages. Les deux plateformes acceptent les révocations de clés d’hôte fournies par l’administrateur ; Android prend aussi en charge les autorités de certification d’hôtes. Sur iOS, utilisez **Réglages → Identités des serveurs → Importer des clés révoquées** pour les entrées OpenSSH `@revoked` Ed25519/ECDSA à portée définie. Les clés révoquées sont bloquées lors des nouvelles connexions et reconnexions, même si elles étaient déjà approuvées ; importer une révocation ne ferme pas les connexions existantes. iOS ne prend en charge ni les certificats d’hôte ni l’importation de CA. La confiance reste propre à chaque appareil et n’est pas importée depuis une sauvegarde. Ne retirez pas une clé modifiée ou révoquée sans avoir vérifié pourquoi elle a été bloquée.
+Les deux plateformes importent les autorités de certification d’hôtes et révocations de clés d’hôte OpenSSH à portée limitée. iOS prend en charge les certificats d’hôte Ed25519/ECDSA et un nom d’hôte explicite pour le certificat lors des connexions par IP. La confiance SSH reste sur chaque appareil et est exclue des sauvegardes. Sur iOS, utilisez **Réglages → Identités des serveurs → Importer des clés révoquées** pour les entrées OpenSSH `@revoked` Ed25519/ECDSA à portée définie. Les clés révoquées sont bloquées lors des nouvelles connexions et reconnexions, même si elles étaient déjà approuvées ; importer une révocation ne ferme pas les connexions existantes. Ne retirez pas une clé modifiée ou révoquée sans avoir vérifié pourquoi elle a été bloquée.
 
 ## Choisir un transport
 
@@ -107,7 +107,7 @@ Pour utiliser une clé privée :
 3. Saisissez la phrase secrète de la clé dans le champ mot de passe/phrase secrète si la clé est chiffrée.
 4. Enregistrez l'identifiant ou le serveur.
 
-L'importation d'une clé privée utilise le sélecteur de fichiers du système. Android refuse les fichiers de clé de plus de 64 KB. L'importation ne donne pas accès au reste du stockage ; le transfert de fichiers dispose de ses propres sélections de dossiers et de fichiers.
+L'importation d'une clé privée utilise le sélecteur de fichiers du système. Android et iOS refusent les fichiers de clé de plus de 64 KiB. L'importation ne donne pas accès au reste du stockage ; le transfert de fichiers dispose de ses propres sélections de dossiers et de fichiers.
 
 Android accepte les **clés de sécurité FIDO2** par USB/NFC : enregistrez une clé ou importez son identifiant OpenSSH, puis suivez les demandes de toucher/PIN. La clé physique reste nécessaire après export/restauration. **Transfert d'agent SSH** s'active par serveur : les clés enregistrées répondent aux demandes de signature, avec approbation facultative par usage. N'activez que pour des serveurs auxquels vous faites confiance pour signer. iOS ne prend en charge ni ces clés ni le transfert d'agent.
 
@@ -135,7 +135,7 @@ Les serveurs peuvent être classés dans des dossiers. Un dossier se replie, se 
 
 **Export selected…** sur les écrans Servers et Credentials transforme la liste en sélecteur à cases à cocher : vous pouvez transmettre trois serveurs sans tout exporter. Toucher l'en-tête d'un dossier prend tout le dossier. Les exports sont chiffrés si vous fournissez une phrase secrète — sans elle, le fichier contient les mots de passe et les clés privées en clair, et l'app vous le dit avant d'écrire.
 
-Pour une sauvegarde complète, choisissez **Tout exporter (sauvegarde)** sur Android ou **Sauvegarde et restauration** sur iOS. Elle inclut serveurs, identifiants et préférences : langue, touches, tri des multiplexeurs. Android ajoute les profils VPN/SOCKS. Protégez le fichier entier avec une phrase de passe.
+Pour une sauvegarde complète, choisissez **Tout exporter (sauvegarde)** sur Android ou **Sauvegarde et restauration** sur iOS. Les sauvegardes complètes comprennent les serveurs, identifiants, réglages, langue, tri des multiplexeurs et profils VPN sur les deux plateformes ; Android ne conserve pas les profils VPN iOS gérés lors de la réexportation d’une sauvegarde. Protégez le fichier entier avec une phrase de passe.
 
 Les deux apps lisent le format 2 et les anciens inventaires. Vérifiez l'aperçu : **Fusionner** applique les sections en conservant les éléments existants ; **Remplacer** remplace les sections incluses et rétablit les valeurs par défaut des préférences omises dans une section de réglages fournie. Les sections absentes restent intactes. Les options incompatibles sont signalées ; les importer ne crée pas ces fonctions dans l'autre app. Aucun VPN ne démarre à l'import.
 
@@ -175,9 +175,19 @@ L'assistant vocal est expérimental et désactivé par défaut. Il peut utiliser
 
 Une fois le terminal connecté, demandez à Gemma de lire à voix haute le résultat affiché sans rien saisir dans le volet. Vous pouvez aussi retrouver une session ou un socket tmux en prononçant une partie de son nom.
 
+Gemma peut lire une autre session tmux ou votre brouillon. Si la touche Entrée reste en attente, vérifiez le texte et la destination avant de toucher **Vérifier et envoyer** dans la minute. Après cinq minutes d’inactivité, le rechargement de Gemma peut prendre un instant.
+
 Les modèles pour téléphone téléchargent environ 2.6–3.7 GB depuis Hugging Face uniquement après avoir touché Télécharger. Les téléchargements sur connexion limitée nécessitent une confirmation ; un téléchargement commencé en Wi-Fi se met en pause si la connexion devient limitée. Avec Gemma, la parole reste sur le téléphone ; l'option serveur transmet l'audio à votre service vocal configuré. L'autorisation du microphone est demandée lors de l'utilisation d'une fonction vocale. Si une voix de synthèse hors ligne manque, l'app propose de la télécharger via le moteur vocal du téléphone.
 
 Si une autre app prend le contrôle de l'audio ou qu'un casque envoie Arrêter, la conversation se met en pause en conservant mode et contexte. Utilisez **Continuer la conversation** sur la page Voix ou la notification, ou appuyez sur Lecture au casque. Une pause due à l'audio d'une autre app se termine lorsque cet audio s'arrête.
+
+## iOS — Assistant vocal
+
+Ouvrez **Assistant vocal** depuis l’accueil ou un terminal. Choisissez un service vocal SSH existant ou **Sur cet appareil**. Les réponses locales nécessitent iOS 26 ou ultérieur, Apple Intelligence activé, une langue prise en charge et les modèles téléchargés. L’action Siri **Interroger l’assistant hors ligne** répond aux questions isolées.
+
+Écrivez ou dictez, puis relisez avant l’envoi. Le partage du terminal est facultatif et en lecture seule. Les réponses locales peuvent tenir compte de six échanges complets au maximum.
+
+Dans les versions proposant **Afficher la sortie du terminal**, utilisez **Lire à voix haute** pour écouter l’écran partagé sans Apple Intelligence. Rouvrez l’assistant après reconnexion.
 
 ## Modèles de prompts sur Android
 
@@ -202,6 +212,8 @@ Les plugins étendent Mobile SSH avec des flux de travail supplémentaires. Ouvr
 Les plugins sont récupérés depuis un catalogue public par défaut. Si vous maintenez le vôtre, vous pouvez pointer Mobile SSH vers une source de catalogue personnalisée ou privée. N'installez que des plugins provenant de sources de confiance.
 
 Sur Android, les extensions du catalogue affichent **Mettre à jour vers** lorsqu'une version plus récente est disponible. Les mises à jour utilisent le catalogue d'origine, conservent réglages et données et demandent une approbation si des accès supplémentaires sont nécessaires. Elles ne reviennent pas à une version antérieure.
+
+iOS vérifie la compatibilité des extensions avant installation ou mise à jour. VPN Setup ne peut pas créer de serveur cloud sur iOS.
 
 ## Langues
 

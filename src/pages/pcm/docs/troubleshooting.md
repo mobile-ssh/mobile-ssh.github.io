@@ -24,11 +24,15 @@ For Android, if SSH stop to try connect again after you change network or VPN, c
 
 ## Server identity need your attention
 
-Both platforms check SSH identity before dem send credentials. For iOS, unknown key need fingerprint confirmation and **Trust and reconnect**. For Android, **Settings → General → Security → Automatically accept new SSH identities** dey on by default: e save di first raw key and later connections must match am. Turn am off to check new fingerprints before connect.
+Both platforms check SSH identity before dem send credentials. For Android, **Settings → General → Security → Automatically accept new SSH identities** dey on by default: e save di first raw key and later connections must match am. Turn am off to check new fingerprints before connect.
+
+**iOS** — By default, app go save new host key wey no get certificate. To check fingerprint first, turn off **Setting dem → Security → Trust new servers by itself**.
 
 Compare new or changed SHA-256 fingerprint with your administrator through trusted channel. Change fit mean replacement server or unexpected server; no remove old identity until you verify wetin change. Review identities for Settings. Alternate addresses and bastions no bypass di check.
 
-Android still supports host certificate authorities and revocations wey get specific scope. Unknown authorities, expired or invalid certificates and revoked keys still dey blocked even when automatic first-use acceptance dey on. For iOS, **Settings → Server identities → Import revoked keys** accepts OpenSSH `@revoked` Ed25519/ECDSA entries wey get specific scope. If pasted text mix entries wey no dey supported, di whole paste go fail; CA entries, certificates, RSA keys and hashed hostnames no dey supported. Revocations override trust wey dey before for new connections and reconnects, but dem no close connections wey already dey run. Host identities and revocations no enter backups. For iOS, verify unknown server for di main app before you upload through Share Extension.
+Both platforms import OpenSSH host certificate authorities and host-key revocations with their scope. Unknown authorities, expired or invalid certificates and revoked keys still dey blocked even when automatic first-use acceptance dey on. For iOS, **Settings → Server identities → Import revoked keys** accepts OpenSSH `@revoked` Ed25519/ECDSA entries wey get specific scope. Revocations override trust wey dey before for new connections and reconnects, but dem no close connections wey already dey run. Host identities and revocations no enter backups. For iOS, verify unknown server for di main app before you upload through Share Extension.
+
+**iOS** · **Setting dem → Identity for server dem** — Paste OpenSSH `@cert-authority` entries for Ed25519 or ECDSA certificate authorities. All di entries must valid before we import any one.
 
 ## Connection through jump host no work
 
@@ -56,7 +60,7 @@ Private key import dey use di system file picker. If import fail:
 
 - Confirm say di file wey you select na private key, no be public `.pub` file.
 - Open di file for trusted text editor and verify say e get di full key block.
-- For Android, imported key files no fit pass 64 KB; select di key itself, no be archive or unrelated file.
+- For Android and iOS, imported key files no fit pass 64 KiB; select di key itself, no be archive or unrelated file.
 - Try paste di key by hand inside di private key field.
 - Confirm say di key type dey supported: Ed25519, ECDSA (P-256/384/521), or RSA for Android; Ed25519 or ECDSA for iOS. DSA (`ssh-dss`) no dey work for any of dem, and iOS no dey support RSA — generate Ed25519 key instead.
 
@@ -71,6 +75,8 @@ Server need OpenSSH 8.2 or newer with selected `sk-*` allowed. U2F-only keys and
 Android send keyboard input directly without autocorrect or prediction. For iOS, **Dictation and suggestions** dey on by default for voice and current-line corrections. If e change shell input unexpectedly, turn am off, check **Keyboard suggestions**, then open new pane.
 
 Use extra key row for `ESC`, `TAB`, `CTRL`, arrows, `HOME`, `END`, `PGUP` and `PGDN`. Network wey hang fit delay input. Android header show **no reply** or **not sent**; wetin you type during reconnect get dropped, e no replay for fresh shell. Wait, inspect prompt, retype only wetin necessary.
+
+Android and new iOS test builds dey drop keys wey never go when SSH reconnect. Refresh tmux, Zellij or herdr before you retry switch wey cut midway.
 
 ## Chat na read-only for Android
 
@@ -148,7 +154,7 @@ SSH VPN, Shadowsocks and OpenVPN fit keep captured traffic blocked during reconn
 
 ## Backup no restore everything
 
-Check import preview and **Merge** or **Replace**. Sections wey missing for old/partial backup remain unchanged. Full backup include supported settings; Android also include VPN/proxy profiles. Platform-only things no all fit move to iOS; older apps fit reject new full-backup format.
+Check import preview and **Merge** or **Replace**. Sections wey missing for old/partial backup remain unchanged. Full backups include servers, credentials, app settings, language, multiplexer sorting and VPN profiles for both platforms; Android no preserve managed iOS VPN profiles when you export the backup again. Platform-only things no all fit move to iOS; older apps fit reject new full-backup format.
 
 Host identities, system permissions and folder access stay local. Verify hosts and grant folder/VPN access for new device. Hardware-key credentials still need physical key. Import no start VPN; review profiles before you start dem.
 
@@ -158,7 +164,7 @@ Android still exclude prompt templates and editor drafts, downloaded models, voi
 
 Open viewer from connected SSH session and check local TCP-forward permission. For Linux, follow missing-package message to install desktop/VNC. Android no mirror Wayland console; use supported virtual desktop.
 
-For macOS, enable Screen Sharing for di Mac settings. Android supports Mac account authentication; iOS needs classic VNC password access wey you enable for Screen Sharing, and e dey use di screen-sharing password instead of Mac account password. Di viewer dey show di Mac screen wey already dey. You fit need change di resolution for di Mac itself. Virtual desktop fit resize live only if im server supports am; restarting desktop wey di app create needs confirmation and go close im running programs. If you leave di viewer, di remote desktop still dey run.
+For macOS, enable Screen Sharing for di Mac settings. For both platforms, choose **Mac akant** or **VNC paswọd** if you enable am separately for Mac. Desktop password dey separate from SSH. Di viewer dey show di Mac screen wey already dey. You fit need change di resolution for di Mac itself. Virtual desktop fit resize live only if im server supports am; restarting desktop wey di app create needs confirmation and go close im running programs. If you leave di viewer, di remote desktop still dey run.
 
 ## Debug logs
 

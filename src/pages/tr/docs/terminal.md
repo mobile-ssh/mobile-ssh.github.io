@@ -11,7 +11,7 @@ Mobile SSH terminali telefon ve tablet kullanımı için tasarlanmıştır. Bir 
 ## Terminal temelleri
 
 - Terminal, renk desteği ve imleç tuşu işleme içeren xterm tarzı davranış kullanır.
-- Kaydırma geçmişi varsayılan olarak 5,000 satırdır; 1,000, 5,000, 10,000 veya 50,000 seçilebilir. Android ayrıca her bölmenin geçmişini uygulamanın kullanabileceği bellekle sınırlar; en yüksek ayarlar daha az satır tutabilir.
+- Kaydırma geçmişi varsayılan olarak 5,000 satırdır; 1,000, 5,000, 10,000 veya 50,000 seçilebilir. Android’de SSH ve doğrudan bağlantı terminalleri aynı bellek sınırını paylaşır. Önce en eski satırlar silinir.
 - Yazmadan önce seçmek için bir bölmeye dokunun.
 - Metin boyutunu değiştirmek için terminal bölmesinde iki parmakla yakınlaştırıp uzaklaştırın. Mobile SSH, hareket tamamlandığında uzak PTY'yi yeniden boyutlandırır.
 - Tam ekran için bölmeye çift dokunun veya genişletme kontrolünü kullanın. Izgaraya dönmek için Android'de Geri'yi, iOS'ta daraltma kontrolünü kullanın.
@@ -22,7 +22,7 @@ Mobile SSH aynı anda sekiz SSH oturumuna kadar çalıştırabilir. Her oturum t
 
 Android'de yatay modda oturum değiştirmek için sunucu adına dokunun. İki terminal yan yanayken yazmak istediğiniz bölmenin başlığına dokunun. Klavyeyi açtığınızda bu terminale daha fazla yer ayrılır. İki terminali yeniden görmek için klavyeyi gizleyin.
 
-Bölme başlığı nerede olduğunuzu adlandırır. Android'de bölmenin gerçek çalışma dizinini gösterir — tmux'tan sorulur ya da kabuk tarafından OSC 7 ile bildirilir ve uygulama açıkken tazelenir; iOS'ta ise uzak tarafın belirlediği başlığı, o yoksa `user@host:port` biçimini gösterir.
+İki uygulama da tmux veya OSC 7 bildirirse çalışma dizinini bölme başlığında gösterir.
 
 Bölmeyi kapatmak SSH oturumunu keser. Ana ekrana dönünce canlı bağlantılar **Etkin Oturumlar** üzerinden kullanılabilir. Başlık yanıt vermeyen bağlantıları gösterir; Ayarlar aktarım hızı ve isteğe bağlı karartma veya titreşim sunar.
 
@@ -100,7 +100,7 @@ Kaydırma geçmişi ve görünen ekran dahil tüm terminal arabelleğinde arayı
 - **Satır içi görseller:** Kitty kullanan programlar Android ve iOS terminalinde görsel gösterir. Hücre ve satıra bağlı olduklarından yakınlaştırma ve yeniden satırlamayı korurlar. Tam ekran uygulamalarda da normal geçmişten ayrı konumlarla gösterilirler.
 - **Mozaik glifleri:** blok, braille, altılı ve sekizli karakterleri uygulama çizer; `chafa`, `timg` ve ANSI sanatı yazı tipinden bağımsız olarak boşluksuz ve eksik kutusuz ızgaraya oturur.
 - **Görsel çözünürlüğü:** Görseller ayarı programlara tam, yarım veya üçte bir ekran çözünürlüğü bildirerek mobil ağda gönderilen pikselleri azaltabilir.
-- **Gerçek çalışma dizini (Android):** bölme başlığı, son istemin ne yazdırdığına bakmaksızın bölmenin gerçekte nerede olduğunu gösterir — tmux'tan sorularak ya da kabuk tarafından OSC 7 ile bildirilerek.
+- **Gerçek çalışma dizini (Android ve iOS):** bölme başlığı, son istemin ne yazdırdığına bakmaksızın bölmenin gerçekte nerede olduğunu gösterir — tmux'tan sorularak ya da kabuk tarafından OSC 7 ile bildirilerek.
 
 ## Görünüm ve tuşlar
 
@@ -118,6 +118,8 @@ Sıfırlama, bugünkü listeyi dondurmak yerine uygulamayla gelen varsayılanlar
 
 Android'de terminal renkleri varsayılan olarak uygulamanın açık veya koyu temasını izler. Sabit renk şeması için **Ayarlar → Genel → Görünüm** altında **Terminali uygulama temasıyla eşleştir**'i kapatın. Aynı sayfa, tam ekranda araç çubuğunu ve ek tuşları gizlemeyi ayrı ayrı denetler; araç çubuğu varsayılan olarak gizlenirken ek tuşlar görünür kalır.
 
+iOS’ta renkleri sabitlemek için **Terminali uygulama temasıyla eşleştir** seçeneğini kapatın. Tam ekranda araç çubuğu ve ek tuşlar ayrı ayrı gizlenebilir.
+
 Android'de **Ayarlar → Üst simgeler**, araç çubuğu eylemlerini yeniden sıralar, gösterir veya gizler ve yüklü eklenti kısayolları ekler. Sohbet ve Port yönlendirmeleri varsayılan olarak görünür; Arama ve Uzak masaüstü etkinleştirilene kadar gizlidir.
 
 ## Kaydırma
@@ -126,7 +128,7 @@ Mobile SSH kaydırma hareketlerini terminal durumuna göre yönlendirir:
 
 - Normal kabuk çıktısında kaydırma, yerel geri kaydırma arabelleğini kaydırır.
 - Fare modlu terminal uygulamalarında kaydırma, fare tekerleği kaçış dizileri gönderir.
-- Fare modu olmayan alternatif ekran uygulamalarında, birçok tmux oturumu gibi, kaydırma tmux kopya moduna girer ve satır kaydırma komutları gönderir.
+- Fare modu olmayan alternatif ekran uygulamalarında, birçok tmux oturumu gibi, kaydırma tmux kopya moduna girer ve satır kaydırma komutları gönderir. iOS’ta tmux içindeki program fare girdisi istediyse kaydırma hareketi programı kaydırabilir.
 
 Her iki platformda fare izleyen programa dokunmak normalde sol tıklama gönderir. iOS'ta **Dokunma imleci yerleştirir**, bunu imleç hareketiyle değiştirir; Shift-dokunma diğerini yapar. Basılı tutup sürükleyerek fare girişi varsayılan kapalıdır; normal kaydırma içeriği kaydırır.
 
@@ -163,7 +165,7 @@ Yöneticiden şunları yapabilirsiniz:
 - Bir bölmeyi yatay veya dikey **bölün**, bir bölmeyi **yakınlaştırın** ve oturumları, pencereleri veya bölmeleri **sonlandırın**.
 - Oturumları Son kullanılan (varsayılan), ad veya oluşturulma tarihine göre **sıralayın**.
 
-Android'de oturumu yeniden adlandırmadan yaptığınız işi açıklamak için oturum adının yanındaki **Etiket ekle** düğmesine dokunun. Ada veya etikete göre arama yapabilirsiniz. Etiketi değiştirmek ya da kaldırmak için **Etiketi düzenle** düğmesini kullanın.
+Android'de oturumu yeniden adlandırmadan yaptığınız işi açıklamak için oturum adının yanındaki **Etiket ekle** düğmesine dokunun. Ada veya etikete göre arama yapabilirsiniz. Etiketi değiştirmek ya da kaldırmak için **Etiketi düzenle** düğmesini kullanın. iOS’ta **Etiket** düğmesine dokunun. Aynı tmux sunucusuna ve soketine bağlı iki uygulama etiketleri paylaşır.
 
 🔔 simgesi, ajanı girdi bekleyen her oturumu işaretler; böylece duraklamış bir Claude Code veya Codex çalışmasını bir bakışta fark edip ona bağlanabilirsiniz. Bu, yukarıdaki reattach ipuçlarını tamamlar: reattach mantığı yeniden bağlanmada son oturumunuzu otomatik olarak geri yüklerken, yönetici size tam elle denetim sunar.
 
@@ -194,6 +196,10 @@ Uzun bir konuşmaya göz atmak için kaydırma çubuğunu sürükleyin veya önc
 4. İsteminizi yazın, gerekirse dosya ekleyin ve seçili oturum izin verdiğinde gönderin. Sohbet ve terminal giriş kutusu aynı taslağı paylaşır.
 
 Sohbet, `~/.mobile-ssh` altına küçük bir yardımcı kurar ve sunucuda Python 3.8 veya üzerini gerektirir. Çalışan ajan gerekli kancaları yükleyene kadar konuşma salt okunur kalabilir.
+
+Ajan meşgulse **Sıraya ekle** düğmesine dokunun. Sohbet bölme başına en fazla 16 bekleyen istemi sırayla gönderir. Bölmeyi kapatmak veya uygulamayı durdurmak sırayı temizler.
+
+Sohbet değişirse veya SSH kesilirse gönderim duraklar. İlk sohbeti kontrol edin. İletildiğinden emin değilseniz **Sırayı sürdür** düğmesine dokunmadan önce **Sıradan çıkar** seçeneğini kullanın.
 
 ## Ajan uyarıları
 
@@ -250,3 +256,5 @@ Vim, less, htop, ncurses araçları ve tmux bölmeleri gibi programlar için:
 Dokunarak tıklayın, sürükleyin ve yakınlaştırın; ekran veya fiziksel klavyeyle yazın. Pano kontrolleri telefon metnini masaüstüne yapıştırır; masaüstü de telefona metin kopyalayabilir.
 
 **Ekran boyutu**, sunucu başına hatırlanan hazır ve özel ölçüler sunar. iOS'ta her kenar 320–5120 piksel olmalıdır. Sunucu destekliyorsa canlı boyutlandırma uygulamaları korur. Yeniden başlatma onay ister ve yalnızca uygulamanın oluşturduğu özel masaüstlerine sunulur. Yeniden kullanılan masaüstleri veya paylaşılan konsollar boyutlandırma için başlatılmaz; Mac'te canlı destek yoksa Ekranlar ayarından değiştirin.
+
+Android’de kullanılabilir bellek VNC çözünürlüklerini sınırlar. Gizli terminaller önbellekteki resimleri silebilir. Geri döndüğünüzde eksik resimleri yeniden gönderin.

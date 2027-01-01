@@ -28,12 +28,12 @@ export const zh: Dict = {
   home: {
     metaTitle: "Mobile SSH — 适用于 Android 和 iOS 的 SSH 客户端",
     metaDescription:
-      "适用于 Android 和 iOS 的 Mobile SSH：SSH、SFTP、VNC 和会话管理器。Android 还提供编程代理聊天、可选语音、定时提示词和云 VPN 设置。",
+      "在 Android 和 iOS 上管理 SSH 会话、共享 tmux 标签并通过 SFTP 传输文件。在 Android 上将消息排队，或在 iPhone 上用 Siri 打开助手。",
     eyebrow: "适用于 Android 和 iOS 的 SSH 客户端",
     h1: "Mobile SSH",
     intro:
-      "在手机或平板上通过 SSH、SFTP、VNC 和 tmux 管理服务器。在 Android 上，你还可以按标签查找会话，在聊天中跟进 Claude Code 或 Codex 的工作，搭建自己的 VPN，或通过 USB 或经典蓝牙连接控制台。",
-    versionLine: "{count} 种语言 · Android 源码 {version} · iOS {iosVersion} 测试版",
+      "通过 SSH、SFTP 和 VNC 管理服务器，在 Android 和 iOS 上按标签查找 tmux 会话。用 Android 给 Claude Code 或 Codex 的后续消息排队，或在 iPhone 上让 Siri 打开语音助手。",
+    versionLine: "{count} 种语言 · Android 源码 {version} · iOS {iosVersion} · TestFlight 内测版",
     ctaDocs: "阅读文档",
     ctaPlay: "在 Google Play 上获取",
     ctaIos: "在 TestFlight 上获取 iOS 测试版",
@@ -66,25 +66,25 @@ export const zh: Dict = {
       { title: "SFTP 传输", text: "浏览本地和远程文件、排队传输、重命名、删除和查看权限。Android 可继续、重试或重新开始失败的传输，并在终端顶部查看上传情况。" },
       { title: "端口转发", text: "在服务器配置中保存本地隧道描述，它们会在连接时自动建立——包括在新网络上重连之后，也无需你再手动搭一遍。" },
       { title: "重连流程", text: "切换网络后会话会立刻重新连接，而不是干等一条已经失效的链路；处于退避等待中的会话，一旦出现可用网络就会被唤醒。在 iOS 上，如果服务器已经悄无声息地停止响应，应用会察觉并重新连接。" },
-      { title: "备份与恢复", text: "备份服务器、凭据和应用设置，可选密码加密并预览合并／替换结果。Android 包含 VPN 配置；当前两个平台共用备份格式，在受支持时保留平台专属设置。" },
+      { title: "备份与恢复", text: "备份服务器、凭据和应用设置，可选密码加密并预览合并／替换结果。两个平台均包含 VPN 配置。两个平台共用备份格式，在受支持时保留平台专属设置。" },
       { title: "Eternal Terminal", text: "通过 Eternal Terminal（ET）连接，会话可在网络中断、休眠和 IP 变化后存活——还可选择通过 SSH 自动部署 etserver。" },
       { title: "复用器管理器", text: "两个平台均可通过 tmux、herdr、Zellij 管理器附加、改名、创建、分割、缩放或结束会话。共用工具栏按钮打开可用管理器，保存服务器可指定连接时附加的程序。" },
       { title: "插件", text: "浏览并安装经过校验和验证的插件。Android 可从原始目录更新插件并保留设置和数据，向导中的设置变更需先审查再批准。" },
       {
         "title": "服务器身份与跳板机",
-        "text": "两个平台均可通过保存的堡垒机访问服务器。认证前检查主机密钥并阻止改变的密钥。Android 可自动固定新密钥或先询问；iOS 要求确认未知密钥。"
+        "text": "两个平台均可通过保存的堡垒机访问服务器。SSH 主机身份会在身份验证之前进行检查。两个平台默认自动信任新的原始主机密钥，也可设置为必须批准；已变更的密钥会被拒绝。"
       },
       {
         "title": "远程桌面",
         "text": "Android 和 iOS 通过 SSH 打开 VNC 桌面，支持触摸、键盘、剪贴板，并在服务器支持时调整远程屏幕大小。"
       },
       {
-        "title": "Android VPN 客户端",
-        "text": "管理 SSH VPN、SOCKS5、WireGuard、Shadowsocks 和 OpenVPN 配置，并通过快捷设置磁贴控制 VPN。可选的 VPN Setup 插件会引导你创建自己的云端 WireGuard 服务器。"
+        "title": "VPN 与代理客户端",
+        "text": "在 Android 和 iOS 主屏幕上管理 SSH VPN、SOCKS5 代理、WireGuard、Shadowsocks 和 OpenVPN 配置。Android 还提供快捷设置磁贴和 VPN Setup 插件，可用于搭建自己的 WireGuard 服务器。"
       },
       {
         "title": "Android 编程代理聊天",
-        "text": "阅读并回复现有 Claude Code 或 Codex 对话，支持格式化回复、可复制的代码和附件。聊天与终端共享草稿，不会启动或重启代理。"
+        "text": "阅读并回复现有 Claude Code 或 Codex 对话，支持格式化回复、可复制的代码和附件。聊天与终端共享草稿，不会启动或重启代理。智能体工作时，可以将后续消息加入队列。"
       },
       {
         "title": "定时提示词模板",
@@ -92,7 +92,7 @@ export const zh: Dict = {
       },
       {
         "title": "按你的方式使用语音",
-        "text": "Android 实验性语音提供发送前可审查的“消息”模式和“实时”对话。在支持的手机上使用 Gemma 4，或在自己的 Linux SSH 服务器上运行语音服务。"
+        "text": "在 Android 上使用 Gemma 4，或在支持的 iPhone 上使用 Apple Intelligence。两款应用也都能连接到你自己 SSH 服务器上的语音服务。"
       }
     ],
     multiHead: "一屏多个活动 Shell",
@@ -228,11 +228,11 @@ export const zh: Dict = {
   features: {
     metaTitle: "功能 | Mobile SSH",
     metaDescription:
-      "Mobile SSH 提供终端、编程代理聊天、文件传输、VPN 设置和会话管理器，并支持实验性的 Android 语音和定时提示词模板。",
+      "通过 SSH、远程 Git 工具、SFTP、VNC、VPN 客户端和会话管理器连接你的服务器。",
     eyebrow: "功能清单",
     h1: "Mobile SSH 功能",
     intro:
-      "通过 SSH、远程 Git 工具、SFTP、VNC、VPN 客户端和会话管理器连接你的服务器。Android 还提供编程代理聊天、云 VPN 设置向导，以及实验性的语音和定时提示词。下文注明各平台专属功能和要求。",
+      "通过 SSH、远程 Git 工具、SFTP、VNC、VPN 客户端和会话管理器连接你的服务器。在 Android 上使用 Gemma 4，或在支持的 iPhone 上使用 Apple Intelligence。两款应用也都能连接到你自己 SSH 服务器上的语音服务。",
     groups: [
       {
         title: "平台",
@@ -279,13 +279,14 @@ export const zh: Dict = {
         title: "终端",
         items: [
           "VT100/xterm-256color 风格的终端行为，支持 24-bit 真彩色与斜体——会向 shell 声明 TERM=xterm-256color 与 COLORTERM=truecolor",
-          "可选 1,000、5,000、10,000 或 50,000 行回滚记录，默认为 5,000 行。Android 还限制每个窗格的内存，因此较大设置可能实际保留更少行；更改对新窗格生效",
+          "可选 1,000、5,000、10,000 或 50,000 行回滚记录，默认为 5,000 行。在 Android 上，SSH 和直连终端共用内存上限。空间不足时优先保留最近的行。更改对新窗格生效。",
           "在终端中查找——搜索回滚缓冲区与可见屏幕，并在匹配项之间跳转（Android 与 iOS）",
           "Shell 集成（OSC 133）：在提示符之间逐个跳转、选中某条命令的整段输出——包括 300 行之前那次构建的报错，而不只是最后一条命令——并在长时间运行的命令完成时收到提醒（Android 与 iOS）",
           "通过 Kitty graphics 协议在终端中内嵌显示图像，捏合缩放与重新换行后依然保留，而不会凭空消失（Android 与 iOS）",
           "应用自行绘制方块、盲文和六分格，使 chafa、timg 和 ANSI 字符画在 Android 与 iOS 上准确显示",
           "两个平台的触摸操作可向跟踪鼠标的终端程序发送单击，并可选拖动；iOS 还提供改为放置光标的设置",
-          "窗格标题显示该窗格真实的工作目录，来源是向 tmux 查询或 shell 通过 OSC 7 上报（Android）",
+          "在 iOS 的 tmux 中滑动，可以滚动请求鼠标输入的全屏程序。在 shell 提示符处滑动则进入 tmux 复制模式。",
+          "窗格标题显示该窗格真实的工作目录，来源是向 tmux 查询或 shell 通过 OSC 7 上报（Android / iOS）",
           "由十三个按键组成的扩展按键栏——ESC、TAB、CTRL、方向键、Home、End、PgUp、PgDn 与键盘切换——放不下时换到第二行而不是横向滚动，仍然多出来的按键会收进溢出菜单，因此不会有按键跑到屏幕外",
           "在 Android 和 iOS 上均可自定义这一按键栏：从约 45 个预设（含 F1–F12、Ctrl 组合键与符号）中添加；也可移除、重新排序、隐藏、定义你自己的转义序列按键并恢复默认，全程带实时预览",
           "点按聚焦、可选的「点按显示键盘」设置、复制与全部复制操作",
@@ -300,12 +301,12 @@ export const zh: Dict = {
           "内置的 Nerd Font 可在 Android 和 iOS 上渲染 powerline、starship、devicon 与 Material Design 图标字形，否则系统字体只会将其显示为空白方框",
           "宽 CJK、emoji 与组合字符在 Android 与 iOS 上都能被正确测量和绘制，包括字素簇（grapheme cluster）与零宽连接符（zero-width joiner）",
           "在 Android 和 iOS 上可配置终端字体（系统等宽字体、JetBrains Mono 或 Source Code Pro）与 ANSI 配色方案（Solarized、Gruvbox、Dracula、Nord），并实时应用到已打开的窗格",
-          "在设置中或通过双指缩放调整终端字号。Android 默认让终端配色跟随应用主题；关闭“终端匹配应用主题”即可使用固定配色",
+          "在设置中或通过双指缩放调整终端字号。在 Android 和近期的 iOS 测试版中，终端配色默认跟随应用主题，Solarized 会在浅色和深色之间切换。关闭主题匹配即可固定配色。",
           "连接速度与停滞标记区分繁忙命令和无响应连接，可选调暗及振动",
           "Android 默认开启慢速连接模式，以减少输入延迟。显示大量输出可能需要更长时间。更改设置后请重新连接",
           "远程通知、命令完成提醒和远程读取剪贴板由设置控制，默认关闭",
           "终端游戏可在 Android 和 iOS 上主动启用方向滑动，将滑动转换为方向键；默认仍为普通滚动",
-          "Android 可在“顶部图标”中重排或隐藏工具栏操作，并添加已安装插件的快捷入口。“搜索”和“远程桌面”默认隐藏。全屏时工具栏默认隐藏，附加按键仍显示；两者可分别设置"
+          "Android 可在“顶部图标”中重排或隐藏工具栏操作，并添加已安装插件的快捷入口。“搜索”和“远程桌面”默认隐藏。在 Android 和近期的 iOS 测试版中，可分别设置全屏时是否自动隐藏工具栏和附加按键。默认隐藏工具栏，保留附加按键。"
         ]
       },
       {
@@ -324,16 +325,18 @@ export const zh: Dict = {
           "代理集成在你的服务器上运行。Android 聊天可安装 Claude Code 或 Codex 生命周期钩子；iOS 在“代理提醒”设置中提供“安装代理钩子”",
           "Eternal Terminal（ET）传输，使会话在网络中断、休眠和 IP 变化后仍能存活，可选择通过 SSH 自动部署 etserver",
           "Tmux 管理器：列出并切换会话、窗口与窗格——附加、重命名、创建、拆分、缩放或结束，支持按名称/日期排序，🔔 标记等待输入的智能体",
-          "在 Android 上，无需重命名即可为 tmux 会话添加标签，然后按名称或标签搜索",
+          "无需重命名即可为 tmux 会话添加标签。连接到同一个 tmux 套接字时，Android 和 iOS 可以搜索相同的标签。",
           "一个多路复用器按钮打开 tmux、herdr 和 Zellij 管理器；Herdr 支持窗格预览、聚焦及回复，Zellij 支持运行中与已退出会话",
           "搜索已加载的 tmux、herdr 和 Zellij 会话、套接字、窗口/标签页和窗格，匹配结果保留上级层次；不会搜索尚未打开的远程分支",
-          "Android tmux 清理会移除已停止服务器遗留的套接字，并忘记文件已不存在的已保存套接字；正在监听的 tmux 服务器所使用的套接字会保留"
+          "Android tmux 清理会移除已停止服务器遗留的套接字，并忘记文件已不存在的已保存套接字；正在监听的 tmux 服务器所使用的套接字会保留",
+          "在 Android 和 iOS 内测版中，新建的 SSH shell 不会收到待发送的按键或粘贴内容。切换中断后，请先刷新会话列表再重试。"
         ]
       },
       {
         title: "文件与隧道",
         items: [
           "本地与远程双窗格 SFTP 浏览器，并带有可滚动、逐条显示每一次传输的传输日志",
+          "在 iOS 上点按我的手机选择文件夹，在远程菜单中选择前往文件夹…输入路径。下拉任一窗格即可单独刷新",
           "将上传和下载加入队列，也可把文件分享到 Mobile SSH。Android 使用已打开的终端，重连后可继续上传；iOS 分享扩展上传到最近成功连接的服务器",
           "在 Android 上，如果打开 SFTP 上传通道时超时，应用会在写入数据前重试一次",
           "在手机与远程主机之间递归上传和下载文件夹",
@@ -361,6 +364,7 @@ export const zh: Dict = {
         title: "密钥与备份",
         items: [
           "在设备上生成新的 Ed25519 或 ECDSA 密钥（Android 上还支持 RSA），可选口令",
+          "Android 和 iOS 均可导入最大 64 KiB 的私钥文件。在 iOS 上选择更大的文件时，原密钥保持不变",
           "复制、分享或保存生成的公钥，以添加到服务器的 authorized_keys",
           "两个平台的完整备份均包含服务器、凭据、应用设置、语言、多路复用器排序和 VPN 配置；Android 重新导出备份时不会保留受管理的 iOS VPN 配置",
           "可只导出所选项目或清单；完整备份有预览及合并／替换选择，并可用密码加密",
@@ -381,6 +385,7 @@ export const zh: Dict = {
         title: "插件",
         items: [
           "浏览、搜索、安装并运行目录中的插件。原始目录提供较新的兼容版本时，Android 显示“更新至”，并保留插件设置和数据",
+          "iOS 会在安装或更新插件前检查兼容性。iOS 上的 VPN Setup 无法创建云服务器",
           "在 Android 上搜索插件时，每个关键词都须匹配名称、描述、类别或短 ID 中的内容。也可输入完整 ID 进行精确匹配",
           "插件从公开目录按需下载，经 SHA-256 校验后存入应用私有存储",
           "插件必须声明自己需要什么——SSH 命令、隧道、存储——应用会拒绝一切它没有申请过的能力",
@@ -396,7 +401,8 @@ export const zh: Dict = {
           "两个平台通过 SSH 隧道使用 VNC 桌面，无需向公网暴露 VNC 端口",
           "触摸指针、硬件与软键盘输入、剪贴板交换和桌面响铃",
           "VNC 服务器支持时选择屏幕预设或自定义尺寸；不支持的调整请求会报告",
-          "iOS 支持使用 Mac 屏幕共享账户进行身份验证，桌面凭据与 SSH 凭据分开保存，并使用已保存的附加按键布局"
+          "iOS 支持使用 Mac 屏幕共享账户进行身份验证，桌面凭据与 SSH 凭据分开保存，并使用已保存的附加按键布局",
+          "Android 根据设备内存提供可选的 VNC 分辨率。隐藏桌面会释放显示缓冲区，返回时会重新创建"
         ]
       },
       {
@@ -435,7 +441,10 @@ export const zh: Dict = {
           "朗读回复时，停止、继续、重复和跳过按钮仅在相应操作可用时显示",
           "也可以在你自己的 Linux SSH 服务器上运行语音服务，通过消息或实时对话使用服务器助手、Codex 或 Claude；向终端输入或更改多路复用器需要另行启用",
           "Gemma 需要受支持的 64 位手机，并单独下载约 2.6–3.7 GB 的模型。按流量计费的下载需确认；通过 Wi-Fi 开始的下载在切换到计费网络后会暂停",
-          "可从语音页面、通知或耳机播放键继续暂停的对话。因其他应用占用音频而暂停的对话，会在该音频结束后恢复"
+          "可从语音页面、通知或耳机播放键继续暂停的对话。因其他应用占用音频而暂停的对话，会在该音频结束后恢复",
+          "让 Gemma 朗读草稿、说出当前 tmux 套接字的名称，也可以在不切换会话的情况下朗读另一会话的输出",
+          "如果语音助手暂未发送回车键，请在一分钟内点按“检查并发送”。助手核对智能体、终端和草稿后只发送回车键，无需重新输入文字",
+          "Gemma 闲置五分钟后会释放模型占用的内存，Android 需要内存时缩短为一分钟。下次请求时会自动重新加载模型"
         ]
       },
       {
@@ -445,7 +454,10 @@ export const zh: Dict = {
           "格式化回复支持可复制代码、表格、任务列表和链接。你的提示词会高亮显示，并可跳转到上一条或下一条",
           "拖动滚动条或点按标记可返回之前的提示词。可以选择并复制表格中的文字",
           "聊天和终端输入共享草稿。安装提供的代理钩子后，可发送提示词并附加文件；仍可能需要在代理提供方确认信任或重新加载",
-          "聊天会在服务器上安装一个小型辅助程序，需要 Python 3.8 或更新版本。它不会启动或重启编程代理"
+          "聊天会在服务器上安装一个小型辅助程序，需要 Python 3.8 或更新版本。它不会启动或重启编程代理",
+          "智能体工作或等待批准时，每个窗格可将最多 16 条提示词加入队列。聊天功能会按顺序将它们发到原来的对话",
+          "切换对话或断开连接会暂停发送。恢复前请检查对话，从队列中移除送达状态不明的提示词。关闭窗格或停止应用会清空队列",
+          "打开聊天或语音助手后，键盘延迟送达的修改不会再传入终端"
         ]
       },
       {
@@ -456,6 +468,15 @@ export const zh: Dict = {
           "任务以只读方式运行，服务器需有 Python 3.8 或更新版本、cron 和已登录的代理。应用会安装辅助程序并添加一条 crontab 记录",
           "通过 SSH 同步模板和结果，查看输出及状态，或选择立即运行、暂停、从服务器移除。已下载的 Gemma 模型可起草或修改提示词",
           "模板在手机上加密保存，不纳入备份。关闭功能不会停止服务器上的计划；请先从服务器移除计划"
+        ]
+      },
+      {
+        title: "语音助手 (iOS)",
+        items: [
+          "SSH 语音服务 · 使用此终端所在服务器上的 Mobile SSH 语音服务。获得授权后，助手可以读取当前终端，但在此版本中无法输入命令或切换服务器。",
+          "在此设备上 · 在 iOS 26 或更高版本上下载模型后，Apple Intelligence 可用支持的语言在本机回答。可随时停止生成，追问时最多参考六轮完整对话。",
+          "询问离线助手 · Siri 可打开助手。单独的离线提问操作无法访问终端。Siri 可能在线处理你的语音。",
+          "TestFlight 内测版 · 显示终端输出 → 朗读。无需语言模型或语音服务器，即可阅读或选取屏幕上最新的文字。重新连接后，请重新打开助手。"
         ]
       }
     ],
@@ -494,11 +515,11 @@ export const zh: Dict = {
       },
       {
         need: "移动端终端控制",
-        mobileSsh: "附加按键、网格、全屏、双指缩放、剪贴板控制和外接键盘。Android 全屏时默认保留附加按键。iOS 可关闭“听写与建议”以直接输入。",
+        mobileSsh: "双指缩放或使用外接键盘。Android 和近期的 iOS 测试版支持在全屏时分别隐藏工具栏和附加按键。",
         termux: "强大的终端环境；终端行为取决于已安装的工具与配置。",
         termius: "移动键盘扩展、手势、标签页、自动补全、片段与打磨过的终端 UX。",
         connectbot: "让 Ctrl、Esc 和方向键常驻屏幕。",
-        serverbox: "提供屏幕按键和 tmux 控件。",
+        serverbox: "双击修饰键即可锁定。可调整终端回滚行数上限。",
         blink: "重新映射按键，自定义快捷键。"
       },
       {
@@ -507,12 +528,12 @@ export const zh: Dict = {
         termux: "使用 scp、sftp、rsync 等命令行工具或已安装的文件工具。",
         termius: "内置 SFTP 以及主机/密钥管理功能。",
         connectbot: "通过 SSH 使用 ZMODEM 收发文件。",
-        serverbox: "通过 SFTP 或 SCP 浏览和编辑文件。",
+        serverbox: "粘贴图片即可上传并插入文件路径，也可以通过 SFTP 浏览文件。",
         blink: "在“文件”应用中使用 SFTP，或运行 scp 命令。"
       },
       {
         need: "多会话工作",
-        mobileSsh: "最多以网格显示八个 SSH 会话。在 Android 上横屏时，点按服务器名称即可切换会话或并排比较两个会话。可按名称或标签搜索 tmux 会话。",
+        mobileSsh: "最多八个窗格。Android 横屏时可并排比较会话。SSH 重连时，Android 和 iOS 内测版会丢弃尚未发送的按键输入。",
         termux: "在 Termux 内或远程 shell 中使用 tmux 等终端复用器。",
         termius: "根据平台与套餐提供标签页与分屏样式的工作流。",
         connectbot: "在已打开的终端之间切换。",
@@ -521,7 +542,7 @@ export const zh: Dict = {
       },
       {
         need: "数据模型",
-        mobileSsh: "配置、凭据、主机信任和设置保存在设备，可选择便携清单与设置备份。Android 备份还含 VPN 配置；SSH 信任留在各设备。",
+        mobileSsh: "配置和凭据保存在设备上。两款应用都能备份设置和 VPN 配置。SSH 主机信任记录仅保留在本机。",
         termux: "Termux 应用环境内的类 Linux 文件系统与包。",
         termius: "用于主机、密钥、片段、转发规则、known hosts 与团队共享的加密保险库。",
         connectbot: "本地保存的主机设置可纳入 Android 备份。",
@@ -556,8 +577,8 @@ export const zh: Dict = {
     hardwareHeading: "Android 串口终端",
     alternatives: {
       connectbot: "在 Android 上切换网络时，ConnectBot 可用 Mosh 保持会话，Mobile SSH 则提供 Eternal Terminal。两者都需要在服务器上安装相应的软件。",
-      serverbox: "ServerBox 将 CPU 和内存用量图表、Docker 日志、SSH 和 SFTP 集成在一起。Mobile SSH 可在多个活动终端之间切换，在 Android 上还能按标签查找 tmux 会话。",
-      blink: "在 iPhone 和 iPad 上，Blink Shell 提供 SSH、Mosh 和本地 Unix 工具，并将 SFTP 集成到“文件”应用中。Mobile SSH 内置双窗格 SFTP 浏览器。",
+      serverbox: "ServerBox 集成了服务器监控、Docker 和 tmux 窗格控制。使用同一个 tmux 套接字时，Mobile SSH 的 Android 版和近期的 iOS 测试版可以共享和搜索会话标签。",
+      blink: "Blink Shell 可将 SFTP 位置同步到 iPhone 和 iPad 上的“文件”应用。在近期的 Mobile SSH 测试版中，下拉任一 SFTP 窗格即可单独刷新该侧。",
       serialUsb: "使用 USB 连接微控制器时，Serial USB Terminal 提供逐行收发数据的控制台。Android 版 Mobile SSH 也支持 USB/UART，可设置波特率、奇偶校验和停止位。",
       serialBluetooth: "Mobile SSH 可在 Android 上连接已配对的经典蓝牙 SPP 设备。如需通过 BLE 使用 UART，请查看 Serial Bluetooth Terminal 是否支持你的适配器。"
     },
@@ -586,7 +607,8 @@ export const zh: Dict = {
       { category: "连接", feature: "慢速网络选项", mobile: "慢速连接模式（Android 默认开启）", termux: "ssh -C / Mosh", termius: "Mosh", connectbot: "Mosh", serverbox: "Mosh", blink: "Mosh" },
       { category: "终端", feature: "SSH 终端",                        mobile: "yes",    termux: "通过 OpenSSH",  termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
       { category: "终端", feature: "xterm-256color 仿真",             mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "xterm_plus", blink: "yes" },
-      { category: "终端", feature: "可配置回滚缓冲区（1 千–5 万行）", mobile: "yes",    termux: "可配置",       termius: "部分", connectbot: "可配置", serverbox: "文档未说明", blink: "文档未说明" },
+      { category: "终端", feature: "可配置回滚缓冲区（1 千–5 万行）", mobile: "可配置 · Android 上各终端共用内存限额",    termux: "可配置",       termius: "部分", connectbot: "可配置", serverbox: "可配置", blink: "文档未说明" },
+      { category: "终端", feature: "朗读终端输出", mobile: "Gemma (Android) · iOS 内测版", termux: "termux-tts-speak", termius: "文档未说明", connectbot: "文档未说明", serverbox: "屏幕阅读器", blink: "文档未说明" },
       { category: "终端", feature: "终端内搜索（回滚缓冲区）",        mobile: "yes",    termux: "no",           termius: "no", connectbot: "部分", serverbox: "文档未说明", blink: "文档未说明" },
       { category: "终端", feature: "扩展按键栏（ESC/TAB/CTRL/…）",   mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
       { category: "终端", feature: "捏合缩放文字大小",                mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "文档未说明", blink: "yes" },
@@ -604,6 +626,7 @@ export const zh: Dict = {
       { category: "会话", feature: "tmux 友好滚动",                   mobile: "yes",    termux: "yes",          termius: "no", connectbot: "文档未说明", serverbox: "部分", blink: "tmux (mouse on)" },
       { category: "会话", feature: "重连时的 tmux 重新附加提示",     mobile: "yes",    termux: "no",           termius: "no", connectbot: "文档未说明", serverbox: "自动附加", blink: "tmux attach" },
       { category: "会话", feature: "智能体提醒（Claude Code / Codex）", mobile: "yes", termux: "no",           termius: "no", connectbot: "文档未说明", serverbox: "OSC 7501", blink: "文档未说明" },
+      { category: "会话", feature: "在 Chat 中为 Claude Code 或 Codex 排队发送后续消息", mobile: "Android · 每个窗格 16 条", termux: "文档未说明", termius: "文档未说明", connectbot: "文档未说明", serverbox: "文档未说明", blink: "文档未说明" },
       { category: "会话", feature: "带会话列表的常驻通知",            mobile: "Android", termux: "部分",        termius: "no", connectbot: "Android", serverbox: "Android", blink: "文档未说明" },
       { category: "会话", feature: "前台服务与唤醒锁",                mobile: "Android", termux: "yes",         termius: "部分", connectbot: "Android", serverbox: "Android", blink: "文档未说明" },
       { category: "会话", feature: "带退避的自动重连",                mobile: "yes",    termux: "通过 autossh", termius: "yes", connectbot: "自动重连", serverbox: "自动重连", blink: "文档未说明" },
@@ -625,13 +648,13 @@ export const zh: Dict = {
       { category: "备份", feature: "无需账户",                        mobile: "yes",    termux: "yes",          termius: "部分", connectbot: "yes", serverbox: "yes", blink: "yes" },
       { category: "隐私与费用", feature: "免费使用 SSH、SFTP 和本地端口转发",             mobile: "yes",    termux: "OpenSSH",          termius: "Starter", connectbot: "SSH + 隧道", serverbox: "yes", blink: "免费试用" },
       { category: "隐私与费用", feature: "无广告",                    mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "文档未说明" },
-      { category: "隐私与费用", feature: "分析数据退出选项",          mobile: "yes", termux: "无分析",      termius: "部分", connectbot: "无分析", serverbox: "yes", blink: "文档未说明" },
-      { category: "隐私与费用", feature: "仅本地数据（无云同步）",    mobile: "yes",    termux: "yes",          termius: "Starter", connectbot: "yes", serverbox: "可选同步", blink: "可选同步" },
-      { category: "隐私与费用", feature: "安全屏幕（阻止屏幕捕获）",  mobile: "yes",     termux: "no",          termius: "no", connectbot: "文档未说明", serverbox: "文档未说明", blink: "文档未说明" },
+      { category: "隐私与费用", feature: "分析数据退出选项",          mobile: "yes", termux: "无分析",      termius: "部分", connectbot: "GitHub · 无分析", serverbox: "yes", blink: "文档未说明" },
+      { category: "隐私与费用", feature: "仅本地数据（无云同步）",    mobile: "yes",    termux: "yes",          termius: "Starter", connectbot: "备份 (Android)", serverbox: "可选同步", blink: "可选同步" },
+      { category: "隐私与费用", feature: "安全屏幕（阻止屏幕捕获）",  mobile: "Android · iOS (录屏和镜像)",     termux: "no",          termius: "no", connectbot: "文档未说明", serverbox: "文档未说明", blink: "文档未说明" },
       { category: "会话", feature: "Eternal Terminal（抗断线会话）",  mobile: "yes",    termux: "通过 CLI",      termius: "no", connectbot: "文档未说明", serverbox: "文档未说明", blink: "文档未说明" },
       { category: "会话", feature: "通过 SSH 自动安装 etserver",      mobile: "yes",    termux: "no",           termius: "no", connectbot: "文档未说明", serverbox: "文档未说明", blink: "文档未说明" },
       { category: "会话", feature: "tmux 会话管理器",                 mobile: "yes",    termux: "通过 CLI",      termius: "no", connectbot: "通过 CLI", serverbox: "yes", blink: "通过 CLI" },
-      { category: "会话", feature: "按标签搜索 tmux 会话", mobile: "Android", termux: "文档未说明", termius: "文档未说明", connectbot: "文档未说明", serverbox: "文档未说明", blink: "文档未说明" },
+      { category: "会话", feature: "按标签搜索 tmux 会话", mobile: "Android · iOS (TestFlight)", termux: "文档未说明", termius: "文档未说明", connectbot: "文档未说明", serverbox: "文档未说明", blink: "文档未说明" },
       { category: "会话", feature: "herdr 与 Zellij 会话管理器",      mobile: "yes"    , termux: "通过 CLI",     termius: "no", connectbot: "通过 CLI", serverbox: "通过 CLI", blink: "通过 CLI" },
       { category: "会话", feature: "一键回复被阻塞的智能体",          mobile: "yes",    termux: "no",           termius: "no", connectbot: "文档未说明", serverbox: "文档未说明", blink: "文档未说明" },
       { category: "插件", feature: "插件支持",                        mobile: "yes",    termux: "通过软件包",    termius: "no", connectbot: "文档未说明", serverbox: "yes", blink: "文档未说明" },
@@ -639,9 +662,10 @@ export const zh: Dict = {
     ],
     agentAppsHeading: "Mobile SSH 与 AI 编码智能体应用对比",
     agentAppsIntro:
-      "Mobile SSH 通过 SSH 直连你的服务器。在 Android 上，拖动聊天界面的滚动条就能回到之前发给 Claude Code 或 Codex 的提示词，也可以选中表格中的文字进行复制。在 tmux 管理器中，可以按名称或标签搜索会话。",
+      "Mobile SSH 通过 SSH 直连服务器。Android 和 iOS 使用同一台服务器和同一个套接字时，可共享 tmux 会话标签。在 Android 聊天界面，Claude Code 或 Codex 正在工作或等待批准时，你可以将后续消息加入队列。消息会按顺序发到原来的对话。切换对话或断开连接时，队列会暂停。",
     agentAppsRows: [
       { feature: "与智能体聊天或实时查看对话记录", mobile: "Android · Claude Code, Codex", cursor: "yes", copilot: "yes", chatgpt: "yes", claude: "yes", onepilot: "yes", happy: "yes", moshi: "Pro", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "智能体忙碌时将后续消息加入队列", mobile: "Android · 每个窗格 16 条", cursor: "Grok Build TUI", copilot: "Copilot CLI", chatgpt: "Codex Remote", claude: "claude.ai/code", onepilot: "文档未说明", happy: "Happy Agent", moshi: "Cursor CLI · Pro", orca: "Chat", t3code: "yes", paseo: "yes" },
       { feature: "支持多种编程智能体", mobile: "yes", cursor: "Grok Build", copilot: "Copilot, Claude, Codex", chatgpt: "仅 Codex", claude: "仅 Claude Code", onepilot: "yes", happy: "Claude Code, Codex, Gemini, Grok + ACP", moshi: "yes", orca: "yes", t3code: "支持的提供商", paseo: "支持的提供商 + ACP" },
       { feature: "在你自己的机器上运行（而非厂商云端）", mobile: "yes", cursor: "Grok Build TUI", copilot: "Copilot CLI", chatgpt: "Codex Remote", claude: "Remote Control", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
       { feature: "直连 SSH——无云端中继", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "yes", orca: "no", t3code: "仅限桌面端", paseo: "仅限桌面端或 CLI" },
@@ -660,7 +684,7 @@ export const zh: Dict = {
     ],
     agentAppsNote:
       "聊天功能要求服务器安装 Python 3.8 或更高版本。发送消息或文件还需要安装智能体钩子。Happy、Orca、T3 Code 和 Paseo 需要连接配套软件。通过 ChatGPT（Codex Remote）和 Claude（Remote Control），你可以分别控制它们在你电脑上运行的智能体。",
-    agentAppsSourcesNote: "Grok Build（Cursor）需要包含 Cloud Agents 的套餐。Remote Control 可以在你的电脑上运行工具。GitHub Mobile 可以批准来自本地 Copilot CLI 会话的请求。在组织策略允许的情况下，Copilot 付费套餐支持云端任务、自托管的 GitHub Actions 运行器以及预览版的 Claude 和 Codex。Moshi 在 Google Play 上列出了 SFTP，文档则介绍了如何通过 SCP 上传文件。智能体提供商可能另行收费。核查日期为 2026 年 12 月 26 日。",
+    agentAppsSourcesNote: "Grok Build（Cursor）需要包含 Cloud Agents 的套餐。Remote Control 可以在你的电脑上运行工具。GitHub Mobile 可以批准来自本地 Copilot CLI 会话的请求。在组织策略允许的情况下，Copilot 付费套餐支持云端任务、自托管的 GitHub Actions 运行器以及预览版的 Claude 和 Codex。Moshi 在 Google Play 上列出了 SFTP，文档则介绍了如何通过 SCP 上传文件。智能体提供商可能另行收费。核查日期为 2026 年 12 月 31 日。",
   },
   privacy: {
     metaTitle: "隐私政策 | Mobile SSH",
@@ -669,20 +693,20 @@ export const zh: Dict = {
     eyebrow: "隐私",
     h1: "隐私政策",
     intro:
-      "Mobile SSH 把配置保存在设备，连接你选择的服务器和服务，无需账户或云同步。Android 可选 VPN 客户端还通过配置的服务器传送选定设备流量。在 Android 上，实验性语音助手可以在你的手机上运行语音模型，实验性提示词模板可以在你自己的服务器上定时运行；两者在你开启之前都保持关闭。",
+      "Mobile SSH 把配置保存在设备，连接你选择的服务器和服务，无需账户或云同步。Android 和 iOS 的可选 VPN 客户端还通过配置的服务器传送选定设备流量。在 Android 上，实验性语音助手可以在你的手机上运行语音模型，实验性提示词模板可以在你自己的服务器上定时运行；两者在你开启之前都保持关闭。",
     sections: [
       {
         heading: "存储在你设备上的信息",
-        body: "保存的数据包括服务器配置、凭据、私钥、主机身份、跳板机、隧道规则、会话快照、登录历史、文件路径、文件夹授权和应用设置。Android 另存 VPN／代理配置及机密。iOS 使用 Keychain 保存机密。Android 使用 Keystore 支持的密钥加密清单，但加密不可用时可能以明文保存；WireGuard、Shadowsocks 和 OpenVPN 配置存储则必须加密。Android 云备份已关闭，可选调试日志保存在本地。Android 还会保存提示词模板和草稿（加密）、编程代理聊天的近期页面和提示词运行结果（最多保留 30 天，不纳入备份）、应用内浏览器的书签和历史记录、你让 VPN 设置记住的云凭据（经 Keystore 加密，绝不交给插件），以及你下载的语音模型。"
+        body: "保存的数据包括服务器配置、凭据、私钥、主机身份、跳板机、隧道规则、会话快照、登录历史、文件路径、文件夹授权和应用设置。Android 和 iOS 另存 VPN／代理配置及机密。iOS 使用 Keychain 保存机密。Android 使用 Keystore 支持的密钥加密清单，但加密不可用时可能以明文保存；WireGuard、Shadowsocks 和 OpenVPN 配置存储则必须加密。Android 云备份已关闭，可选调试日志保存在本地。Android 还会保存提示词模板和草稿（加密）、编程代理聊天的近期页面和提示词运行结果（最多保留 30 天，不纳入备份）、应用内浏览器的书签和历史记录、你让 VPN 设置记住的云凭据（经 Keystore 加密，绝不交给插件），以及你下载的语音模型。"
       },
       {
         heading: "通过网络发送的信息",
-        body: "SSH 认证先检查身份，再发送至配置的服务器和跳板机。终端、SFTP、VNC 和转发流量发送至所选端点；插件目录及下载访问各自来源。Android VPN／代理可按路由把其他应用流量及 DNS 传至你的 SSH、WireGuard、Shadowsocks 或 OpenVPN 服务器。这些流量不发送至 Mobile SSH 分析或云存储。当你为设备端语音模型点按“下载”时，应用会从 Hugging Face 获取文件；Hugging Face 收到的只是普通下载请求，不包含你的语音、服务器或凭据。使用可选的 VPN 设置插件时，应用会用你输入的云凭据，从手机直接向你选择的云服务商发送创建、检查或删除服务器的请求。"
+        body: "SSH 认证先检查身份，再发送至配置的服务器和跳板机。终端、SFTP、VNC 和转发流量发送至所选端点；插件目录及下载访问各自来源。Android 和 iOS VPN／代理可按路由把其他应用流量及 DNS 传至你的 SSH、WireGuard、Shadowsocks 或 OpenVPN 服务器。这些流量不发送至 Mobile SSH 分析或云存储。当你为设备端语音模型点按“下载”时，应用会从 Hugging Face 获取文件；Hugging Face 收到的只是普通下载请求，不包含你的语音、服务器或凭据。使用可选的 VPN 设置插件时，应用会用你输入的云凭据，从手机直接向你选择的云服务商发送创建、检查或删除服务器的请求。"
       },
       { heading: "直接连接 (Android)", body: "Telnet 以明文传输密码和数据。请仅在可信网络中使用。应用不会使用已保存的 SSH 凭据。" },
       { heading: "Android 语音助手（实验性）", body: "语音助手是实验性功能，默认关闭；在你于设置中启用之前，它不会做任何事。麦克风只在你发起的对话进行中、你按住麦克风按钮时或你录制声音档案时录音；对话可以收听期间，Android 会显示通知。在这台手机上使用 Gemma 时，语音在设备上识别并作答：音频和转写文本不会发送给 Mobile SSH、语音服务器或 Google。Gemma 提出的命令只会在对话所控制的服务器上运行，并且只在你确认之后运行，一小份只读检查清单除外。你为 Claude Code 或 Codex 口述的提示词，只有在你确认或点按“发送”之后，才会输入到你服务器上的该代理；之后代理会像对待在其终端中输入的提示词一样处理它，并以你的账户发送给其服务商。回复由手机上安装的文字转语音声音朗读；如果缺少某个声音，应用可以请手机的语音引擎下载。使用你自己运行的语音服务器时，音频、转写文本和回复会传到该服务器：如果是应用在你某台已保存服务器上设置的，就通过你的 SSH 连接；如果是你输入的自定义语音服务器地址，就通过加密连接（wss）。该服务器可能按照相应条款把它们发送给你在那里配置的语音或 AI 服务商。如果你使用 ElevenLabs 语音，手机会用 ElevenLabs 插件中保存的 API 密钥向 ElevenLabs 获取一次性令牌，并只把该令牌交给你的语音服务器，由服务器把回复文本发送给 ElevenLabs 朗读。Android 语音识别和键盘语音输入由手机的语音服务提供方处理，可能会使用在线服务。用于声音匹配的声音档案只发送到你的语音服务器并保存在那里。语音音频绝不会发送到分析服务；只有在你另外开启时，调试录制才会包含它。" },
       { heading: "Android 提示词模板（实验性）", body: "提示词模板是实验性功能，在你于设置中开启之前保持关闭。模板加密保存在手机上，不纳入备份。当某台已保存的服务器有模板时，应用会在该服务器的主目录中安装一个小型辅助程序，并在你的用户 crontab 中添加一行带标记的条目，每分钟运行一次辅助程序。辅助程序在服务器上保存模板及其运行结果的副本，并用那里已安装且已登录的 Claude Code 或 Codex 命令行工具运行它们；该工具会以你的账户、按其服务商的条款，把提示词和它读取的文件发送给该服务商。运行是只读的。手机在你连接时通过 SSH 同步模板并读取结果，并将结果加密保存最多 30 天。用 Gemma 编写或修改模板在手机上完成。“从服务器移除”会删除辅助程序及其 crontab 条目，也可以一并删除服务器上保存的模板和运行历史。Mobile SSH 不会收到你的模板、提示词或结果。" },
-      { heading: "Android 编程代理聊天", body: "为了显示 Claude Code 或 Codex 的对话，应用会把一个小型辅助程序上传到你的服务器，并通过 SSH 读取那里的代理会话文件。辅助程序可能会在你的主目录中缓存对话页面，手机会把近期页面保存在应用私有存储中最多 30 天，不纳入备份。如果你安装代理钩子，辅助程序会在该服务器上代理的钩子设置中添加 Mobile SSH 条目。你从聊天发送的文字会送达你服务器上的该代理，代理会像对待在其终端中输入的提示词一样处理它。" },
+      { heading: "Android 编程代理聊天", body: "为了显示 Claude Code 或 Codex 的对话，应用会把一个小型辅助程序上传到你的服务器，并通过 SSH 读取那里的代理会话文件。辅助程序可能会在你的主目录中缓存对话页面，手机会把近期页面保存在应用私有存储中最多 30 天，不纳入备份。如果你安装代理钩子，辅助程序会在该服务器上代理的钩子设置中添加 Mobile SSH 条目。你从聊天发送的文字会送达你服务器上的该代理，代理会像对待在其终端中输入的提示词一样处理它。 排队的消息在发送或移除前保存在窗格内存中。关闭窗格会清空队列。" },
       { heading: "Android 云端 VPN 设置", body: "可选的 VPN 设置插件会在你拥有的云账户中创建一台 WireGuard 服务器。你输入的凭据由应用本身用于签署只发给该服务商的请求；插件不会收到它们。如果你选择记住凭据，它们会以 Android Keystore 加密保存在此设备上。服务器、其配置以及产生的任何费用都属于你的云账户，直到你删除它们。导出的客户端配置或二维码包含私钥。" },
       {
         heading: "文件传输与存储访问",
@@ -692,15 +716,16 @@ export const zh: Dict = {
         heading: "日志与故障排查",
         body: "连接时登录尝试记录在本地。调试记录可选；Android 会警告诊断包含每个输入按键（含密码），并导出归档。iOS 记录连接地址、失败、重连、网络变化和 tmux 诊断。分享前检查日志，因为可能暴露服务器细节，Android 还可能暴露输入的机密。"
       },
-      { heading: "使用情况分析", body: "启用分析后，Mobile SSH 会通过 HTTPS 向 Aptabase 发送功能交互（包括 VPN/代理使用情况和终端复用器类型）、连接诊断数据、应用和操作系统版本、设备型号、语言以及临时会话 ID，以改进应用。Aptabase 会处理请求的 IP 地址和 User-Agent，以推导国家或地区以及每日假名标识符；它不会将原始 IP 地址或 User-Agent 与分析数据一起存储。事件不包含浏览流量、DNS 查询、服务器地址、用户名、凭据、命令、文件内容、语音音频、转写文本、提示词或模板。带有分析同意提示的 Android 版本需要用户主动同意；较旧的 Android 版本和 iOS 默认启用分析。关闭分析后所有功能仍然可用。您可以在设置中停止收集；iOS 上此前已排队的事件仍可能被发送。Android 上的同意仅存储在本机，不会从备份中恢复。请参阅 [Aptabase 的数据处理协议](https://aptabase.com/legal/dpa)。" },
+      { heading: "使用情况分析", body: "Android 和 iOS 均需你在每台设备上明确同意，备份不会恢复此授权。启用分析后，Android 版 Mobile SSH 会通过 HTTPS 向 Aptabase 发送功能交互（包括 VPN/代理使用情况和终端复用器类型）、连接诊断数据、应用和操作系统版本、设备型号、语言以及临时会话 ID，以改进应用。iOS 在启动应用、建立连接、生成密钥、切换终端复用器和打开远程桌面时发送类似的设备及会话信息。分析不包括 VPN 使用情况。Aptabase 会处理请求的 IP 地址和 User-Agent，以推导国家或地区以及每日假名标识符；它不会将原始 IP 地址或 User-Agent 与分析数据一起存储。事件不包含浏览流量、DNS 查询、服务器地址、用户名、凭据、命令、文件内容、语音音频、转写文本、提示词或模板。关闭分析后所有功能仍然可用。在设置中关闭分析后，应用会停止收集数据，清除待发送事件并尝试取消正在进行的请求。Aptabase 已收到的数据不会被删除。请参阅 [Aptabase 的数据处理协议](https://aptabase.com/legal/dpa)。" },
       {
         "heading": "导出的备份",
-        "body": "完整备份含清单与应用设置，Android 另含 VPN／代理配置。密码可加密文件；不设则明文包含密码和私钥。保存或分享位置由你选择。不含 SSH 信任、活动会话和系统文件夹授权。导入预览显示将应用的区域及安全偏好。提示词模板、已下载的语音模型、语音主机设置、VPN 设置凭据以及缓存的聊天或运行历史不包含在内。慢速连接模式和 USB HID 设置只保留在原设备上，不包含在 Android 备份中。"
+        "body": "Android 和 iOS 的完整备份包括清单、应用设置、VPN 和代理配置及其机密信息。密码可加密文件；不设则明文包含密码和私钥。保存或分享位置由你选择。不含 SSH 信任、活动会话和系统文件夹授权。导入预览显示将应用的区域及安全偏好。提示词模板、已下载的语音模型、语音主机设置、VPN 设置凭据以及缓存的聊天或运行历史不包含在内。慢速连接模式和 USB HID 设置只保留在原设备上，不包含在 Android 备份中。"
       },
       {
         "heading": "Android VPN 路由",
         "body": "设备 VPN 需 Android 同意，运行至手动停止或系统结束。同一时间仅一个设备 VPN，本地 SOCKS 可与其他 VPN 共存。SSH 承载 TCP 和 DNS，分配给 SSH 的其他 UDP 被阻止。停止、切换或终止应用会结束原 VPN 保护；Mobile SSH 不保证始终开启或锁定模式。"
-      }
+      },
+      { heading: "语音助手 (iOS)", body: "本机模式下，听写和回复都留在设备上。服务器模式通过 SSH 将消息发送到你的语音服务。默认共享终端上可见的输出。涉及敏感信息时请关闭共享。 Siri 可打开助手。单独的离线提问操作无法访问终端。Siri 可能在线处理你的语音。" }
     ],
     permissionsHeading: "权限",
     permissions: [
@@ -709,8 +734,8 @@ export const zh: Dict = {
       { label: "前台服务与通知", body: "在 Android 上用于在后台处理活动连接；在 iOS 上，通知用于智能体提醒。" },
       { label: "文件访问", body: "通过系统文件夹、文档和照片选择器授权；iOS 可记住外部 Files 文件夹。两个平台均不请求全面存储权限。" },
       {
-        "label": "VPN 同意（Android）",
-        "body": "内置 VPN 为设备路由前必需；仅 SOCKS 代理不占设备 VPN 位置。"
+        "label": "VPN 同意（Android / iOS）",
+        "body": "内置 VPN 为设备路由前必需；仅 SOCKS 代理不占设备 VPN 位置。iOS 会单独请求安装 VPN 配置的权限。恢复备份不会授予 VPN 使用权限。"
       },
       {
         "label": "USB 和 NFC（Android）",
@@ -721,11 +746,12 @@ export const zh: Dict = {
       { label: "麦克风（Android）", body: "仅用于你发起的语音对话和按住说话，以及录制声音档案。对话可以收听期间会显示通知。" },
       { label: "音频设置（Android）", body: "用于通过手机、扬声器、耳机或车载音响播放助手的声音。" },
       { label: "默认助手（Android，可选）", body: "如果你把 Mobile SSH 设为手机的助手，长按耳机按键即可开始或继续对话，手机锁定时也可以；对话文字在解锁前保持隐藏。" },
-      { label: "后台数据传输（Android）", body: "在你离开引导式 VPN 设置的界面后，让它继续运行。" }
+      { label: "后台数据传输（Android）", body: "在你离开引导式 VPN 设置的界面后，让它继续运行。" },
+      { label: "麦克风（iOS）", body: "要使用听写，请在 iOS 设置中允许访问麦克风和语音识别，或直接键入消息。 SSH 语音服务 · 请在发送前检查文本。听写使用 Apple 的语音识别功能，可能会将音频发送给 Apple。" }
     ],
     securityHeading: "安全责任",
     securityBody:
-      "保护设备和导出备份。通过可信渠道核对未知 SSH 指纹；若要首次连接先批准，请关闭 Android 自动接受身份，iOS 默认询问。替换已保存身份前查明密钥变化原因。安全屏幕在 Android 阻止截图和录屏；iOS 隐藏应用切换预览和录屏／镜像，但不能阻止手动截图。",
+      "保护设备和导出备份。若要自行验证新的 SSH 主机密钥，请在首次连接前关闭 Android 或 iOS 的自动信任选项，并通过可信渠道与管理员核对指纹。替换已保存身份前查明密钥变化原因。安全屏幕在 Android 阻止截图和录屏；iOS 隐藏应用切换预览和录屏／镜像，但不能阻止手动截图。",
     contactHeading: "联系",
     contactBody: "支持联系方式：[mobile.ssh.info@gmail.com](mailto:mobile.ssh.info@gmail.com)。"
   },
@@ -763,9 +789,10 @@ export const zh: Dict = {
     metaDescription: "关于 Mobile SSH：Android 和 iOS SSH 客户端的版本、作者、许可证以及开源声明。",
     eyebrow: "关于",
     h1: "关于 Mobile SSH",
-    intro: "Android 与 iOS 的 SSH、SFTP、VNC 和多路复用器管理器，含本地备份、身份验证与跳板机。Android 另有 VPN 客户端和硬件安全密钥。",
+    intro: "Android 与 iOS 的 SSH、SFTP、VPN、VNC 和多路复用器管理器，含本地备份、身份验证与跳板机。Android 另有 硬件安全密钥。",
     appHeading: "关于应用",
     versionLabel: "版本",
+    iosChannel: "TestFlight 内测版",
     authorLabel: "作者",
     authorValue: "Dmitry Kozlov",
     licenseLabel: "许可证",

@@ -28,12 +28,12 @@ export const de: Dict = {
   home: {
     metaTitle: "Mobile SSH — SSH-Client für Android & iOS",
     metaDescription:
-      "Mobile SSH für Android und iOS: SSH, SFTP, VNC und Sitzungsmanager. Android bietet außerdem Chat mit Programmieragenten, optionale Sprachsteuerung, geplante Prompts und die Einrichtung von Cloud-VPNs.",
+      "Verwalte SSH-Sitzungen, teile tmux-Labels und übertrage Dateien per SFTP unter Android und iOS. Reihe unter Android Fragen ein oder öffne den Assistenten auf dem iPhone mit Siri.",
     eyebrow: "SSH-Client für Android & iOS",
     h1: "Mobile SSH",
     intro:
-      "Verwalte deine Server auf dem Smartphone oder Tablet mit SSH, SFTP, VNC und tmux. Auf Android kannst du Sitzungen nach Label suchen, Claude Code oder Codex im Chat verfolgen, dein eigenes VPN einrichten oder dich über USB oder Bluetooth Classic mit einer Konsole verbinden.",
-    versionLine: "{count} Sprachen · Android-Quellstand {version} · iOS {iosVersion} Beta",
+      "Verwalte Server mit SSH, SFTP und VNC. Finde tmux-Sitzungen unter Android und iOS anhand ihres Labels. Unter Android kannst du Folgefragen für Claude Code oder Codex einreihen, auf dem iPhone öffnet Siri den Sprachassistenten.",
+    versionLine: "{count} Sprachen · Android-Quellstand {version} · iOS {iosVersion} · Private TestFlight-Beta",
     ctaDocs: "Dokumentation lesen",
     ctaPlay: "Jetzt bei Google Play",
     ctaIos: "iOS-Beta auf TestFlight laden",
@@ -66,25 +66,25 @@ export const de: Dict = {
       { title: "SFTP-Übertragung", text: "Durchsuche lokale und entfernte Dateien, stelle Übertragungen in die Warteschlange, benenne Dateien um, lösche sie und prüfe Berechtigungen. Unter Android kannst du fehlgeschlagene Übertragungen fortsetzen, erneut versuchen oder neu starten und Uploads in der Terminal-Kopfzeile verfolgen." },
       { title: "Portweiterleitung", text: "Lokale Tunnel-Angaben mit einem Serverprofil speichern – sie öffnen sich beim Verbinden automatisch, auch nach einem Reconnect in einem neuen Netzwerk, ohne dass du sie von Hand neu aufbauen musst." },
       { title: "Reconnect-Workflow", text: "Wechselt das Netzwerk, wählen die Sitzungen sofort neu, statt eine tote Route auslaufen zu lassen, und eine Sitzung im Backoff wacht auf, sobald ein nutzbares Netzwerk erscheint. Auf iOS wird ein Server, der stillschweigend nicht mehr antwortet, erkannt und neu verbunden." },
-      { title: "Sicherung & Wiederherstellung", text: "Sichere Server, Zugangsdaten und Einstellungen mit optionaler Passphrase und Vorschau für Zusammenführen/Ersetzen. Android enthält VPN-Profile; aktuelle Android- und iOS-Backups teilen ein Format und bewahren unterstützte plattformspezifische Einstellungen." },
+      { title: "Sicherung & Wiederherstellung", text: "Sichere Server, Zugangsdaten und Einstellungen mit optionaler Passphrase und Vorschau für Zusammenführen/Ersetzen. Beide Plattformen sichern VPN-Profile. Aktuelle Android- und iOS-Backups teilen ein Format und bewahren unterstützte plattformspezifische Einstellungen." },
       { title: "Eternal Terminal", text: "Verbinde dich über Eternal Terminal (ET) für Sitzungen, die Netzwerkausfälle, Schlafmodus und IP-Wechsel überstehen – mit optionaler automatischer etserver-Einrichtung über SSH." },
       { title: "Multiplexer-Manager", text: "Über tmux-, herdr- und Zellij-Manager auf beiden Plattformen Sitzungen anhängen, umbenennen, erstellen, teilen, zoomen oder beenden. Eine gemeinsame Multiplexer-Schaltfläche öffnet die verfügbaren Manager; im Serverprofil wählst du das Anhängen beim Verbinden." },
       { title: "Plugins", text: "Durchsuche und installiere Plugins mit Prüfsummenverifizierung. Unter Android kannst du sie aus ihrem ursprünglichen Katalog aktualisieren und dabei Einstellungen und Daten behalten. Prüfe die Änderungen geführter Einrichtungsabläufe, bevor du sie genehmigst." },
       {
         "title": "Serveridentität und Sprungserver",
-        "text": "Erreiche Server über gespeicherte Bastionen auf beiden Plattformen. Schlüsselprüfungen erfolgen vor Anmeldung und blockieren Änderungen. Android speichert neue Schlüssel automatisch oder fragt; iOS verlangt Bestätigung unbekannter Schlüssel."
+        "text": "Erreiche Server über gespeicherte Bastionen auf beiden Plattformen. SSH-Serveridentitäten werden vor der Anmeldung geprüft. Beide Plattformen vertrauen neuen Hostschlüsseln ohne Zertifikat standardmäßig automatisch, bieten eine Einstellung zur Bestätigung und lehnen geänderte Schlüssel ab."
       },
       {
         "title": "Entfernte Desktops",
         "text": "Öffne VNC-Desktops durch SSH unter Android/iOS mit Berührung, Tastatur, Zwischenablage und serverseitig unterstützter Größenanpassung."
       },
       {
-        "title": "VPN-Clients unter Android",
-        "text": "Verwalte Profile für SSH VPN, SOCKS5, WireGuard, Shadowsocks und OpenVPN; eine Kachel in den Schnelleinstellungen steuert das VPN. Das optionale Plugin VPN Setup führt dich durch die Einrichtung deines eigenen WireGuard-Servers in der Cloud."
+        "title": "VPN- und Proxy-Clients",
+        "text": "Verwalte Profile für SSH VPN, SOCKS5-Proxys, WireGuard, Shadowsocks und OpenVPN auf Android und iOS vom Startbildschirm aus. Unter Android gibt es auch eine Kachel in den Schnelleinstellungen und das Plugin VPN Setup für deinen eigenen WireGuard-Server."
       },
       {
         "title": "Chat mit Programmieragenten unter Android",
-        "text": "Lies und beantworte eine bestehende Claude Code- oder Codex-Unterhaltung mit formatierten Antworten, kopierbarem Code und Anhängen. Chat teilt den Terminalentwurf und startet den Agenten niemals neu oder erstmalig."
+        "text": "Lies und beantworte eine bestehende Claude Code- oder Codex-Unterhaltung mit formatierten Antworten, kopierbarem Code und Anhängen. Chat teilt den Terminalentwurf und startet den Agenten niemals neu oder erstmalig. Stelle weitere Anfragen in die Warteschlange, während der Agent arbeitet."
       },
       {
         "title": "Geplante Prompt-Vorlagen",
@@ -92,7 +92,7 @@ export const de: Dict = {
       },
       {
         "title": "Sprachsteuerung nach deinen Wünschen",
-        "text": "Die experimentelle Android-Sprachfunktion bietet Nachrichten mit Prüfung vor dem Senden oder Live-Unterhaltung. Verwende Gemma 4 auf einem unterstützten Smartphone oder betreibe den Sprachdienst auf deinem eigenen Linux-SSH-Server."
+        "text": "Nutze Gemma 4 unter Android oder Apple Intelligence auf einem unterstützten iPhone. Beide Apps können auch den Sprachdienst auf deinem eigenen SSH-Server nutzen."
       }
     ],
     multiHead: "Ein Bildschirm, mehrere aktive Shells",
@@ -229,11 +229,11 @@ export const de: Dict = {
   features: {
     metaTitle: "Funktionen | Mobile SSH",
     metaDescription:
-      "Mobile SSH mit Terminals, Chat für Programmieragenten, Dateiübertragungen, VPN-Einrichtung und Sitzungsmanagern sowie experimenteller Android-Sprachsteuerung und geplanten Prompt-Vorlagen.",
+      "Verbinde dich mit deinen Servern über SSH, entfernte Git-Werkzeuge, SFTP, VNC, VPN-Clients und Sitzungsmanager.",
     eyebrow: "Funktionsliste",
     h1: "Mobile-SSH-Funktionen",
     intro:
-      "Verbinde dich mit deinen Servern über SSH, entfernte Git-Werkzeuge, SFTP, VNC, VPN-Clients und Sitzungsmanager. Android bietet außerdem Chat mit Programmieragenten, eine geführte Cloud-VPN-Einrichtung sowie experimentelle Sprachsteuerung und geplante Prompts. Plattformspezifische Funktionen und Anforderungen sind unten gekennzeichnet.",
+      "Verbinde dich mit deinen Servern über SSH, entfernte Git-Werkzeuge, SFTP, VNC, VPN-Clients und Sitzungsmanager. Nutze Gemma 4 unter Android oder Apple Intelligence auf einem unterstützten iPhone. Beide Apps können auch den Sprachdienst auf deinem eigenen SSH-Server nutzen.",
     groups: [
       {
         title: "Plattformen",
@@ -280,13 +280,14 @@ export const de: Dict = {
         title: "Terminal",
         items: [
           "Terminalverhalten im Stil von VT100/xterm-256color mit 24-bit True Color und Kursivschrift – der Shell werden TERM=xterm-256color und COLORTERM=truecolor mitgeteilt",
-          "Wähle 1,000, 5,000, 10,000 oder 50,000 Verlaufszeilen; Standard sind 5,000. Android begrenzt zusätzlich den Speicher pro Bereich, sodass hohe Einstellungen weniger Zeilen behalten können; Änderungen gelten für neue Bereiche",
+          "Wähle 1,000, 5,000, 10,000 oder 50,000 Verlaufszeilen; Standard sind 5,000. Unter Android teilen sich SSH- und Direktverbindungen den Speicher für den Verlauf. Bei Platzmangel bleiben die neuesten Zeilen erhalten. Änderungen gelten für neue Bereiche.",
           "Suche im Terminal – den Scrollback und den sichtbaren Bildschirm durchsuchen und zwischen Treffern springen (Android und iOS)",
           "Shell-Integration (OSC 133): von Prompt zu Prompt springen, die vollständige Ausgabe eines Befehls auswählen – den Build-Fehler von vor 300 Zeilen, nicht nur den letzten – und benachrichtigt werden, wenn ein lang laufender Befehl fertig ist (Android und iOS)",
           "Inline-Bilder im Terminal über das Kitty-Grafikprotokoll, die Pinch-Zoom und Neuumbruch überstehen, statt zu verschwinden (Android und iOS)",
           "Die App zeichnet Block-, Braille- und Sextant-Mosaikglyphen selbst, sodass chafa, timg und ANSI-Kunst auf Android und iOS korrekt ins Raster passen",
           "Berührungen senden auf beiden Plattformen Mausklicks an Terminalprogramme mit Mausverfolgung, mit optionalem Ziehen; iOS bietet zusätzlich eine Einstellung, um stattdessen den Cursor zu platzieren",
-          "Die Bereichskopfzeile nennt das tatsächliche Arbeitsverzeichnis des Bereichs, bei tmux erfragt oder von der Shell über OSC 7 gemeldet (Android)",
+          "Unter iOS scrollst du in tmux per Wischgeste durch Vollbildprogramme, die Mauseingaben anfordern. Am Shell-Prompt öffnet die Geste den Kopiermodus von tmux.",
+          "Die Bereichskopfzeile nennt das tatsächliche Arbeitsverzeichnis des Bereichs, bei tmux erfragt oder von der Shell über OSC 7 gemeldet (Android / iOS)",
           "Zusatztastenreihe aus dreizehn Tasten – ESC, TAB, CTRL, Pfeile, Home, End, PgUp, PgDn, Tastaturumschaltung –, die statt zu scrollen in eine zweite Zeile umbricht und den Rest in ein Überlaufmenü faltet, sodass keine Taste außerhalb des Bildschirms landet",
           "Die Reihe auf Android und iOS anpassen: aus einer Palette von rund 45 Vorlagen hinzufügen, darunter F1–F12, Ctrl-Kombinationen und Symbole; entfernen, neu anordnen, ausblenden, eigene Escape-Sequenz-Tasten definieren und auf die Standardwerte zurücksetzen, mit Live-Vorschau",
           "Antippen für Fokus, optionales „Tippen zeigt Tastatur“, Aktionen Kopieren und Alles kopieren",
@@ -301,12 +302,12 @@ export const de: Dict = {
           "Die mitgelieferte Nerd Font stellt auf Android und iOS Powerline-, Starship-, Devicon- und Material-Design-Icon-Glyphen dar, die die Systemschrift sonst als leere Kästchen zeigen würde",
           "Breite CJK-, Emoji- und kombinierende Zeichen werden auf Android und iOS korrekt vermessen und gezeichnet, einschließlich Graphem-Cluster und Zero-Width-Joiner",
           "Konfigurierbare Terminalschrift (System-Monospace, JetBrains Mono oder Source Code Pro) und ANSI-Farbschema (Solarized, Gruvbox, Dracula, Nord) auf Android und iOS, live auf offene Panels angewendet",
-          "Passe die Terminalschriftgröße in den Einstellungen oder mit einer Zwei-Finger-Geste an. Android übernimmt für die Terminalfarben standardmäßig das App-Design; deaktiviere Terminal an App-Design anpassen, um ein festes Farbschema zu behalten",
+          "Passe die Terminalschriftgröße in den Einstellungen oder mit einer Zwei-Finger-Geste an. Unter Android und in neueren iOS-Betas folgen die Terminalfarben standardmäßig dem App-Design. Solarized wechselt zwischen heller und dunkler Palette. Schalte die Anpassung aus, um eine feste Palette zu verwenden.",
           "Durchsatz und Anzeigen hängender Verbindungen unterscheiden ausgelastete Befehle von fehlender Antwort; optionales Abdunkeln und Vibrieren",
           "Unter Android ist der Modus für langsame Verbindungen standardmäßig aktiv. Er verringert Verzögerungen beim Tippen. Große Ausgaben können länger dauern. Verbinde dich nach einer Änderung erneut",
           "Einstellungen steuern entfernte Meldungen, Befehlsabschlussalarme und entfernte Zwischenablageabfragen; Freigaben sind standardmäßig aus",
           "Terminalspiele können auf Android und iOS Wischgesten aktivieren, die Pfeiltasten senden; standardmäßig dienen Wischgesten weiterhin zum Scrollen",
-          "Unter Android kannst du in Obere Symbole Aktionen der Werkzeugleiste umordnen oder ausblenden und Verknüpfungen zu installierten Plugins hinzufügen. Suche und Remote-Desktop sind standardmäßig ausgeblendet. Im Vollbild wird die Werkzeugleiste standardmäßig verborgen, während Zusatztasten sichtbar bleiben; beides lässt sich getrennt einstellen"
+          "Unter Android kannst du in Obere Symbole Aktionen der Werkzeugleiste umordnen oder ausblenden und Verknüpfungen zu installierten Plugins hinzufügen. Suche und Remote-Desktop sind standardmäßig ausgeblendet. Unter Android und in neueren iOS-Betas kannst du die Werkzeugleiste und die Zusatztasten im Vollbild getrennt ausblenden. Standardmäßig verschwindet die Leiste und die Tasten bleiben sichtbar."
         ]
       },
       {
@@ -325,16 +326,18 @@ export const de: Dict = {
           "Die Agentenintegration läuft auf deinem Server. Android-Chat bietet die Installation von Lebenszyklus-Hooks für Claude Code oder Codex an; iOS bietet Agent-Hook installieren in den Einstellungen für Agentenmeldungen",
           "Eternal-Terminal-Transport (ET) für Sitzungen, die Netzwerkausfälle, Schlafmodus und IP-Wechsel überstehen, mit optionaler automatischer etserver-Einrichtung über SSH",
           "Tmux-Manager: Sitzungen, Fenster und Panels auflisten und wechseln – anhängen, umbenennen, erstellen, teilen, zoomen oder beenden, mit Sortierung nach Name/Datum und einem 🔔 für Agenten, die auf Eingabe warten",
-          "Unter Android kannst du tmux-Sitzungen mit einem Label versehen, ohne sie umzubenennen. Suche nach Namen oder Label",
+          "Gib einer tmux-Sitzung ein Label, ohne sie umzubenennen. Am selben tmux-Socket lassen sich unter Android und iOS dieselben Labels suchen.",
           "Eine Multiplexer-Schaltfläche öffnet tmux-, herdr- und Zellij-Manager; Herdr bietet Pane-Vorschau, Fokus und Antworten, Zellij aktive und beendete Sitzungen",
           "Durchsuche geladene tmux-, herdr- und Zellij-Sitzungen, Sockets, Fenster/Tabs und Bereiche; Treffer bleiben in ihrer übergeordneten Struktur sichtbar. Noch nicht geöffnete Zweige auf dem Server werden nicht durchsucht",
-          "Die tmux-Bereinigung unter Android entfernt übrig gebliebene Sockets gestoppter Server und vergisst gespeicherte Sockets, deren Dateien fehlen; Sockets eines lauschenden tmux-Servers bleiben erhalten"
+          "Die tmux-Bereinigung unter Android entfernt übrig gebliebene Sockets gestoppter Server und vergisst gespeicherte Sockets, deren Dateien fehlen; Sockets eines lauschenden tmux-Servers bleiben erhalten",
+          "Unter Android und in der privaten iOS-Beta übernimmt eine neue SSH-Shell keine wartenden Tastendrücke oder Einfügungen. Aktualisiere vor einem erneuten Wechsel die Sitzungsliste."
         ]
       },
       {
         title: "Dateien und Tunnel",
         items: [
           "SFTP-Browser mit zwei Panels für lokale und entfernte Dateien, mit einem Übertragungsprotokoll, das jede Übertragung zeigt und scrollt",
+          "Tippe unter iOS zur Ordnerwahl auf Mein Telefon. Gib mit Gehe zum Ordner… im Menü der Gegenseite einen Pfad ein. Ziehe zum Aktualisieren den jeweiligen Bereich nach unten",
           "Stelle Uploads und Downloads in die Warteschlange und teile Dateien mit Mobile SSH. Android nutzt das offene Terminal und kann Uploads nach einer erneuten Verbindung fortsetzen; Uploads der iOS-Teilen-Erweiterung gehen an den zuletzt erfolgreich verbundenen Server",
           "Läuft unter Android die Frist zum Öffnen eines SFTP-Uploadkanals ab, versucht es die App vor dem Schreiben der Daten noch einmal",
           "Rekursiver Ordner-Upload und -Download zwischen Telefon und entferntem Host",
@@ -362,6 +365,7 @@ export const de: Dict = {
         title: "Schlüssel und Sicherung",
         items: [
           "Erzeuge neue Ed25519- oder ECDSA-Schlüssel auf dem Gerät (auf Android auch RSA), mit optionaler Passphrase",
+          "Android und iOS akzeptieren private Schlüsseldateien bis 64 KiB. Unter iOS bleibt der vorhandene Schlüssel bei größeren Dateien erhalten",
           "Kopiere, teile oder speichere einen erzeugten öffentlichen Schlüssel für die authorized_keys des Servers",
           "Vollständige Backups enthalten auf beiden Plattformen Server, Zugangsdaten, App-Einstellungen, Sprache, Multiplexer-Sortierung und VPN-Profile; Android erhält verwaltete iOS-VPN-Profile beim erneuten Export eines Backups nicht",
           "Für kleineren Umfang ausgewählte Einträge oder nur Inventar exportieren; Vollbackup vorab prüfen und Zusammenführen oder Ersetzen wählen, optional mit Passphrase verschlüsselt",
@@ -382,6 +386,7 @@ export const de: Dict = {
         title: "Plugins",
         items: [
           "Durchsuche, suche, installiere und starte Katalog-Plugins. Android zeigt Aktualisieren auf an, wenn im ursprünglichen Katalog eine neuere kompatible Version verfügbar ist; Plugin-Einstellungen und Daten bleiben erhalten",
+          "iOS prüft Plugins vor Installation oder Update auf Kompatibilität. VPN Setup kann unter iOS keine Cloud-Server anlegen",
           "Unter Android muss jeder Suchbegriff im Namen, in der Beschreibung, der Kategorie oder der Kurz-ID des Plugins vorkommen. Auch die exakte vollständige ID wird erkannt",
           "Plugins werden bei Bedarf aus einem öffentlichen Katalog geladen und per SHA-256 verifiziert im app-privaten Speicher abgelegt",
           "Ein Plugin erklärt, was es braucht – SSH-Befehle, einen Tunnel, Speicher –, und die App verweigert alles, was es nicht angefordert hat",
@@ -397,7 +402,8 @@ export const de: Dict = {
           "VNC-Desktops durch SSH-Tunnel auf Android/iOS, ohne einen VNC-Port ins öffentliche Internet zu stellen",
           "Touch-Zeigersteuerung, Hardware-/Bildschirmtastatur, Zwischenablageaustausch und Desktopglocke",
           "Wähle Bildschirmvorgaben oder eigene Maße bei unterstützter VNC-Größenanpassung; nicht unterstützte Anfragen werden gemeldet",
-          "iOS unterstützt die Kontoanmeldung für die Mac-Bildschirmfreigabe mit von SSH getrennten Desktop-Zugangsdaten und verwendet deine gespeicherte Zusatztastenbelegung"
+          "iOS unterstützt die Kontoanmeldung für die Mac-Bildschirmfreigabe mit von SSH getrennten Desktop-Zugangsdaten und verwendet deine gespeicherte Zusatztastenbelegung",
+          "Unter Android hängen die verfügbaren VNC-Auflösungen vom Arbeitsspeicher ab. Ausgeblendete Desktops geben ihren Bildspeicher frei und bauen ihn bei der Rückkehr wieder auf"
         ]
       },
       {
@@ -436,7 +442,10 @@ export const de: Dict = {
           "Bei vorgelesenen Antworten siehst du die Tasten zum Anhalten, Fortsetzen, Wiederholen und Überspringen nur, wenn die jeweilige Aktion verfügbar ist",
           "Oder betreibe die Sprachfunktion auf deinem eigenen Linux-SSH-Server, mit Nachrichten- oder Live-Gesprächen und dem Server-Assistenten, Codex oder Claude; Terminaleingaben und Multiplexer-Änderungen müssen separat erlaubt werden",
           "Gemma benötigt ein unterstütztes 64-Bit-Smartphone und einen separaten Modelldownload von etwa 2.6–3.7 GB. Downloads über getaktete Verbindungen erfordern eine Bestätigung; ein WLAN-Download pausiert beim Wechsel zu einer getakteten Verbindung",
-          "Setze eine pausierte Unterhaltung über die Sprachseite, die Benachrichtigung oder die Wiedergabetaste am Headset fort. Eine Pause, die durch die Audioübernahme einer anderen App entsteht, endet, sobald deren Audio endet"
+          "Setze eine pausierte Unterhaltung über die Sprachseite, die Benachrichtigung oder die Wiedergabetaste am Headset fort. Eine Pause, die durch die Audioübernahme einer anderen App entsteht, endet, sobald deren Audio endet",
+          "Lass dir von Gemma deinen Entwurf vorlesen, den aktuellen tmux-Socket nennen oder die Ausgabe einer anderen Sitzung vorlesen, ohne die Sitzung zu wechseln",
+          "Falls der Sprachassistent die Eingabetaste zurückhält, wähle innerhalb einer Minute „Prüfen und senden“. Er prüft Agent, Terminal und Entwurf und sendet dann die Eingabetaste, ohne den Text erneut einzugeben",
+          "Nach fünf Minuten Inaktivität entlädt die App Gemma, bei Speicherbedarf von Android bereits nach einer Minute. Die nächste Anfrage lädt das Modell automatisch neu"
         ]
       },
       {
@@ -446,7 +455,10 @@ export const de: Dict = {
           "Formatierte Antworten enthalten kopierbaren Code, Tabellen, Aufgabenlisten und Links. Deine Prompts sind hervorgehoben und über Vorherige/Nächste erreichbar",
           "Ziehe die Bildlaufleiste oder tippe auf eine Markierung, um zu einem Prompt zurückzukehren. Text in Tabellen lässt sich auswählen und kopieren",
           "Chat und Terminaleingabe teilen einen Entwurf. Sende Prompts und hänge Dateien an, nachdem du die angebotenen Agent-Hooks installiert hast; eine Vertrauensfreigabe beim Anbieter oder ein Neuladen kann weiterhin nötig sein",
-          "Chat installiert ein kleines Hilfsprogramm auf dem Server und benötigt Python 3.8 oder neuer. Es startet den Programmieragenten niemals neu oder erstmalig"
+          "Chat installiert ein kleines Hilfsprogramm auf dem Server und benötigt Python 3.8 oder neuer. Es startet den Programmieragenten niemals neu oder erstmalig",
+          "Merke bis zu 16 Anfragen pro Bereich vor, während der Agent arbeitet oder auf eine Freigabe wartet. Chat sendet sie der Reihe nach in der ursprünglichen Unterhaltung",
+          "Ein Gesprächswechsel oder Verbindungsabbruch pausiert den Versand. Prüfe vor dem Fortsetzen die Unterhaltung und entferne Anfragen mit unklarem Versandstatus. Das Schließen des Bereichs oder Beenden der App leert die Warteschlange",
+          "Beim Öffnen von Chat oder Sprachassistent gelangen verspätete Tastaturkorrekturen nicht mehr ins Terminal"
         ]
       },
       {
@@ -457,6 +469,15 @@ export const de: Dict = {
           "Ausführungen sind ausschließlich lesend und benötigen Python 3.8 oder neuer, cron und einen angemeldeten Agenten auf dem Server. Die App installiert ein Hilfsprogramm und einen crontab-Eintrag",
           "Synchronisiere Vorlagen und Ergebnisse über SSH, prüfe Ausgabe und Status oder wähle Jetzt ausführen, Pausieren und Vom Server entfernen. Ein heruntergeladenes Gemma-Modell kann einen Prompt entwerfen oder überarbeiten",
           "Vorlagen sind auf dem Smartphone verschlüsselt und von Sicherungen ausgeschlossen. Das Deaktivieren der Funktion stoppt keine Serverzeitpläne; entferne diese zuerst vom Server"
+        ]
+      },
+      {
+        title: "Sprachassistent (iOS)",
+        items: [
+          "SSH-Sprachdienst · Nutzt den Mobile SSH-Sprachdienst auf dem Server dieses Terminals. Wenn aktiviert, kann der Assistent das aktuelle Terminal lesen, in dieser Version jedoch keine Befehle eingeben oder den Server wechseln.",
+          "Auf diesem Gerät · Ab iOS 26 kann Apple Intelligence nach dem Modell-Download in unterstützten Sprachen lokal antworten. Stoppe die Ausgabe jederzeit. Folgefragen können bis zu sechs abgeschlossene Frage-Antwort-Paare berücksichtigen.",
+          "Offline-Assistenten fragen · Siri kann den Assistenten öffnen. Die separate Aktion für Offline-Fragen hat keinen Terminalzugriff. Siri kann Sprache online verarbeiten.",
+          "Private TestFlight-Beta · Terminalausgabe anzeigen → Vorlesen. Lies oder markiere den zuletzt sichtbaren Text ohne Sprachmodell oder Sprachserver. Öffne den Assistenten nach dem Wiederverbinden erneut."
         ]
       }
     ],
@@ -495,11 +516,11 @@ export const de: Dict = {
       },
       {
         need: "Mobile Terminalsteuerung",
-        mobileSsh: "Zusatztasten, Raster, Vollbild, Zwei-Finger-Zoom, Zwischenablagefunktionen und externe Tastaturen. Android lässt Zusatztasten im Vollbild standardmäßig sichtbar. Unter iOS lässt sich Diktat & Vorschläge für direkte Eingabe deaktivieren.",
+        mobileSsh: "Zoome mit zwei Fingern oder nutze eine externe Tastatur. Unter Android und in neueren iOS-Betas kannst du im Vollbild Symbolleiste und Zusatztasten getrennt ausblenden.",
         termux: "Mächtige Terminalumgebung; das Verhalten hängt von installierten Werkzeugen und Konfiguration ab.",
         termius: "Mobile-Tastaturzusatz, Gesten, Tabs, Autovervollständigung, Snippets und feinpolierte Terminal-UX.",
         connectbot: "Strg, Esc und Pfeiltasten eingeblendet lassen.",
-        serverbox: "Bildschirmtasten und tmux-Steuerung.",
+        serverbox: "Tippe zweimal auf eine Modifikatortaste, um sie festzustellen. Die Länge des Scrollpuffers ist einstellbar.",
         blink: "Tasten neu belegen und Tastenkürzel anpassen."
       },
       {
@@ -508,12 +529,12 @@ export const de: Dict = {
         termux: "Kommandozeilenwerkzeuge wie scp, sftp, rsync oder installierte Dateitools verwenden.",
         termius: "Eingebautes SFTP sowie Host-/Schlüsselverwaltung.",
         connectbot: "Dateien mit ZMODEM über SSH senden und empfangen.",
-        serverbox: "Dateien über SFTP oder SCP durchsuchen und bearbeiten.",
+        serverbox: "Füge ein Bild ein, um es hochzuladen und seinen Pfad einzusetzen, oder durchsuche Dateien per SFTP.",
         blink: "SFTP in der Dateien-App nutzen oder scp ausführen."
       },
       {
         need: "Multi-Session-Arbeit",
-        mobileSsh: "Bis zu acht SSH-Sitzungen im Raster. Tippe unter Android im Querformat auf einen Servernamen, um die Sitzung zu wechseln oder zwei Sitzungen nebeneinander zu vergleichen. Suche nach tmux-Sitzungen anhand von Namen oder Labels.",
+        mobileSsh: "Bis zu acht Bereiche. Unter Android kannst du Sitzungen im Querformat vergleichen. Beim SSH-Neuaufbau verwerfen Android und private iOS-Betas ausstehende Tasteneingaben.",
         termux: "Multiplexer wie tmux innerhalb von Termux oder in entfernten Shells verwenden.",
         termius: "Tabs und Split-View-artige Workflows, je nach Plattform und Tarif.",
         connectbot: "Zwischen offenen Terminals wechseln.",
@@ -522,7 +543,7 @@ export const de: Dict = {
       },
       {
         need: "Datenmodell",
-        mobileSsh: "Profile, Zugangsdaten, Host-Vertrauen und Einstellungen auf dem Gerät; optionale portable Inventar- und Einstellungsbackups. Android enthält VPN-Profile; SSH-Vertrauen bleibt pro Gerät.",
+        mobileSsh: "Profile und Zugangsdaten liegen auf dem Gerät. Beide Apps sichern auf Wunsch Einstellungen und VPN-Profile. Die Vertrauensliste für SSH-Hosts bleibt lokal.",
         termux: "Linux-ähnliches Dateisystem und Pakete innerhalb der Termux-App.",
         termius: "Verschlüsselte Tresore für Hosts, Schlüssel, Snippets, Forwarding-Regeln, Known Hosts und Team-Sharing.",
         connectbot: "Lokale Hosteinstellungen können ins Android-Backup einfließen.",
@@ -557,8 +578,8 @@ export const de: Dict = {
     hardwareHeading: "Serielle Terminals für Android",
     alternatives: {
       connectbot: "Bei Netzwechseln hält ConnectBot auf Android Sitzungen mit Mosh offen. Mobile SSH bietet dafür Eternal Terminal. Beide benötigen die passende Serversoftware.",
-      serverbox: "ServerBox vereint CPU- und Speicherdiagramme, Docker-Protokolle, SSH und SFTP. In Mobile SSH kannst du zwischen aktiven Terminals wechseln und auf Android tmux-Sitzungen nach Label suchen.",
-      blink: "Blink Shell verbindet auf iPhone und iPad SSH und Mosh mit lokalen Unix-Werkzeugen und SFTP in der Dateien-App. Mobile SSH hat einen SFTP-Browser mit zwei Bereichen.",
+      serverbox: "ServerBox bietet Überwachung, Docker und Steuerelemente für tmux-Bereiche. In Mobile SSH teilen sich Android und neuere iOS-Betas die durchsuchbaren Sitzungslabels, wenn sie denselben tmux-Socket verwenden.",
+      blink: "Blink Shell synchronisiert SFTP-Orte mit der Dateien-App auf iPhone und iPad. In neueren Betas von Mobile SSH kannst du einen der beiden SFTP-Bereiche zum Aktualisieren nach unten ziehen.",
       serialUsb: "Für einen per USB angeschlossenen Mikrocontroller bietet Serial USB Terminal eine zeilenorientierte Konsole. Mobile SSH unterstützt auf Android auch USB/UART mit einstellbarer Baudrate, Parität und Stoppbits.",
       serialBluetooth: "Mobile SSH unterstützt unter Android gekoppelte Bluetooth-Classic-Geräte mit SPP. Prüfe bei BLE UART, ob Serial Bluetooth Terminal deinen Adapter unterstützt."
     },
@@ -587,7 +608,8 @@ export const de: Dict = {
       { category: "Verbindung", feature: "Optionen für langsame Verbindungen", mobile: "Modus für langsame Verbindungen (unter Android standardmäßig aktiv)", termux: "ssh -C / Mosh", termius: "Mosh", connectbot: "Mosh", serverbox: "Mosh", blink: "Mosh" },
       { category: "Terminal",          feature: "SSH-Terminal",                                      mobile: "yes",      termux: "über OpenSSH",    termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
       { category: "Terminal",          feature: "xterm-256color-Emulation",                          mobile: "yes",      termux: "yes",            termius: "yes", connectbot: "yes", serverbox: "xterm_plus", blink: "yes" },
-      { category: "Terminal",          feature: "Konfigurierbarer Scrollback (1k–50k Zeilen)",       mobile: "yes",      termux: "konfigurierbar", termius: "teilweise", connectbot: "konfigurierbar", serverbox: "Nicht dokumentiert", blink: "Nicht dokumentiert" },
+      { category: "Terminal",          feature: "Konfigurierbarer Scrollback (1k–50k Zeilen)",       mobile: "konfigurierbar · Gemeinsames Speicherlimit unter Android",      termux: "konfigurierbar", termius: "teilweise", connectbot: "konfigurierbar", serverbox: "konfigurierbar", blink: "Nicht dokumentiert" },
+      { category: "Terminal", feature: "Terminalausgabe vorlesen", mobile: "Gemma (Android) · private iOS-Beta", termux: "termux-tts-speak", termius: "Nicht dokumentiert", connectbot: "Nicht dokumentiert", serverbox: "Screenreader", blink: "Nicht dokumentiert" },
       { category: "Terminal",          feature: "Suche im Terminal (Scrollback)",                mobile: "yes",      termux: "no",             termius: "no", connectbot: "teilweise", serverbox: "Nicht dokumentiert", blink: "Nicht dokumentiert" },
       { category: "Terminal",          feature: "Zusatztastenreihe (ESC/TAB/CTRL/…)",                mobile: "yes",      termux: "yes",            termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
       { category: "Terminal",          feature: "Pinch-to-Zoom-Textgröße",                           mobile: "yes",      termux: "yes",            termius: "yes", connectbot: "yes", serverbox: "Nicht dokumentiert", blink: "yes" },
@@ -605,6 +627,7 @@ export const de: Dict = {
       { category: "Sitzungen",         feature: "tmux-taugliches Scrollen",                          mobile: "yes",      termux: "yes",            termius: "no", connectbot: "Nicht dokumentiert", serverbox: "teilweise", blink: "tmux (mouse on)" },
       { category: "Sitzungen",         feature: "tmux-Reattach-Hinweise beim Reconnect",             mobile: "yes",      termux: "no",             termius: "no", connectbot: "Nicht dokumentiert", serverbox: "Automatisch anhängen", blink: "tmux attach" },
       { category: "Sitzungen",         feature: "Agenten-Benachrichtigungen (Claude Code / Codex)",  mobile: "yes",      termux: "no",             termius: "no", connectbot: "Nicht dokumentiert", serverbox: "OSC 7501", blink: "Nicht dokumentiert" },
+      { category: "Sitzungen", feature: "Folgeprompts im Chat für Claude Code oder Codex einreihen", mobile: "Android · 16 je Bereich", termux: "Nicht dokumentiert", termius: "Nicht dokumentiert", connectbot: "Nicht dokumentiert", serverbox: "Nicht dokumentiert", blink: "Nicht dokumentiert" },
       { category: "Sitzungen",         feature: "Dauerhafte Benachrichtigung mit Sitzungsliste",     mobile: "Android",  termux: "teilweise",      termius: "no", connectbot: "Android", serverbox: "Android", blink: "Nicht dokumentiert" },
       { category: "Sitzungen",         feature: "Vordergrunddienst & Wake Lock",                     mobile: "Android",  termux: "yes",            termius: "teilweise", connectbot: "Android", serverbox: "Android", blink: "Nicht dokumentiert" },
       { category: "Sitzungen",         feature: "Auto-Reconnect mit Backoff",                        mobile: "yes",      termux: "über autossh",   termius: "yes", connectbot: "Automatisch neu verbinden", serverbox: "Automatisch neu verbinden", blink: "Nicht dokumentiert" },
@@ -626,13 +649,13 @@ export const de: Dict = {
       { category: "Sicherung",         feature: "Kein Konto erforderlich",                           mobile: "yes",      termux: "yes",            termius: "teilweise", connectbot: "yes", serverbox: "yes", blink: "yes" },
       { category: "Datenschutz & Kosten", feature: "SSH, SFTP und lokale Portweiterleitung kostenlos",                              mobile: "yes",      termux: "OpenSSH",            termius: "Starter", connectbot: "SSH + Tunnel", serverbox: "yes", blink: "Gratis testen" },
       { category: "Datenschutz & Kosten", feature: "Keine Werbung",                                  mobile: "yes",      termux: "yes",            termius: "yes", connectbot: "yes", serverbox: "yes", blink: "Nicht dokumentiert" },
-      { category: "Datenschutz & Kosten", feature: "Analyse-Opt-out",                                mobile: "yes",  termux: "keine Analyse",  termius: "teilweise", connectbot: "keine Analyse", serverbox: "yes", blink: "Nicht dokumentiert" },
-      { category: "Datenschutz & Kosten", feature: "Nur lokale Daten (keine Cloud-Synchronisation)", mobile: "yes",      termux: "yes",            termius: "Starter", connectbot: "yes", serverbox: "Optionaler Abgleich", blink: "Optionaler Abgleich" },
-      { category: "Datenschutz & Kosten", feature: "Sicherer Bildschirm (Bildschirmerfassung blockieren)",   mobile: "yes",  termux: "no",             termius: "no", connectbot: "Nicht dokumentiert", serverbox: "Nicht dokumentiert", blink: "Nicht dokumentiert" },
+      { category: "Datenschutz & Kosten", feature: "Analyse-Opt-out",                                mobile: "yes",  termux: "keine Analyse",  termius: "teilweise", connectbot: "GitHub · keine Analyse", serverbox: "yes", blink: "Nicht dokumentiert" },
+      { category: "Datenschutz & Kosten", feature: "Nur lokale Daten (keine Cloud-Synchronisation)", mobile: "yes",      termux: "yes",            termius: "Starter", connectbot: "Sicherung (Android)", serverbox: "Optionaler Abgleich", blink: "Optionaler Abgleich" },
+      { category: "Datenschutz & Kosten", feature: "Sicherer Bildschirm (Bildschirmerfassung blockieren)",   mobile: "Android · iOS (Aufnahme und Spiegelung)",  termux: "no",             termius: "no", connectbot: "Nicht dokumentiert", serverbox: "Nicht dokumentiert", blink: "Nicht dokumentiert" },
       { category: "Sitzungen",         feature: "Eternal Terminal (ausfallsichere Sitzungen)",       mobile: "yes",      termux: "über CLI",        termius: "no", connectbot: "Nicht dokumentiert", serverbox: "Nicht dokumentiert", blink: "Nicht dokumentiert" },
       { category: "Sitzungen",         feature: "Automatische etserver-Installation über SSH",       mobile: "yes",      termux: "no",             termius: "no", connectbot: "Nicht dokumentiert", serverbox: "Nicht dokumentiert", blink: "Nicht dokumentiert" },
       { category: "Sitzungen",         feature: "tmux-Sitzungsmanager",                              mobile: "yes",      termux: "über CLI",        termius: "no", connectbot: "über CLI", serverbox: "yes", blink: "über CLI" },
-      { category: "Sitzungen", feature: "Durchsuchbare Labels für tmux-Sitzungen", mobile: "Android", termux: "Nicht dokumentiert", termius: "Nicht dokumentiert", connectbot: "Nicht dokumentiert", serverbox: "Nicht dokumentiert", blink: "Nicht dokumentiert" },
+      { category: "Sitzungen", feature: "Durchsuchbare Labels für tmux-Sitzungen", mobile: "Android · iOS (TestFlight)", termux: "Nicht dokumentiert", termius: "Nicht dokumentiert", connectbot: "Nicht dokumentiert", serverbox: "Nicht dokumentiert", blink: "Nicht dokumentiert" },
       { category: "Sitzungen",         feature: "herdr- und Zellij-Sitzungsmanager",                 mobile: "yes"    ,  termux: "über CLI",        termius: "no", connectbot: "über CLI", serverbox: "über CLI", blink: "über CLI" },
       { category: "Sitzungen",         feature: "Ein-Tipp-Antworten an einen blockierten Agenten",   mobile: "yes",      termux: "no",             termius: "no", connectbot: "Nicht dokumentiert", serverbox: "Nicht dokumentiert", blink: "Nicht dokumentiert" },
       { category: "Plugins",           feature: "Plugin-Unterstützung",                              mobile: "yes",      termux: "über Pakete",     termius: "no", connectbot: "Nicht dokumentiert", serverbox: "yes", blink: "Nicht dokumentiert" },
@@ -640,9 +663,10 @@ export const de: Dict = {
     ],
     agentAppsHeading: "Mobile SSH vs. KI-Coding-Agenten-Apps",
     agentAppsIntro:
-      "Mobile SSH verbindet sich über SSH direkt mit deinem Server. Unter Android kannst du in Chat die Bildlaufleiste ziehen, um zu einer früheren Eingabe für Claude Code oder Codex zu springen. Markiere Text in einer Tabelle, um ihn zu kopieren. Im tmux-Manager findest du Sitzungen nach Namen oder Label.",
+      "Mobile SSH verbindet sich direkt über SSH. Android und iOS nutzen dieselben tmux-Sitzungslabels, wenn Server und Socket übereinstimmen. Im Android-Chat kannst du weitere Anfragen vormerken, während Claude Code oder Codex arbeitet oder auf eine Freigabe wartet. Chat sendet sie der Reihe nach an die ursprüngliche Unterhaltung. Bei einem Wechsel der Unterhaltung oder einem Verbindungsabbruch pausiert die Warteschlange.",
     agentAppsRows: [
       { feature: "Agentenchat oder Live-Protokoll", mobile: "Android · Claude Code, Codex", cursor: "yes", copilot: "yes", chatgpt: "yes", claude: "yes", onepilot: "yes", happy: "yes", moshi: "Pro", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "Folgeanfragen vormerken, während der Agent arbeitet", mobile: "Android · 16 pro Bereich", cursor: "Grok Build TUI", copilot: "Copilot CLI", chatgpt: "Codex Remote", claude: "claude.ai/code", onepilot: "Nicht dokumentiert", happy: "Happy Agent", moshi: "Cursor CLI · Pro", orca: "Chat", t3code: "yes", paseo: "yes" },
       { feature: "Unterstützt mehrere Programmieragenten", mobile: "yes", cursor: "Grok Build", copilot: "Copilot, Claude, Codex", chatgpt: "nur Codex", claude: "nur Claude Code", onepilot: "yes", happy: "Claude Code, Codex, Gemini, Grok + ACP", moshi: "yes", orca: "yes", t3code: "Unterstützte Anbieter", paseo: "Unterstützte Anbieter + ACP" },
       { feature: "Läuft auf deinem eigenen Rechner (nicht in einer Anbieter-Cloud)", mobile: "yes", cursor: "Grok Build TUI", copilot: "Copilot CLI", chatgpt: "Codex Remote", claude: "Remote Control", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
       { feature: "Direktes SSH – kein Cloud-Relay", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "yes", orca: "no", t3code: "Nur auf dem Computer", paseo: "Nur auf dem Computer/per CLI" },
@@ -661,7 +685,7 @@ export const de: Dict = {
     ],
     agentAppsNote:
       "Chat erfordert Python ab Version 3.8 auf dem Server. Zum Senden von Nachrichten oder Dateien brauchst du zusätzlich Agenten-Hooks. Happy, Orca, T3 Code und Paseo verbinden sich mit einer Begleitsoftware. Mit ChatGPT (Codex Remote) und Claude (Remote Control) kannst du den jeweiligen Agenten auf deinem Rechner steuern.",
-    agentAppsSourcesNote: "Grok Build (Cursor) erfordert einen Tarif mit Cloud Agents. Mit Remote Control können Werkzeuge auf deinem Rechner laufen. In GitHub Mobile kannst du Anfragen aus einer lokalen Copilot CLI-Sitzung genehmigen. Je nach Organisationsrichtlinien unterstützen kostenpflichtige Copilot-Tarife Aufgaben in der Cloud, selbst gehostete GitHub Actions-Runner und Vorabversionen von Claude und Codex. Moshi nennt auf Google Play SFTP und beschreibt in der Dokumentation Uploads per SCP. Die Agentenanbieter können zusätzliche Gebühren erheben. Geprüft am 26.12.2026.",
+    agentAppsSourcesNote: "Grok Build (Cursor) erfordert einen Tarif mit Cloud Agents. Mit Remote Control können Werkzeuge auf deinem Rechner laufen. In GitHub Mobile kannst du Anfragen aus einer lokalen Copilot CLI-Sitzung genehmigen. Je nach Organisationsrichtlinien unterstützen kostenpflichtige Copilot-Tarife Aufgaben in der Cloud, selbst gehostete GitHub Actions-Runner und Vorabversionen von Claude und Codex. Moshi nennt auf Google Play SFTP und beschreibt in der Dokumentation Uploads per SCP. Die Agentenanbieter können zusätzliche Gebühren erheben. Geprüft am 31.12.2026.",
   },
   privacy: {
     metaTitle: "Datenschutzerklärung | Mobile SSH",
@@ -670,20 +694,20 @@ export const de: Dict = {
     eyebrow: "Datenschutz",
     h1: "Datenschutzerklärung",
     intro:
-      "Mobile SSH speichert seine Konfiguration auf deinem Gerät und verbindet mit gewählten Servern und Diensten. Kein Mobile-SSH-Konto und keine Cloud-Synchronisierung nötig. Optionale Android-VPN-Clients leiten ausgewählten Geräteverkehr durch deine Server. Unter Android kann der experimentelle Sprachassistent ein Sprachmodell auf deinem Telefon ausführen, und experimentelle Prompt-Vorlagen können zeitgesteuert auf deinen eigenen Servern laufen; beides bleibt aus, bis du es einschaltest.",
+      "Mobile SSH speichert seine Konfiguration auf deinem Gerät und verbindet mit gewählten Servern und Diensten. Kein Mobile-SSH-Konto und keine Cloud-Synchronisierung nötig. Optionale VPN-Clients unter Android und iOS leiten ausgewählten Geräteverkehr durch deine Server. Unter Android kann der experimentelle Sprachassistent ein Sprachmodell auf deinem Telefon ausführen, und experimentelle Prompt-Vorlagen können zeitgesteuert auf deinen eigenen Servern laufen; beides bleibt aus, bis du es einschaltest.",
     sections: [
       {
         heading: "Auf deinem Gerät gespeicherte Informationen",
-        body: "Gespeicherte Daten umfassen Serverprofile, Zugangsdaten, private Schlüssel, Host-Identitäten, Sprungserver, Tunnelregeln, Sitzungsstände, Anmeldeverlauf, Dateipfade, Ordnerberechtigungen und App-Einstellungen. Android speichert auch VPN-/Proxykonfigurationen samt Geheimnissen. iOS nutzt für Geheimnisse die Keychain. Android verschlüsselt das Inventar mit einem Keystore-geschützten Schlüssel, kann es bei nicht verfügbarer Verschlüsselung aber im Klartext speichern; die Speicherung von WireGuard-, Shadowsocks- und OpenVPN-Profilen erfordert Verschlüsselung. Android-Cloudbackup ist deaktiviert. Optionale Debugprotokolle bleiben lokal. Android speichert außerdem Prompt-Vorlagen und Entwürfe (verschlüsselt), zuletzt geladene Chat-Seiten von Coding-Agenten und Ergebnisse von Prompt-Läufen (bis zu 30 Tage, nicht in Backups), Lesezeichen und Verlauf des In-App-Browsers, Cloud-Zugangsdaten, die sich die VPN-Einrichtung merken soll (Keystore-verschlüsselt, nie an Plugins weitergegeben), sowie heruntergeladene Sprachmodelle."
+        body: "Gespeicherte Daten umfassen Serverprofile, Zugangsdaten, private Schlüssel, Host-Identitäten, Sprungserver, Tunnelregeln, Sitzungsstände, Anmeldeverlauf, Dateipfade, Ordnerberechtigungen und App-Einstellungen. Android und iOS speichern auch VPN-/Proxykonfigurationen samt Geheimnissen. iOS nutzt für Geheimnisse die Keychain. Android verschlüsselt das Inventar mit einem Keystore-geschützten Schlüssel, kann es bei nicht verfügbarer Verschlüsselung aber im Klartext speichern; die Speicherung von WireGuard-, Shadowsocks- und OpenVPN-Profilen erfordert Verschlüsselung. Android-Cloudbackup ist deaktiviert. Optionale Debugprotokolle bleiben lokal. Android speichert außerdem Prompt-Vorlagen und Entwürfe (verschlüsselt), zuletzt geladene Chat-Seiten von Coding-Agenten und Ergebnisse von Prompt-Läufen (bis zu 30 Tage, nicht in Backups), Lesezeichen und Verlauf des In-App-Browsers, Cloud-Zugangsdaten, die sich die VPN-Einrichtung merken soll (Keystore-verschlüsselt, nie an Plugins weitergegeben), sowie heruntergeladene Sprachmodelle."
       },
       {
         heading: "Über das Netzwerk gesendete Informationen",
-        body: "SSH-Anmeldung geht nach Identitätsprüfung an konfigurierte Server und Sprungserver. Terminal-, SFTP-, VNC- und Weiterleitungsverkehr geht an gewählte Ziele. Pluginkataloge und Downloads kontaktieren konfigurierte Quellen. Android-VPN-/Proxyprofile leiten Verkehr anderer Apps und DNS gemäß gewählten Routen über SSH-, WireGuard-, Shadowsocks- oder OpenVPN-Server. Dieser Verkehr geht nicht an Mobile-SSH-Analyse oder Cloudspeicher. Wenn du für ein Sprachmodell auf dem Gerät auf Herunterladen tippst, lädt die App die Datei von Hugging Face; Hugging Face erhält eine gewöhnliche Download-Anfrage, nicht deine Stimme, Server oder Zugangsdaten. Mit dem optionalen Plugin VPN-Einrichtung verwendet die App deine eingegebenen Cloud-Zugangsdaten, um Anfragen zum Erstellen, Prüfen oder Löschen von Servern direkt vom Telefon an den gewählten Cloud-Anbieter zu senden."
+        body: "SSH-Anmeldung geht nach Identitätsprüfung an konfigurierte Server und Sprungserver. Terminal-, SFTP-, VNC- und Weiterleitungsverkehr geht an gewählte Ziele. Pluginkataloge und Downloads kontaktieren konfigurierte Quellen. VPN- und Proxyprofile auf Android und iOS leiten Verkehr anderer Apps und DNS gemäß gewählten Routen über SSH-, WireGuard-, Shadowsocks- oder OpenVPN-Server. Dieser Verkehr geht nicht an Mobile-SSH-Analyse oder Cloudspeicher. Wenn du für ein Sprachmodell auf dem Gerät auf Herunterladen tippst, lädt die App die Datei von Hugging Face; Hugging Face erhält eine gewöhnliche Download-Anfrage, nicht deine Stimme, Server oder Zugangsdaten. Mit dem optionalen Plugin VPN-Einrichtung verwendet die App deine eingegebenen Cloud-Zugangsdaten, um Anfragen zum Erstellen, Prüfen oder Löschen von Servern direkt vom Telefon an den gewählten Cloud-Anbieter zu senden."
       },
       { heading: "Direktverbindungen (Android)", body: "Telnet überträgt Passwörter und Daten unverschlüsselt. Verwende es nur in einem vertrauenswürdigen Netzwerk. Gespeicherte SSH-Zugangsdaten bleiben getrennt." },
       { heading: "Sprachassistent unter Android (experimentell)", body: "Der Sprachassistent ist experimentell und standardmäßig aus; er tut nichts, bis du ihn in den Einstellungen aktivierst. Das Mikrofon nimmt nur auf, während ein von dir gestartetes Gespräch läuft, während du eine Mikrofontaste gedrückt hältst oder während du ein Stimmprofil aufnimmst; Android zeigt eine Benachrichtigung, solange ein Gespräch zuhören kann. Mit Gemma auf diesem Telefon wird Sprache auf dem Gerät erkannt und beantwortet: Audio und Transkripte gehen weder an Mobile SSH noch an einen Sprachserver oder an Google. Befehle, die Gemma vorschlägt, laufen nur auf dem Server, den das Gespräch steuert, und erst nach deiner Bestätigung, außer einer kurzen Liste rein lesender Prüfungen. Einen Prompt, den du für Claude Code oder Codex diktierst, tippt die App erst in diesen Agenten auf deinem Server, nachdem du ihn bestätigt oder auf Senden getippt hast; der Agent behandelt ihn dann wie einen in seinem Terminal getippten Prompt und sendet ihn unter deinem Konto an seinen Anbieter. Antworten werden mit auf deinem Telefon installierten Text-to-Speech-Stimmen gesprochen; fehlt eine, kann die App die Sprachausgabe deines Telefons bitten, sie herunterzuladen. Mit einem eigenen Sprachserver gehen Audio, Transkripte und Antworten an diesen Server: über deine SSH-Verbindung, wenn die App ihn auf einem deiner gespeicherten Server eingerichtet hat, oder über eine verschlüsselte Verbindung (wss), wenn du die Adresse eines eigenen Sprachservers eingibst. Dieser Server kann sie an dort konfigurierte Sprach- oder KI-Anbieter zu deren Bedingungen senden. Wenn du ElevenLabs-Sprache nutzt, holt das Telefon mit dem im ElevenLabs-Plugin gespeicherten API-Schlüssel ein Einmal-Token von ElevenLabs und gibt nur dieses Token an deinen Sprachserver weiter, der den Antworttext zum Sprechen an ElevenLabs sendet. Androids Spracherkennung und die Spracheingabe der Tastatur übernimmt der Sprachdienst deines Telefons, der Onlinedienste nutzen kann. Ein Stimmprofil für den Stimmabgleich geht nur an deinen Sprachserver und wird dort gespeichert. Sprachaudio geht nie an die Analyse; Debugaufnahmen enthalten es nur, wenn du das separat einschaltest." },
       { heading: "Prompt-Vorlagen unter Android (experimentell)", body: "Prompt-Vorlagen sind eine experimentelle Funktion, die aus bleibt, bis du sie in den Einstellungen einschaltest. Vorlagen werden verschlüsselt auf dem Telefon gespeichert und sind nicht in Backups enthalten. Hat ein gespeicherter Server Vorlagen, installiert die App ein kleines Hilfsprogramm in deinem Home-Ordner auf diesem Server und fügt deiner Benutzer-Crontab eine markierte Zeile hinzu, die es jede Minute startet. Das Hilfsprogramm bewahrt Kopien der Vorlagen und ihrer Ergebnisse auf dem Server auf und führt sie mit dem dort bereits installierten und angemeldeten Kommandozeilenwerkzeug Claude Code oder Codex aus; dieses Werkzeug sendet den Prompt und die gelesenen Dateien unter deinem Konto und zu den Bedingungen seines Anbieters an diesen Anbieter. Läufe sind rein lesend. Das Telefon gleicht Vorlagen beim Verbinden über SSH ab, liest Ergebnisse und speichert sie bis zu 30 Tage verschlüsselt. Vorlagen mit Gemma zu schreiben oder zu überarbeiten geschieht auf dem Telefon. „Vom Server entfernen“ löscht das Hilfsprogramm und seine Crontab-Zeile und kann auch die auf dem Server gespeicherten Vorlagen und den Laufverlauf löschen. Mobile SSH erhält weder deine Vorlagen noch Prompts oder Ergebnisse." },
-      { heading: "Chat mit Coding-Agenten unter Android", body: "Um Unterhaltungen von Claude Code oder Codex anzuzeigen, lädt die App ein kleines Hilfsprogramm auf deinen Server und liest dort über SSH die Sitzungsdateien der Agenten. Das Hilfsprogramm kann Unterhaltungsseiten in deinem Home-Ordner zwischenspeichern, und das Telefon behält zuletzt geladene Seiten bis zu 30 Tage im privaten App-Speicher, ohne Backup. Wenn du Agent-Hooks installierst, fügt das Hilfsprogramm Mobile-SSH-Einträge zu den Hook-Einstellungen der Agenten auf diesem Server hinzu. Text, den du aus dem Chat sendest, geht an diesen Agenten auf deinem Server, der ihn wie einen im Terminal getippten Prompt behandelt." },
+      { heading: "Chat mit Coding-Agenten unter Android", body: "Um Unterhaltungen von Claude Code oder Codex anzuzeigen, lädt die App ein kleines Hilfsprogramm auf deinen Server und liest dort über SSH die Sitzungsdateien der Agenten. Das Hilfsprogramm kann Unterhaltungsseiten in deinem Home-Ordner zwischenspeichern, und das Telefon behält zuletzt geladene Seiten bis zu 30 Tage im privaten App-Speicher, ohne Backup. Wenn du Agent-Hooks installierst, fügt das Hilfsprogramm Mobile-SSH-Einträge zu den Hook-Einstellungen der Agenten auf diesem Server hinzu. Text, den du aus dem Chat sendest, geht an diesen Agenten auf deinem Server, der ihn wie einen im Terminal getippten Prompt behandelt. Nachrichten warten im Arbeitsspeicher des Bereichs, bis sie gesendet oder entfernt werden. Beim Schließen des Bereichs wird die Warteschlange geleert." },
       { heading: "Cloud-VPN-Einrichtung unter Android", body: "Das optionale Plugin VPN-Einrichtung erstellt einen WireGuard-Server in einem Cloud-Konto, das dir gehört. Deine eingegebenen Zugangsdaten nutzt die App selbst, um ausschließlich Anfragen an diesen Anbieter zu signieren; Plugins erhalten sie nicht. Wenn du sie speichern lässt, liegen sie mit Android-Keystore-Verschlüsselung auf diesem Gerät. Server, Konfiguration und alle Kosten gehören zu deinem Cloud-Konto, bis du sie löschst. Eine exportierte Client-Konfiguration oder ein QR-Code enthält einen privaten Schlüssel." },
       {
         heading: "Dateiübertragung und Speicherzugriff",
@@ -693,15 +717,16 @@ export const de: Dict = {
         heading: "Logs und Fehlerbehebung",
         body: "Anmeldeversuche werden beim Verbinden lokal erfasst. Debugaufnahme ist optional: Android warnt, dass Terminaldiagnosen jede getippte Taste einschließlich Passwörtern enthalten, und exportiert ein Archiv. iOS-Logs enthalten Verbindungsadressen, Fehler, Wiederverbindungen, Netzwerkwechsel und tmux-Diagnosen. Prüfe Logs vor dem Teilen; sie können Serverdetails und unter Android eingegebene Geheimnisse offenlegen."
       },
-      { heading: "Nutzungsanalyse", body: "Wenn die Analyse aktiviert ist, sendet Mobile SSH Funktionsinteraktionen (einschließlich VPN-/Proxy-Nutzung und Terminal-Multiplexer-Typ), Verbindungsdiagnosen, App-/Betriebssystemversionen, Gerätemodell, Sprache und eine temporäre Sitzungs-ID über HTTPS an Aptabase, um die App zu verbessern. Aptabase verarbeitet die IP-Adresse und den User-Agent der Anfrage, um Land/Region und eine tägliche pseudonyme Kennung abzuleiten; die ursprüngliche IP-Adresse und der User-Agent werden nicht mit den Analysedaten gespeichert. Ereignisse enthalten keinen Browserverkehr, keine DNS-Anfragen, Serveradressen, Benutzernamen, Zugangsdaten, Befehle, Dateiinhalte, Sprachaufnahmen, Transkripte, Prompts oder Vorlagen. Android-Versionen mit der Analyse-Einwilligung benötigen deine ausdrückliche Zustimmung; ältere Android-Versionen und iOS aktivieren die Analyse standardmäßig. Alle Funktionen sind ohne Analyse nutzbar. In den Einstellungen lässt sich die Erfassung stoppen; unter iOS können zuvor eingereihte Ereignisse noch gesendet werden. Die Android-Einwilligung gilt nur auf diesem Gerät und wird nicht aus Backups wiederhergestellt. Siehe [Aptabases Vereinbarung zur Datenverarbeitung](https://aptabase.com/legal/dpa)." },
+      { heading: "Nutzungsanalyse", body: "Android und iOS benötigen auf jedem Gerät deine ausdrückliche Zustimmung. Backups übertragen sie nicht. Wenn die Analyse aktiviert ist, sendet Mobile SSH unter Android Funktionsinteraktionen (einschließlich VPN-/Proxy-Nutzung und Terminal-Multiplexer-Typ), Verbindungsdiagnosen, App-/Betriebssystemversionen, Gerätemodell, Sprache und eine temporäre Sitzungs-ID über HTTPS an Aptabase, um die App zu verbessern. iOS sendet ähnliche Geräte- und Sitzungsdaten für App-Starts, Verbindungen, Schlüsselerstellung, Multiplexerwechsel und Remotedesktops. VPN-Aktivitäten sind ausgeschlossen. Aptabase verarbeitet die IP-Adresse und den User-Agent der Anfrage, um Land/Region und eine tägliche pseudonyme Kennung abzuleiten; die ursprüngliche IP-Adresse und der User-Agent werden nicht mit den Analysedaten gespeichert. Ereignisse enthalten keinen Browserverkehr, keine DNS-Anfragen, Serveradressen, Benutzernamen, Zugangsdaten, Befehle, Dateiinhalte, Sprachaufnahmen, Transkripte, Prompts oder Vorlagen. Alle Funktionen sind ohne Analyse nutzbar. Die Deaktivierung in den Einstellungen stoppt die Erfassung, löscht ausstehende Ereignisse und versucht, laufende Anfragen abzubrechen. Bereits bei Aptabase eingegangene Daten bleiben erhalten. Siehe [Aptabases Vereinbarung zur Datenverarbeitung](https://aptabase.com/legal/dpa)." },
       {
         "heading": "Exportierte Backups",
-        "body": "Vollbackups enthalten Inventar und Einstellungen, unter Android auch VPN/Proxy. Eine Passphrase verschlüsselt alles; ohne stehen Passwörter und private Schlüssel im Klartext. Du wählst Speicher- oder Teilziel. SSH-Vertrauen, aktive Sitzungen und Systemordnerfreigaben fehlen. Die Importvorschau zeigt anzuwendende Bereiche und Sicherheitseinstellungen. Prompt-Vorlagen, heruntergeladene Sprachmodelle, Sprachhost-Einstellungen, Zugangsdaten der VPN-Einrichtung sowie zwischengespeicherte Chats oder Laufverläufe sind nicht enthalten. Android-Backups enthalten weder die Einstellung für langsame Verbindungen noch die für USB HID. Beide bleiben auf dem ursprünglichen Gerät."
+        "body": "Vollständige Backups enthalten auf Android und iOS Inventar, Einstellungen, VPN- und Proxyprofile samt Zugangsdaten. Eine Passphrase verschlüsselt alles; ohne stehen Passwörter und private Schlüssel im Klartext. Du wählst Speicher- oder Teilziel. SSH-Vertrauen, aktive Sitzungen und Systemordnerfreigaben fehlen. Die Importvorschau zeigt anzuwendende Bereiche und Sicherheitseinstellungen. Prompt-Vorlagen, heruntergeladene Sprachmodelle, Sprachhost-Einstellungen, Zugangsdaten der VPN-Einrichtung sowie zwischengespeicherte Chats oder Laufverläufe sind nicht enthalten. Android-Backups enthalten weder die Einstellung für langsame Verbindungen noch die für USB HID. Beide bleiben auf dem ursprünglichen Gerät."
       },
       {
         "heading": "VPN-Routing unter Android",
         "body": "Geräte-VPN benötigt Androids Zustimmung und läuft bis zum Stoppen oder Systemende. Ein Geräte-VPN gleichzeitig; lokaler SOCKS-Proxy kann ein anderes VPN begleiten. SSH trägt TCP/DNS, anderes SSH zugewiesenes UDP wird blockiert. Stoppen, Wechseln oder App-Ende beendet den bisherigen Schutz; keine Always-on-/Lockdown-Garantie."
-      }
+      },
+      { heading: "Sprachassistent (iOS)", body: "Im lokalen Modus bleiben Diktat und Antworten auf dem Gerät. Im Servermodus gehen Nachrichten per SSH an deinen Sprachdienst. Die Freigabe sichtbarer Terminalausgaben ist standardmäßig aktiv. Schalte sie bei vertraulichen Inhalten aus. Siri kann den Assistenten öffnen. Die separate Aktion für Offline-Fragen hat keinen Terminalzugriff. Siri kann Sprache online verarbeiten." }
     ],
     permissionsHeading: "Berechtigungen",
     permissions: [
@@ -710,8 +735,8 @@ export const de: Dict = {
       { label: "Vordergrunddienst und Benachrichtigungen", body: "ermöglichen auf Android die Verwaltung aktiver Verbindungen im Hintergrund; auf iOS werden Benachrichtigungen für Agenten-Benachrichtigungen genutzt." },
       { label: "Dateizugriff", body: "über Systemauswahl für Ordner, Dokumente und Fotos erteilt; iOS kann einen externen Dateien-Ordner merken. Keine Plattform fordert pauschales Speicherrecht." },
       {
-        "label": "VPN-Zustimmung (Android)",
-        "body": "erforderlich, bevor integrierte VPN-Clients Geräteverkehr leiten. Reiner SOCKS-Proxy belegt keinen Geräte-VPN-Platz."
+        "label": "VPN-Zustimmung (Android / iOS)",
+        "body": "erforderlich, bevor integrierte VPN-Clients Geräteverkehr leiten. Reiner SOCKS-Proxy belegt keinen Geräte-VPN-Platz. iOS fragt gesondert, ob es die VPN-Konfiguration installieren darf. Das Wiederherstellen eines Backups erteilt keine VPN-Zustimmung."
       },
       {
         "label": "USB und NFC (Android)",
@@ -722,11 +747,12 @@ export const de: Dict = {
       { label: "Mikrofon (Android)", body: "nur für von dir gestartete Sprachgespräche und Push-to-Talk sowie zum Aufnehmen eines Stimmprofils verwendet. Eine Benachrichtigung erscheint, solange ein Gespräch zuhören kann." },
       { label: "Audioeinstellungen (Android)", body: "dienen dazu, den Assistenten über Telefon, Lautsprecher, Headset oder Autoaudio wiederzugeben." },
       { label: "Standard-Assistent (Android, optional)", body: "wenn du Mobile SSH als Assistenten des Telefons wählst, kann ein langer Druck am Headset ein Gespräch starten oder fortsetzen, auch bei gesperrtem Telefon; der Gesprächstext bleibt bis zum Entsperren verborgen." },
-      { label: "Datenübertragung im Hintergrund (Android)", body: "hält eine geführte VPN-Einrichtung am Laufen, wenn du ihren Bildschirm verlässt." }
+      { label: "Datenübertragung im Hintergrund (Android)", body: "hält eine geführte VPN-Einrichtung am Laufen, wenn du ihren Bildschirm verlässt." },
+      { label: "Mikrofon (iOS)", body: "Erlaube in den iOS-Einstellungen den Zugriff auf Mikrofon und Spracherkennung, um zu diktieren, oder tippe deine Nachricht. SSH-Sprachdienst · Prüfe den Text vor dem Senden. Die Diktierfunktion nutzt Apples Spracherkennung und kann Audiodaten an Apple senden." }
     ],
     securityHeading: "Sicherheitsverantwortung",
     securityBody:
-      "Schütze Gerät und exportierte Backups. Vergleiche unbekannte SSH-Fingerabdrücke über einen vertrauenswürdigen Kanal: schalte Androids automatische Annahme aus, wenn du den Erstkontakt bestätigen möchtest; iOS fragt standardmäßig. Kläre Schlüsselwechsel vor dem Ersetzen einer Identität. Sicherer Bildschirm blockiert Android-Screenshots und Aufnahmen; iOS verbirgt Appwechselvorschau, Aufnahme und Spiegelung, kann manuelle Screenshots aber nicht verhindern.",
+      "Schütze Gerät und exportierte Backups. Schalte unter Android oder iOS vor der ersten Verbindung das automatische Vertrauen aus, um neue SSH-Hostschlüssel selbst zu prüfen. Vergleiche den Fingerabdruck über einen vertrauenswürdigen Kanal mit dem deiner Administration. Kläre Schlüsselwechsel vor dem Ersetzen einer Identität. Sicherer Bildschirm blockiert Android-Screenshots und Aufnahmen; iOS verbirgt Appwechselvorschau, Aufnahme und Spiegelung, kann manuelle Screenshots aber nicht verhindern.",
     contactHeading: "Kontakt",
     contactBody: "Support-Kontakt: [mobile.ssh.info@gmail.com](mailto:mobile.ssh.info@gmail.com)."
   },
@@ -760,9 +786,10 @@ export const de: Dict = {
     metaDescription: "Über Mobile SSH: Version, Autor, Lizenz und Open-Source-Hinweise für den SSH-Client für Android und iOS.",
     eyebrow: "Über",
     h1: "Über Mobile SSH",
-    intro: "SSH, SFTP, VNC und Multiplexer für Android/iOS, mit lokalen Backups, geprüften Identitäten und Sprungservern. Android ergänzt VPN-Clients und Hardware-Sicherheitsschlüssel.",
+    intro: "SSH, SFTP, VPN, VNC und Multiplexer für Android/iOS, mit lokalen Backups, geprüften Identitäten und Sprungservern. Android ergänzt Hardware-Sicherheitsschlüssel.",
     appHeading: "Über die App",
     versionLabel: "Version",
+    iosChannel: "Private TestFlight-Beta",
     authorLabel: "Autor",
     authorValue: "Dmitry Kozlov",
     licenseLabel: "Lizenz",

@@ -8,7 +8,9 @@ description: "Configura túneles SSH y servidores de salto en Android e iOS, ade
 
 Mobile SSH admite el reenvío local de puertos SSH tanto en Android como en iOS. Un puerto local en el dispositivo escucha en `127.0.0.1` y reenvía el tráfico a través de la conexión SSH a un host y puerto remotos.
 
-Android también tiene una página **VPN** para SSH VPN, proxy SOCKS5 local, WireGuard, Shadowsocks y OpenVPN. Estos perfiles son independientes de los reenvíos locales descritos abajo.
+Gestiona perfiles de SSH VPN, proxy SOCKS5, WireGuard, Shadowsocks y OpenVPN desde la pantalla de inicio en Android e iOS. Estos perfiles son independientes de los reenvíos locales descritos abajo.
+
+SOCKS5 sirve a las aplicaciones configuradas para usar el proxy local. En Android puede funcionar junto con otra VPN; en iOS se detiene cuando Mobile SSH pasa a segundo plano. Android permite seleccionar aplicaciones; la VPN por aplicación en iOS requiere administración del dispositivo. Las selecciones de aplicaciones de Android no pueden seleccionar directamente aplicaciones de iOS. Los perfiles VPN importados permanecen desconectados. Revisa su alcance de enrutamiento antes de iniciarlos.
 
 ## Sintaxis del túnel guardado
 
@@ -56,6 +58,8 @@ La app aplica los reenvíos guardados después de que la sesión SSH se conecta.
 Los reenvíos locales se guardan en el perfil y se activan al conectar ese servidor. Para cambiarlos, edita el perfil y vuelve a conectar.
 
 Un túnel guardado vuelve cada vez que conectas, también después de reconectar en otra red.
+
+Añade, edita o elimina redirecciones de puertos locales en una sesión activa de Android o iOS; los cambios se conservan tras reconectar sin modificar el perfil de servidor guardado.
 
 ## Destinos IPv6
 

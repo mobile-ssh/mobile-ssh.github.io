@@ -8,7 +8,9 @@ description: "Configure túneis SSH e bastiões no Android e iOS, além de VPN, 
 
 O Mobile SSH suporta encaminhamento local de portas SSH tanto no Android quanto no iOS. Uma porta local no dispositivo escuta em `127.0.0.1` e encaminha o tráfego pela conexão SSH para um host e porta remotos.
 
-Android também tem uma página **VPN** para SSH VPN, proxy SOCKS5 local, WireGuard, Shadowsocks e OpenVPN. Esses perfis são separados dos encaminhamentos locais descritos abaixo.
+Gerencie perfis de SSH VPN, proxy SOCKS5, WireGuard, Shadowsocks e OpenVPN pela tela inicial no Android e iOS. Esses perfis são separados dos encaminhamentos locais descritos abaixo.
+
+SOCKS5 atende aplicativos configurados para usar o proxy local. No Android, pode funcionar junto com outra VPN; no iOS, para quando o Mobile SSH entra em segundo plano. O Android permite selecionar aplicativos; VPN por aplicativo no iOS exige gerenciamento do dispositivo. As seleções de aplicativos do Android não podem selecionar diretamente aplicativos do iOS. Os perfis VPN importados permanecem desconectados. Revise o escopo de roteamento antes de iniciá-los.
 
 ## Sintaxe do túnel salvo
 
@@ -56,6 +58,8 @@ O app aplica os encaminhamentos salvos após a sessão SSH ser estabelecida.
 Encaminhamentos locais ficam no perfil salvo e iniciam quando o servidor conecta. Para alterá-los, edite o perfil e reconecte.
 
 O túnel salvo retorna a cada conexão, inclusive após reconectar em outra rede.
+
+Adicione, edite ou remova encaminhamentos de portas locais em uma sessão ativa no Android e iOS; as alterações sobrevivem às reconexões sem regravar o perfil de servidor salvo.
 
 ## Destinos IPv6
 

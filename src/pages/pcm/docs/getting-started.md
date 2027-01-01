@@ -35,9 +35,9 @@ Di default SSH port na `22`. If your server dey use anoda port, enter dat port f
 Both apps check di SSH server identity before dem send credentials. Keys wey change stop di connection, including alternate addresses and jump hosts.
 
 - **Android:** **Automatically accept new SSH identities** dey on by default. Di first raw host key saves automatically; later connections must match am. Turn this off for **Settings → General → Security** so you fit compare each new SHA-256 fingerprint with your administrator before accepting and reconnecting.
-- **iOS:** unknown host key needs confirmation. Compare its SHA-256 fingerprint through trusted channel, then choose **Trust and reconnect**.
+- **iOS** — By default, app go save new host key wey no get certificate. To check fingerprint first, turn off **Setting dem → Security → Trust new servers by itself**.
 
-Review saved identities for Settings. Both platforms support host-key revocations wey administrator provides; Android still supports host certificate authorities. For iOS, use **Settings → Server identities → Import revoked keys** for OpenSSH `@revoked` Ed25519/ECDSA entries wey get specific scope. Revoked keys dey blocked for new connections and reconnects, even keys wey you don trust before; importing revocation no close connections wey already dey run. iOS no support host certificates or CA imports. Host trust dey stay for each device and no dey imported from backup. No remove changed or revoked key until you check why dem block am.
+Both platforms import OpenSSH host certificate authorities and host-key revocations with their scope. iOS support Ed25519/ECDSA host certificates and separate certificate hostname when you connect by IP. SSH trust stay for each device and no enter backups. For iOS, use **Settings → Server identities → Import revoked keys** for OpenSSH `@revoked` Ed25519/ECDSA entries wey get specific scope. Revoked keys dey blocked for new connections and reconnects, even keys wey you don trust before; importing revocation no close connections wey already dey run. No remove changed or revoked key until you check why dem block am.
 
 ## Choose di transport
 
@@ -107,7 +107,7 @@ To use private key:
 3. Enter di key passphrase for di password/passphrase field if di key dey encrypted.
 4. Save di credential or server.
 
-Private key import dey use system file picker. Android no dey accept key file wey pass 64 KB. Import no give access to all your storage; file transfer get im own folder and file selections.
+Private key import dey use system file picker. Android and iOS no dey accept key file wey pass 64 KiB. Import no give access to all your storage; file transfer get im own folder and file selections.
 
 Android still supports **FIDO2 security keys** through USB and NFC: enroll key or import OpenSSH security-key credential, then follow touch and PIN prompts. Di physical key still dey required after you export or restore that credential. **SSH agent forwarding** na separate opt-in for each server on Android: saved credentials fit answer signing requests, with optional approval before each use. Enable am only for servers wey you trust to request signatures. iOS no support security-key login or agent forwarding.
 
@@ -135,7 +135,7 @@ You fit file servers enter folder. Folder fit collapse, e dey remember say e col
 
 **Export selected…** for di Servers and Credentials screens dey turn di list to tick-box picker, so you fit hand over three servers witout exporting everything. Wen you tap folder header e go carry di whole folder. Export dey encrypted if you give am passphrase — witout one, di file dey hold password and private key as plain text, and di app go tell you so before e write am.
 
-For full backup, choose **Export all (backup)** on Android or **Backup & Restore** on iOS. Current versions include servers, credentials and app preferences like language, extra keys and multiplexer sorting. Android still includes its VPN and SOCKS profiles. Use passphrase to protect di whole file.
+For full backup, choose **Export all (backup)** on Android or **Backup & Restore** on iOS. Full backups include servers, credentials, app settings, language, multiplexer sorting and VPN profiles for both platforms; Android no preserve managed iOS VPN profiles when you export the backup again. Use passphrase to protect di whole file.
 
 Both apps fit read current backup format 2 and older inventory backups. Review di import preview: **Merge** applies supplied sections while keeping existing items; **Replace** replaces sections wey dey inside di file, and supplied settings section resets omitted preferences to defaults. Sections wey no dey present remain untouched. Unsupported platform settings dey identified; dem no go become usable features for di other app. Importing backup no start VPN.
 
@@ -175,9 +175,19 @@ Voice assistant na experimental feature wey dey off by default. E fit use Gemma 
 
 Once terminal don connect, ask Gemma make e read wetin dey show for screen without typing anything for the pane. You fit still find tmux session or socket if you talk part of the name.
 
+Gemma fit read another tmux session or your draft. If e hold Enter back, check the text and where e dey go, then tap **Check am and send** within one minute. If you no use Gemma for five minutes, e fit take small time to load again.
+
 Phone models dey download about 2.6–3.7 GB from Hugging Face only after you tap Download. Metered downloads need confirmation, and download wey start for Wi-Fi dey pause if connection turn metered. With Gemma, speech dey stay for phone; server option dey send audio to di voice service wey you configure. App dey ask microphone permission when you use voice feature. If offline speech voice no dey, app go offer to download one through your phone speech engine.
 
 If another app take audio focus or headset send Stop, conversation dey pause and keep im mode and context. Use **Continue conversation** for Voice page or notification, or press headset Play. Pause wey another app audio cause go end when that audio finish.
+
+## iOS — Voice helper
+
+Open **Voice helper** from Home or terminal. Pick SSH voice service wey don dey run or **For this device**. For local answer you need iOS 26 or newer, Apple Intelligence wey dey on, language wey e support and models wey you don download. Siri action **Ask offline helper** dey answer one question at a time.
+
+Type or talk, then check wetin you write before you send. Na you go choose whether to share terminal and na read only. Local reply fit use up to six questions and answers wey don complete.
+
+For builds wey get **Show wetin dey for terminal**, use **Read am out loud** hear wetin dey the screen wey you share without Apple Intelligence. Open the helper again after you reconnect.
 
 ## Prompt templates for Android
 
@@ -202,6 +212,8 @@ Plugins dey add extra workflow give Mobile SSH. Open **Plugins** from di start s
 By default, na public catalog dem dey pull plugins from. If you dey run your own, you fit point Mobile SSH go custom or private catalog source. Na only plugins wey come from source wey you trust you suppose install.
 
 For Android, catalog plugins dey show **Update to** when newer version dey available. Updates dey use original catalog, keep plugin settings and data, and ask approval if dem need extra access. Dem no dey downgrade installed version.
+
+iOS dey check whether plugin fit work before e install or update am. VPN Setup no fit create cloud server for iOS.
 
 ## Languages
 

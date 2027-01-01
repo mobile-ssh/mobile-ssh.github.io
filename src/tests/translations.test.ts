@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { en } from "../i18n/dict/en";
 import { nonDefaultLocales, type LocaleCode } from "../i18n/locales";
 import { getDict } from "../i18n";
+import { renderVersionLine } from "../i18n/version";
 import { agentApps, otherTerminals, serialTerminals, terminalApps } from "../data/comparison-sources";
 
 const DOCS = [
@@ -336,6 +337,27 @@ describe("comparison table columns", () => {
           expect(Object.values(row).every(value => value.trim()), label).toBe(true);
         }
       }
+    });
+  }
+});
+
+describe("Release and platform details", () => {
+  for (const locale of ["en", ...nonDefaultLocales] as const) {
+    it(`${locale}: the homepage and About identify the same iOS test channel`, () => {
+      const { about, home } = getDict(locale);
+      const rendered = renderVersionLine(home.versionLine, locale);
+      expect(about.iosChannel).toContain("TestFlight");
+      expect(rendered).toContain(about.iosChannel);
+      expect(rendered).not.toMatch(/\{\w+\}/);
+    });
+
+    it(`${locale}: iOS voice requirements and privacy are covered together`, () => {
+      const { features, privacy } = getDict(locale);
+      const iosVoice = features.groups.find(g => g.items.some(item => item.includes("Apple Intelligence")));
+      expect(iosVoice?.title).toContain("iOS");
+      expect(iosVoice?.items.join(" ")).toContain("Siri");
+      expect(privacy.sections.some(s => s.heading.includes("iOS") && s.body.includes("Siri"))).toBe(true);
+      expect(privacy.permissions.some(p => p.label.includes("iOS") && p.body.includes("Apple"))).toBe(true);
     });
   }
 });

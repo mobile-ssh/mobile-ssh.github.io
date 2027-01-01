@@ -26,6 +26,8 @@ Di file transfer screen get two browser panes:
 
 Di app remember recent remote paths and sort settings per host. Open dem from remote pane header for Android or clock icon for iOS. Local pane show folder wey you choose; iOS use app Documents until you choose another.
 
+For iOS, tap **My phone** to pick folder. Use **Waka go folder…** for remote menu to type path. Pull any pane down to refresh am.
+
 Di file transfer screen dey follow your system light or dark theme, so e dey match di rest of Mobile SSH.
 
 ### Where each session dey open
@@ -120,7 +122,7 @@ For Android, upload chip for terminal header dey show progress, speed, waiting o
 
 If network slow, Android go give files wey you share more time to start upload. If SSH dey connect again, upload go wait make SSH finish to verify your login.
 
-After iOS Share Extension upload, paths enter clipboard and wait to insert when pane wey connect to dat server dey available. Dem no enter pane wey connect to another host.
+After you share file successfully for iOS, go back to Mobile SSH. The extension go copy paths enter clipboard and wait up to ten minutes make the terminal wey you pick connect again or join the session before e put them.
 
 ## Practical tips
 

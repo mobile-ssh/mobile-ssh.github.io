@@ -11,7 +11,7 @@ Le terminal de Mobile SSH est conçu pour une utilisation sur téléphone et tab
 ## Bases du terminal
 
 - Le terminal adopte un comportement de type xterm, avec couleurs et gestion des touches de curseur.
-- L'historique contient 5,000 lignes par défaut, avec des réglages à 1,000, 5,000, 10,000 ou 50,000. Android limite aussi l'historique de chaque volet à la mémoire disponible pour l'app : les valeurs les plus élevées peuvent donc conserver moins de lignes.
+- L'historique contient 5,000 lignes par défaut, avec des réglages à 1,000, 5,000, 10,000 ou 50,000. Sur Android, les terminaux SSH et directs partagent une limite de mémoire. Les lignes les plus anciennes disparaissent en premier.
 - Touchez un volet pour le sélectionner avant de saisir du texte.
 - Pincez un volet pour changer la taille du texte. Mobile SSH redimensionne le PTY distant une fois le geste terminé.
 - Touchez deux fois un volet (ou utilisez sa commande d'agrandissement) pour passer en plein écran. Utilisez Retour sur Android ou la commande de réduction sur iOS pour revenir à la grille.
@@ -22,7 +22,7 @@ Mobile SSH peut exécuter jusqu'à huit sessions SSH simultanément. Chaque sess
 
 Sur Android en mode paysage, touchez le nom d’un serveur pour changer de session. Si deux terminaux sont côte à côte, touchez le titre du volet dans lequel vous voulez écrire. Ce terminal prend plus de place à l’ouverture du clavier. Masquez le clavier pour revoir les deux terminaux.
 
-L'en-tête du volet indique où vous êtes. Sur Android, il affiche le répertoire de travail réel du volet, demandé à tmux ou signalé par le shell via OSC 7 et rafraîchi tant que l'app est ouverte ; sur iOS, il affiche le titre défini par la machine distante, à défaut `user@host:port`.
+Les deux apps affichent dans l’en-tête le répertoire de travail fourni par tmux ou OSC 7, si disponible.
 
 Fermer un volet déconnecte sa session SSH. Revenir à l'accueil conserve les connexions dans **Sessions actives**. L'en-tête indique les connexions bloquées ; les réglages proposent les débits et une atténuation ou vibration facultative lorsque la liaison ne répond plus.
 
@@ -100,7 +100,7 @@ Recherchez dans tout le tampon du terminal — historique et écran visible — 
 - **Images intégrées :** les programmes utilisant Kitty affichent leurs images dans le terminal sur Android et iOS. Mesurées en cellules et rattachées à leur ligne, elles survivent au zoom et au réagencement. Elles fonctionnent aussi dans les applications plein écran, avec des placements distincts de l'historique normal.
 - **Glyphes mosaïques :** l'app dessine blocs, braille, sextants et octants elle-même ; `chafa`, `timg` et l'art ANSI remplissent exactement la grille, sans jointures ni carrés vides, quelle que soit la police.
 - **Résolution des images :** le réglage Images peut annoncer une résolution complète, de moitié ou d'un tiers aux programmes, pour réduire les pixels transmis sur le réseau mobile.
-- **Répertoire de travail réel (Android) :** l'en-tête du volet indique où le volet se trouve réellement, information demandée à tmux ou signalée par le shell via OSC 7, plutôt que ce que la dernière invite a affiché par hasard.
+- **Répertoire de travail réel (Android et iOS) :** l'en-tête du volet indique où le volet se trouve réellement, information demandée à tmux ou signalée par le shell via OSC 7, plutôt que ce que la dernière invite a affiché par hasard.
 
 ## Apparence et touches
 
@@ -118,6 +118,8 @@ La réinitialisation restaure les valeurs par défaut livrées plutôt que de fi
 
 Sur Android, les couleurs du terminal suivent par défaut le thème clair ou sombre de l'app. Désactivez **Adapter le terminal au thème de l'app** sous **Réglages → Général → Apparence** pour garder une palette fixe. La même page règle séparément le masquage en plein écran de la barre et des touches supplémentaires ; la barre se masque par défaut, tandis que les touches supplémentaires restent visibles.
 
+Sur iOS, désactivez **Adapter le terminal au thème de l’application** pour garder des couleurs fixes. En plein écran, masquez séparément la barre d’outils et les touches supplémentaires.
+
 Sur Android, **Réglages → Icônes du haut** permet de réorganiser, afficher ou masquer les actions de la barre et d'ajouter des raccourcis d'extensions installées. Chat et Redirections de ports sont affichés par défaut ; Recherche et Bureau distant restent masqués jusqu'à leur activation.
 
 ## Défilement
@@ -126,7 +128,7 @@ Mobile SSH oriente les gestes de défilement selon l'état du terminal :
 
 - Dans la sortie normale du shell, le balayage fait défiler le tampon de défilement local.
 - Dans les applications de terminal en mode souris, le défilement envoie des séquences d'échappement de molette.
-- Dans les applications à écran alternatif sans mode souris, comme de nombreuses sessions tmux, le défilement entre dans le mode copie de tmux et envoie des commandes de défilement par lignes.
+- Dans les applications à écran alternatif sans mode souris, comme de nombreuses sessions tmux, le défilement entre dans le mode copie de tmux et envoie des commandes de défilement par lignes. Sur iOS, un balayage peut faire défiler le programme dans tmux si celui-ci a demandé les événements de souris.
 
 Sur les deux plateformes, toucher un programme suivant la souris envoie normalement un clic gauche. Sur iOS, **Le toucher place le curseur** échange ce geste avec le déplacement du curseur ; Maj-toucher effectue l'autre action. Le glisser après appui prolongé est désactivé par défaut, donc un balayage ordinaire fait défiler.
 
@@ -163,7 +165,7 @@ Depuis le gestionnaire, vous pouvez :
 - **Diviser** un volet horizontalement ou verticalement, **zoomer** un volet et **tuer** sessions, fenêtres ou volets.
 - **Trier** les sessions par utilisation récente (par défaut), nom ou date de création.
 
-Sur Android, touchez **Ajouter un libellé** à côté du nom d’une session pour décrire la tâche sans renommer la session. La recherche porte sur le nom et le libellé. Utilisez **Modifier le libellé** pour le changer ou le supprimer.
+Sur Android, touchez **Ajouter un libellé** à côté du nom d’une session pour décrire la tâche sans renommer la session. La recherche porte sur le nom et le libellé. Utilisez **Modifier le libellé** pour le changer ou le supprimer. Sur iOS, touchez **Libellé**. Les deux apps partagent les libellés sur le même serveur et le même socket tmux.
 
 Un 🔔 marque toute session dont l'agent attend une entrée : vous repérez ainsi d'un coup d'œil une exécution de Claude Code ou de Codex en pause et vous vous y attachez. Cela complète les indications de rattachement ci-dessus : la logique de rattachement restaure automatiquement votre dernière session à la reconnexion, tandis que le gestionnaire vous donne un contrôle manuel complet.
 
@@ -194,6 +196,10 @@ Faites glisser la barre de défilement pour parcourir une longue conversation ou
 4. Rédigez un prompt, joignez des fichiers si nécessaire et envoyez lorsque la session choisie le permet. Chat et le champ de saisie du terminal partagent le même brouillon.
 
 Chat installe un petit utilitaire sous `~/.mobile-ssh` et nécessite Python 3.8 ou ultérieur sur le serveur. Une conversation peut rester en lecture seule tant que l'agent en cours d'exécution n'a pas chargé les hooks requis.
+
+Si l’agent est occupé, touchez **Mettre en file**. Chat envoie dans l’ordre jusqu’à 16 demandes en attente par volet. Fermer le volet ou arrêter l’app les efface.
+
+Changer de conversation ou perdre la connexion SSH suspend les envois. Vérifiez la discussion initiale et utilisez **Retirer de la file** en cas de doute sur la livraison avant de toucher **Reprendre la file**.
 
 ## Agent alerts
 
@@ -250,3 +256,5 @@ Les deux plateformes ouvrent un bureau distant par VNC transporté dans SSH. Ré
 Utilisez le toucher pour cliquer, déplacer et zoomer, et le clavier logiciel ou matériel pour saisir. Le presse-papiers permet de coller le texte du téléphone dans le bureau et de copier du texte du bureau vers le téléphone.
 
 **Taille d'écran** propose des dimensions prédéfinies ou personnalisées, mémorisées par serveur. Sur iOS, chaque dimension doit être comprise entre 320 et 5120 pixels. Le redimensionnement à chaud conserve les applications si le serveur le permet. Un redémarrage nécessite confirmation et n'est proposé que pour un bureau privé créé par l'app. Les bureaux réutilisés et consoles partagées ne sont pas redémarrés pour les redimensionner ; sur Mac, utilisez les réglages Moniteurs si nécessaire.
+
+Sur Android, la mémoire disponible limite les résolutions VNC. Les terminaux masqués peuvent supprimer les images en cache. Renvoyez les images manquantes à votre retour.

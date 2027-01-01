@@ -35,9 +35,9 @@ El puerto SSH predeterminado es `22`. Si tu servidor usa otro puerto, indícalo 
 Ambas apps comprueban la identidad SSH antes de enviar credenciales. Las claves cambiadas detienen la conexión, también con direcciones alternativas y bastiones.
 
 - **Android:** **Aceptar automáticamente nuevas identidades SSH** viene activado. Guarda la primera clave sin certificado y exige coincidencia después. Desactívalo en **Ajustes → General → Seguridad** para comparar cada nueva huella SHA-256 con el administrador antes de aceptar y reconectar.
-- **iOS:** una clave desconocida requiere confirmación. Compara su huella SHA-256 por un canal fiable y elige **Confiar y reconectar**.
+- **iOS** — Las claves nuevas sin certificado se guardan por defecto. Para comprobar la huella antes, desactiva **Ajustes → Seguridad → Confiar automáticamente en servidores nuevos**.
 
-Revisa las identidades guardadas en Ajustes. Ambas plataformas admiten revocaciones de claves de host proporcionadas por el administrador; Android también admite autoridades de certificados de host. En iOS, usa **Ajustes → Identidades de servidores → Importar claves revocadas** para entradas OpenSSH `@revoked` Ed25519/ECDSA con ámbitos definidos. Las claves revocadas se bloquean en conexiones nuevas y reconexiones, incluidas las que antes eran de confianza; importar una revocación no cierra conexiones existentes. iOS no admite certificados de host ni importación de CA. La confianza permanece en cada dispositivo y no se importa de las copias de seguridad. No elimines una clave cambiada o revocada sin comprobar por qué se bloqueó.
+Ambas plataformas importan autoridades de certificación de hosts y revocaciones de claves de host de OpenSSH con alcance limitado. iOS admite certificados de host Ed25519/ECDSA y un nombre de host explícito para el certificado al conectar por IP. La confianza SSH permanece en cada dispositivo y se excluye de las copias. En iOS, usa **Ajustes → Identidades de servidores → Importar claves revocadas** para entradas OpenSSH `@revoked` Ed25519/ECDSA con ámbitos definidos. Las claves revocadas se bloquean en conexiones nuevas y reconexiones, incluidas las que antes eran de confianza; importar una revocación no cierra conexiones existentes. No elimines una clave cambiada o revocada sin comprobar por qué se bloqueó.
 
 ## Elegir un transporte
 
@@ -107,7 +107,7 @@ Para usar una clave privada:
 3. Introduce la frase de contraseña de la clave en el campo de contraseña/frase si la clave está cifrada.
 4. Guarda la credencial o el servidor.
 
-La importación de claves privadas usa el selector de archivos del sistema. Android rechaza archivos de claves de más de 64 KB. Importar no da acceso al resto del almacenamiento; la transferencia de archivos tiene sus propias selecciones de carpetas y archivos.
+La importación de claves privadas usa el selector de archivos del sistema. Android e iOS rechazan archivos de claves de más de 64 KiB. Importar no da acceso al resto del almacenamiento; la transferencia de archivos tiene sus propias selecciones de carpetas y archivos.
 
 Android admite **claves de seguridad FIDO2** por USB y NFC: registra una o importa su credencial OpenSSH y sigue las solicitudes de toque/PIN. La clave física sigue siendo necesaria tras exportar o restaurar. **Reenvío del agente SSH** se activa por servidor: las credenciales guardadas responden a solicitudes de firma, con aprobación opcional por uso. Actívalo solo para servidores en los que confíes para solicitar firmas. iOS no admite estas claves ni reenvío del agente.
 
@@ -135,7 +135,7 @@ Los servidores se pueden archivar en carpetas. Una carpeta se contrae, recuerda 
 
 **Export selected…**, en las pantallas Servers y Credentials, convierte la lista en un selector con casillas, para que puedas entregar tres servidores sin exportarlo todo. Tocar la cabecera de una carpeta selecciona la carpeta entera. Las exportaciones se cifran si les das una frase de contraseña — sin ella, el archivo guarda contraseñas y claves privadas en texto plano, y la app te lo advierte antes de escribirlo.
 
-Para una copia completa, elige **Exportar todo (copia de seguridad)** en Android o **Copia y restauración** en iOS. Incluye servidores, credenciales y preferencias como idioma, teclas y orden de multiplexores. Android añade perfiles VPN y SOCKS. Protege todo el archivo con una frase de contraseña.
+Para una copia completa, elige **Exportar todo (copia de seguridad)** en Android o **Copia y restauración** en iOS. Las copias completas incluyen servidores, credenciales, ajustes, idioma, orden de multiplexores y perfiles VPN en ambas plataformas; Android no conserva los perfiles VPN administrados de iOS al volver a exportar una copia. Protege todo el archivo con una frase de contraseña.
 
 Ambas apps leen el formato 2 y copias de inventario antiguas. Revisa la vista previa: **Combinar** aplica las secciones manteniendo elementos existentes; **Reemplazar** sustituye las secciones incluidas y restablece a sus valores predeterminados los ajustes omitidos dentro de una sección de ajustes. Las secciones ausentes no cambian. Se identifican los ajustes incompatibles; importarlos no añade esas funciones a la otra app. Importar no inicia VPN.
 
@@ -175,9 +175,19 @@ El asistente de voz es experimental y está desactivado por defecto. Puede usar 
 
 Con el terminal conectado, pide a Gemma que lea en voz alta la salida visible sin escribir en el panel. También puedes buscar una sesión o un socket de tmux diciendo parte de su nombre.
 
+Gemma puede leer otra sesión de tmux o tu borrador. Si no pulsó Enter, comprueba el texto y el destino antes de tocar **Revisar y enviar** en el plazo de un minuto. Tras cinco minutos de inactividad, Gemma puede tardar un poco en volver a cargarse.
+
 Los modelos para el teléfono descargan unos 2.6–3.7 GB de Hugging Face solo después de tocar Descargar. Las descargas en conexiones de uso medido requieren confirmación, y una descarga iniciada por Wi-Fi se pausa si la conexión pasa a ser de uso medido. Con Gemma, la voz permanece en el teléfono; la opción de servidor envía el audio al servicio de voz configurado. El permiso de micrófono se solicita al usar una función de voz. Si falta una voz de síntesis sin conexión, la app ofrece descargarla mediante el motor de voz del teléfono.
 
 Si otra app toma el control del audio o los auriculares envían Detener, la conversación se pausa conservando el modo y el contexto. Usa **Continuar conversación** en la página Voz o en la notificación, o pulsa Reproducir en los auriculares. Una pausa causada por el audio de otra app termina cuando finaliza ese audio.
+
+## iOS — Asistente de voz
+
+Abre **Asistente de voz** desde el inicio o una terminal. Elige un servicio de voz SSH existente o **En este dispositivo**. Las respuestas locales requieren iOS 26 o posterior, Apple Intelligence activado, un idioma compatible y modelos descargados. La acción de Siri **Preguntar al asistente sin conexión** responde preguntas independientes.
+
+Escribe o dicta y revisa antes de enviar. Compartir la terminal es opcional y de solo lectura. Las respuestas locales pueden tener en cuenta hasta seis intercambios completos.
+
+En versiones con **Mostrar la salida del terminal**, usa **Leer en voz alta** para escuchar la pantalla compartida sin Apple Intelligence. Vuelve a abrir el asistente al reconectar.
 
 ## Plantillas de instrucciones en Android
 
@@ -202,6 +212,8 @@ Los complementos amplían Mobile SSH con flujos de trabajo adicionales. Abre **P
 De forma predeterminada, los complementos se descargan de un catálogo público. Si mantienes el tuyo propio, puedes apuntar Mobile SSH a una fuente de catálogo personalizada o privada. Instala complementos solo de fuentes en las que confíes.
 
 En Android, los complementos del catálogo muestran **Actualizar a** cuando hay una versión más reciente. Las actualizaciones usan el catálogo original, conservan los ajustes y los datos, y piden aprobación si necesitan acceso adicional. No instalan una versión anterior a la actual.
+
+iOS comprueba la compatibilidad de los complementos antes de instalarlos o actualizarlos. VPN Setup no puede crear servidores en la nube en iOS.
 
 ## Idiomas
 

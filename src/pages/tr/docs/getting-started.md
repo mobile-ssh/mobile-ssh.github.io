@@ -35,9 +35,9 @@ Varsayılan SSH portu `22`'dir. Sunucunuz başka bir port kullanıyorsa onu sunu
 İki uygulama giriş bilgisi göndermeden SSH kimliğini kontrol eder. Değişen anahtar alternatif adres ve bastion dahil bağlantıyı durdurur.
 
 - **Android:** **Yeni SSH kimliklerini otomatik kabul et** varsayılan açıktır. İlk ham anahtar kaydedilir, sonrakiler eşleşmelidir. Yeni SHA-256 izini yöneticiyle karşılaştırmak için **Ayarlar → Genel → Güvenlik** altında kapatın, sonra kabul edip yeniden bağlanın.
-- **iOS:** bilinmeyen anahtar onay ister. SHA-256 izini güvenilir kanaldan karşılaştırıp **Güven ve yeniden bağlan** seçin.
+- **iOS** — Sertifikasız yeni anahtarlar varsayılan olarak kaydedilir. Önce parmak izini denetlemek için **Ayarlar → Güvenlik → Yeni sunuculara otomatik olarak güven** seçeneğini kapatın.
 
-Ayarlar'da kayıtlı kimlikleri inceleyin. İki platform da yöneticinin sağladığı host anahtarı iptal kayıtlarını destekler; Android ayrıca host sertifika yetkililerini destekler. iOS'ta kapsamı belirlenmiş OpenSSH `@revoked` Ed25519/ECDSA girdileri için **Ayarlar → Sunucu kimlikleri → İptal edilmiş anahtarları içe aktar** seçeneğini kullanın. İptal edilmiş anahtarlar, daha önce güvenilenler dahil, yeni bağlantılarda ve yeniden bağlanmalarda engellenir; iptal kaydını içe aktarmak mevcut bağlantıları kapatmaz. iOS host sertifikalarını veya CA içe aktarımını desteklemez. Güven her cihazda kalır ve yedekten içe aktarılmaz. Değişen veya iptal edilen bir anahtarı neden engellendiğini kontrol etmeden silmeyin.
+Her iki platform da kapsamı sınırlanmış OpenSSH sunucu sertifika yetkililerini ve sunucu anahtarı iptallerini içe aktarır. iOS, Ed25519/ECDSA sunucu sertifikalarını ve IP ile bağlanırken açıkça belirtilen sertifika sunucu adını destekler. SSH güven bilgileri her cihazda kalır ve yedeklere dahil edilmez. iOS'ta kapsamı belirlenmiş OpenSSH `@revoked` Ed25519/ECDSA girdileri için **Ayarlar → Sunucu kimlikleri → İptal edilmiş anahtarları içe aktar** seçeneğini kullanın. İptal edilmiş anahtarlar, daha önce güvenilenler dahil, yeni bağlantılarda ve yeniden bağlanmalarda engellenir; iptal kaydını içe aktarmak mevcut bağlantıları kapatmaz. Değişen veya iptal edilen bir anahtarı neden engellendiğini kontrol etmeden silmeyin.
 
 ## Aktarım seçme
 
@@ -107,7 +107,7 @@ Bir özel anahtar kullanmak için:
 3. Anahtar şifreliyse parola/parola tümcesi alanına anahtar parola tümcesini girin.
 4. Kimlik bilgisini veya sunucuyu kaydedin.
 
-Özel anahtar içe aktarma, sistem dosya seçicisini kullanır. Android, 64 KB'tan büyük anahtar dosyalarını reddeder. İçe aktarma depolamanızın geri kalanına erişim vermez; dosya aktarımının kendi klasör ve dosya seçimleri vardır.
+Özel anahtar içe aktarma, sistem dosya seçicisini kullanır. Android ve iOS, 64 KiB'tan büyük anahtar dosyalarını reddeder. İçe aktarma depolamanızın geri kalanına erişim vermez; dosya aktarımının kendi klasör ve dosya seçimleri vardır.
 
 Android USB/NFC **FIDO2 anahtarlarını** destekler: kaydedin veya OpenSSH kimliğini aktarın, dokunma/PIN isteklerini izleyin. Dışa aktarma/geri yükleme sonrasında da fiziksel anahtar gerekir. **SSH ajan yönlendirmesi** sunucu başına isteğe bağlıdır; kayıtlı anahtarlar kullanım başına isteğe bağlı onayla imza isteklerini yanıtlar. Yalnız imza istemesine güvendiğiniz sunucuda açın. iOS fiziksel anahtar girişi veya ajan yönlendirmesini desteklemez.
 
@@ -135,7 +135,7 @@ Sunucular klasörlere ayrılabilir. Bir klasör daraltılabilir, daraltıldığ�
 
 Servers ve Credentials ekranlarındaki **Export selected…**, listeyi onay kutulu bir seçiciye dönüştürür; böylece her şeyi dışa aktarmadan yalnızca üç sunucuyu paylaşabilirsiniz. Bir klasör başlığına dokunmak klasörün tamamını alır. Bir parola tümcesi verirseniz dışa aktarımlar şifrelenir — vermezseniz dosya parolaları ve özel anahtarları düz metin olarak tutar ve uygulama yazmadan önce bunu söyler.
 
-Tam yedek için Android'de **Tümünü dışa aktar (yedek)**, iOS'ta **Yedekle ve Geri Yükle** seçin. Sunucular, kimlik bilgileri, dil, ek tuşlar ve çoklayıcı sırası gibi ayarlar dahil edilir. Android VPN/SOCKS da ekler. Tüm dosyayı parola ile koruyun.
+Tam yedek için Android'de **Tümünü dışa aktar (yedek)**, iOS'ta **Yedekle ve Geri Yükle** seçin. Tam yedekler her iki platformda sunucuları, kimlik bilgilerini, uygulama ayarlarını, dili, çoklayıcı sıralamasını ve VPN profillerini içerir; Android, yedeği yeniden dışa aktarırken yönetilen iOS VPN profillerini korumaz. Tüm dosyayı parola ile koruyun.
 
 İkisi biçim 2 ve eski envanterleri okur. Önizleyin: **Birleştir** mevcut öğeleri koruyarak bölümleri uygular; **Değiştir** dosyadaki bölümleri değiştirir ve sunulan ayar bölümündeki eksik tercihleri varsayılana döndürür. Eksik bölümler değişmez. Desteklenmeyen seçenek belirtilir; aktarmak diğer uygulamaya o özelliği eklemez. İçe aktarma VPN başlatmaz.
 
@@ -175,9 +175,19 @@ Sesli asistan deneyseldir ve varsayılan olarak kapalıdır. Desteklenen 64 bit 
 
 Terminal bağlıyken Gemma bölmeye bir şey yazmadan ekrandaki çıktıyı sesli okuyabilir. Bir tmux oturumunu veya soketini bulmak için adının bir kısmını söylemeniz yeterlidir.
 
+Gemma başka bir tmux oturumunu veya taslağınızı okuyabilir. Enter gönderilmediyse metni ve hedefi kontrol edip bir dakika içinde **Gözden geçir ve gönder** düğmesine dokunun. Beş dakika kullanılmadığında Gemma’nın yeniden yüklenmesi biraz sürebilir.
+
 Telefon modelleri, yalnızca İndir'e dokunduktan sonra Hugging Face'ten yaklaşık 2.6–3.7 GB indirir. Tarifeli bağlantıdan indirme onay ister; Wi-Fi'da başlatılan indirme, bağlantı tarifeli hâle gelirse duraklar. Gemma ile konuşma telefonda kalır; sunucu seçeneği sesi yapılandırdığınız ses hizmetine gönderir. Mikrofon izni, ses özelliği kullanıldığında istenir. Çevrimdışı sentez sesi eksikse uygulama, telefonun konuşma motoru üzerinden indirmeyi önerir.
 
 Başka bir uygulama ses odağını alırsa veya kulaklık Durdur gönderirse konuşma, modu ve bağlamı korunarak duraklar. Ses sayfasında veya bildirimde **Konuşmaya devam et**'i kullanın ya da kulaklıkta Oynat'a basın. Başka uygulamanın sesi nedeniyle oluşan duraklama, o ses sona erdiğinde biter.
+
+## iOS — Sesli asistan
+
+Ana ekrandan veya terminalden **Sesli asistan** bölümünü açın. Mevcut bir SSH ses hizmetini veya **Bu aygıtta** seçeneğini kullanın. Yerel yanıtlar için iOS 26 veya üzeri, etkin Apple Intelligence, desteklenen bir dil ve indirilmiş modeller gerekir. Siri’nin **Çevrimdışı asistana sor** eylemi bağımsız soruları yanıtlar.
+
+Yazın veya dikte edin, ardından göndermeden önce kontrol edin. Terminal paylaşımı isteğe bağlıdır ve yalnızca okumaya izin verir. Yerel yanıtlar en fazla altı tamamlanmış soru-cevap çiftini kullanabilir.
+
+**Terminal çıktısını göster** bulunan sürümlerde **Sesli oku** ile paylaşılan ekranı Apple Intelligence olmadan dinleyebilirsiniz. Yeniden bağlanınca asistanı tekrar açın.
 
 ## Android'de istem şablonları
 
@@ -202,6 +212,8 @@ Eklentiler, Mobile SSH'yi ek iş akışlarıyla genişletir. Başlangıç ekran�
 Eklentiler varsayılan olarak herkese açık bir katalogdan alınır. Kendi kataloğunuzu yönetiyorsanız Mobile SSH'yi özel bir katalog kaynağına yönlendirebilirsiniz. Yalnızca güvendiğiniz kaynaklardan eklenti yükleyin.
 
 Android'de katalog eklentileri daha yeni sürüm olduğunda **Güncelle** seçeneğini gösterir. Güncellemeler özgün kataloğu kullanır, eklenti ayarlarını ve verilerini korur, ek erişim gerekiyorsa onay ister. Yüklü sürümü eski bir sürüme düşürmez.
+
+iOS yükleme veya güncelleme öncesinde eklenti uyumluluğunu denetler. VPN Setup iOS’ta bulut sunucusu oluşturamaz.
 
 ## Diller
 

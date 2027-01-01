@@ -24,11 +24,15 @@ No Android, se o SSH parar de tentar se reconectar após uma mudança de rede ou
 
 ## A identidade do servidor requer atenção
 
-Ambas verificam a identidade SSH antes de enviar credenciais. No iOS, chave desconhecida exige confirmar impressão digital e **Confiar e reconectar**. No Android, **Configurações → Geral → Segurança → Aceitar automaticamente novas identidades SSH** vem ativado: salva a primeira chave sem certificado e exige correspondência depois. Desative para revisar novas impressões antes de conectar.
+Ambas verificam a identidade SSH antes de enviar credenciais. No Android, **Configurações → Geral → Segurança → Aceitar automaticamente novas identidades SSH** vem ativado: salva a primeira chave sem certificado e exige correspondência depois. Desative para revisar novas impressões antes de conectar.
+
+**iOS** — As novas chaves sem certificado são salvas por padrão. Desative **Configurações → Segurança → Confiar automaticamente em novos servidores** para conferir a impressão digital antes.
 
 Compare a impressão SHA-256 nova ou alterada com o administrador por canal confiável. Mudança pode indicar substituição ou servidor inesperado; não remova a identidade anterior sem verificar. Revise identidades em Configurações. Endereços alternativos e bastiões não evitam a verificação.
 
-O Android também suporta autoridades certificadoras de hosts com escopo definido e revogações. Autoridades desconhecidas, certificados expirados ou inválidos e chaves revogadas continuam bloqueados mesmo com a aceitação automática no primeiro uso ativada. No iOS, **Configurações → Identidades de servidores → Importar chaves revogadas** aceita entradas OpenSSH `@revoked` Ed25519/ECDSA com escopo definido. Um texto colado que misture entradas incompatíveis é rejeitado por completo; entradas de CA, certificados, chaves RSA e nomes de host com hash não são suportados. As revogações anulam a confiança anterior em novas conexões e reconexões, mas não encerram as existentes. Identidades e revogações não entram nos backups. No iOS, verifique um servidor desconhecido no app principal antes de enviar pela extensão de compartilhamento.
+As duas plataformas importam autoridades certificadoras de hosts e revogações de chaves de host OpenSSH com escopo limitado. Autoridades desconhecidas, certificados expirados ou inválidos e chaves revogadas continuam bloqueados mesmo com a aceitação automática no primeiro uso ativada. No iOS, **Configurações → Identidades de servidores → Importar chaves revogadas** aceita entradas OpenSSH `@revoked` Ed25519/ECDSA com escopo definido. As revogações anulam a confiança anterior em novas conexões e reconexões, mas não encerram as existentes. Identidades e revogações não entram nos backups. No iOS, verifique um servidor desconhecido no app principal antes de enviar pela extensão de compartilhamento.
+
+**iOS** · **Configurações → Identidades de servidores** — Cole entradas OpenSSH `@cert-authority` para autoridades certificadoras Ed25519 ou ECDSA. Todas as entradas devem ser válidas antes que qualquer uma seja importada.
 
 ## Não conecta por um bastião
 
@@ -56,7 +60,7 @@ A importação de chave privada usa o seletor de arquivos do sistema. Se a impor
 
 - Confirme que o ficheiro selecionado é uma chave privada, não um ficheiro público `.pub`.
 - Abra-o num editor de texto de confiança e verifique se contém o bloco completo da chave.
-- No Android, os ficheiros de chaves importados não podem exceder 64 KB; selecione a chave em si, não um arquivo comprimido nem outro ficheiro sem relação.
+- No Android e iOS, os ficheiros de chaves importados não podem exceder 64 KiB; selecione a chave em si, não um arquivo comprimido nem outro ficheiro sem relação.
 - Experimente colar a chave manualmente no campo de chave privada.
 - Confirme que o tipo é suportado: Ed25519, ECDSA (P-256/384/521) ou RSA no Android; Ed25519 ou ECDSA no iOS. DSA (`ssh-dss`) não funciona em nenhuma plataforma, e o iOS não suporta RSA; gere antes uma chave Ed25519.
 
@@ -71,6 +75,8 @@ O servidor precisa de OpenSSH 8.2+ com o algoritmo `sk-*` permitido. Não aceita
 Android envia teclas diretamente sem autocorreção nem previsão. No iOS, **Ditado e sugestões** vem ativado para voz e correções da linha. Se mudar a entrada inesperadamente, desative-o, confira **Sugestões do teclado** e abra um painel novo.
 
 Use a fileira extra para `ESC`, `TAB`, `CTRL`, setas, `HOME`, `END`, `PGUP` e `PGDN`. Rede travada também atrasa entrada. Android mostra **sem resposta** ou **não enviado**; digitação durante reconexão é descartada, nunca reproduzida no novo shell. Aguarde, confira o prompt e redigite apenas o necessário.
+
+O Android e as versões de teste recentes do iOS descartam teclas pendentes na reconexão SSH. Atualize tmux, Zellij ou herdr antes de repetir uma troca interrompida.
 
 ## O Chat está só de leitura no Android
 
@@ -148,7 +154,7 @@ SSH VPN, Shadowsocks e OpenVPN podem bloquear tráfego capturado ao reconectar s
 
 ## O backup não restaurou tudo
 
-Confira a prévia e **Mesclar** ou **Substituir**. Seções ausentes em backup antigo ou parcial ficam inalteradas. Backups completos incluem preferências compatíveis; Android também inclui VPN/proxy. Nem todo item de plataforma é portátil ao iOS; versões antigas podem rejeitar formato completo novo.
+Confira a prévia e **Mesclar** ou **Substituir**. Seções ausentes em backup antigo ou parcial ficam inalteradas. Backups completos incluem servidores, credenciais, configurações, idioma, ordenação dos multiplexadores e perfis VPN nas duas plataformas; o Android não preserva perfis VPN gerenciados do iOS ao exportar um backup novamente. Nem todo item de plataforma é portátil ao iOS; versões antigas podem rejeitar formato completo novo.
 
 Identidades, permissões do sistema e acesso a pastas ficam no dispositivo. Verifique hosts e conceda acesso a pasta/VPN no novo. Credenciais físicas ainda precisam da chave. Importar não inicia VPN; revise os perfis antes.
 
@@ -158,7 +164,7 @@ O Android também exclui modelos de prompts e rascunhos do editor, modelos trans
 
 Abra pelo SSH conectado e confira permissão de encaminhamento TCP local. No Linux, instale desktop/VNC indicado pela mensagem de pacote ausente. Android não espelha console Wayland; use desktop virtual compatível.
 
-No macOS, ative Compartilhamento de Tela nas configurações do Mac. O Android suporta autenticação com uma conta do Mac; o iOS exige acesso clássico por senha VNC ativado em Compartilhamento de Tela, usando a senha de compartilhamento em vez da senha de uma conta do Mac. O visualizador mostra a tela existente do Mac. Talvez seja preciso mudar sua resolução no Mac. Um desktop virtual só pode ser redimensionado ao vivo se o servidor suportar; reiniciar um desktop criado pelo app exige confirmação e fecha seus programas. Sair do visualizador mantém o desktop remoto funcionando.
+No macOS, ative Compartilhamento de Tela nas configurações do Mac. Nas duas plataformas, escolha **Conta do Mac** ou, se estiver ativada separadamente no Mac, **Senha VNC**. A senha da área de trabalho é independente da senha SSH. O visualizador mostra a tela existente do Mac. Talvez seja preciso mudar sua resolução no Mac. Um desktop virtual só pode ser redimensionado ao vivo se o servidor suportar; reiniciar um desktop criado pelo app exige confirmação e fecha seus programas. Sair do visualizador mantém o desktop remoto funcionando.
 
 ## Logs de depuração
 

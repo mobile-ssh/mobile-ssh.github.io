@@ -28,12 +28,12 @@ export const tr: Dict = {
   home: {
     metaTitle: "Mobile SSH — Android ve iOS için SSH istemcisi",
     metaDescription:
-      "Android ve iOS için Mobile SSH: SSH, SFTP, VNC ve oturum yöneticileri. Android ayrıca kodlama ajanı Sohbeti, isteğe bağlı ses, istem zamanlamaları ve bulut VPN kurulumu sunar.",
+      "Android ve iOS’ta SSH oturumlarını yönetin, tmux etiketlerini paylaşın ve SFTP ile dosya aktarın. Android’de mesajları sıraya alın veya iPhone’da Siri ile asistanı açın.",
     eyebrow: "Android ve iOS için SSH istemcisi",
     h1: "Mobile SSH",
     intro:
-      "Telefon veya tabletinizden SSH, SFTP, VNC ve tmux ile sunucuları yönetin. Android’de oturumları etikete göre bulun, Sohbet’te Claude Code veya Codex’i takip edin, kendi VPN’inizi kurun ya da USB veya Bluetooth Classic ile konsola bağlanın.",
-    versionLine: "{count} dil · Android kaynak sürümü {version} · iOS {iosVersion} beta",
+      "Sunucuları SSH, SFTP ve VNC ile yönetin. Android ve iOS’ta tmux oturumlarını etikete göre bulun. Android’de Claude Code veya Codex için mesajları sıraya alın. iPhone’da Siri’den sesli asistanı açmasını isteyin.",
+    versionLine: "{count} dil · Android kaynak sürümü {version} · iOS {iosVersion} · Özel TestFlight betası",
     ctaDocs: "Belgeleri oku",
     ctaPlay: "Google Play'den indirin",
     ctaIos: "iOS betasını TestFlight'tan edinin",
@@ -66,25 +66,25 @@ export const tr: Dict = {
       { title: "SFTP aktarımı", text: "Yerel ve uzak dosyalara göz atın, aktarımları kuyruğa alın, yeniden adlandırın, silin ve izinleri inceleyin. Android'de başarısız aktarımları sürdürün, yeniden deneyin veya baştan başlatın; yüklemeleri terminal başlığından izleyin." },
       { title: "Port yönlendirme", text: "Yerel tünel tanımlarını sunucu profiliyle kaydet; bağlandığında otomatik olarak açılırlar — yeni bir ağda yeniden bağlandıktan sonra bile, elle yeniden kurmana gerek kalmadan." },
       { title: "Yeniden bağlanma akışı", text: "Ağ değiştirdiğinde oturumlar ölü rotanın zaman aşımına uğramasını beklemeden hemen yeniden bağlanır; bekleme süresindeki bir oturum da kullanılabilir bir ağ belirir belirmez uyanır. iOS'ta sessizce yanıt vermeyi bırakmış bir sunucu fark edilir ve yeniden bağlanılır." },
-      { title: "Yedekleme ve geri yükleme", text: "Sunucu, kimlik bilgisi ve ayarları isteğe bağlı parola şifrelemesi ve Birleştir/Değiştir önizlemesiyle yedekleyin. Android VPN profilleri içerir; güncel iki platform ortak biçim kullanır ve desteklenen özel ayarları korur." },
+      { title: "Yedekleme ve geri yükleme", text: "Sunucu, kimlik bilgisi ve ayarları isteğe bağlı parola şifrelemesi ve Birleştir/Değiştir önizlemesiyle yedekleyin. Her iki platform da VPN profillerini yedekler. Güncel iki platform ortak biçim kullanır ve desteklenen özel ayarları korur." },
       { title: "Eternal Terminal", text: "Ağ kesintileri, uyku modu ve IP değişikliklerine dayanan oturumlar için Eternal Terminal (ET) üzerinden bağlanın — isteğe bağlı olarak SSH üzerinden otomatik etserver kurulumuyla." },
       { title: "Çoğullayıcı yöneticileri", text: "İki platformun tmux, herdr ve Zellij yöneticileriyle oturumlara bağlanın, yeniden adlandırın, oluşturun, bölün, yakınlaştırın veya sonlandırın. Ortak çoklayıcı düğmesi mevcut yöneticileri açar; sunucu profili bağlanınca eklenecek oturumu seçer." },
       { title: "Eklentiler", text: "Sağlama toplamları doğrulanan eklentilere göz atın ve yükleyin. Android'de ayarları ve verileri koruyarak özgün kataloglarından güncelleyin; yönlendirmeli kurulum değişikliklerini onaylamadan önce inceleyin." },
       {
         "title": "Sunucu kimliği ve atlama sunucuları",
-        "text": "İki platformda kayıtlı bastionlarla erişin. Anahtar kontrolleri girişten önce yapılır, değişeni engeller. Android yeniyi otomatik kaydeder veya sorar; iOS bilinmeyeni onaylatır."
+        "text": "İki platformda kayıtlı bastionlarla erişin. SSH sunucu kimlikleri kimlik doğrulamadan önce denetlenir. Her iki platform da varsayılan olarak yeni, sertifikasız sunucu anahtarlarına otomatik güvenir, onay gerektiren bir ayar sunar ve değişen anahtarları reddeder."
       },
       {
         "title": "Uzak masaüstleri",
         "text": "Android/iOS'ta SSH üzerinden VNC açın; dokunma, klavye, pano ve sunucu destekliyorsa uzak ekran boyutlandırma kullanın."
       },
       {
-        "title": "Android VPN istemcileri",
-        "text": "SSH VPN, SOCKS5, WireGuard, Shadowsocks ve OpenVPN profillerini yönetin; VPN denetimi için Hızlı Ayarlar kutucuğunu kullanın. İsteğe bağlı VPN Setup eklentisi, bulutta kendi WireGuard sunucunuzu oluşturmanız için size yol gösterir."
+        "title": "VPN ve proxy istemcileri",
+        "text": "Android ve iOS üzerinde ana ekrandan SSH VPN, SOCKS5 proxy, WireGuard, Shadowsocks ve OpenVPN profillerini yönetin. Android ayrıca Hızlı Ayarlar kutucuğu ve kendi WireGuard sunucunuz için VPN Setup eklentisi sunar."
       },
       {
         "title": "Android'de kodlama ajanı Sohbeti",
-        "text": "Biçimlendirilmiş yanıtlar, kopyalanabilir kod ve eklerle mevcut bir Claude Code veya Codex konuşmasını okuyup yanıtlayın. Sohbet, terminal taslağını paylaşır ve ajanı asla başlatmaz veya yeniden başlatmaz."
+        "text": "Biçimlendirilmiş yanıtlar, kopyalanabilir kod ve eklerle mevcut bir Claude Code veya Codex konuşmasını okuyup yanıtlayın. Sohbet, terminal taslağını paylaşır ve ajanı asla başlatmaz veya yeniden başlatmaz. Ajan çalışırken sonraki mesajları sıraya alın."
       },
       {
         "title": "Zamanlanmış istem şablonları",
@@ -92,7 +92,7 @@ export const tr: Dict = {
       },
       {
         "title": "Ses kullanımında seçim sizin",
-        "text": "Android'in deneysel ses özelliği, göndermeden önce incelemeli Mesajlar veya Canlı konuşma sunar. Desteklenen bir telefonda Gemma 4 kullanın ya da ses hizmetini kendi Linux SSH sunucunuzda çalıştırın."
+        "text": "Android’de Gemma 4, desteklenen iPhone’larda Apple Intelligence kullanın. Her iki uygulama da kendi SSH sunucunuzdaki ses hizmetine bağlanabilir."
       }
     ],
     multiHead: "Tek ekran, birkaç canlı kabuk",
@@ -228,11 +228,11 @@ export const tr: Dict = {
   features: {
     metaTitle: "Özellikler | Mobile SSH",
     metaDescription:
-      "Mobile SSH terminalleri, kodlama ajanı Sohbeti, dosya aktarımları, VPN kurulumu ve oturum yöneticileri; deneysel Android ses özellikleri ve zamanlanmış istem şablonlarıyla.",
+      "SSH, uzak Git araçları, SFTP, VNC, VPN istemcileri ve oturum yöneticileriyle sunucularınıza bağlanın.",
     eyebrow: "Özellik listesi",
     h1: "Mobile SSH özellikleri",
     intro:
-      "SSH, uzak Git araçları, SFTP, VNC, VPN istemcileri ve oturum yöneticileriyle sunucularınıza bağlanın. Android ayrıca kodlama ajanı Sohbeti, yönlendirmeli bulut VPN kurulumu, deneysel ses ve istem zamanlamaları sunar. Platforma özgü özellikler ve gereksinimler aşağıda belirtilmiştir.",
+      "SSH, uzak Git araçları, SFTP, VNC, VPN istemcileri ve oturum yöneticileriyle sunucularınıza bağlanın. Android’de Gemma 4, desteklenen iPhone’larda Apple Intelligence kullanın. Her iki uygulama da kendi SSH sunucunuzdaki ses hizmetine bağlanabilir.",
     groups: [
       {
         title: "Platformlar",
@@ -279,13 +279,14 @@ export const tr: Dict = {
         title: "Terminal",
         items: [
           "24-bit gerçek renk ve italik ile VT100/xterm-256color terminal davranışı — kabuğa TERM=xterm-256color ve COLORTERM=truecolor bildirilir",
-          "1,000, 5,000, 10,000 veya 50,000 satırlık geçmiş seçin; varsayılan 5,000 satırdır. Android ayrıca bölme başına bellek sınırı uygular; bu nedenle yüksek ayarlarda daha az satır tutulabilir. Değişiklikler yeni bölmelere uygulanır",
+          "1,000, 5,000, 10,000 veya 50,000 satırlık geçmiş seçin; varsayılan 5,000 satırdır. Android’de SSH ve doğrudan bağlantı terminalleri aynı bellek sınırını paylaşır. Yer daralınca en yeni satırlar korunur. Değişiklikler yeni bölmelere uygulanır.",
           "Terminalde bul — geri kaydırmayı ve görünür ekranı ara, eşleşmeler arasında atla (Android ve iOS)",
           "Kabuk entegrasyonu (OSC 133): istemler arasında adım adım gez, bir komutun çıktısının tamamını seç — yalnızca sonuncusunu değil, 300 satır geriden gelen derleme hatasını — ve uzun süren bir komut bittiğinde uyarı al (Android ve iOS)",
           "Kitty grafik protokolü aracılığıyla terminalde satır içi görüntüler; sıkıştırarak yakınlaştırma ve satır yeniden sarmalarında kaybolmak yerine yerinde kalır (Android ve iOS)",
           "Uygulamanın çizdiği blok, braille ve altılı mozaik glifleri sayesinde chafa, timg ve ANSI sanatı Android/iOS ızgarasına doğru oturur",
           "İki platformda da dokunma, fare izleyen terminal programlarına tıklama gönderir; sürükleme isteğe bağlıdır. iOS ayrıca bunun yerine imleci yerleştirme ayarı sunar",
-          "Bölme başlığı, tmux'tan sorulan veya kabuk tarafından OSC 7 ile bildirilen gerçek çalışma dizinini gösterir (Android)",
+          "iOS’ta tmux içinde parmağınızı kaydırarak fare girdisi isteyen tam ekran programlarda gezinin. Kabuk isteminde aynı hareket tmux kopyalama modunu açar.",
+          "Bölme başlığı, tmux'tan sorulan veya kabuk tarafından OSC 7 ile bildirilen gerçek çalışma dizinini gösterir (Android / iOS)",
           "On üç tuşluk ek tuş satırı — ESC, TAB, CTRL, oklar, Home, End, PgUp, PgDn, klavye geçişi — kaydırmak yerine ikinci bir satıra sarar ve artakalanları bir taşma menüsüne katlar; böylece hiçbir tuş ekran dışında kalmaz",
           "Satırı Android ve iOS'ta özelleştir: F1–F12, Ctrl kombinasyonları ve simgeler dahil yaklaşık 45 hazır tuşluk bir paletten ekle; tuş kaldır, yeniden sırala, gizle, kendi kaçış dizisi tuşlarını tanımla ve canlı önizlemeyle varsayılanlara sıfırla",
           "Dokunarak odaklan, isteğe bağlı «dokununca klavyeyi göster», kopyala ve tümünü kopyala eylemleri",
@@ -300,12 +301,12 @@ export const tr: Dict = {
           "Yerleşik Nerd Font, sistem yazı tipinin aksi halde boş kutular olarak göstereceği powerline, starship, devicon ve Material Design simge gliflerini Android ve iOS'ta işler",
           "Geniş CJK, emoji ve birleşen karakterler Android ve iOS'ta doğru şekilde ölçülür ve çizilir; grafem kümeleri ve sıfır genişlikli birleştiriciler dahil",
           "Android ve iOS'ta yapılandırılabilir terminal yazı tipi (sistem tek aralıklı, JetBrains Mono veya Source Code Pro) ve ANSI renk şeması (Solarized, Gruvbox, Dracula, Nord); açık bölmelere anında uygulanır",
-          "Terminal metin boyutunu Ayarlar'dan veya iki parmakla yakınlaştırıp uzaklaştırarak ayarlayın. Android'de terminal renkleri varsayılan olarak uygulama temasını izler; sabit bir renk şeması için Terminali uygulama temasıyla eşleştir'i kapatın",
+          "Terminal metin boyutunu Ayarlar'dan veya iki parmakla yakınlaştırıp uzaklaştırarak ayarlayın. Android’de ve son iOS beta sürümlerinde terminal renkleri varsayılan olarak uygulama temasını izler. Solarized açık ve koyu paletler arasında geçiş yapar. Sabit bir palet için bu seçeneği kapatın.",
           "Trafik hızı ve takılma göstergeleri meşgul komutla yanıtsız bağlantıyı ayırır; isteğe bağlı karartma/titreşim",
           "Android’de yazma gecikmesini azaltmak için yavaş bağlantı modu varsayılan olarak açıktır. Büyük çıktıların görüntülenmesi daha uzun sürebilir. Ayarı değiştirdikten sonra yeniden bağlanın",
           "Ayarlar uzak bildirim, komut bitişi ve uzak pano okumayı kontrol eder; izinler varsayılan kapalıdır",
           "Terminal oyunları, Android ve iOS üzerinde ok tuşlarını gönderen yönlü kaydırmaları etkinleştirebilir; normal kaydırma varsayılan davranış olarak kalır",
-          "Android'de Üst simgeler bölümünden araç çubuğu eylemlerini yeniden sıralayın veya gizleyin ve yüklü eklenti kısayolları ekleyin. Arama ve Uzak masaüstü varsayılan olarak gizlidir. Tam ekranda araç çubuğu varsayılan olarak gizlenir, ek tuşlar ise görünür kalır; her birini ayrı yapılandırın"
+          "Android'de Üst simgeler bölümünden araç çubuğu eylemlerini yeniden sıralayın veya gizleyin ve yüklü eklenti kısayolları ekleyin. Arama ve Uzak masaüstü varsayılan olarak gizlidir. Android’de ve son iOS beta sürümlerinde tam ekranda araç çubuğunun ve ek tuşların gizlenmesini ayrı ayrı ayarlayın. Varsayılan olarak çubuk gizlenir ve tuşlar görünür kalır."
         ]
       },
       {
@@ -324,16 +325,18 @@ export const tr: Dict = {
           "Ajan entegrasyonu sunucunuzda çalışır. Android Sohbet, Claude Code veya Codex yaşam döngüsü kancalarını yüklemeyi önerir; iOS, Ajan uyarıları ayarlarında Ajan Kancasını Yükle seçeneğini sunar",
           "Ağ kesintileri, uyku modu ve IP değişikliklerine dayanan oturumlar için Eternal Terminal (ET) aktarımı; isteğe bağlı olarak SSH üzerinden otomatik etserver kurulumuyla",
           "Tmux yöneticisi: oturumları, pencereleri ve bölmeleri listele ve aralarında geçiş yap — bağlan, yeniden adlandır, oluştur, böl, yakınlaştır veya sonlandır; ada/tarihe göre sıralama ve girdi bekleyen ajanlar için 🔔",
-          "Android’de tmux oturumunu yeniden adlandırmadan etiketleyin, ardından ada veya etikete göre arayın",
+          "tmux oturumunun adını değiştirmeden etiket ekleyin. Android ve iOS aynı tmux soketini kullanırken aynı etiketlerde arama yapabilir.",
           "Tek çoklayıcı düğmesi tmux, herdr ve Zellij'i açar; Herdr bölme önizleme, odak ve yanıtı, Zellij canlı ve çıkılmış oturumları destekler",
           "Yüklenmiş tmux, herdr ve Zellij oturumlarında, soketlerinde, pencerelerinde/sekmelerinde ve bölmelerinde arama yapın; sonuçlar üst öğeleriyle birlikte gösterilir. Henüz açılmamış uzak dallarda arama yapılmaz",
-          "Android tmux temizliği, durmuş sunuculardan kalan soketleri siler ve dosyaları kaybolan kayıtlı soketleri unutur; dinlemedeki bir tmux sunucusunun kullandığı soketler korunur"
+          "Android tmux temizliği, durmuş sunuculardan kalan soketleri siler ve dosyaları kaybolan kayıtlı soketleri unutur; dinlemedeki bir tmux sunucusunun kullandığı soketler korunur",
+          "Android’de ve iOS özel betasında yeni SSH kabuğu bekleyen tuşları ve yapıştırmaları devralmaz. Oturum değiştirmeyi yeniden denemeden önce listeyi yenileyin."
         ]
       },
       {
         title: "Dosyalar ve tüneller",
         items: [
           "Yerel ve uzak dosyalar için çift bölmeli SFTP gezgini; her aktarımı gösteren ve kaydırılabilen bir aktarım günlüğüyle",
+          "iOS’ta klasör seçmek için Telefonum öğesine dokunun. Uzak menüde Klasöre git… ile yol girin. Yenilemek için istediğiniz bölmeyi aşağı çekin",
           "Yüklemeleri ve indirmeleri kuyruğa alın, dosyaları Mobile SSH ile paylaşın. Android açık terminali kullanır ve yeniden bağlandıktan sonra yüklemeleri sürdürebilir; iOS Paylaşım Uzantısı yüklemeleri, en son başarıyla bağlanılan sunucuya gönderilir",
           "Android’de SFTP yükleme kanalı açılırken zaman aşımı olursa uygulama herhangi bir veri yazmadan önce bir kez daha dener",
           "Telefon ve uzak ana bilgisayar arasında özyinelemeli klasör yükleme ve indirme",
@@ -361,6 +364,7 @@ export const tr: Dict = {
         title: "Anahtarlar ve yedekleme",
         items: [
           "Cihazda yeni Ed25519 veya ECDSA anahtarları oluşturun (Android'de ayrıca RSA), isteğe bağlı parola ile",
+          "Android ve iOS en fazla 64 KiB boyutunda özel anahtar dosyalarını kabul eder. iOS’ta daha büyük bir dosya seçildiğinde mevcut anahtar korunur",
           "Oluşturulan genel anahtarı kopyalayın, paylaşın veya kaydedin; sunucunun authorized_keys dosyasına ekleyin",
           "Tam yedekler her iki platformda sunucuları, kimlik bilgilerini, uygulama ayarlarını, dili, çoklayıcı sıralamasını ve VPN profillerini içerir; Android, yedeği yeniden dışa aktarırken yönetilen iOS VPN profillerini korumaz",
           "Dar kapsam için seçili veya yalnız envanter dışa aktarımı; tam yedeği önizleyip Birleştir/Değiştir seçin, isterseniz parolayla şifreleyin",
@@ -381,6 +385,7 @@ export const tr: Dict = {
         title: "Eklentiler",
         items: [
           "Katalog eklentilerine göz atın, arayın, yükleyin ve çalıştırın. Özgün katalogda daha yeni uyumlu bir sürüm bulunduğunda Android Güncelle seçeneğini gösterir; eklenti ayarları ve verileri korunur",
+          "iOS yükleme veya güncelleme öncesinde eklenti uyumluluğunu denetler. VPN Setup iOS’ta bulut sunucusu oluşturamaz",
           "Android’de her arama sözcüğü eklentinin adında, açıklamasında, kategorisinde veya kısa kimliğinde geçmelidir. Tam kimliği de olduğu gibi girebilirsiniz",
           "Eklentiler genel bir katalogdan istek üzerine indirilir ve uygulamaya özel depolamaya SHA-256 ile doğrulanarak kaydedilir",
           "Bir eklenti neye ihtiyaç duyduğunu bildirir — SSH komutları, bir tünel, depolama — ve uygulama, istemediği hiçbir şeye izin vermez",
@@ -396,7 +401,8 @@ export const tr: Dict = {
           "Android/iOS'ta VNC portunu internete açmadan SSH tünelli masaüstü",
           "Dokunmatik işaretçi, fiziksel/ekran klavyesi, pano alışverişi ve masaüstü zili",
           "VNC sunucusu destekliyorsa hazır/özel ekran ölçüsü seçin; desteklenmeyen boyut isteği bildirilir",
-          "iOS, SSH bilgilerinden ayrı masaüstü kimlik bilgileriyle Mac Ekran Paylaşımı hesap doğrulamasını destekler ve kaydettiğiniz ek tuş düzenini kullanır"
+          "iOS, SSH bilgilerinden ayrı masaüstü kimlik bilgileriyle Mac Ekran Paylaşımı hesap doğrulamasını destekler ve kaydettiğiniz ek tuş düzenini kullanır",
+          "Android’de VNC çözünürlükleri cihazın belleğine göre sunulur. Gizli masaüstleri görüntü arabelleğini serbest bırakır ve geri döndüğünüzde yeniden oluşturur"
         ]
       },
       {
@@ -435,7 +441,10 @@ export const tr: Dict = {
           "Sesli yanıtlarda durdurma, devam ettirme, tekrarlama ve atlama düğmeleri yalnızca ilgili işlem yapılabildiğinde görünür",
           "Ya da sesi kendi Linux SSH sunucunuzda barındırın: Mesajlar veya Canlı konuşmalarla sunucu asistanını, Codex’i veya Claude’u kullanın; terminal girdisi ve çoklayıcı değişiklikleri için ayrı izin gerekir",
           "Gemma, desteklenen 64 bit bir telefon ve yaklaşık 2.6–3.7 GB boyutunda ayrı bir model indirmesi gerektirir. Tarifeli bağlantıdan indirme onay ister; Wi-Fi üzerinden indirme, tarifeli bağlantıya geçilirse duraklar",
-          "Duraklatılmış konuşmayı Ses sayfasından, bildirimden veya kulaklığın Oynat tuşundan sürdürün. Başka bir uygulamanın sesi devralması nedeniyle oluşan duraklama, o ses sona erdiğinde biter"
+          "Duraklatılmış konuşmayı Ses sayfasından, bildirimden veya kulaklığın Oynat tuşundan sürdürün. Başka bir uygulamanın sesi devralması nedeniyle oluşan duraklama, o ses sona erdiğinde biter",
+          "Gemma’dan taslağınızı okumasını, geçerli tmux soketinin adını söylemesini veya oturum değiştirmeden başka bir oturumun çıktısını okumasını isteyin",
+          "Sesli asistan Enter’ı göndermediyse bir dakika içinde “Gözden geçir ve gönder”i seçin. Asistan ajanı, terminali ve taslağı kontrol eder ve metni yeniden yazmadan Enter’ı gönderir",
+          "Gemma beş dakika boşta kalınca, Android belleğe ihtiyaç duyduğunda ise bir dakika sonra bellekten çıkar. Sonraki istek modeli otomatik olarak yeniden yükler"
         ]
       },
       {
@@ -445,7 +454,10 @@ export const tr: Dict = {
           "Biçimlendirilmiş yanıtlar kopyalanabilir kod, tablolar, görev listeleri ve bağlantılar içerir. İstemleriniz önceki/sonraki gezintisiyle vurgulanır",
           "Bir isteme dönmek için kaydırma çubuğunu sürükleyin veya bir işarete dokunun. Tablolardan metin seçip kopyalayın",
           "Sohbet ve terminal girişi bir taslağı paylaşır. Sunulan ajan kancalarını yükledikten sonra istem gönderin ve dosya ekleyin; sağlayıcı güven onayı veya yeniden yükleme hâlâ gerekebilir",
-          "Sohbet sunucuya küçük bir yardımcı kurar ve Python 3.8 veya üzerini gerektirir. Kodlama ajanını asla başlatmaz veya yeniden başlatmaz"
+          "Sohbet sunucuya küçük bir yardımcı kurar ve Python 3.8 veya üzerini gerektirir. Kodlama ajanını asla başlatmaz veya yeniden başlatmaz",
+          "Ajan çalışırken veya onay beklerken panel başına 16 istemi sıraya alın. Sohbet bunları asıl görüşmeye sırayla gönderir",
+          "Görüşme değişince veya bağlantı kesilince gönderim duraklar. Devam etmeden önce görüşmeyi kontrol edin ve teslimi belirsiz istemleri kuyruktan çıkarın. Paneli kapatmak veya uygulamayı durdurmak kuyruğu temizler",
+          "Sohbet veya sesli asistan açıldığında klavyeden geç gelen düzeltmeler terminale ulaşmaz"
         ]
       },
       {
@@ -456,6 +468,15 @@ export const tr: Dict = {
           "Çalıştırmalar salt okunurdur; sunucuda Python 3.8 veya üzeri, cron ve hesabına giriş yapılmış bir ajan gerekir. Uygulama bir yardımcı ve bir crontab girdisi kurar",
           "Şablonları ve sonuçları SSH üzerinden eşitleyin, çıktıyı ve durumu inceleyin ya da Şimdi çalıştır, Duraklat ve Sunucudan kaldır'ı seçin. İndirilmiş bir Gemma modeli istem taslağı hazırlayabilir veya istemi düzenleyebilir",
           "Şablonlar telefonda şifrelenir ve yedeklere dahil edilmez. Özelliği kapatmak sunucu zamanlamalarını durdurmaz; önce bunları sunucudan kaldırın"
+        ]
+      },
+      {
+        title: "Sesli asistan (iOS)",
+        items: [
+          "SSH ses hizmeti · Bu terminalin sunucusundaki Mobile SSH ses hizmetini kullanır. İzin verildiğinde asistan geçerli terminali okuyabilir, ancak bu sürümde komut yazamaz veya sunucu değiştiremez.",
+          "Bu aygıtta · iOS 26 ve sonrasında model indirildiğinde Apple Intelligence desteklenen dillerde cihazda yanıt verebilir. Yanıtı istediğiniz an durdurun. Takip sorularında altı tamamlanmış soru ve yanıt çifti kullanılabilir.",
+          "Çevrimdışı asistana sor · Siri asistanı açabilir. Ayrı çevrimdışı soru eylemi terminale erişemez. Siri konuşmanızı çevrimiçi işleyebilir.",
+          "Özel TestFlight betası · Terminal çıktısını göster → Sesli oku. Dil modeli veya ses sunucusu olmadan ekrandaki en son metni okuyun ya da seçin. Yeniden bağlanınca asistanı tekrar açın."
         ]
       }
     ],
@@ -494,11 +515,11 @@ export const tr: Dict = {
       },
       {
         need: "Mobil terminal denetimleri",
-        mobileSsh: "Ek tuşlar, ızgaralar, tam ekran, iki parmakla yakınlaştırma, pano denetimleri ve harici klavyeler. Android, tam ekranda ek tuşları varsayılan olarak görünür tutar. iOS'ta doğrudan giriş için Dikte ve öneriler kapatılabilir.",
+        mobileSsh: "Parmaklarınızla yakınlaştırın veya harici klavye kullanın. Android ve yeni iOS betalarında tam ekranda araç çubuğunu ve ek tuşları ayrı ayrı gizleyebilirsiniz.",
         termux: "Güçlü terminal ortamı; davranış yüklü araçlara ve yapılandırmaya bağlı.",
         termius: "Mobil klavye eklentisi, hareketler, sekmeler, otomatik tamamlama, parçacıklar ve cilalı terminal deneyimi.",
         connectbot: "Ctrl, Esc ve ok tuşlarını görünür tut.",
-        serverbox: "Ekran tuşları ve tmux denetimleri.",
+        serverbox: "Değiştirici tuşu kilitlemek için iki kez dokunun. Kaydırma geçmişi sınırını ayarlayın.",
         blink: "Tuş atamalarını ve kısayolları özelleştir."
       },
       {
@@ -507,12 +528,12 @@ export const tr: Dict = {
         termux: "scp, sftp, rsync gibi komut satırı araçlarını veya yüklü dosya yardımcılarını kullan.",
         termius: "Yerleşik SFTP ile ana bilgisayar/anahtar yönetimi.",
         connectbot: "SSH üzerinden ZMODEM ile dosya gönder ve al.",
-        serverbox: "SFTP veya SCP ile dosyalara göz at ve düzenle.",
+        serverbox: "Görseli yükleyip yolunu eklemek için yapıştırın veya SFTP ile dosyalara göz atın.",
         blink: "Dosyalar uygulamasında SFTP kullan veya scp çalıştır."
       },
       {
         need: "Çoklu oturum çalışması",
-        mobileSsh: "Izgarada en fazla sekiz SSH oturumu. Android’de yatay modda sunucu adına dokunarak oturum değiştirin veya iki oturumu yan yana karşılaştırın. tmux oturumlarını ada veya etikete göre arayın.",
+        mobileSsh: "En fazla sekiz bölme. Android’de oturumları yatay modda karşılaştırın. SSH yeniden bağlandığında Android ve kapalı iOS betaları gönderilmemiş tuş vuruşlarını siler.",
         termux: "Termux içinde veya uzak kabuklarda tmux gibi çoğullayıcıları kullan.",
         termius: "Platform ve plana göre sekmeler ve bölünmüş görünüm akışları.",
         connectbot: "Açık terminaller arasında geçiş yap.",
@@ -521,7 +542,7 @@ export const tr: Dict = {
       },
       {
         need: "Veri modeli",
-        mobileSsh: "Cihazda profil, kimlik bilgisi, host güveni ve ayarlar; isteğe bağlı taşınabilir envanter/ayar yedeği. Android VPN de içerir; SSH güveni cihazda kalır.",
+        mobileSsh: "Profiller ve kimlik bilgileri cihazda kalır. İki uygulama da ayarları ve VPN profillerini yedekleyebilir. Güvenilen SSH sunucuları cihazda kalır.",
         termux: "Termux uygulama ortamının içindeki Linux benzeri dosya sistemi ve paketler.",
         termius: "Ana bilgisayar, anahtar, parçacık, yönlendirme kuralları, known hosts ve takım paylaşımı için şifreli kasalar.",
         connectbot: "Yerel sunucu ayarları Android yedeğine dahil edilebilir.",
@@ -556,8 +577,8 @@ export const tr: Dict = {
     hardwareHeading: "Android için seri port terminalleri",
     alternatives: {
       connectbot: "Android’de ağ değiştiğinde oturumu korumak için ConnectBot Mosh, Mobile SSH ise Eternal Terminal sunar. Her biri sunucuda kendi yazılımını gerektirir.",
-      serverbox: "ServerBox işlemci ve bellek grafiklerini, Docker günlüklerini, SSH ve SFTP’yi bir araya getirir. Mobile SSH’de açık terminaller arasında geçiş yapabilir ve Android’de tmux oturumlarını etikete göre bulabilirsiniz.",
-      blink: "iPhone ve iPad’de Blink Shell, SSH ve Mosh’u yerel Unix araçları ve Dosyalar’da SFTP ile birleştirir. Mobile SSH iki bölmeli bir SFTP tarayıcısı sunar.",
+      serverbox: "ServerBox izleme, Docker ve tmux bölme denetimlerini bir araya getirir. Mobile SSH’de Android ve yeni iOS betaları aynı tmux soketini kullandıklarında aranabilir oturum etiketlerini paylaşır.",
+      blink: "Blink Shell, SFTP konumlarını iPhone ve iPad’de Dosyalar ile eşitler. Yeni Mobile SSH betalarında yalnızca bir SFTP bölmesini yenilemek için o bölmeyi aşağı çekin.",
       serialUsb: "Serial USB Terminal, USB ile bağlı mikrodenetleyiciler için satır tabanlı bir konsol sunar. Android’de Mobile SSH de USB/UART destekler. Baud hızını, eşliği ve durdurma bitlerini ayarlayabilirsiniz.",
       serialBluetooth: "Mobile SSH, Android’de eşleştirilmiş Bluetooth Classic SPP cihazlarına bağlanır. BLE UART için Serial Bluetooth Terminal’in adaptörünüzü destekleyip desteklemediğini kontrol edin."
     },
@@ -586,7 +607,8 @@ export const tr: Dict = {
       { category: "Bağlantı", feature: "Yavaş bağlantı seçenekleri", mobile: "Yavaş bağlantı modu (Android’de varsayılan olarak açık)", termux: "ssh -C / Mosh", termius: "Mosh", connectbot: "Mosh", serverbox: "Mosh", blink: "Mosh" },
       { category: "Terminal",  feature: "SSH terminali",                              mobile: "yes",    termux: "OpenSSH ile",  termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
       { category: "Terminal",  feature: "xterm-256color emülasyonu",                  mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "xterm_plus", blink: "yes" },
-      { category: "Terminal",  feature: "Yapılandırılabilir geri kaydırma (1.000–50.000 satır)", mobile: "yes", termux: "yapılandırılabilir", termius: "kısmi", connectbot: "yapılandırılabilir", serverbox: "Belgelerde belirtilmemiş", blink: "Belgelerde belirtilmemiş" },
+      { category: "Terminal",  feature: "Yapılandırılabilir geri kaydırma (1.000–50.000 satır)", mobile: "yapılandırılabilir · Android’de ortak bellek sınırı", termux: "yapılandırılabilir", termius: "kısmi", connectbot: "yapılandırılabilir", serverbox: "yapılandırılabilir", blink: "Belgelerde belirtilmemiş" },
+      { category: "Terminal", feature: "Terminal çıktısını sesli okuma", mobile: "Gemma (Android) · kapalı iOS betası", termux: "termux-tts-speak", termius: "Belgelerde belirtilmemiş", connectbot: "Belgelerde belirtilmemiş", serverbox: "Ekran okuyucu", blink: "Belgelerde belirtilmemiş" },
       { category: "Terminal",  feature: "Terminal içi arama (geri kaydırma)",         mobile: "yes",    termux: "no",           termius: "no", connectbot: "kısmi", serverbox: "Belgelerde belirtilmemiş", blink: "Belgelerde belirtilmemiş" },
       { category: "Terminal",  feature: "Ek tuş satırı (ESC/TAB/CTRL/…)",            mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "yes" },
       { category: "Terminal",  feature: "Sıkıştırarak metin boyutlandırma",           mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "Belgelerde belirtilmemiş", blink: "yes" },
@@ -604,6 +626,7 @@ export const tr: Dict = {
       { category: "Oturumlar", feature: "tmux uyumlu kaydırma",                     mobile: "yes",    termux: "yes",          termius: "no", connectbot: "Belgelerde belirtilmemiş", serverbox: "kısmi", blink: "tmux (mouse on)" },
       { category: "Oturumlar", feature: "Yeniden bağlanmada tmux reattach ipuçları", mobile: "yes",   termux: "no",           termius: "no", connectbot: "Belgelerde belirtilmemiş", serverbox: "Oturuma otomatik katılma", blink: "tmux attach" },
       { category: "Oturumlar", feature: "Ajan uyarıları (Claude Code / Codex)",      mobile: "yes",    termux: "no",           termius: "no", connectbot: "Belgelerde belirtilmemiş", serverbox: "OSC 7501", blink: "Belgelerde belirtilmemiş" },
+      { category: "Oturumlar", feature: "Chat’te Claude Code veya Codex için takip mesajlarını sıraya alma", mobile: "Android · bölme başına 16", termux: "Belgelerde belirtilmemiş", termius: "Belgelerde belirtilmemiş", connectbot: "Belgelerde belirtilmemiş", serverbox: "Belgelerde belirtilmemiş", blink: "Belgelerde belirtilmemiş" },
       { category: "Oturumlar", feature: "Oturum listesini gösteren süregelen bildirim", mobile: "Android", termux: "kısmi",   termius: "no", connectbot: "Android", serverbox: "Android", blink: "Belgelerde belirtilmemiş" },
       { category: "Oturumlar", feature: "Ön plan servisi ve wake lock",              mobile: "Android", termux: "yes",         termius: "kısmi", connectbot: "Android", serverbox: "Android", blink: "Belgelerde belirtilmemiş" },
       { category: "Oturumlar", feature: "Geri çekilmeli otomatik yeniden bağlanma",  mobile: "yes",    termux: "autossh ile",  termius: "yes", connectbot: "Otomatik yeniden bağlanma", serverbox: "Otomatik yeniden bağlanma", blink: "Belgelerde belirtilmemiş" },
@@ -625,13 +648,13 @@ export const tr: Dict = {
       { category: "Yedekleme", feature: "Hesap gerekmez",                            mobile: "yes",    termux: "yes",          termius: "kısmi", connectbot: "yes", serverbox: "yes", blink: "yes" },
       { category: "Gizlilik ve maliyet", feature: "Ücretsiz SSH, SFTP ve yerel port yönlendirme",                 mobile: "yes",    termux: "OpenSSH",          termius: "Starter", connectbot: "SSH + Tüneller", serverbox: "yes", blink: "Ücretsiz deneme" },
       { category: "Gizlilik ve maliyet", feature: "Reklam yok",                      mobile: "yes",    termux: "yes",          termius: "yes", connectbot: "yes", serverbox: "yes", blink: "Belgelerde belirtilmemiş" },
-      { category: "Gizlilik ve maliyet", feature: "Analitikten çıkma seçeneği",      mobile: "yes", termux: "analitik yok", termius: "kısmi", connectbot: "analitik yok", serverbox: "yes", blink: "Belgelerde belirtilmemiş" },
-      { category: "Gizlilik ve maliyet", feature: "Yalnızca yerel veriler (bulut eşitlemesi yok)", mobile: "yes", termux: "yes", termius: "Starter", connectbot: "yes", serverbox: "İsteğe bağlı eşitleme", blink: "İsteğe bağlı eşitleme" },
-      { category: "Gizlilik ve maliyet", feature: "Güvenli ekran (ekran yakalamayı engelle)", mobile: "yes",  termux: "no",         termius: "no", connectbot: "Belgelerde belirtilmemiş", serverbox: "Belgelerde belirtilmemiş", blink: "Belgelerde belirtilmemiş" },
+      { category: "Gizlilik ve maliyet", feature: "Analitikten çıkma seçeneği",      mobile: "yes", termux: "analitik yok", termius: "kısmi", connectbot: "GitHub · analitik yok", serverbox: "yes", blink: "Belgelerde belirtilmemiş" },
+      { category: "Gizlilik ve maliyet", feature: "Yalnızca yerel veriler (bulut eşitlemesi yok)", mobile: "yes", termux: "yes", termius: "Starter", connectbot: "Yedekleme (Android)", serverbox: "İsteğe bağlı eşitleme", blink: "İsteğe bağlı eşitleme" },
+      { category: "Gizlilik ve maliyet", feature: "Güvenli ekran (ekran yakalamayı engelle)", mobile: "Android · iOS (kayıt ve yansıtma)",  termux: "no",         termius: "no", connectbot: "Belgelerde belirtilmemiş", serverbox: "Belgelerde belirtilmemiş", blink: "Belgelerde belirtilmemiş" },
       { category: "Oturumlar", feature: "Eternal Terminal (dayanıklı oturumlar)",  mobile: "yes",    termux: "CLI ile",      termius: "no", connectbot: "Belgelerde belirtilmemiş", serverbox: "Belgelerde belirtilmemiş", blink: "Belgelerde belirtilmemiş" },
       { category: "Oturumlar", feature: "SSH üzerinden otomatik etserver kurulumu", mobile: "yes",   termux: "no",           termius: "no", connectbot: "Belgelerde belirtilmemiş", serverbox: "Belgelerde belirtilmemiş", blink: "Belgelerde belirtilmemiş" },
       { category: "Oturumlar", feature: "tmux oturum yöneticisi",                  mobile: "yes",    termux: "CLI ile",      termius: "no", connectbot: "CLI ile", serverbox: "yes", blink: "CLI ile" },
-      { category: "Oturumlar", feature: "tmux oturumlarını etikete göre arama", mobile: "Android", termux: "Belgelerde belirtilmemiş", termius: "Belgelerde belirtilmemiş", connectbot: "Belgelerde belirtilmemiş", serverbox: "Belgelerde belirtilmemiş", blink: "Belgelerde belirtilmemiş" },
+      { category: "Oturumlar", feature: "tmux oturumlarını etikete göre arama", mobile: "Android · iOS (TestFlight)", termux: "Belgelerde belirtilmemiş", termius: "Belgelerde belirtilmemiş", connectbot: "Belgelerde belirtilmemiş", serverbox: "Belgelerde belirtilmemiş", blink: "Belgelerde belirtilmemiş" },
       { category: "Oturumlar", feature: "herdr ve Zellij oturum yöneticileri",     mobile: "yes"    , termux: "CLI ile",     termius: "no", connectbot: "CLI ile", serverbox: "CLI ile", blink: "CLI ile" },
       { category: "Oturumlar", feature: "Takılmış bir ajana tek dokunuşla yanıt",  mobile: "yes",    termux: "no",           termius: "no", connectbot: "Belgelerde belirtilmemiş", serverbox: "Belgelerde belirtilmemiş", blink: "Belgelerde belirtilmemiş" },
       { category: "Eklentiler", feature: "Eklenti desteği",                        mobile: "yes",    termux: "paketlerle",   termius: "no", connectbot: "Belgelerde belirtilmemiş", serverbox: "yes", blink: "Belgelerde belirtilmemiş" },
@@ -639,9 +662,10 @@ export const tr: Dict = {
     ],
     agentAppsHeading: "Mobile SSH ile yapay zeka kodlama ajanı uygulamaları",
     agentAppsIntro:
-      "Mobile SSH, sunucunuza doğrudan SSH üzerinden bağlanır. Android’de Chat kaydırma çubuğunu sürükleyerek Claude Code veya Codex’e gönderdiğiniz bir isteme dönebilirsiniz. Tablodaki metni kopyalamak için seçin. tmux yöneticisinde ada veya etikete göre oturum arayabilirsiniz.",
+      "Mobile SSH doğrudan SSH üzerinden bağlanır. Android ve iOS aynı sunucuyu ve soketi kullandığında tmux oturum etiketlerini paylaşır. Android’de Chat üzerinden Claude Code veya Codex çalışırken ya da onay beklerken yeni mesajları sıraya alabilirsiniz. Chat mesajları asıl görüşmeye sırayla gönderir. Görüşme değişirse veya bağlantı kesilirse kuyruk duraklar.",
     agentAppsRows: [
       { feature: "Ajanla sohbet veya canlı döküm", mobile: "Android · Claude Code, Codex", cursor: "yes", copilot: "yes", chatgpt: "yes", claude: "yes", onepilot: "yes", happy: "yes", moshi: "Pro", orca: "yes", t3code: "yes", paseo: "yes" },
+      { feature: "Ajan meşgulken mesajları sıraya alma", mobile: "Android · Panel başına 16", cursor: "Grok Build TUI", copilot: "Copilot CLI", chatgpt: "Codex Remote", claude: "claude.ai/code", onepilot: "Belgelenmemiş", happy: "Happy Agent", moshi: "Cursor CLI · Pro", orca: "Chat", t3code: "yes", paseo: "yes" },
       { feature: "Birden fazla kodlama ajanını destekler", mobile: "yes", cursor: "Grok Build", copilot: "Copilot, Claude, Codex", chatgpt: "yalnızca Codex", claude: "yalnızca Claude Code", onepilot: "yes", happy: "Claude Code, Codex, Gemini, Grok + ACP", moshi: "yes", orca: "yes", t3code: "Desteklenen sağlayıcılar", paseo: "Desteklenen sağlayıcılar + ACP" },
       { feature: "Kendi makinende çalışır (sağlayıcı bulutunda değil)", mobile: "yes", cursor: "Grok Build TUI", copilot: "Copilot CLI", chatgpt: "Codex Remote", claude: "Remote Control", onepilot: "yes", happy: "yes", moshi: "yes", orca: "yes", t3code: "yes", paseo: "yes" },
       { feature: "Doğrudan SSH — bulut aktarımı yok", mobile: "yes", cursor: "no", copilot: "no", chatgpt: "no", claude: "no", onepilot: "yes", happy: "no", moshi: "yes", orca: "no", t3code: "Yalnızca bilgisayarda", paseo: "Yalnızca bilgisayarda/CLI ile" },
@@ -660,7 +684,7 @@ export const tr: Dict = {
     ],
     agentAppsNote:
       "Chat için sunucuda Python 3.8 veya üzeri gerekir. Mesaj veya dosya göndermek için ayrıca ajanın kancaları gerekir. Happy, Orca, T3 Code ve Paseo yardımcı yazılıma bağlanır. ChatGPT (Codex Remote) ve Claude (Remote Control), bilgisayarınızda çalışan kendi ajanlarını yönetmenizi sağlar.",
-    agentAppsSourcesNote: "Grok Build (Cursor) için Cloud Agents içeren bir plan gerekir. Remote Control bilgisayarınızda araç çalıştırabilir. GitHub Mobile ile yerel Copilot CLI oturumundan gelen istekleri onaylayabilirsiniz. Kuruluş ilkeleri izin veriyorsa ücretli Copilot planları bulut görevlerini, kendi sunucunuzdaki GitHub Actions çalıştırıcılarını ve Claude ile Codex önizlemelerini destekler. Moshi, Google Play’de SFTP desteğinden söz ederken belgelerinde SCP ile yüklemeyi anlatır. Ajan sağlayıcıları ayrıca ücret alabilir. 26 Aralık 2026 tarihinde kontrol edildi.",
+    agentAppsSourcesNote: "Grok Build (Cursor) için Cloud Agents içeren bir plan gerekir. Remote Control bilgisayarınızda araç çalıştırabilir. GitHub Mobile ile yerel Copilot CLI oturumundan gelen istekleri onaylayabilirsiniz. Kuruluş ilkeleri izin veriyorsa ücretli Copilot planları bulut görevlerini, kendi sunucunuzdaki GitHub Actions çalıştırıcılarını ve Claude ile Codex önizlemelerini destekler. Moshi, Google Play’de SFTP desteğinden söz ederken belgelerinde SCP ile yüklemeyi anlatır. Ajan sağlayıcıları ayrıca ücret alabilir. 31 Aralık 2026 tarihinde kontrol edildi.",
   },
   privacy: {
     metaTitle: "Gizlilik Politikası | Mobile SSH",
@@ -669,20 +693,20 @@ export const tr: Dict = {
     eyebrow: "Gizlilik",
     h1: "Gizlilik Politikası",
     intro:
-      "Mobile SSH yapılandırmayı cihazınızda saklar ve seçtiğiniz sunucu/hizmete bağlanır. Mobile SSH hesabı veya bulut eşitlemesi gerekmez. Android'in isteğe bağlı VPN'i seçilen cihaz trafiğini ayarladığınız sunucudan geçirir. Android'de deneysel sesli asistan telefonunuzda bir konuşma modeli çalıştırabilir, deneysel istem şablonları da kendi sunucularınızda zamanlanmış olarak çalışabilir; ikisi de siz açana kadar kapalı kalır.",
+      "Mobile SSH yapılandırmayı cihazınızda saklar ve seçtiğiniz sunucu/hizmete bağlanır. Mobile SSH hesabı veya bulut eşitlemesi gerekmez. Android ve iOS’ta isteğe bağlı VPN seçilen cihaz trafiğini ayarladığınız sunucudan geçirir. Android'de deneysel sesli asistan telefonunuzda bir konuşma modeli çalıştırabilir, deneysel istem şablonları da kendi sunucularınızda zamanlanmış olarak çalışabilir; ikisi de siz açana kadar kapalı kalır.",
     sections: [
       {
         heading: "Cihazınızda saklanan bilgiler",
-        body: "Kayıtlı veriler sunucu profillerini, kimlik bilgilerini, özel anahtarları, host kimliklerini, atlama sunucularını, tünel kurallarını, oturum görüntülerini, giriş geçmişini, dosya yollarını, klasör erişim izinlerini ve uygulama ayarlarını içerir. Android ayrıca VPN/proxy yapılandırmalarını ve bunların gizli bilgilerini saklar. iOS gizli bilgiler için Keychain kullanır. Android envanteri Keystore destekli bir anahtarla şifreler; ancak şifreleme kullanılamıyorsa düz metin olarak kaydedebilir. WireGuard, Shadowsocks ve OpenVPN profillerinin saklanması şifreleme gerektirir. Android bulut yedeklemesi kapalıdır. İsteğe bağlı hata ayıklama günlükleri yerel olarak saklanır. Android ayrıca istem şablonlarını ve taslakları (şifreli), kodlama ajanı Sohbet sayfalarının son hallerini ve istem çalıştırma sonuçlarını (en fazla 30 gün tutulur, yedeklere girmez), uygulama içi tarayıcının yer imlerini ve geçmişini, VPN kurulumunun hatırlamasını istediğiniz bulut kimlik bilgilerini (Keystore ile şifreli, eklentilere asla verilmez) ve indirdiğiniz konuşma modellerini saklar."
+        body: "Kayıtlı veriler sunucu profillerini, kimlik bilgilerini, özel anahtarları, host kimliklerini, atlama sunucularını, tünel kurallarını, oturum görüntülerini, giriş geçmişini, dosya yollarını, klasör erişim izinlerini ve uygulama ayarlarını içerir. Android ve iOS ayrıca VPN/proxy yapılandırmalarını ve bunların gizli bilgilerini saklar. iOS gizli bilgiler için Keychain kullanır. Android envanteri Keystore destekli bir anahtarla şifreler; ancak şifreleme kullanılamıyorsa düz metin olarak kaydedebilir. WireGuard, Shadowsocks ve OpenVPN profillerinin saklanması şifreleme gerektirir. Android bulut yedeklemesi kapalıdır. İsteğe bağlı hata ayıklama günlükleri yerel olarak saklanır. Android ayrıca istem şablonlarını ve taslakları (şifreli), kodlama ajanı Sohbet sayfalarının son hallerini ve istem çalıştırma sonuçlarını (en fazla 30 gün tutulur, yedeklere girmez), uygulama içi tarayıcının yer imlerini ve geçmişini, VPN kurulumunun hatırlamasını istediğiniz bulut kimlik bilgilerini (Keystore ile şifreli, eklentilere asla verilmez) ve indirdiğiniz konuşma modellerini saklar."
       },
       {
         heading: "Ağ üzerinden gönderilen bilgiler",
-        body: "SSH giriş bilgisi kimlik kontrolünden sonra ayarlı sunucu/bastionlara gider. Terminal, SFTP, VNC ve yönlendirme seçtiğiniz hedefe gider. Eklenti kataloğu/indirme ayarlı kaynağa erişir. Android VPN/proxy, başka uygulama trafiği ve DNS'yi rotaya göre SSH, WireGuard, Shadowsocks veya OpenVPN üzerinden taşır. Bu trafik Mobile SSH analitiğine veya bulut depolamaya gönderilmez. Cihaz üzerindeki bir konuşma modeli için İndir'e dokunduğunuzda uygulama dosyayı Hugging Face'ten alır; Hugging Face sesinizi, sunucularınızı veya kimlik bilgilerinizi değil, sıradan bir indirme isteğini alır. İsteğe bağlı VPN kurulumu eklentisiyle uygulama, girdiğiniz bulut kimlik bilgilerini kullanarak sunucu oluşturma, denetleme veya silme isteklerini telefondan doğrudan seçtiğiniz bulut sağlayıcısına gönderir."
+        body: "SSH giriş bilgisi kimlik kontrolünden sonra ayarlı sunucu/bastionlara gider. Terminal, SFTP, VNC ve yönlendirme seçtiğiniz hedefe gider. Eklenti kataloğu/indirme ayarlı kaynağa erişir. Android ve iOS VPN/proxy, başka uygulama trafiği ve DNS'yi rotaya göre SSH, WireGuard, Shadowsocks veya OpenVPN üzerinden taşır. Bu trafik Mobile SSH analitiğine veya bulut depolamaya gönderilmez. Cihaz üzerindeki bir konuşma modeli için İndir'e dokunduğunuzda uygulama dosyayı Hugging Face'ten alır; Hugging Face sesinizi, sunucularınızı veya kimlik bilgilerinizi değil, sıradan bir indirme isteğini alır. İsteğe bağlı VPN kurulumu eklentisiyle uygulama, girdiğiniz bulut kimlik bilgilerini kullanarak sunucu oluşturma, denetleme veya silme isteklerini telefondan doğrudan seçtiğiniz bulut sağlayıcısına gönderir."
       },
       { heading: "Doğrudan bağlantılar (Android)", body: "Telnet, parolaları ve verileri şifrelemeden gönderir. Yalnızca güvendiğiniz ağlarda kullanın. Kayıtlı SSH kimlik bilgileri ayrı tutulur." },
       { heading: "Android'de sesli asistan (deneysel)", body: "Sesli asistan deneyseldir ve varsayılan olarak kapalıdır; Ayarlar'dan etkinleştirene kadar hiçbir şey yapmaz. Mikrofon yalnızca başlattığınız bir konuşma etkinken, bir mikrofon düğmesini basılı tutarken veya bir ses profili kaydederken kayıt yapar; bir konuşma dinleyebildiği sürece Android bir bildirim gösterir. Bu telefondaki Gemma ile konuşma cihazda tanınır ve yanıtlanır: ses ve dökümler Mobile SSH'e, bir ses sunucusuna veya Google'a gönderilmez. Gemma'nın önerdiği komutlar yalnızca konuşmanın denetlediği sunucuda ve yalnızca siz onayladıktan sonra çalışır; kısa bir salt okunur denetim listesi bunun dışındadır. Claude Code veya Codex için dikte ettiğiniz bir istem, sunucunuzdaki o ajana ancak siz onayladıktan veya Gönder'e dokunduktan sonra yazılır; ajan onu terminaline yazılmış bir istem gibi işler ve hesabınızla kendi sağlayıcısına gönderir. Yanıtlar telefonunuzda yüklü metin okuma sesleriyle seslendirilir; bir ses eksikse uygulama telefonunuzun konuşma motorundan onu indirmesini isteyebilir. Kendi çalıştırdığınız bir ses sunucusuyla ses, dökümler ve yanıtlar o sunucuya gider: uygulama onu kayıtlı sunucularınızdan birine kurduysa SSH bağlantınız üzerinden, özel bir ses sunucusu adresi girdiyseniz şifreli bir bağlantı (wss) üzerinden. Bu sunucu bunları orada yapılandırdığınız konuşma veya yapay zekâ sağlayıcılarına, onların koşullarıyla gönderebilir. ElevenLabs sesini kullanırsanız telefon, ElevenLabs eklentisinde kayıtlı API anahtarıyla ElevenLabs'ten tek kullanımlık bir belirteç alır ve ses sunucunuza yalnızca bu belirteci iletir; sunucu yanıt metnini seslendirilmesi için ElevenLabs'e gönderir. Android konuşma tanıma ve klavyeyle sesli yazma, telefonunuzun konuşma sağlayıcısı tarafından yürütülür ve çevrimiçi hizmetler kullanabilir. Ses eşleştirme için bir ses profili yalnızca ses sunucunuza gönderilir ve orada saklanır. Ses kaydı asla analitiğe gönderilmez; hata ayıklama kayıtları onu yalnızca bunu ayrıca açarsanız içerir." },
       { heading: "Android'de istem şablonları (deneysel)", body: "İstem şablonları, Ayarlar'dan açana kadar kapalı kalan deneysel bir özelliktir. Şablonlar telefonda şifreli saklanır ve yedeklere dahil edilmez. Kayıtlı bir sunucuda şablon varsa uygulama o sunucudaki ev klasörünüze küçük bir yardımcı program kurar ve kullanıcı crontab'ınıza, yardımcıyı her dakika çalıştıran işaretli bir satır ekler. Yardımcı, şablonların ve çalıştırma sonuçlarının kopyalarını sunucuda tutar ve onları orada zaten kurulu ve oturum açılmış Claude Code veya Codex komut satırı aracıyla çalıştırır; bu araç istemi ve okuduğu dosyaları hesabınızla ve o sağlayıcının koşullarıyla kendi sağlayıcısına gönderir. Çalıştırmalar salt okunurdur. Telefon bağlandığınızda şablonları SSH üzerinden eşitler, sonuçları okur ve sonuçları en fazla 30 gün şifreli tutar. Gemma ile şablon yazmak veya düzeltmek telefonda gerçekleşir. Sunucudan kaldır, yardımcıyı ve crontab satırını siler; sunucuda tutulan şablonları ve çalıştırma geçmişini de silebilir. Mobile SSH şablonlarınızı, istemlerinizi veya sonuçlarınızı almaz." },
-      { heading: "Android'de kodlama ajanı Sohbeti", body: "Claude Code veya Codex konuşmalarını göstermek için uygulama sunucunuza küçük bir yardımcı program yükler ve ajanların oturum dosyalarını orada SSH üzerinden okur. Yardımcı, konuşma sayfalarını ev klasörünüzde önbelleğe alabilir; telefon da son sayfaları uygulamanın özel depolamasında en fazla 30 gün, yedeklerin dışında tutar. Ajan kancalarını kurarsanız yardımcı, o sunucudaki ajanların kanca ayarlarına Mobile SSH girdileri ekler. Sohbet'ten gönderdiğiniz metin sunucunuzdaki o ajana iletilir ve ajan onu terminaline yazılmış bir istem gibi işler." },
+      { heading: "Android'de kodlama ajanı Sohbeti", body: "Claude Code veya Codex konuşmalarını göstermek için uygulama sunucunuza küçük bir yardımcı program yükler ve ajanların oturum dosyalarını orada SSH üzerinden okur. Yardımcı, konuşma sayfalarını ev klasörünüzde önbelleğe alabilir; telefon da son sayfaları uygulamanın özel depolamasında en fazla 30 gün, yedeklerin dışında tutar. Ajan kancalarını kurarsanız yardımcı, o sunucudaki ajanların kanca ayarlarına Mobile SSH girdileri ekler. Sohbet'ten gönderdiğiniz metin sunucunuzdaki o ajana iletilir ve ajan onu terminaline yazılmış bir istem gibi işler. Mesajlar gönderilene veya silinene kadar bölmenin belleğinde bekler. Bölme kapanınca sıra temizlenir." },
       { heading: "Android'de bulut VPN kurulumu", body: "İsteğe bağlı VPN kurulumu eklentisi, size ait bir bulut hesabında WireGuard sunucusu oluşturur. Girdiğiniz kimlik bilgileri, yalnızca o sağlayıcıya giden istekleri imzalamak için uygulamanın kendisi tarafından kullanılır; eklentiler bunları almaz. Hatırlanmasını seçerseniz bu cihazda Android Keystore şifrelemesiyle saklanır. Sunucu, yapılandırması ve tüm ücretler, siz silene kadar bulut hesabınıza aittir. Dışa aktarılan bir istemci yapılandırması veya QR kodu özel anahtar içerir." },
       {
         heading: "Dosya aktarımı ve depolama erişimi",
@@ -692,15 +716,16 @@ export const tr: Dict = {
         heading: "Günlükler ve sorun giderme",
         body: "Bağlanırken giriş denemeleri yerel kaydedilir. Hata kaydı isteğe bağlıdır: Android her tuşu, parolaları da içereceğini bildirir ve arşiv çıkarır. iOS adres, hata, yeniden bağlantı, ağ değişimi ve tmux tanısını kaydeder. Paylaşmadan inceleyin; sunucu ayrıntısı ve Android'de yazılmış sırlar içerebilir."
       },
-      { heading: "Kullanım analizi", body: "Analiz etkinleştirildiğinde Mobile SSH, uygulamayı geliştirmek için özellik etkileşimlerini (VPN/proxy kullanımı ve terminal çoklayıcı türü dahil), bağlantı tanılama verilerini, uygulama ve işletim sistemi sürümlerini, cihaz modelini, dili ve geçici bir oturum kimliğini HTTPS üzerinden Aptabase'e gönderir. Aptabase, ülke veya bölgeyi ve günlük takma adlı bir tanımlayıcıyı belirlemek için isteğin IP adresini ve User-Agent bilgisini işler; orijinal IP adresini veya User-Agent bilgisini analiz verileriyle birlikte saklamaz. Olaylar; gezinme trafiği, DNS sorguları, sunucu adresleri, kullanıcı adları, kimlik bilgileri, komutlar, dosya içerikleri, ses kayıtları, dökümler, istemler veya şablonlar içermez. Analiz onayı istemini gösteren Android sürümleri açık onay gerektirir; eski Android sürümlerinde ve iOS'ta analiz varsayılan olarak açıktır. Tüm özellikler analiz olmadan çalışır. Ayarlar'dan veri toplama durdurulabilir; iOS'ta önceden kuyruğa alınmış olaylar yine de gönderilebilir. Android'deki onay cihaza özeldir ve yedeklerden geri yüklenmez. [Aptabase'in veri işleme sözleşmesine](https://aptabase.com/legal/dpa) bakın." },
+      { heading: "Kullanım analizi", body: "Android ve iOS her cihazda açık onay ister. Yedekler bu onayı taşımaz. Analiz etkinleştirildiğinde Android’de Mobile SSH, uygulamayı geliştirmek için özellik etkileşimlerini (VPN/proxy kullanımı ve terminal çoklayıcı türü dahil), bağlantı tanılama verilerini, uygulama ve işletim sistemi sürümlerini, cihaz modelini, dili ve geçici bir oturum kimliğini HTTPS üzerinden Aptabase'e gönderir. iOS uygulama açılışı, bağlantı, anahtar oluşturma, çoklayıcı değişimi ve uzak masaüstü için benzer cihaz ve oturum bilgileri gönderir. VPN kullanımı hariçtir. Aptabase, ülke veya bölgeyi ve günlük takma adlı bir tanımlayıcıyı belirlemek için isteğin IP adresini ve User-Agent bilgisini işler; orijinal IP adresini veya User-Agent bilgisini analiz verileriyle birlikte saklamaz. Olaylar; gezinme trafiği, DNS sorguları, sunucu adresleri, kullanıcı adları, kimlik bilgileri, komutlar, dosya içerikleri, ses kayıtları, dökümler, istemler veya şablonlar içermez. Tüm özellikler analiz olmadan çalışır. Ayarlardan analizi kapatınca veri toplama durur, bekleyen olaylar silinir ve etkin istekler iptal edilmeye çalışılır. Aptabase’e ulaşan veriler silinmez. [Aptabase'in veri işleme sözleşmesine](https://aptabase.com/legal/dpa) bakın." },
       {
         "heading": "Dışa aktardığınız yedekler",
-        "body": "Tam yedek envanter/ayarları, Android ayrıca VPN/proxy içerir. Parola dosyayı şifreler; yoksa parola ve özel anahtar açık metindir. Kaydetme/paylaşma hedefini siz seçersiniz. SSH güveni, etkin oturum ve sistem klasör izni dışarıda kalır. Önizleme uygulanacak bölümleri ve güvenlik ayarlarını gösterir. İstem şablonları, indirilen konuşma modelleri, ses sunucusu ayarları, VPN kurulumu kimlik bilgileri ve önbellekteki Sohbet veya çalıştırma geçmişi dahil edilmez. Yavaş bağlantı modu ve USB HID ayarları ilk cihazda kalır ve Android yedeklerine dahil edilmez."
+        "body": "Android ve iOS’ta tam yedekler envanteri, ayarları, VPN ve proxy profillerini ve bunların gizli bilgilerini içerir. Parola dosyayı şifreler; yoksa parola ve özel anahtar açık metindir. Kaydetme/paylaşma hedefini siz seçersiniz. SSH güveni, etkin oturum ve sistem klasör izni dışarıda kalır. Önizleme uygulanacak bölümleri ve güvenlik ayarlarını gösterir. İstem şablonları, indirilen konuşma modelleri, ses sunucusu ayarları, VPN kurulumu kimlik bilgileri ve önbellekteki Sohbet veya çalıştırma geçmişi dahil edilmez. Yavaş bağlantı modu ve USB HID ayarları ilk cihazda kalır ve Android yedeklerine dahil edilmez."
       },
       {
         "heading": "Android VPN yönlendirmesi",
         "body": "Cihaz VPN'i Android onayı ister ve durdurulana veya sistem bitirene kadar sürer. Tek cihaz VPN'i, yanında yerel SOCKS olabilir. SSH TCP/DNS taşır, diğer SSH yönlü UDP engellenir. Durdurma, değiştirme veya uygulamayı bitirme eski VPN korumasını sona erdirir; sürekli açık/kilitleme garantisi yoktur."
-      }
+      },
+      { heading: "Sesli asistan (iOS)", body: "Yerel modda dikte ve yanıtlar cihazda kalır. Sunucu modunda mesajlar ses hizmetinize SSH ile gönderilir. Görünen terminal çıktısının paylaşımı varsayılan olarak açıktır. Hassas veriler için kapatın. Siri asistanı açabilir. Ayrı çevrimdışı soru eylemi terminale erişemez. Siri konuşmanızı çevrimiçi işleyebilir." }
     ],
     permissionsHeading: "İzinler",
     permissions: [
@@ -709,8 +734,8 @@ export const tr: Dict = {
       { label: "Ön plan servisi ve bildirimler", body: "arka planda etkin bağlantıları yönetmek için Android'de kullanılır; iOS'ta bildirimler ajan uyarıları için kullanılır." },
       { label: "Dosya erişimi", body: "sistem klasör/belge/fotoğraf seçicileriyle verilir; iOS dış Dosyalar klasörünü hatırlar. İki platform da genel depolama izni istemez." },
       {
-        "label": "VPN onayı (Android)",
-        "body": "yerleşik VPN cihaz trafiğini yönlendirmeden gerekir. Yalnız SOCKS proxy VPN yuvasını kullanmaz."
+        "label": "VPN onayı (Android / iOS)",
+        "body": "yerleşik VPN cihaz trafiğini yönlendirmeden gerekir. Yalnız SOCKS proxy VPN yuvasını kullanmaz. iOS, VPN yapılandırmasını yüklemek için ayrıca izin ister. Yedeği geri yüklemek VPN izni vermez."
       },
       {
         "label": "USB ve NFC (Android)",
@@ -721,11 +746,12 @@ export const tr: Dict = {
       { label: "Mikrofon (Android)", body: "yalnızca başlattığınız sesli konuşmalar ve bas-konuş için ve bir ses profili kaydetmek için kullanılır. Bir konuşma dinleyebildiği sürece bir bildirim gösterilir." },
       { label: "Ses ayarları (Android)", body: "asistanı telefon, hoparlör, kulaklık veya araç sesi üzerinden çalmak için kullanılır." },
       { label: "Varsayılan asistan (Android, isteğe bağlı)", body: "Mobile SSH'i telefonun asistanı olarak seçerseniz kulaklıkta uzun basış, telefon kilitliyken de bir konuşmayı başlatabilir veya sürdürebilir; konuşma metni kilidi açana kadar gizli kalır." },
-      { label: "Arka planda veri aktarımı (Android)", body: "ekranından ayrıldığınızda rehberli bir VPN kurulumunun çalışmaya devam etmesini sağlar." }
+      { label: "Arka planda veri aktarımı (Android)", body: "ekranından ayrıldığınızda rehberli bir VPN kurulumunun çalışmaya devam etmesini sağlar." },
+      { label: "Mikrofon (iOS)", body: "Dikteyi kullanmak için iOS Ayarları’nda mikrofon ve konuşma tanıma erişimine izin verin veya mesajınızı yazın. SSH ses hizmeti · Göndermeden önce metni gözden geçirin. Dikte, Apple’ın konuşma tanıma özelliğini kullanır ve Apple’a ses gönderebilir." }
     ],
     securityHeading: "Güvenlik sorumlulukları",
     securityBody:
-      "Cihazı ve dışa aktarılan yedekleri koruyun. Bilinmeyen SSH izlerini güvenilir kanaldan karşılaştırın: ilk kullanım onayı isterseniz Android otomatik kabulünü kapatın; iOS varsayılan sorar. Kaydı değiştirmeden anahtar değişimini araştırın. Güvenli ekran Android'de ekran görüntülerini ve kaydı engeller; iOS uygulama geçiş önizlemesi ve kayıt/yansıtmayı gizler, elle ekran görüntüsünü engelleyemez.",
+      "Cihazı ve dışa aktarılan yedekleri koruyun. Yeni SSH sunucu anahtarını kendiniz doğrulamak için ilk bağlantıdan önce Android veya iOS’ta otomatik güveni kapatın. Parmak izini güvenilir bir kanaldan yöneticinizle karşılaştırın. Kaydı değiştirmeden anahtar değişimini araştırın. Güvenli ekran Android'de ekran görüntülerini ve kaydı engeller; iOS uygulama geçiş önizlemesi ve kayıt/yansıtmayı gizler, elle ekran görüntüsünü engelleyemez.",
     contactHeading: "İletişim",
     contactBody: "Destek iletişimi: [mobile.ssh.info@gmail.com](mailto:mobile.ssh.info@gmail.com)."
   },
@@ -759,9 +785,10 @@ export const tr: Dict = {
     metaDescription: "Mobile SSH hakkında: Android ve iOS SSH istemcisinin sürümü, yazarı, lisansı ve açık kaynak bildirimleri.",
     eyebrow: "Hakkında",
     h1: "Mobile SSH hakkında",
-    intro: "Android/iOS için SSH, SFTP, VNC ve çoklayıcılar; yerel yedek, doğrulanmış kimlikler ve atlama sunucuları. Android VPN ve donanım güvenlik anahtarlarını da içerir.",
+    intro: "Android/iOS için SSH, SFTP, VPN, VNC ve çoklayıcılar; yerel yedek, doğrulanmış kimlikler ve atlama sunucuları. Android donanım güvenlik anahtarlarını da içerir.",
     appHeading: "Uygulama hakkında",
     versionLabel: "Sürüm",
+    iosChannel: "Özel TestFlight betası",
     authorLabel: "Yazar",
     authorValue: "Dmitry Kozlov",
     licenseLabel: "Lisans",

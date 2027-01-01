@@ -26,6 +26,8 @@ Der Dateiübertragungsbildschirm hat zwei Browserbereiche:
 
 Die App merkt sich entfernte Pfade und Sortierung je Host. Öffne die Pfade über die entfernte Kopfzeile unter Android oder das Uhrsymbol unter iOS. Lokal erscheint der gewählte Ordner; iOS nutzt bis zur anderen Auswahl den Documents-Ordner der App.
 
+Tippe unter iOS zur Ordnerwahl auf **Mein Telefon**. Gib mit **Gehe zum Ordner…** im Menü der Gegenseite einen Pfad ein. Ziehe zum Aktualisieren den jeweiligen Bereich nach unten.
+
 Der Dateiübertragungsbildschirm folgt dem hellen oder dunklen Systemdesign und passt damit zum Rest von Mobile SSH.
 
 ### Wo jede Sitzung startet
@@ -120,7 +122,7 @@ Unter Android zeigt eine Upload-Anzeige in der Terminal-Kopfzeile Fortschritt, G
 
 Bei langsamen Verbindungen lässt Android mehr Zeit für den Start des Uploads geteilter Dateien. Während SSH die Verbindung wiederherstellt, wartet der Upload auf den Abschluss der Authentifizierung.
 
-Nach dem Upload über die iOS-Erweiterung kommen Pfade in die Zwischenablage und warten auf ein verbundenes Pane für diesen Server. In Panes anderer Hosts werden sie nicht eingefügt.
+Kehre nach erfolgreichem Teilen unter iOS zu Mobile SSH zurück. Die Erweiterung kopiert die Pfade in die Zwischenablage und wartet vor dem Einfügen bis zu zehn Minuten, bis das ausgewählte Terminal wieder verbunden oder angehängt ist.
 
 ## Praktische Tipps
 

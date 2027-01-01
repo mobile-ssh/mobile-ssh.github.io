@@ -26,6 +26,8 @@ The file transfer screen has two browser panes:
 
 The app remembers recent remote paths and sort settings per host. Open recent paths from the remote pane's header on Android or the clock icon on iOS. The local pane shows the folder you selected; iOS uses the app's Documents folder until you choose another.
 
+On iOS, tap **My Phone** to choose a folder. Use **Go to Folder…** in the remote menu to enter a path. Pull down to refresh either pane.
+
 The file transfer screen follows your system light or dark theme, so it matches the rest of Mobile SSH.
 
 ### Where each session opens
@@ -120,7 +122,7 @@ On Android, an upload chip in the terminal header shows progress, speed, waiting
 
 On slow links, Android gives shared files more time to start uploading. If SSH is reconnecting, the upload waits for authentication to finish.
 
-After an iOS Share Extension upload, paths are copied to the clipboard and queued for insertion when a connected pane for that server is available in the app. They are not inserted into a pane connected to a different host.
+After a successful iOS share, return to Mobile SSH. The extension copies the paths to the clipboard and waits up to ten minutes for the selected terminal to reconnect or reattach before inserting them.
 
 ## Practical tips
 

@@ -26,6 +26,8 @@ Dosya aktarım ekranında iki gezgin bölmesi vardır:
 
 Uygulama uzak son yolları ve sıralamayı sunucu başına hatırlar. Android'de uzak bölme başlığından, iOS'ta saat simgesinden açın. Yerel bölme seçtiğiniz klasörü gösterir; iOS siz değiştirene kadar uygulamanın Documents klasörünü kullanır.
 
+iOS’ta klasör seçmek için **Telefonum** öğesine dokunun. Uzak menüde **Klasöre git…** ile yol girin. Yenilemek için istediğiniz bölmeyi aşağı çekin.
+
 Dosya aktarım ekranı sisteminizin açık veya koyu temasını izler; böylece Mobile SSH'nin geri kalanıyla uyumlu görünür.
 
 ### Her oturumun açıldığı yer
@@ -120,7 +122,7 @@ Android'de terminal başlığındaki yükleme göstergesi ilerleme, hız, beklem
 
 Yavaş bağlantılarda Android, paylaşılan dosyaların yüklenmeye başlaması için daha uzun süre tanır. SSH yeniden bağlanıyorsa yükleme, kimlik doğrulamasının tamamlanmasını bekler.
 
-iOS uzantısıyla yüklemeden sonra yollar panoya kopyalanır ve o sunucuya bağlı bölme bulunana kadar ekleme için bekler. Başka sunucunun bölmesine eklenmez.
+iOS’ta paylaşım başarıyla tamamlanınca Mobile SSH’ye dönün. Uzantı yolları panoya kopyalar ve eklemeden önce seçilen terminalin yeniden bağlanmasını veya oturuma katılmasını on dakikaya kadar bekler.
 
 ## Pratik ipuçları
 

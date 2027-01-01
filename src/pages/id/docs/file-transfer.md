@@ -26,6 +26,8 @@ Layar transfer berkas memiliki dua panel penjelajah:
 
 Aplikasi mengingat jalur jarak jauh terbaru dan urutan per host. Buka melalui header panel jarak jauh di Android atau ikon jam di iOS. Panel lokal menampilkan folder pilihan; iOS memakai Documents aplikasi sampai Anda memilih yang lain.
 
+Di iOS, ketuk **Ponsel saya** untuk memilih folder. Masukkan jalur melalui **Pergi ke Folder…** di menu jarak jauh. Tarik panel ke bawah untuk menyegarkannya.
+
 Layar transfer berkas mengikuti tema terang atau gelap sistem Anda, sehingga selaras dengan bagian lain Mobile SSH.
 
 ### Lokasi awal setiap sesi
@@ -120,7 +122,7 @@ Di Android, indikator unggahan pada header terminal menunjukkan progres, kecepat
 
 Pada koneksi lambat, Android memberi waktu lebih lama untuk memulai unggahan berkas yang dibagikan. Jika SSH sedang menyambung kembali, unggahan menunggu hingga autentikasi selesai.
 
-Setelah unggahan lewat ekstensi iOS, jalur disalin ke papan klip dan menunggu panel yang terhubung ke server itu. Jalur tidak dimasukkan ke panel host lain.
+Setelah berhasil berbagi di iOS, kembali ke Mobile SSH. Ekstensi menyalin jalur ke papan klip dan menunggu hingga sepuluh menit agar terminal pilihan tersambung kembali atau masuk lagi ke sesi sebelum menyisipkan jalur.
 
 ## Tips praktis
 

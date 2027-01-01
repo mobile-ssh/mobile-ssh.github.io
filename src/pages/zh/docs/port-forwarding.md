@@ -8,7 +8,9 @@ description: 在 Android 和 iOS 配置本地 SSH 隧道与跳板机，以及 An
 
 Mobile SSH 在 Android 和 iOS 上都支持本地 SSH 端口转发。设备上的本地端口在 `127.0.0.1` 上监听，并通过 SSH 连接将流量转发到远程主机和端口。
 
-Android 另有 **VPN** 页面，提供 SSH VPN、本地 SOCKS5 代理、WireGuard、Shadowsocks 和 OpenVPN。这些路由配置与下述本地端口转发分别保存。
+在 Android 和 iOS 主屏幕上管理 SSH VPN、SOCKS5 代理、WireGuard、Shadowsocks 和 OpenVPN 配置。这些路由配置与下述本地端口转发分别保存。
+
+SOCKS5 为配置为使用本地代理的应用提供服务。Android 可将其与另一个 VPN 同时运行；iOS 上 Mobile SSH 进入后台时代理会停止。Android 支持选择应用；iOS 的按应用 VPN 需要设备管理。Android 的应用选择无法直接用于选择 iOS 应用。导入的 VPN 配置文件将保持未连接状态。启动前，请检查其路由范围。
 
 ## 已保存隧道的语法
 
@@ -56,6 +58,8 @@ LOCAL:REMOTEHOST:REMOTE
 本地转发在已保存服务器中声明，连接服务器时启动。更改转发须编辑服务器配置并重连。
 
 配置中的隧道在每次连接时都会恢复，包括切换网络后的重连。
+
+在 Android 和 iOS 的活动会话中添加、编辑或移除本地端口转发；更改在重新连接后保留，不会改写已保存的服务器配置。
 
 ## IPv6 目标地址
 

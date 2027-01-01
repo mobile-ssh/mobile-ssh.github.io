@@ -8,7 +8,9 @@ description: "Configurer tunnels SSH et bastions sur Android et iOS, ainsi que V
 
 Mobile SSH prend en charge la redirection de ports SSH locale aussi bien sur Android que sur iOS. Un port local sur l'appareil écoute sur `127.0.0.1` et redirige le trafic via la connexion SSH vers un hôte et un port distants.
 
-Android dispose aussi d'une page **VPN** pour SSH VPN, proxy SOCKS5 local, WireGuard, Shadowsocks et OpenVPN. Ces profils sont distincts des redirections locales décrites ci-dessous.
+Gérez les profils SSH VPN, proxy SOCKS5, WireGuard, Shadowsocks et OpenVPN depuis l’écran d’accueil sur Android et iOS. Ces profils sont distincts des redirections locales décrites ci-dessous.
+
+SOCKS5 sert les applications configurées pour utiliser le proxy local. Android peut l’exécuter avec un autre VPN ; sur iOS, il s’arrête quand Mobile SSH passe en arrière-plan. Android permet de sélectionner les applications ; le VPN par application sur iOS nécessite une gestion de l’appareil. Les sélections d’applications Android ne peuvent pas sélectionner directement des applications iOS. Les profils VPN importés restent déconnectés. Vérifiez la portée de leur routage avant de les démarrer.
 
 ## Syntaxe du tunnel enregistré
 
@@ -56,6 +58,8 @@ L'application applique les redirections enregistrées une fois la session SSH é
 Les redirections locales sont enregistrées dans le profil et démarrent à sa connexion. Pour les changer, modifiez le profil puis reconnectez-vous.
 
 Un tunnel enregistré revient à chaque connexion, même après reconnexion sur un autre réseau.
+
+Ajoutez, modifiez ou supprimez des redirections de ports locaux dans une session active sur Android et iOS ; les modifications survivent aux reconnexions sans réécrire le profil de serveur enregistré.
 
 ## Destinations IPv6
 

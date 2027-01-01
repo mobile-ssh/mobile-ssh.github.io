@@ -24,11 +24,15 @@ Sur Android, si SSH cesse de tenter de se reconnecter après un changement de r�
 
 ## Une identité de serveur demande votre attention
 
-Les deux plateformes vérifient l'identité SSH avant d'envoyer les identifiants. Sur iOS, une nouvelle clé nécessite confirmation de l'empreinte et **Faire confiance et reconnecter**. Sur Android, **Réglages → Général → Sécurité → Accepter automatiquement les nouvelles identités SSH** est activé par défaut : la première clé brute est enregistrée et les suivantes doivent correspondre. Désactivez-le pour vérifier chaque nouvelle empreinte avant connexion.
+Les deux plateformes vérifient l'identité SSH avant d'envoyer les identifiants. Sur Android, **Réglages → Général → Sécurité → Accepter automatiquement les nouvelles identités SSH** est activé par défaut : la première clé brute est enregistrée et les suivantes doivent correspondre. Désactivez-le pour vérifier chaque nouvelle empreinte avant connexion.
+
+**iOS** — Les nouvelles clés sans certificat sont enregistrées par défaut. Pour vérifier d’abord leur empreinte, désactivez **Réglages → Sécurité → Faire automatiquement confiance aux nouveaux serveurs**.
 
 Comparez l'empreinte SHA-256 nouvelle ou modifiée avec l'administrateur par un canal fiable. Un changement peut indiquer un serveur remplacé ou inattendu ; ne retirez pas l'ancienne identité sans vérification. Consultez les identités dans les réglages. Adresses alternatives et bastions ne contournent pas la vérification.
 
-Android prend aussi en charge les autorités de certification d’hôtes à portée définie et les révocations. Les autorités inconnues, certificats expirés ou invalides et clés révoquées restent bloqués même avec l’acceptation automatique au premier usage. Sur iOS, **Réglages → Identités des serveurs → Importer des clés révoquées** accepte les entrées OpenSSH `@revoked` Ed25519/ECDSA à portée définie. Un texte collé contenant des entrées non prises en charge est rejeté en entier ; les entrées de CA, certificats, clés RSA et noms d’hôtes hachés ne sont pas acceptés. Les révocations priment sur une confiance antérieure lors des nouvelles connexions et reconnexions, sans fermer les connexions existantes. Les identités et révocations sont exclues des sauvegardes. Sur iOS, vérifiez un serveur inconnu dans l’app principale avant un envoi via l’extension de partage.
+Les deux plateformes importent les autorités de certification d’hôtes et révocations de clés d’hôte OpenSSH à portée limitée. Les autorités inconnues, certificats expirés ou invalides et clés révoquées restent bloqués même avec l’acceptation automatique au premier usage. Sur iOS, **Réglages → Identités des serveurs → Importer des clés révoquées** accepte les entrées OpenSSH `@revoked` Ed25519/ECDSA à portée définie. Les révocations priment sur une confiance antérieure lors des nouvelles connexions et reconnexions, sans fermer les connexions existantes. Les identités et révocations sont exclues des sauvegardes. Sur iOS, vérifiez un serveur inconnu dans l’app principale avant un envoi via l’extension de partage.
+
+**iOS** · **Réglages → Identités des serveurs** — Collez des entrées OpenSSH `@cert-authority` pour des autorités de certification Ed25519 ou ECDSA. Toutes les entrées doivent être valides avant l’importation.
 
 ## Impossible de se connecter par un bastion
 
@@ -56,7 +60,7 @@ L'importation de la clé privée utilise le sélecteur de fichiers du système. 
 
 - Vérifiez que le fichier sélectionné contient une clé privée et non une clé publique `.pub`.
 - Ouvrez-le dans un éditeur de texte de confiance et vérifiez qu'il contient le bloc de clé complet.
-- Sur Android, les fichiers de clé importés ne doivent pas dépasser 64 KB ; sélectionnez la clé elle-même, pas une archive ni un fichier sans rapport.
+- Sur Android et iOS, les fichiers de clé importés ne doivent pas dépasser 64 KiB ; sélectionnez la clé elle-même, pas une archive ni un fichier sans rapport.
 - Essayez de coller manuellement la clé dans le champ de clé privée.
 - Vérifiez que le type est pris en charge : Ed25519, ECDSA (P-256/384/521) ou RSA sur Android ; Ed25519 ou ECDSA sur iOS. DSA (`ssh-dss`) ne fonctionne sur aucune plateforme, et iOS ne prend pas en charge RSA : générez plutôt une clé Ed25519.
 
@@ -71,6 +75,8 @@ Le serveur nécessite OpenSSH 8.2 ou ultérieur et l'algorithme `sk-*` choisi au
 Android transmet directement la saisie sans correction ni prédiction. Sur iOS, **Dictée et suggestions** est activé par défaut pour la voix et les corrections de la ligne. S'il modifie le shell de façon inattendue, désactivez-le, vérifiez **Suggestions du clavier** et ouvrez un nouveau volet.
 
 Utilisez la rangée supplémentaire pour `ESC`, `TAB`, `CTRL`, flèches, `HOME`, `END`, `PGUP` et `PGDN`. Un réseau bloqué peut retarder la saisie. L'en-tête Android affiche **sans réponse** ou **non envoyé** ; la saisie pendant reconnexion est abandonnée et non rejouée dans un nouveau shell. Attendez la connexion, vérifiez l'invite et ne retapez que le nécessaire.
+
+Android et les versions de test récentes d’iOS abandonnent les frappes en attente à la reconnexion SSH. Actualisez tmux, Zellij ou herdr avant de retenter une bascule interrompue.
 
 ## Chat est en lecture seule sur Android
 
@@ -148,7 +154,7 @@ SSH VPN, Shadowsocks et OpenVPN peuvent bloquer le trafic capturé pendant les r
 
 ## La sauvegarde n'a pas tout restauré
 
-Vérifiez l'aperçu et le choix **Fusionner** ou **Remplacer**. Une section absente d'une sauvegarde ancienne ou partielle reste inchangée. Les sauvegardes complètes incluent les préférences compatibles ; Android ajoute VPN et proxies. Tout n'est pas portable vers iOS et une ancienne version peut refuser un format complet récent.
+Vérifiez l'aperçu et le choix **Fusionner** ou **Remplacer**. Une section absente d'une sauvegarde ancienne ou partielle reste inchangée. Les sauvegardes complètes comprennent les serveurs, identifiants, réglages, langue, tri des multiplexeurs et profils VPN sur les deux plateformes ; Android ne conserve pas les profils VPN iOS gérés lors de la réexportation d’une sauvegarde. Tout n'est pas portable vers iOS et une ancienne version peut refuser un format complet récent.
 
 Identités d'hôtes, autorisations système et accès aux dossiers restent locaux. Vérifiez les hôtes et accordez dossiers/VPN sur le nouvel appareil. Les identifiants matériels nécessitent toujours leur clé physique. Importer ne démarre aucun VPN ; vérifiez les profils avant de les lancer.
 
@@ -158,7 +164,7 @@ Android exclut aussi les modèles de prompts et leurs brouillons, les modèles t
 
 Ouvrez le bureau depuis une session SSH connectée et vérifiez l'autorisation de redirection TCP locale. Sur Linux, installez les logiciels bureau/VNC indiqués par le message de paquet manquant. Android ne duplique pas une console Wayland ; choisissez un bureau virtuel compatible.
 
-Sur macOS, activez Partage d’écran dans les réglages du Mac. Android accepte l’authentification par compte Mac ; iOS exige l’activation de l’accès VNC classique par mot de passe dans Partage d’écran et utilise ce mot de passe, plutôt que celui d’un compte Mac. La visionneuse montre l’écran existant du Mac. Sa résolution peut devoir être changée sur le Mac. Un bureau virtuel ne peut être redimensionné à chaud que si son serveur le permet ; redémarrer un bureau créé par l’app nécessite confirmation et ferme ses programmes. Quitter la visionneuse laisse le bureau distant fonctionner.
+Sur macOS, activez Partage d’écran dans les réglages du Mac. Sur les deux plateformes, choisissez **Compte Mac** ou, si cette option est activée séparément sur le Mac, **Mot de passe VNC**. Le mot de passe du bureau est distinct de celui de SSH. La visionneuse montre l’écran existant du Mac. Sa résolution peut devoir être changée sur le Mac. Un bureau virtuel ne peut être redimensionné à chaud que si son serveur le permet ; redémarrer un bureau créé par l’app nécessite confirmation et ferme ses programmes. Quitter la visionneuse laisse le bureau distant fonctionner.
 
 ## Journaux de débogage
 

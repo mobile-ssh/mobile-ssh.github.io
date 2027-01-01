@@ -8,7 +8,9 @@ description: "SSH-Tunnel und Sprungserver unter Android/iOS sowie Android-VPN, S
 
 Mobile SSH unterstützt lokale SSH-Portweiterleitung auf Android und iOS. Ein lokaler Port auf dem Gerät lauscht auf `127.0.0.1` und leitet den Datenverkehr über die SSH-Verbindung an einen entfernten Host und Port weiter.
 
-Android hat außerdem eine **VPN**-Seite für SSH VPN, lokalen SOCKS5-Proxy, WireGuard, Shadowsocks und OpenVPN. Diese Profile sind getrennt von den folgenden lokalen Weiterleitungen.
+Verwalte Profile für SSH VPN, SOCKS5-Proxys, WireGuard, Shadowsocks und OpenVPN auf Android und iOS vom Startbildschirm aus. Diese Profile sind getrennt von den folgenden lokalen Weiterleitungen.
+
+SOCKS5 bedient Apps, die für den lokalen Proxy eingerichtet sind. Unter Android kann es parallel zu einem anderen VPN laufen; unter iOS endet es, sobald Mobile SSH in den Hintergrund wechselt. Android unterstützt die Auswahl einzelner Apps; VPN pro App erfordert unter iOS eine Geräteverwaltung. Eine Android-App-Auswahl kann nicht direkt iOS-Apps auswählen. Importierte VPN-Profile bleiben getrennt. Prüfe vor dem Start, welchen Datenverkehr sie leiten.
 
 ## Syntax gespeicherter Tunnel
 
@@ -56,6 +58,8 @@ Die App wendet gespeicherte Weiterleitungen an, nachdem die SSH-Sitzung verbunde
 Lokale Weiterleitungen stehen im Serverprofil und starten mit der Verbindung. Ändere das Profil und verbinde erneut, um sie anzupassen.
 
 Ein gespeicherter Tunnel kommt bei jeder Verbindung zurück, auch nach dem Wechsel in ein neues Netzwerk.
+
+Füge in laufenden Sitzungen unter Android und iOS lokale Portweiterleitungen hinzu, bearbeite oder entferne sie; Änderungen bleiben nach einer erneuten Verbindung erhalten, ohne das gespeicherte Serverprofil zu ändern.
 
 ## IPv6-Ziele
 

@@ -8,7 +8,9 @@ description: "Atur terowongan SSH dan host perantara di Android/iOS, serta VPN, 
 
 Mobile SSH mendukung penerusan port SSH lokal di Android maupun iOS. Sebuah port lokal di perangkat mendengarkan di `127.0.0.1` dan meneruskan lalu lintas melalui koneksi SSH ke host dan port jarak jauh.
 
-Android juga memiliki halaman **VPN** untuk SSH VPN, proxy SOCKS5 lokal, WireGuard, Shadowsocks dan OpenVPN. Profil ini terpisah dari penerusan lokal di bawah.
+Kelola profil SSH VPN, proxy SOCKS5, WireGuard, Shadowsocks, dan OpenVPN dari layar utama di Android dan iOS. Profil ini terpisah dari penerusan lokal di bawah.
+
+SOCKS5 melayani aplikasi yang dikonfigurasi untuk menggunakan proxy lokal. Android dapat menjalankannya bersama VPN lain; di iOS, layanan ini berhenti ketika Mobile SSH masuk ke latar belakang. Android mendukung pemilihan aplikasi; VPN per aplikasi di iOS memerlukan pengelolaan perangkat. Pilihan aplikasi Android tidak dapat langsung memilih aplikasi iOS. Profil VPN yang diimpor tetap terputus. Tinjau cakupan peruteannya sebelum memulainya.
 
 ## Sintaks tunnel tersimpan
 
@@ -56,6 +58,8 @@ Aplikasi menerapkan penerusan tersimpan setelah sesi SSH terhubung.
 Penerusan lokal disimpan dalam profil server dan dijalankan saat terhubung. Untuk mengubahnya, sunting profil dan hubungkan ulang.
 
 Terowongan tersimpan kembali setiap kali tersambung, termasuk saat beralih ke jaringan baru.
+
+Tambahkan, edit, atau hapus penerusan port lokal dalam sesi aktif di Android dan iOS; perubahan tetap berlaku setelah tersambung kembali tanpa menulis ulang profil server tersimpan.
 
 ## Tujuan IPv6
 

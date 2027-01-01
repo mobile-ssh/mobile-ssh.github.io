@@ -3,9 +3,12 @@ import { locales, type LocaleCode } from "./locales";
 // Single source of truth for the Mobile SSH app versions surfaced on the site.
 // Track app source versions; availability can vary by release track. Dicts carry templates with
 // {count}, {version}, and {iosVersion} placeholders.
-export const VERSION_NAME = "2.28";
-export const VERSION_CODE = 79;
-export const IOS_VERSION_NAME = "2.54";
+export const VERSION_NAME = "2.31";
+export const VERSION_CODE = 82;
+export const IOS_VERSION_NAME = "2.69";
+export const IOS_VERSION_CODE = 306;
+// The latest submission to external testing can still be in beta review.
+export const IOS_PUBLIC_SUBMISSION = "2.67";
 export const LANGUAGE_COUNT = locales.length;
 
 // The Play listing, and the primary Android link: every "get the app" call to
@@ -26,7 +29,7 @@ export const TESTFLIGHT_URL = "https://testflight.apple.com/join/Ku4JtTEg";
 
 // Version line on the About page — Latin digits and platform names are
 // locale-independent (matches prior behavior across all locales).
-export const versionDisplay = `Android ${VERSION_NAME} (${VERSION_CODE}) · iOS ${IOS_VERSION_NAME} (TestFlight)`;
+export const versionDisplay = `Android ${VERSION_NAME} (${VERSION_CODE}) · iOS ${IOS_VERSION_NAME} (${IOS_VERSION_CODE})`;
 
 // Replace each run of ASCII digits with the locale's default numbering
 // system. Decimal/grouping separators are left as-is so "1.6" → "১.৬" in bn

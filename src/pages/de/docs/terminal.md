@@ -11,7 +11,7 @@ Das Terminal von Mobile SSH ist für die Bedienung auf Telefon und Tablet gemach
 ## Terminal-Grundlagen
 
 - Das Terminal verwendet xterm-artiges Verhalten mit Farbunterstützung und Cursortastensteuerung.
-- Der Verlaufspuffer umfasst standardmäßig 5,000 Zeilen; einstellbar sind 1,000, 5,000, 10,000 oder 50,000. Android begrenzt den Verlauf jedes Bereichs außerdem auf den verfügbaren App-Speicher, sodass die höchsten Einstellungen weniger Zeilen behalten können.
+- Der Verlaufspuffer umfasst standardmäßig 5,000 Zeilen; einstellbar sind 1,000, 5,000, 10,000 oder 50,000. Unter Android teilen sich SSH- und Direktterminals ein Speicherlimit. Die ältesten Zeilen entfallen zuerst.
 - Tippe vor der Eingabe auf einen Bereich, um ihn auszuwählen.
 - Ändere die Textgröße mit einer Zwei-Finger-Geste im Terminalbereich. Mobile SSH passt den entfernten PTY nach Ende der Geste an.
 - Tippe doppelt auf einen Bereich oder nutze dessen Vergrößerungsschaltfläche für den Vollbildmodus. Mit Zurück unter Android oder der Verkleinerungsschaltfläche unter iOS kehrst du zum Raster zurück.
@@ -22,7 +22,7 @@ Mobile SSH kann bis zu acht SSH-Sitzungen gleichzeitig ausführen. Jede Sitzung 
 
 Unter Android im Querformat tippst du auf einen Servernamen, um die Sitzung zu wechseln. Bei zwei Terminals nebeneinander tippst du auf den Titel des Bereichs, in dem du schreiben willst. Wenn du die Tastatur öffnest, bekommt dieses Terminal mehr Platz. Blende sie aus, um wieder beide Terminals zu sehen.
 
-Die Bereichskopfzeile nennt, wo du gerade bist. Auf Android zeigt sie das tatsächliche Arbeitsverzeichnis des Bereichs, bei tmux erfragt oder von der Shell über OSC 7 gemeldet und aktualisiert, solange die App offen ist; auf iOS zeigt sie den Titel, den die Gegenstelle setzt, und fällt sonst auf `user@host:port` zurück.
+Beide Apps zeigen das Arbeitsverzeichnis in der Kopfzeile, wenn tmux oder OSC 7 es meldet.
 
 Ein geschlossenes Pane trennt seine SSH-Sitzung. Auf der Startseite bleiben laufende Verbindungen über **Aktive Sitzungen** erreichbar. Die Kopfzeile zeigt hängende Verbindungen; Einstellungen bieten Übertragungsraten sowie optionales Abdunkeln oder Vibrieren, wenn die Verbindung nicht antwortet.
 
@@ -100,7 +100,7 @@ Durchsuche den gesamten Terminalpuffer — Verlauf und sichtbaren Bildschirm —
 - **Eingebettete Bilder:** Kitty-Programme zeigen Bilder im Terminal beider Plattformen. Sie folgen Zellen und Zeilen und überstehen Zoom und Zeilenumbruch. Sie erscheinen auch in Vollbildprogrammen, mit getrennten Platzierungen vom normalen Verlauf.
 - **Mosaikglyphen:** die App zeichnet Blöcke, Braille, Sextanten und Oktanten selbst; `chafa`, `timg` und ANSI-Kunst füllen das Raster ohne Lücken oder leere Kästchen, unabhängig von der Schrift.
 - **Bildauflösung:** die Einstellung Bilder meldet volle, halbe oder ein Drittel der Displayauflösung an Programme und reduziert so die übertragenen Pixel im Mobilfunk.
-- **Echtes Arbeitsverzeichnis (Android):** Die Bereichskopfzeile zeigt, wo der Bereich tatsächlich steht, bei tmux erfragt oder von der Shell über OSC 7 gemeldet, statt dessen, was der letzte Prompt zufällig ausgegeben hat.
+- **Echtes Arbeitsverzeichnis (Android und iOS):** Die Bereichskopfzeile zeigt, wo der Bereich tatsächlich steht, bei tmux erfragt oder von der Shell über OSC 7 gemeldet, statt dessen, was der letzte Prompt zufällig ausgegeben hat.
 
 ## Aussehen und Tasten
 
@@ -118,6 +118,8 @@ Das Zurücksetzen stellt die ausgelieferten Standardwerte wieder her, statt die 
 
 Unter Android folgen die Terminalfarben standardmäßig dem hellen oder dunklen App-Design. Deaktiviere **Terminal an App-Design anpassen** unter **Einstellungen → Allgemein → Darstellung**, um ein festes Farbschema zu behalten. Dieselbe Seite steuert getrennt, ob Werkzeugleiste und Zusatztasten im Vollbild verborgen werden; die Werkzeugleiste verschwindet standardmäßig, die Zusatztasten bleiben sichtbar.
 
+Deaktiviere unter iOS **Terminal an App-Design anpassen** für feste Farben. Im Vollbild kannst du Symbolleiste und Zusatztasten getrennt ausblenden.
+
 Unter Android kannst du über **Einstellungen → Obere Symbole** Werkzeugleistenaktionen umordnen, ein- oder ausblenden und Verknüpfungen zu installierten Plugins hinzufügen. Chat und Portweiterleitungen sind standardmäßig sichtbar; Suche und Remote-Desktop bleiben bis zur Aktivierung verborgen.
 
 ## Scrollen
@@ -126,7 +128,7 @@ Mobile SSH leitet Scroll-Gesten je nach Terminalzustand:
 
 - Bei normaler Shell-Ausgabe scrollt das Wischen den lokalen Scrollback-Puffer.
 - In Terminal-Apps mit Maus-Modus sendet das Scrollen Mausrad-Escape-Sequenzen.
-- In Apps mit alternativem Bildschirm ohne Maus-Modus, etwa vielen tmux-Sitzungen, wechselt das Scrollen in den tmux-Kopiermodus und sendet zeilenweise Scroll-Befehle.
+- In Apps mit alternativem Bildschirm ohne Maus-Modus, etwa vielen tmux-Sitzungen, wechselt das Scrollen in den tmux-Kopiermodus und sendet zeilenweise Scroll-Befehle. Unter iOS kannst du in tmux per Wischgeste im Programm scrollen, falls es Mauseingaben angefordert hat.
 
 Auf beiden Plattformen sendet Antippen in Programmen mit Mausverfolgung normalerweise einen Linksklick. Unter iOS tauscht **Tippen setzt den Cursor** dies mit Cursorbewegung; Umschalt-Tippen führt die andere Aktion aus. Gedrückthalten und Ziehen als Mauseingabe ist standardmäßig aus, sodass normales Wischen scrollt.
 
@@ -163,7 +165,7 @@ Aus dem Manager heraus kannst du:
 - Einen Bereich waagerecht oder senkrecht **teilen**, einen Bereich **zoomen** und Sitzungen, Fenster oder Bereiche **beenden**.
 - Sitzungen nach Zuletzt verwendet (Standard), Name oder Erstellungsdatum **sortieren**.
 
-Tippe unter Android neben dem Sitzungsnamen auf **Bezeichnung hinzufügen**, um die Aufgabe zu beschreiben, ohne die Sitzung umzubenennen. Du kannst nach Namen oder Bezeichnung suchen. Mit **Bezeichnung bearbeiten** änderst oder entfernst du die Bezeichnung.
+Tippe unter Android neben dem Sitzungsnamen auf **Bezeichnung hinzufügen**, um die Aufgabe zu beschreiben, ohne die Sitzung umzubenennen. Du kannst nach Namen oder Bezeichnung suchen. Mit **Bezeichnung bearbeiten** änderst oder entfernst du die Bezeichnung. Tippe unter iOS auf **Bezeichnung**. Beide Apps nutzen dieselben Bezeichnungen auf demselben tmux-Server und Socket.
 
 Ein 🔔 markiert jede Sitzung, deren Agent auf Eingabe wartet, sodass du einen pausierten Lauf von Claude Code oder Codex auf einen Blick erkennst und dich daran hängen kannst. Das ergänzt die Reattach-Hinweise weiter oben: Die Reattach-Logik stellt deine letzte Sitzung beim Wiederverbinden automatisch wieder her, während dir der Manager die volle manuelle Kontrolle gibt.
 
@@ -194,6 +196,10 @@ Ziehe die Bildlaufleiste durch eine lange Unterhaltung oder tippe auf eine Marki
 4. Verfasse einen Prompt, hänge bei Bedarf Dateien an und sende ihn, wenn die ausgewählte Sitzung dies erlaubt. Chat und das Terminal-Eingabefeld teilen denselben Entwurf.
 
 Chat installiert ein kleines Hilfsprogramm unter `~/.mobile-ssh` und benötigt Python 3.8 oder neuer auf dem Server. Eine Unterhaltung kann schreibgeschützt bleiben, bis der laufende Agent die nötigen Hooks geladen hat.
+
+Ist der Agent beschäftigt, tippe auf **Einreihen**. Chat sendet bis zu 16 wartende Eingaben pro Bereich der Reihe nach. Schließen des Bereichs oder Beenden der App löscht sie.
+
+Ein Gesprächswechsel oder SSH-Abbruch pausiert den Versand. Prüfe den ursprünglichen Chat und wähle bei unklarer Zustellung **Aus Warteschlange entfernen**, bevor du auf **Warteschlange fortsetzen** tippst.
 
 ## Agent alerts
 
@@ -250,3 +256,5 @@ Beide Plattformen öffnen entfernte Desktops per VNC durch SSH. Nutze eine vorha
 Berührung erlaubt Klicken, Ziehen und Zoom; tippe mit Bildschirm- oder Hardwaretastatur. Über die Zwischenablage fügst du Telefontext im Desktop ein und kopierst Desktoptext zurück aufs Telefon.
 
 **Bildschirmgröße** bietet Vorgaben und eigene Abmessungen, die pro Server gespeichert werden. Unter iOS muss jede Seite 320 bis 5120 Pixel messen. Live-Anpassung erhält Programme, wenn der Server sie unterstützt. Ein Neustart erfordert Bestätigung und wird nur für von der App erstellte private Desktops angeboten. Wiederverwendete Desktops und geteilte Konsolen werden dafür nicht neu gestartet; ändere die Mac-Auflösung unter Displays, falls Live-Anpassung fehlt.
+
+Unter Android begrenzt der verfügbare Speicher die VNC-Auflösung. Verborgene Terminals können zwischengespeicherte Bilder verwerfen. Sende fehlende Bilder erneut.

@@ -24,11 +24,15 @@ On Android, if SSH stops retrying after a network or VPN change, check your conn
 
 ## Server identity needs attention
 
-Both platforms check SSH server identity before sending credentials. On iOS, a new host key requires fingerprint confirmation and **Trust and reconnect**. On Android, **Settings → General → Security → Automatically accept new SSH identities** is on by default: the first raw key is saved automatically, and later connections must match it. Turn it off to review new fingerprints before connecting.
+Both platforms check SSH server identity before sending credentials. On Android, **Settings → General → Security → Automatically accept new SSH identities** is on by default: the first raw key is saved automatically, and later connections must match it. Turn it off to review new fingerprints before connecting.
+
+**iOS** — New raw keys are saved by default. To check the fingerprint first, turn off **Settings → Security → Automatically trust new servers**.
 
 Compare a new or changed key's SHA-256 fingerprint with your administrator through a trusted channel. A changed key can reflect a server replacement or an unexpected server; do not remove the old identity until you have verified the change. Review saved identities in Settings. Alternate addresses and jump hosts do not bypass verification.
 
-Android also supports scoped host certificate authorities and revocations. Unknown authorities, expired or invalid certificates, and revoked keys remain blocked even with automatic first-use acceptance enabled. On iOS, **Settings → Server identities → Import revoked keys** accepts scoped OpenSSH `@revoked` Ed25519/ECDSA entries. A mixed paste containing unsupported entries is rejected in full; CA entries, certificates, RSA keys and hashed hostnames are unsupported. Revocations override previous trust on new connections and reconnects but do not close existing connections. Host identities and revocations are excluded from backups. On iOS, verify an unknown server in the main app before uploading through the Share Extension.
+Both platforms import scoped OpenSSH host certificate authorities and host-key revocations. Unknown authorities, expired or invalid certificates, and revoked keys remain blocked even with automatic first-use acceptance enabled. On iOS, **Settings → Server identities → Import revoked keys** accepts scoped OpenSSH `@revoked` Ed25519/ECDSA entries. Revocations override previous trust on new connections and reconnects but do not close existing connections. Host identities and revocations are excluded from backups. On iOS, verify an unknown server in the main app before uploading through the Share Extension.
+
+**iOS** · **Settings → Server identities** — Paste OpenSSH `@cert-authority` entries for Ed25519 or ECDSA certificate authorities. All entries must be valid before any are imported.
 
 ## Cannot connect through a jump host
 
@@ -56,7 +60,7 @@ Private key import uses the system file picker. If import fails:
 
 - Confirm the selected file is a private key, not a public `.pub` file.
 - Open the file in a trusted text editor and verify it contains the full key block.
-- On Android, imported key files must be no larger than 64 KB; select the key itself, not an archive or unrelated file.
+- On Android and iOS, imported key files must be no larger than 64 KiB; select the key itself, not an archive or unrelated file.
 - Try pasting the key manually into the private key field.
 - Confirm the key type is supported: Ed25519, ECDSA (P-256/384/521), or RSA on Android; Ed25519 or ECDSA on iOS. DSA (`ssh-dss`) works on neither, and iOS does not support RSA — generate an Ed25519 key instead.
 
@@ -71,6 +75,8 @@ The server needs OpenSSH 8.2 or newer with the selected `sk-*` algorithm allowed
 Android sends keyboard input directly with autocorrect and predictive suggestions disabled. On iOS, **Dictation and suggestions** is enabled by default; it supports voice input and corrections to the current line. If it changes shell input unexpectedly, disable it in Settings and review **Keyboard suggestions**, then open a new pane for the change to apply.
 
 Use the extra key row for terminal keys such as `ESC`, `TAB`, `CTRL`, arrows, `HOME`, `END`, `PGUP` and `PGDN`. A stalled network can also delay input. Android's pane header shows **no reply** or **not sent**; input typed during reconnect is dropped rather than replayed into a new shell. Wait for the connection, inspect the prompt, and retype only what is needed.
+
+Android and newer iOS test builds discard pending keystrokes on SSH reconnect. Refresh tmux, Zellij or herdr before retrying an interrupted switch.
 
 ## Chat is read-only on Android
 
@@ -148,7 +154,7 @@ SSH VPN, Shadowsocks and OpenVPN can keep captured traffic blocked during reconn
 
 ## Backup did not restore everything
 
-Review the import preview and the chosen **Merge** or **Replace** behavior. Missing sections in an older or partial backup leave those areas unchanged. Full backups include supported app preferences; Android also includes its VPN and proxy profiles. Platform-specific items are not all portable to iOS, and older app versions may reject newer full-backup formats.
+Review the import preview and the chosen **Merge** or **Replace** behavior. Missing sections in an older or partial backup leave those areas unchanged. Full backups include servers, credentials, app settings, language, multiplexer sorting and VPN profiles on both platforms; Android does not preserve managed iOS VPN profiles when re-exporting a backup. Platform-specific items are not all portable to iOS, and older app versions may reject newer full-backup formats.
 
 Host identities, operating-system permissions and selected folder access remain device-local. Verify hosts and grant folder/VPN access on the new device. Hardware-key credentials still require the physical key. Importing profiles does not start a VPN; review restored profiles before starting them.
 
@@ -158,7 +164,7 @@ Android also excludes prompt templates and editor drafts, downloaded models, voi
 
 Open the desktop viewer from a connected SSH session. Check that the server permits local TCP forwarding. On Linux, follow the missing-package message to install the required desktop/VNC software. Android cannot mirror a Wayland console; use a supported virtual desktop instead.
 
-On macOS, enable Screen Sharing in the Mac's settings. Android supports Mac account authentication; iOS requires classic VNC password access enabled in Screen Sharing, using the screen-sharing password rather than a Mac account password. The viewer shows the Mac's existing screen. Its resolution may need to be changed on the Mac. A virtual desktop can resize live only if its server supports it; restarting an app-created desktop requires confirmation and closes its running programs. Leaving the viewer keeps the remote desktop running.
+On macOS, enable Screen Sharing in the Mac's settings. On either platform, choose **Mac account** or, if enabled separately on the Mac, **VNC password**. Desktop passwords are separate from SSH. The viewer shows the Mac's existing screen. Its resolution may need to be changed on the Mac. A virtual desktop can resize live only if its server supports it; restarting an app-created desktop requires confirmation and closes its running programs. Leaving the viewer keeps the remote desktop running.
 
 ## Debug logs
 

@@ -24,11 +24,15 @@ Android'de ağ veya VPN değişikliğinden sonra SSH yeniden bağlanmayı deneme
 
 ## Sunucu kimliği dikkat gerektiriyor
 
-İki platform kimlik bilgisi göndermeden SSH kimliğini kontrol eder. iOS'ta yeni anahtar parmak izi onayı ve **Güven ve yeniden bağlan** ister. Android'de **Ayarlar → Genel → Güvenlik → Yeni SSH kimliklerini otomatik kabul et** varsayılan açıktır: ilk ham anahtar kaydedilir, sonrakiler eşleşmelidir. Bağlanmadan yeni izi incelemek için kapatın.
+İki platform kimlik bilgisi göndermeden SSH kimliğini kontrol eder. Android'de **Ayarlar → Genel → Güvenlik → Yeni SSH kimliklerini otomatik kabul et** varsayılan açıktır: ilk ham anahtar kaydedilir, sonrakiler eşleşmelidir. Bağlanmadan yeni izi incelemek için kapatın.
+
+**iOS** — Sertifikasız yeni anahtarlar varsayılan olarak kaydedilir. Önce parmak izini denetlemek için **Ayarlar → Güvenlik → Yeni sunuculara otomatik olarak güven** seçeneğini kapatın.
 
 Yeni veya değişen SHA-256 izini yöneticinizle güvenilir kanaldan karşılaştırın. Değişim yenilenmiş veya beklenmedik sunucu olabilir; nedenini doğrulamadan eski kimliği silmeyin. Ayarlar'da kimlikleri inceleyin. Alternatif adresler ve bastionlar doğrulamayı atlamaz.
 
-Android kapsamı belirlenmiş host sertifika yetkililerini ve iptal kayıtlarını da destekler. Bilinmeyen yetkililer, süresi dolmuş veya geçersiz sertifikalar ve iptal edilmiş anahtarlar, ilk kullanımda otomatik kabul açıkken bile engellenir. iOS'ta **Ayarlar → Sunucu kimlikleri → İptal edilmiş anahtarları içe aktar**, kapsamı belirlenmiş OpenSSH `@revoked` Ed25519/ECDSA girdilerini kabul eder. Desteklenmeyen girdiler içeren yapıştırılmış metnin tamamı reddedilir; CA girdileri, sertifikalar, RSA anahtarları ve hash uygulanmış host adları desteklenmez. İptaller yeni bağlantılarda ve yeniden bağlanmalarda önceki güveni geçersiz kılar, ancak mevcut bağlantıları kapatmaz. Kimlikler ve iptal kayıtları yedeklere dahil edilmez. iOS'ta paylaşım uzantısından yüklemeden önce bilinmeyen sunucuyu ana uygulamada doğrulayın.
+Her iki platform da kapsamı sınırlanmış OpenSSH sunucu sertifika yetkililerini ve sunucu anahtarı iptallerini içe aktarır. Bilinmeyen yetkililer, süresi dolmuş veya geçersiz sertifikalar ve iptal edilmiş anahtarlar, ilk kullanımda otomatik kabul açıkken bile engellenir. iOS'ta **Ayarlar → Sunucu kimlikleri → İptal edilmiş anahtarları içe aktar**, kapsamı belirlenmiş OpenSSH `@revoked` Ed25519/ECDSA girdilerini kabul eder. İptaller yeni bağlantılarda ve yeniden bağlanmalarda önceki güveni geçersiz kılar, ancak mevcut bağlantıları kapatmaz. Kimlikler ve iptal kayıtları yedeklere dahil edilmez. iOS'ta paylaşım uzantısından yüklemeden önce bilinmeyen sunucuyu ana uygulamada doğrulayın.
+
+**iOS** · **Ayarlar → Sunucu kimlikleri** — Ed25519 veya ECDSA sertifika yetkilileri için OpenSSH `@cert-authority` kayıtlarını yapıştırın. Herhangi biri içe aktarılmadan önce tüm kayıtlar geçerli olmalıdır.
 
 ## Atlama sunucusundan bağlanılamıyor
 
@@ -56,7 +60,7 @@ Android'de uzak `ssh`/`git` için profilde **SSH ajanını yönlendir** ve sunuc
 
 - Seçilen dosyanın genel `.pub` dosyası değil, özel anahtar olduğunu doğrulayın.
 - Dosyayı güvenilir bir metin düzenleyicide açıp anahtar bloğunun tamamını içerdiğini kontrol edin.
-- Android'de içe aktarılan anahtar dosyaları 64 KB'tan büyük olmamalıdır; arşiv veya ilgisiz dosya yerine anahtarın kendisini seçin.
+- Android ve iOS’te içe aktarılan anahtar dosyaları 64 KiB'tan büyük olmamalıdır; arşiv veya ilgisiz dosya yerine anahtarın kendisini seçin.
 - Anahtarı özel anahtar alanına elle yapıştırmayı deneyin.
 - Anahtar türünün desteklendiğini doğrulayın: Android'de Ed25519, ECDSA (P-256/384/521) veya RSA; iOS'ta Ed25519 veya ECDSA. DSA (`ssh-dss`) ikisinde de çalışmaz ve iOS RSA desteklemez; bunun yerine Ed25519 anahtarı oluşturun.
 
@@ -71,6 +75,8 @@ Sunucu, seçilen `sk-*` algoritmasına izin veren OpenSSH 8.2+ ister. Yalnız U2
 Android girişleri düzeltme/tahmin olmadan doğrudan gönderir. iOS'ta **Dikte ve öneriler** ses ve satır düzeltmeleri için varsayılan açıktır. Beklenmedik değiştirirse kapatın, **Klavye önerileri** ayarını inceleyip yeni bölme açın.
 
 `ESC`, `TAB`, `CTRL`, oklar, `HOME`, `END`, `PGUP`, `PGDN` için ek sırayı kullanın. Takılan ağ da girişi geciktirir. Android başlığı **yanıt yok** veya **gönderilmedi** gösterir; yeniden bağlanırken yazılanlar yeni kabukta tekrarlanmaz, atılır. Bağlantıyı bekleyin, komut satırını kontrol edin, yalnız gerekeni yeniden yazın.
+
+Android ve yeni iOS test sürümleri SSH yeniden bağlandığında bekleyen tuş vuruşlarını siler. Yarım kalan geçişi tekrarlamadan önce tmux, Zellij veya herdr listesini yenileyin.
 
 ## Android'de Sohbet salt okunur
 
@@ -148,7 +154,7 @@ SSH VPN, Shadowsocks ve OpenVPN yeniden bağlantıda doğrudana dönmek yerine y
 
 ## Yedek her şeyi geri yüklemedi
 
-Önizlemeyi ve **Birleştir** veya **Değiştir** seçimini inceleyin. Eski/kısmi yedekte eksik bölümler değişmez. Tam yedekler uyumlu ayarları, Android ayrıca VPN/proxy profillerini içerir. Her platform verisi iOS'a taşınmaz; eski sürüm yeni tam biçimi reddedebilir.
+Önizlemeyi ve **Birleştir** veya **Değiştir** seçimini inceleyin. Eski/kısmi yedekte eksik bölümler değişmez. Tam yedekler her iki platformda sunucuları, kimlik bilgilerini, uygulama ayarlarını, dili, çoklayıcı sıralamasını ve VPN profillerini içerir; Android, yedeği yeniden dışa aktarırken yönetilen iOS VPN profillerini korumaz. Her platform verisi iOS'a taşınmaz; eski sürüm yeni tam biçimi reddedebilir.
 
 Host kimliği, sistem izni ve klasör erişimi cihazda kalır. Yeni cihazda hostları doğrulayıp klasör/VPN izni verin. Donanım kimliği fiziksel anahtar ister. İçe aktarma VPN başlatmaz; profilleri önce inceleyin.
 
@@ -158,7 +164,7 @@ Android ayrıca istem şablonlarını ve düzenleyici taslaklarını, indirilen 
 
 Bağlı SSH oturumundan açıp yerel TCP yönlendirme iznini kontrol edin. Linux'ta eksik paket mesajına göre masaüstü/VNC kurun. Android Wayland konsolu yansıtmaz; uyumlu sanal masaüstü kullanın.
 
-macOS'ta Mac ayarlarından Ekran Paylaşımı'nı açın. Android Mac hesabıyla kimlik doğrulamayı destekler; iOS ise Ekran Paylaşımı'nda klasik VNC parolası erişiminin açılmasını gerektirir ve Mac hesabı parolası yerine ekran paylaşımı parolasını kullanır. Görüntüleyici Mac'in mevcut ekranını gösterir. Çözünürlüğü Mac'ten değiştirmeniz gerekebilir. Sanal masaüstü yalnızca sunucusu destekliyorsa çalışırken boyutlandırılabilir; uygulamanın oluşturduğu masaüstünü yeniden başlatmak onay ister ve çalışan programlarını kapatır. Görüntüleyiciden çıkmak uzak masaüstünü çalışır bırakır.
+macOS'ta Mac ayarlarından Ekran Paylaşımı'nı açın. Her iki platformda **Mac hesabı** veya Mac’te ayrıca etkinleştirdiyseniz **VNC parolası** seçin. Masaüstü parolaları SSH’den ayrıdır. Görüntüleyici Mac'in mevcut ekranını gösterir. Çözünürlüğü Mac'ten değiştirmeniz gerekebilir. Sanal masaüstü yalnızca sunucusu destekliyorsa çalışırken boyutlandırılabilir; uygulamanın oluşturduğu masaüstünü yeniden başlatmak onay ister ve çalışan programlarını kapatır. Görüntüleyiciden çıkmak uzak masaüstünü çalışır bırakır.
 
 ## Hata ayıklama günlükleri
 

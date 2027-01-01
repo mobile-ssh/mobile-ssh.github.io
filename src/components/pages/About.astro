@@ -27,7 +27,7 @@ const websiteUrl = Astro.site!.href;
     <section class="content-page">
       <h2>{t.about.appHeading}</h2>
       <ul>
-        <li><strong>{t.about.versionLabel}:</strong> {versionDisplay}</li>
+        <li><strong>{t.about.versionLabel}:</strong> {versionDisplay} · <a href="/beta/">{t.about.iosChannel}</a></li>
         <li><strong>{t.about.authorLabel}:</strong> {t.about.authorValue}</li>
         <li><strong>{t.about.licenseLabel}:</strong> {t.about.licenseValue}</li>
         <li><strong>{t.about.websiteLabel}:</strong> <a href={websiteUrl}>{websiteUrl}</a></li>

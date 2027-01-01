@@ -11,7 +11,7 @@ Terminal Mobile SSH dibuat untuk operasi di ponsel dan tablet. Ia menggabungkan 
 ## Dasar terminal
 
 - Terminal menggunakan perilaku bergaya xterm dengan dukungan warna dan penanganan tombol kursor.
-- Buffer riwayat gulir berisi 5,000 baris secara bawaan, dengan pilihan 1,000, 5,000, 10,000, atau 50,000. Android juga membatasi riwayat setiap panel sesuai memori yang tersedia bagi aplikasi, sehingga pengaturan terbesar mungkin menyimpan lebih sedikit baris.
+- Buffer riwayat gulir berisi 5,000 baris secara bawaan, dengan pilihan 1,000, 5,000, 10,000, atau 50,000. Di Android, terminal SSH dan terminal langsung berbagi batas memori. Baris terlama dihapus lebih dulu.
 - Ketuk panel untuk memilihnya sebelum mengetik.
 - Cubit panel terminal untuk mengubah ukuran teks. Mobile SSH menyesuaikan ukuran PTY jarak jauh setelah gerakan selesai.
 - Ketuk dua kali panel atau gunakan kontrol perluas untuk masuk ke layar penuh. Gunakan Kembali di Android atau kontrol perkecil di iOS untuk kembali ke kisi.
@@ -22,7 +22,7 @@ Mobile SSH dapat menjalankan hingga delapan sesi SSH sekaligus. Setiap sesi tamp
 
 Di Android dalam mode lanskap, ketuk nama server untuk beralih sesi. Jika dua terminal tampil berdampingan, ketuk judul panel tempat Anda ingin mengetik. Saat papan ketik terbuka, terminal itu mendapat lebih banyak ruang. Sembunyikan papan ketik untuk melihat kedua terminal lagi.
 
-Header panel menyebutkan di mana Anda berada. Di Android ia menampilkan direktori kerja sebenarnya dari panel itu, ditanyakan ke tmux atau dilaporkan shell melalui OSC 7 dan disegarkan selama aplikasi terbuka; di iOS ia menampilkan judul yang disetel sisi jarak jauh, dengan cadangan `user@host:port`.
+Kedua aplikasi menampilkan direktori kerja di tajuk panel jika tersedia dari tmux atau OSC 7.
 
 Menutup panel memutus sesi SSH itu. Kembali ke beranda tetap menyediakan koneksi melalui **Sesi aktif**. Header menandai koneksi macet; Pengaturan menawarkan laju transfer serta peredupan atau getaran opsional saat koneksi tidak merespons.
 
@@ -100,7 +100,7 @@ Cari di seluruh buffer terminal — riwayat gulir dan layar yang terlihat — la
 - **Gambar sebaris:** program Kitty menampilkan gambar di terminal Android dan iOS. Ukurannya mengikuti sel dan baris sehingga bertahan saat diperbesar atau baris ditata ulang. Gambar juga tampil di aplikasi layar penuh dengan penempatan terpisah dari riwayat biasa.
 - **Glif mosaik:** aplikasi menggambar blok, braille, sekstan dan oktan sendiri; `chafa`, `timg` dan seni ANSI pas pada kisi tanpa celah atau kotak kosong, apa pun fontnya.
 - **Resolusi gambar:** pengaturan Gambar dapat melaporkan resolusi penuh, setengah atau sepertiga kepada program untuk mengurangi piksel yang dikirim melalui jaringan seluler.
-- **Direktori kerja sebenarnya (Android):** header panel menampilkan di mana panel itu benar-benar berada, ditanyakan ke tmux atau dilaporkan shell melalui OSC 7, bukan apa pun yang kebetulan dicetak prompt terakhir.
+- **Direktori kerja sebenarnya (Android dan iOS):** header panel menampilkan di mana panel itu benar-benar berada, ditanyakan ke tmux atau dilaporkan shell melalui OSC 7, bukan apa pun yang kebetulan dicetak prompt terakhir.
 
 ## Tampilan dan tombol
 
@@ -118,6 +118,8 @@ Reset mengembalikan bawaan yang dikirim bersama aplikasi alih-alih membekukan da
 
 Di Android, warna terminal mengikuti tema terang atau gelap aplikasi secara bawaan. Nonaktifkan **Sesuaikan terminal dengan tema aplikasi** melalui **Setelan → Umum → Tampilan** untuk mempertahankan skema tetap. Halaman yang sama mengatur penyembunyian layar penuh secara terpisah untuk bilah alat dan tombol tambahan; bilah alat tersembunyi secara bawaan sementara tombol tambahan tetap terlihat.
 
+Di iOS, matikan **Sesuaikan terminal dengan tema aplikasi** agar warna tetap. Pada layar penuh, bilah alat dan tombol tambahan bisa disembunyikan secara terpisah.
+
 **Setelan → Ikon atas** di Android mengurutkan ulang, menampilkan, atau menyembunyikan tindakan bilah alat dan menambahkan pintasan plugin terpasang. Chat dan Penerusan port tampil secara bawaan; Pencarian dan Desktop jarak jauh tersembunyi sampai diaktifkan.
 
 ## Menggulir
@@ -126,7 +128,7 @@ Mobile SSH mengarahkan gerakan gulir berdasarkan status terminal:
 
 - Pada keluaran shell biasa, menggesek menggulir buffer scrollback lokal.
 - Pada aplikasi terminal mode mouse, menggulir mengirim escape sequence roda mouse.
-- Pada aplikasi layar alternatif tanpa mode mouse, seperti banyak sesi tmux, menggulir masuk mode salin tmux dan mengirim perintah gulir per baris.
+- Pada aplikasi layar alternatif tanpa mode mouse, seperti banyak sesi tmux, menggulir masuk mode salin tmux dan mengirim perintah gulir per baris. Di iOS, usapan dapat menggulir program di dalam tmux bila program itu meminta masukan tetikus.
 
 Di kedua platform, mengetuk program pelacak tetikus biasanya mengirim klik kiri. Di iOS, **Ketuk menempatkan kursor** menukarnya dengan gerakan kursor; Shift-ketuk menjalankan tindakan satunya. Masukan tetikus tekan-lalu-seret nonaktif secara bawaan sehingga gesekan biasa menggulir.
 
@@ -163,7 +165,7 @@ Dari pengelola ini Anda dapat:
 - **Split** sebuah panel secara horizontal atau vertikal, **zoom** sebuah panel, dan **kill** sesi, jendela, atau panel.
 - **Urutkan** sesi menurut Terbaru (bawaan), nama atau tanggal pembuatan.
 
-Di Android, ketuk **Tambahkan label** di samping nama sesi untuk menjelaskan tugas tanpa mengganti nama sesi. Cari berdasarkan nama atau label. Gunakan **Edit label** untuk mengubah atau menghapus label.
+Di Android, ketuk **Tambahkan label** di samping nama sesi untuk menjelaskan tugas tanpa mengganti nama sesi. Cari berdasarkan nama atau label. Gunakan **Edit label** untuk mengubah atau menghapus label. Di iOS, ketuk **Label**. Kedua aplikasi berbagi label pada server dan soket tmux yang sama.
 
 Ikon 🔔 menandai setiap sesi yang agennya sedang menunggu input, sehingga Anda dapat langsung melihat proses Claude Code atau Codex yang berhenti dan meng-attach ke sana. Ini melengkapi petunjuk reattach di atas: logika reattach memulihkan sesi terakhir Anda secara otomatis saat tersambung ulang, sementara pengelola memberi Anda kendali manual penuh.
 
@@ -194,6 +196,10 @@ Seret bilah gulir untuk menelusuri percakapan panjang atau ketuk penanda untuk k
 4. Tulis prompt, lampirkan file bila perlu, lalu kirim saat sesi terpilih mengizinkannya. Chat dan kotak input terminal berbagi draf yang sama.
 
 Chat memasang helper kecil di `~/.mobile-ssh` dan memerlukan Python 3.8 atau lebih baru di server. Percakapan dapat tetap hanya-baca hingga agen yang berjalan memuat hook yang diperlukan.
+
+Saat agen sibuk, ketuk **Antrekan**. Chat mengirim hingga 16 permintaan per panel sesuai urutan antrean. Menutup panel atau menghentikan aplikasi menghapus antrean.
+
+Beralih percakapan atau kehilangan koneksi SSH menjeda pengiriman. Periksa percakapan asal dan pilih **Hapus dari antrean** bila pengiriman belum pasti sebelum mengetuk **Lanjutkan antrean**.
 
 ## Agent alerts
 
@@ -250,3 +256,5 @@ Kedua platform membuka desktop jarak jauh melalui VNC di dalam SSH. Gunakan laya
 Gunakan sentuhan untuk klik, seret dan perbesar, serta papan ketik layar atau fisik untuk mengetik. Kontrol papan klip menempel teks ponsel ke desktop; desktop juga dapat menyalin teks ke ponsel.
 
 **Ukuran layar** menawarkan ukuran siap pakai atau khusus yang diingat per server. Di iOS tiap sisi harus 320–5120 piksel. Pengubahan ukuran langsung mempertahankan aplikasi jika didukung server. Alternatif mulai ulang memerlukan persetujuan dan hanya untuk desktop pribadi yang dibuat aplikasi. Desktop yang dipakai ulang dan konsol bersama tidak dimulai ulang untuk mengubah ukuran; atur resolusi Mac di pengaturan Layar jika pengubahan langsung tidak tersedia.
+
+Di Android, memori yang tersedia membatasi resolusi VNC. Terminal tersembunyi dapat menghapus gambar di tembolok. Kirim ulang gambar yang hilang saat Anda kembali.

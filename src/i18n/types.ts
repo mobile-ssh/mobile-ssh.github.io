@@ -250,6 +250,7 @@ export interface Dict {
     intro: string;
     appHeading: string;
     versionLabel: string;
+    iosChannel: string;
     authorLabel: string;
     authorValue: string;
     licenseLabel: string;

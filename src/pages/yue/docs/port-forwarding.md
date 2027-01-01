@@ -8,7 +8,9 @@ description: 喺 Android 同 iOS 設定本機 SSH 隧道同跳板機，以及 An
 
 Mobile SSH 喺 Android 同 iOS 上都支援本機 SSH 連接埠轉發。裝置上嘅本機連接埠會喺 `127.0.0.1` 監聽，並透過 SSH 連線將流量轉發到遠端主機同連接埠。
 
-Android 另有 **VPN** 頁面，提供 SSH VPN、本機 SOCKS5 代理、WireGuard、Shadowsocks 同 OpenVPN。呢啲路由設定同下面嘅本機轉發分開儲存。
+喺 Android 同 iOS 主畫面管理 SSH VPN、SOCKS5 代理、WireGuard、Shadowsocks 同 OpenVPN 設定。呢啲路由設定同下面嘅本機轉發分開儲存。
+
+SOCKS5 供設定咗用本機代理嘅應用程式使用。Android 可以同另一個 VPN 一齊行；iOS 上 Mobile SSH 一入背景，代理就會停止。Android 支援揀應用程式；iOS 按應用程式分配 VPN 要有裝置管理。Android 揀咗嘅應用程式唔可以直接用嚟揀 iOS 應用程式。輸入的 VPN 設定檔會保持未連線狀態。啟動前，請檢查其路由範圍。
 
 ## 已儲存通道嘅語法
 
@@ -56,6 +58,8 @@ LOCAL:REMOTEHOST:REMOTE
 本機轉發寫喺已儲存伺服器設定，連線時就啟動。想改轉發，編輯設定後再連線。
 
 設定入面嘅隧道每次連線都會恢復，轉咗網絡再連線都一樣。
+
+喺 Android 同 iOS 嘅連線中工作階段新增、編輯或移除本機通訊埠轉發；重連後仍然保留改動，唔會改寫已儲存嘅伺服器設定。
 
 ## IPv6 目標
 

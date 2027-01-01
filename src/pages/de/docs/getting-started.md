@@ -35,9 +35,9 @@ Der Standard-SSH-Port ist `22`. Wenn dein Server einen anderen Port verwendet, g
 Beide Apps prüfen die SSH-Identität vor Zugangsdaten. Geänderte Schlüssel stoppen die Verbindung, auch mit alternativen Adressen und Sprungservern.
 
 - **Android:** **Neue SSH-Identitäten automatisch akzeptieren** ist standardmäßig an. Der erste Rohschlüssel wird gespeichert, spätere müssen passen. Unter **Einstellungen → Allgemein → Sicherheit** ausschalten, um neue SHA-256-Fingerabdrücke vor Annahme und Neuverbindung mit dem Administrator abzugleichen.
-- **iOS:** unbekannte Schlüssel erfordern Bestätigung. Vergleiche SHA-256 über einen sicheren Kanal und wähle **Vertrauen und neu verbinden**.
+- **iOS** — Neue Hostschlüssel ohne Zertifikat werden standardmäßig gespeichert. Schalte **Einstellungen → Sicherheit → Neuen Servern automatisch vertrauen** aus, um zuerst den Fingerabdruck zu prüfen.
 
-Prüfe gespeicherte Identitäten in den Einstellungen. Beide Plattformen unterstützen vom Administrator bereitgestellte Hostschlüssel-Widerrufe; Android unterstützt zusätzlich Host-Zertifizierungsstellen. Unter iOS importierst du über **Einstellungen → Serveridentitäten → Widerrufene Schlüssel importieren** OpenSSH-Einträge mit `@revoked` für Ed25519/ECDSA mit festgelegtem Geltungsbereich. Widerrufene Schlüssel werden bei neuen Verbindungen und Neuverbindungen blockiert, auch wenn ihnen zuvor vertraut wurde; der Import eines Widerrufs beendet keine bestehenden Verbindungen. iOS unterstützt weder Host-Zertifikate noch CA-Importe. Vertrauen bleibt auf dem jeweiligen Gerät und wird nicht aus Backups importiert. Entferne geänderte oder widerrufene Schlüssel erst, wenn du den Grund für die Sperre geprüft hast.
+Beide Plattformen importieren OpenSSH-Zertifizierungsstellen für Hostzertifikate und Hostschlüsselsperren mit begrenztem Geltungsbereich. iOS unterstützt Ed25519/ECDSA-Hostzertifikate und einen expliziten Zertifikats-Hostnamen für Verbindungen per IP. SSH-Vertrauensdaten bleiben auf dem jeweiligen Gerät und sind nicht in Backups enthalten. Unter iOS importierst du über **Einstellungen → Serveridentitäten → Widerrufene Schlüssel importieren** OpenSSH-Einträge mit `@revoked` für Ed25519/ECDSA mit festgelegtem Geltungsbereich. Widerrufene Schlüssel werden bei neuen Verbindungen und Neuverbindungen blockiert, auch wenn ihnen zuvor vertraut wurde; der Import eines Widerrufs beendet keine bestehenden Verbindungen. Entferne geänderte oder widerrufene Schlüssel erst, wenn du den Grund für die Sperre geprüft hast.
 
 ## Transport wählen
 
@@ -107,7 +107,7 @@ So verwendest du einen privaten Schlüssel:
 3. Gib die Schlüssel-Passphrase im Passwort-/Passphrasenfeld ein, falls der Schlüssel verschlüsselt ist.
 4. Speichere die Zugangsdaten oder den Server.
 
-Der Import privater Schlüssel nutzt die Dateiauswahl des Systems. Android lehnt Schlüsseldateien über 64 KB ab. Der Import gewährt keinen Zugriff auf den restlichen Speicher; Dateiübertragungen haben eine eigene Ordner- und Dateiauswahl.
+Der Import privater Schlüssel nutzt die Dateiauswahl des Systems. Android und iOS lehnen Schlüsseldateien über 64 KiB ab. Der Import gewährt keinen Zugriff auf den restlichen Speicher; Dateiübertragungen haben eine eigene Ordner- und Dateiauswahl.
 
 Android unterstützt **FIDO2-Sicherheitsschlüssel** über USB/NFC: registriere oder importiere OpenSSH-Zugangsdaten und beantworte Touch-/PIN-Anfragen. Der physische Schlüssel bleibt nach Export/Wiederherstellung nötig. **SSH-Agent-Weiterleitung** ist pro Server optional: gespeicherte Schlüssel beantworten Signaturanfragen mit optionaler Freigabe je Nutzung. Aktiviere nur für vertrauenswürdige Signaturanfrager. iOS unterstützt weder Hardwarekey-Anmeldung noch Agent-Weiterleitung.
 
@@ -135,7 +135,7 @@ Server lassen sich in Ordner einsortieren. Ein Ordner klappt ein, merkt sich, da
 
 **Export selected…** auf den Bildschirmen Servers und Credentials verwandelt die Liste in eine Auswahl mit Häkchen, sodass du drei Server weitergeben kannst, ohne alles zu exportieren. Ein Tippen auf eine Ordner-Kopfzeile nimmt den ganzen Ordner mit. Exporte sind verschlüsselt, wenn du eine Passphrase vergibst — ohne sie enthält die Datei Passwörter und private Schlüssel im Klartext, und die App weist vor dem Schreiben darauf hin.
 
-Für Vollbackups **Alles exportieren (Backup)** unter Android oder **Sichern und Wiederherstellen** unter iOS wählen. Enthalten sind Server, Zugangsdaten und Einstellungen wie Sprache, Tasten und Multiplexersortierung; Android ergänzt VPN/SOCKS. Schütze die gesamte Datei mit einer Passphrase.
+Für Vollbackups **Alles exportieren (Backup)** unter Android oder **Sichern und Wiederherstellen** unter iOS wählen. Vollständige Backups enthalten auf beiden Plattformen Server, Zugangsdaten, App-Einstellungen, Sprache, Multiplexer-Sortierung und VPN-Profile; Android erhält verwaltete iOS-VPN-Profile beim erneuten Export eines Backups nicht. Schütze die gesamte Datei mit einer Passphrase.
 
 Beide lesen Format 2 und ältere Inventarbackups. Prüfe die Vorschau: **Zusammenführen** wendet Bereiche unter Beibehaltung bestehender Elemente an; **Ersetzen** ersetzt enthaltene Bereiche und setzt fehlende Einzelwerte eines vorhandenen Einstellungsbereichs auf Standard. Fehlende Bereiche bleiben unverändert. Inkompatible Optionen werden benannt; Import macht sie nicht auf der anderen App verfügbar. Import startet kein VPN.
 
@@ -175,9 +175,19 @@ Der Sprachassistent ist experimentell und standardmäßig deaktiviert. Er kann G
 
 Wenn ein Terminal verbunden ist, kann Gemma die sichtbare Ausgabe vorlesen, ohne etwas in den Terminalbereich einzugeben. Um eine tmux-Sitzung oder einen tmux-Socket zu finden, nenne einfach einen Teil des Namens.
 
+Gemma kann eine andere tmux-Sitzung oder deinen Entwurf vorlesen. Falls Enter ausblieb, prüfe Text und Ziel und tippe binnen einer Minute auf **Prüfen und senden**. Nach fünf Minuten Leerlauf kann es kurz dauern, bis Gemma wieder geladen ist.
+
 Smartphone-Modelle laden erst nach Antippen von Herunterladen etwa 2.6–3.7 GB von Hugging Face herunter. Getaktete Downloads benötigen eine Bestätigung; ein im WLAN gestarteter Download pausiert beim Wechsel zu einer getakteten Verbindung. Mit Gemma bleibt die Sprache auf dem Smartphone; die Serveroption überträgt Audio an deinen konfigurierten Sprachdienst. Die Mikrofonberechtigung wird bei Verwendung einer Sprachfunktion angefragt. Fehlt eine Offline-Sprachausgabestimme, bietet die App deren Download über die Sprach-Engine des Smartphones an.
 
 Übernimmt eine andere App das Audio oder sendet ein Headset Stopp, pausiert die Unterhaltung unter Beibehaltung von Modus und Kontext. Nutze **Unterhaltung fortsetzen** auf der Sprachseite oder in der Benachrichtigung oder drücke die Wiedergabetaste am Headset. Eine Pause durch Audio einer anderen App endet, sobald dieses Audio endet.
+
+## iOS — Sprachassistent
+
+Öffne **Sprachassistent** vom Startbildschirm oder Terminal aus. Wähle einen vorhandenen SSH-Sprachdienst oder **Auf diesem Gerät**. Lokale Antworten erfordern iOS 26 oder neuer, aktivierte Apple Intelligence, eine unterstützte Sprache und heruntergeladene Modelle. Die Siri-Aktion **Offline-Assistenten fragen** beantwortet einzelne Fragen.
+
+Tippe oder diktiere und prüfe den Text vor dem Senden. Die optionale Terminalfreigabe erlaubt nur Lesezugriff. Lokale Antworten können bis zu sechs abgeschlossene Frage-Antwort-Paare berücksichtigen.
+
+In Builds mit **Terminalausgabe anzeigen** liest **Vorlesen** den freigegebenen Bildschirm ohne Apple Intelligence vor. Öffne den Assistenten nach einer erneuten Verbindung wieder.
 
 ## Prompt-Vorlagen unter Android
 
@@ -202,6 +212,8 @@ Plugins erweitern Mobile SSH um zusätzliche Workflows. Öffne **Plugins** auf d
 Plugins werden standardmäßig aus einem öffentlichen Katalog geladen. Wenn du einen eigenen pflegst, kannst du Mobile SSH auf eine eigene oder private Katalogquelle verweisen. Installiere nur Plugins aus Quellen, denen du vertraust.
 
 Unter Android zeigen Katalog-Plugins **Aktualisieren auf** an, wenn eine neuere Version verfügbar ist. Updates verwenden den ursprünglichen Katalog, behalten Einstellungen und Daten und fragen nach einer Genehmigung, wenn zusätzliche Zugriffe nötig sind. Sie installieren keine ältere Version als die vorhandene.
+
+iOS prüft Plugins vor Installation oder Update auf Kompatibilität. VPN Setup kann unter iOS keine Cloud-Server anlegen.
 
 ## Sprachen
 

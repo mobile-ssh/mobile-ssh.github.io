@@ -8,7 +8,9 @@ description: "Set up local SSH tunnels and jump hosts for Android/iOS, plus Andr
 
 Mobile SSH dey support local SSH port forwarding for both Android and iOS. One local port for di device go dey listen on `127.0.0.1` and go dey forward traffic through di SSH connection go reach remote host and port.
 
-Android also get **VPN** page for SSH VPN, local SOCKS5 proxy, WireGuard, Shadowsocks and OpenVPN. These profiles separate from di local forwards wey dey below.
+Manage SSH VPN, SOCKS5 proxy, WireGuard, Shadowsocks and OpenVPN profiles from home screen for Android and iOS. These profiles separate from di local forwards wey dey below.
+
+SOCKS5 serve apps wey you configure to use the local proxy. Android fit run am together with another VPN; for iOS e stop when Mobile SSH enter background. Android support app selection; per-app VPN for iOS need device management. Android app selections no fit select iOS apps directly. VPN profiles wey you import go stay disconnected. Check di traffic wey dem go route before you start dem.
 
 ## Syntax for saved tunnel
 
@@ -56,6 +58,8 @@ Di app go apply di saved forwards after di SSH session don connect.
 Local forwards dey inside saved server profile and start when server connect. To change dem, edit profile and reconnect.
 
 Tunnel wey you save go return every time you connect, including after reconnect for new network.
+
+Add, edit or remove local port forwards inside live session for Android and iOS; changes remain after reconnect without changing the saved server profile.
 
 ## IPv6 destination
 

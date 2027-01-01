@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { PLAY_STORE_BETA_URL, TESTFLIGHT_URL, VERSION_NAME, IOS_VERSION_NAME } from "../i18n/version";
+import { PLAY_STORE_BETA_URL, TESTFLIGHT_URL, VERSION_NAME, IOS_VERSION_NAME, IOS_PUBLIC_SUBMISSION } from "../i18n/version";
 
 // Standalone, English-only recruitment page. The closed test, feedback form,
 // and target communities are English, so this page opts out of i18n routing
@@ -32,8 +32,8 @@ const steps = [
   },
   {
     n: "3",
-    title: "Use it for real — for about two weeks",
-    text: "Connect to your own servers and run the checklist below. The Android closed test needs testers opted in for 14 continuous days, so please keep it installed for the run."
+    title: "Try a few everyday tasks",
+    text: "Connect to your own servers and choose a few items from the checklist below. Try them again after a network change or a screen lock."
   },
   {
     n: "4",
@@ -47,15 +47,18 @@ const checklist = [
   "Save it as a host, then reconnect to it with one tap",
   "Connect through a saved SSH jump host if your server needs one",
   "Open two sessions side by side in the multi-session grid",
-  "Attach to tmux, herdr, or Zellij, switch sessions, and return to the same work after reconnecting",
-  "Transfer a file both ways over SFTP",
+  "Attach to tmux, herdr or Zellij. Reconnect, refresh the session list and check that input goes to the intended shell",
+  "If your build supports tmux labels, add one and search for it on a second device connected to the same socket",
+  "On Android, queue a follow-up in Chat while Claude Code or Codex is busy. Check that it reaches the original conversation when the agent is ready",
+  "On iOS, open the voice assistant with Siri. On a supported device, try a local reply and stop it as it appears",
+  "Transfer a file both ways over SFTP. On recent iOS builds, pull down to refresh one pane at a time",
   "On iOS, choose a local folder in Files, reopen the app, and check that the folder is remembered",
   "Set up a local port forward on a saved server",
   "Export an encrypted backup including app settings, then check the import preview and restore on a test device",
-  "On Android, try an SSH VPN, SOCKS5 proxy, WireGuard, Shadowsocks, or OpenVPN profile with your own server configuration",
+  "Try an SSH VPN, SOCKS5 proxy, WireGuard, Shadowsocks or OpenVPN profile with your own server configuration",
   "On Android, try a USB or NFC security key if you have one",
   "Lock your screen mid-session and return to your multiplexer — Android keeps connections in a foreground service; iOS has only a short background window before it needs to reconnect",
-  "Turn off anonymous usage analytics in Settings on either platform",
+  "Check that you can decline usage analytics and still use the app",
   "Submit the feedback form once you've tried a few of these"
 ];
 
@@ -80,7 +83,7 @@ const reasons = [
         closed test on Google Play and a public beta on TestFlight, and looking for people who actually SSH from a phone or
         tablet to put it through real use — and tell us what to fix.
       </p>
-      <p class="fineprint">Latest source versions: Android {VERSION_NAME} · iOS {IOS_VERSION_NAME}. iOS {IOS_VERSION_NAME} is for private TestFlight testers; the public beta remains on an earlier build.</p>
+      <p class="fineprint">Android {VERSION_NAME} was submitted to Google Play. The latest public TestFlight submission is iOS {IOS_PUBLIC_SUBMISSION}. TestFlight may offer an earlier build during review. iOS {IOS_VERSION_NAME} is in private testing.</p>
       <div class="cta-row">
         <a class="button" href={PLAY_STORE_BETA_URL} rel="noopener">Opt in on Google Play</a>
         <a class="button" href={TESTFLIGHT_URL} rel="noopener">Test on iOS (TestFlight)</a>
@@ -110,7 +113,7 @@ const reasons = [
       <div class="section-inner">
         <div class="section-head">
           <h2>How to join — four steps</h2>
-          <p>About 15 minutes to set up, then occasional real use over two weeks.</p>
+          <p>Choose the testing track for your device and tell us how it works on your servers.</p>
         </div>
         <ol class="steps">
           {steps.map((s) => (

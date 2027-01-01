@@ -24,11 +24,15 @@ Wenn SSH unter Android nach einem Netzwerk- oder VPN-Wechsel keine weiteren Verb
 
 ## Die Serveridentität erfordert Aufmerksamkeit
 
-Beide Plattformen prüfen SSH-Identitäten vor Zugangsdaten. Unter iOS erfordert ein unbekannter Schlüssel Fingerabdruckbestätigung und **Vertrauen und neu verbinden**. Unter Android ist **Einstellungen → Allgemein → Sicherheit → Neue SSH-Identitäten automatisch akzeptieren** standardmäßig an: erster Rohschlüssel gespeichert, spätere müssen passen. Schalte dies aus, um neue Fingerabdrücke vor Verbindung zu prüfen.
+Beide Plattformen prüfen SSH-Identitäten vor Zugangsdaten. Unter Android ist **Einstellungen → Allgemein → Sicherheit → Neue SSH-Identitäten automatisch akzeptieren** standardmäßig an: erster Rohschlüssel gespeichert, spätere müssen passen. Schalte dies aus, um neue Fingerabdrücke vor Verbindung zu prüfen.
+
+**iOS** — Neue Hostschlüssel ohne Zertifikat werden standardmäßig gespeichert. Schalte **Einstellungen → Sicherheit → Neuen Servern automatisch vertrauen** aus, um zuerst den Fingerabdruck zu prüfen.
 
 Vergleiche neue oder geänderte SHA-256-Fingerabdrücke mit dem Administrator über einen vertrauenswürdigen Kanal. Ein Wechsel kann einen ersetzten oder unerwarteten Server bedeuten; entferne die alte Identität erst nach Klärung. Prüfe Identitäten in Einstellungen. Alternative Adressen und Sprungserver umgehen die Prüfung nicht.
 
-Android unterstützt auch Host-Zertifizierungsstellen mit festgelegtem Geltungsbereich und Widerrufe. Unbekannte CAs, abgelaufene oder ungültige Zertifikate und widerrufene Schlüssel bleiben trotz automatischer Annahme bei erster Nutzung blockiert. Unter iOS akzeptiert **Einstellungen → Serveridentitäten → Widerrufene Schlüssel importieren** OpenSSH-Einträge mit `@revoked` für Ed25519/ECDSA mit festgelegtem Geltungsbereich. Eingefügter Text mit nicht unterstützten Einträgen wird vollständig abgelehnt; CA-Einträge, Zertifikate, RSA-Schlüssel und gehashte Hostnamen werden nicht unterstützt. Widerrufe setzen früheres Vertrauen bei neuen Verbindungen und Neuverbindungen außer Kraft, beenden aber keine bestehenden Verbindungen. Identitäten und Widerrufe sind von Backups ausgeschlossen. Prüfe unter iOS einen unbekannten Server zuerst in der Hauptapp, bevor du über die Teilen-Erweiterung hochlädst.
+Beide Plattformen importieren OpenSSH-Zertifizierungsstellen für Hostzertifikate und Hostschlüsselsperren mit begrenztem Geltungsbereich. Unbekannte CAs, abgelaufene oder ungültige Zertifikate und widerrufene Schlüssel bleiben trotz automatischer Annahme bei erster Nutzung blockiert. Unter iOS akzeptiert **Einstellungen → Serveridentitäten → Widerrufene Schlüssel importieren** OpenSSH-Einträge mit `@revoked` für Ed25519/ECDSA mit festgelegtem Geltungsbereich. Widerrufe setzen früheres Vertrauen bei neuen Verbindungen und Neuverbindungen außer Kraft, beenden aber keine bestehenden Verbindungen. Identitäten und Widerrufe sind von Backups ausgeschlossen. Prüfe unter iOS einen unbekannten Server zuerst in der Hauptapp, bevor du über die Teilen-Erweiterung hochlädst.
+
+**iOS** · **Einstellungen → Serveridentitäten** — Fügen Sie OpenSSH-`@cert-authority`-Einträge für Ed25519- oder ECDSA-Zertifizierungsstellen ein. Alle Einträge müssen gültig sein, bevor etwas importiert wird.
 
 ## Verbindung über einen Sprungserver scheitert
 
@@ -56,7 +60,7 @@ Der Import des privaten Schlüssels nutzt die Dateiauswahl des Systems. Wenn der
 
 - Prüfe, ob die ausgewählte Datei einen privaten Schlüssel enthält und keine öffentliche `.pub`-Datei ist.
 - Öffne sie in einem vertrauenswürdigen Texteditor und prüfe, ob der vollständige Schlüsselblock enthalten ist.
-- Unter Android dürfen importierte Schlüsseldateien höchstens 64 KB groß sein; wähle den Schlüssel selbst aus, kein Archiv oder eine andere Datei.
+- Unter Android und iOS dürfen importierte Schlüsseldateien höchstens 64 KiB groß sein; wähle den Schlüssel selbst aus, kein Archiv oder eine andere Datei.
 - Versuche, den Schlüssel manuell in das Feld für private Schlüssel einzufügen.
 - Prüfe, ob der Schlüsseltyp unterstützt wird: Ed25519, ECDSA (P-256/384/521) oder RSA unter Android; Ed25519 oder ECDSA unter iOS. DSA (`ssh-dss`) funktioniert auf keiner Plattform, und iOS unterstützt kein RSA — erstelle stattdessen einen Ed25519-Schlüssel.
 
@@ -71,6 +75,8 @@ Der Server benötigt OpenSSH ab 8.2 mit erlaubtem `sk-*`-Algorithmus. Reine U2F-
 Android sendet Eingaben direkt ohne Autokorrektur oder Vorhersage. Unter iOS ist **Diktat und Vorschläge** für Sprache und Zeilenkorrekturen standardmäßig an. Ändert es unerwartet Shell-Eingaben, schalte es aus, prüfe **Tastaturvorschläge** und öffne ein neues Pane.
 
 Nutze Zusatztasten für `ESC`, `TAB`, `CTRL`, Pfeile, `HOME`, `END`, `PGUP`, `PGDN`. Ein hängendes Netz verzögert Eingaben. Android zeigt **keine Antwort** oder **nicht gesendet**; beim Wiederverbinden getippte Zeichen werden verworfen statt in einer neuen Shell wiederholt. Warte, prüfe den Prompt und wiederhole nur Nötiges.
+
+Android und neuere iOS-Testversionen verwerfen wartende Tastendrücke beim SSH-Neuaufbau. Aktualisiere tmux, Zellij oder herdr, bevor du einen unterbrochenen Wechsel wiederholst.
 
 ## Chat ist unter Android schreibgeschützt
 
@@ -148,7 +154,7 @@ SSH VPN, Shadowsocks und OpenVPN können erfassten Verkehr beim Wiederverbinden 
 
 ## Backup hat nicht alles wiederhergestellt
 
-Prüfe Vorschau und **Zusammenführen** oder **Ersetzen**. In alten/teilweisen Backups fehlende Bereiche bleiben unverändert. Vollbackups enthalten unterstützte Einstellungen, unter Android auch VPN/Proxys. Nicht alle Plattformdaten sind nach iOS übertragbar; alte Versionen können neue Vollformate ablehnen.
+Prüfe Vorschau und **Zusammenführen** oder **Ersetzen**. In alten/teilweisen Backups fehlende Bereiche bleiben unverändert. Vollständige Backups enthalten auf beiden Plattformen Server, Zugangsdaten, App-Einstellungen, Sprache, Multiplexer-Sortierung und VPN-Profile; Android erhält verwaltete iOS-VPN-Profile beim erneuten Export eines Backups nicht. Nicht alle Plattformdaten sind nach iOS übertragbar; alte Versionen können neue Vollformate ablehnen.
 
 Host-Identitäten, Systemrechte und Ordnerzugriffe bleiben lokal. Prüfe Hosts und gib Ordner/VPN auf dem neuen Gerät frei. Hardware-Zugangsdaten benötigen weiterhin den physischen Schlüssel. Import startet kein VPN; prüfe die Profile vorher.
 
@@ -158,7 +164,7 @@ Android schließt außerdem Prompt-Vorlagen und Editorentwürfe, heruntergeladen
 
 Öffne den Viewer aus einer verbundenen SSH-Sitzung und prüfe lokale TCP-Weiterleitung. Unter Linux installiere die im Fehler genannten Desktop-/VNC-Pakete. Android spiegelt keine Wayland-Konsole; nutze einen unterstützten virtuellen Desktop.
 
-Aktiviere unter macOS die Bildschirmfreigabe in den Mac-Einstellungen. Android unterstützt die Anmeldung mit einem Mac-Konto; iOS erfordert den klassischen VNC-Passwortzugriff in der Bildschirmfreigabe und verwendet deren Passwort anstelle eines Mac-Kontopassworts. Die Ansicht zeigt den vorhandenen Mac-Bildschirm. Seine Auflösung muss gegebenenfalls am Mac geändert werden. Ein virtueller Desktop lässt sich nur mit Serverunterstützung im laufenden Betrieb skalieren; der Neustart eines von der App erstellten Desktops erfordert Bestätigung und schließt seine Programme. Beim Verlassen der Ansicht läuft der entfernte Desktop weiter.
+Aktiviere unter macOS die Bildschirmfreigabe in den Mac-Einstellungen. Wähle auf beiden Plattformen **Mac-Benutzerkonto** oder, falls am Mac separat aktiviert, **VNC-Passwort**. Desktop-Passwörter sind von SSH getrennt. Die Ansicht zeigt den vorhandenen Mac-Bildschirm. Seine Auflösung muss gegebenenfalls am Mac geändert werden. Ein virtueller Desktop lässt sich nur mit Serverunterstützung im laufenden Betrieb skalieren; der Neustart eines von der App erstellten Desktops erfordert Bestätigung und schließt seine Programme. Beim Verlassen der Ansicht läuft der entfernte Desktop weiter.
 
 ## Debug-Protokolle
 

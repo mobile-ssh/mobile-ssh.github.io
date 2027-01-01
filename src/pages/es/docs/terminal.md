@@ -11,7 +11,7 @@ La terminal de Mobile SSH está pensada para usarse en teléfono y tableta. Comb
 ## Conceptos básicos de la terminal
 
 - La terminal usa un comportamiento de tipo xterm con colores y manejo de teclas de cursor.
-- El historial tiene 5,000 líneas por defecto y permite elegir 1,000, 5,000, 10,000 o 50,000. Android también limita el historial de cada panel a la memoria disponible para la app, por lo que los valores más altos pueden conservar menos líneas.
+- El historial tiene 5,000 líneas por defecto y permite elegir 1,000, 5,000, 10,000 o 50,000. En Android, las terminales SSH y directas comparten un límite de memoria. Se descartan primero las líneas más antiguas.
 - Toca un panel para seleccionarlo antes de escribir.
 - Pellizca un panel para cambiar el tamaño del texto. Mobile SSH ajusta el PTY remoto cuando termina el gesto.
 - Toca dos veces un panel (o usa su control de ampliar) para entrar en pantalla completa. Usa Atrás en Android o el control de contraer en iOS para volver a la cuadrícula.
@@ -22,7 +22,7 @@ Mobile SSH puede ejecutar hasta ocho sesiones SSH al mismo tiempo. Cada sesión 
 
 En Android, con la pantalla en horizontal, toca el nombre de un servidor para cambiar de sesión. Si ves dos terminales en paralelo, toca el título del panel en el que quieras escribir. Al abrir el teclado, esa terminal gana espacio. Ocúltalo para volver a ver ambas terminales.
 
-El encabezado del panel indica dónde estás. En Android muestra el directorio de trabajo real del panel, consultado a tmux o comunicado por el shell mediante OSC 7 y actualizado mientras la app está abierta; en iOS muestra el título que fija el equipo remoto, y si no hay ninguno recurre a `user@host:port`.
+Ambas apps muestran en el encabezado el directorio de trabajo que indica tmux u OSC 7, si está disponible.
 
 Cerrar un panel desconecta esa sesión SSH. Al volver al inicio, las conexiones siguen disponibles en **Sesiones activas**. La cabecera indica conexiones bloqueadas; Ajustes permite mostrar velocidades y atenuar o vibrar cuando el enlace deja de responder.
 
@@ -100,7 +100,7 @@ Busca en todo el búfer de la terminal, tanto el historial como la pantalla visi
 - **Imágenes integradas:** los programas que usan Kitty dibujan imágenes en el terminal de Android e iOS. Sobreviven al zoom y al reajuste de líneas porque siguen sus celdas y líneas. También funcionan en aplicaciones a pantalla completa, con posiciones separadas del historial normal.
 - **Glifos de mosaico:** la app dibuja bloques, braille, sextantes y octantes; `chafa`, `timg` y el arte ANSI encajan en la cuadrícula sin huecos ni cuadros vacíos, con cualquier fuente.
 - **Resolución de imagen:** el ajuste Imágenes puede comunicar la resolución completa, la mitad o un tercio a los programas, reduciendo los píxeles enviados por la red móvil.
-- **Directorio de trabajo real (Android):** el encabezado del panel muestra dónde está realmente el panel, consultado a tmux o comunicado por el shell mediante OSC 7, en lugar de lo que resultara imprimir el último prompt.
+- **Directorio de trabajo real (Android e iOS):** el encabezado del panel muestra dónde está realmente el panel, consultado a tmux o comunicado por el shell mediante OSC 7, en lugar de lo que resultara imprimir el último prompt.
 
 ## Apariencia y teclas
 
@@ -118,6 +118,8 @@ Restablecer recupera los valores predeterminados que se distribuyen con la app, 
 
 En Android, los colores de la terminal siguen por defecto el tema claro u oscuro de la app. Desactiva **Adaptar terminal al tema de la app** en **Ajustes → General → Apariencia** para mantener un esquema fijo. La misma página controla por separado la ocultación de la barra y las teclas adicionales en pantalla completa; la barra se oculta por defecto y las teclas adicionales permanecen visibles.
 
+En iOS, desactiva **Adaptar el terminal al tema de la app** para fijar los colores. En pantalla completa puedes ocultar por separado la barra y las teclas adicionales.
+
 En Android, **Ajustes → Iconos superiores** reordena, muestra u oculta acciones de la barra y añade accesos a complementos instalados. Chat y Reenvío de puertos se muestran por defecto; Buscar y Escritorio remoto permanecen ocultos hasta activarlos.
 
 ## Desplazamiento
@@ -126,7 +128,7 @@ Mobile SSH dirige los gestos de desplazamiento según el estado de la terminal:
 
 - En la salida normal del shell, deslizar desplaza el búfer de desplazamiento local.
 - En apps de terminal con modo de ratón, el desplazamiento envía secuencias de escape de rueda del ratón.
-- En apps de pantalla alternativa sin modo de ratón, como muchas sesiones de tmux, el desplazamiento activa el modo de copia de tmux y envía comandos de desplazamiento por líneas.
+- En apps de pantalla alternativa sin modo de ratón, como muchas sesiones de tmux, el desplazamiento activa el modo de copia de tmux y envía comandos de desplazamiento por líneas. En iOS, deslizar el dedo puede desplazar el contenido del programa dentro de tmux si este solicitó el ratón.
 
 En ambas plataformas, tocar un programa que sigue el ratón normalmente envía un clic izquierdo. En iOS, **Tocar coloca el cursor** intercambia esta acción con el movimiento del cursor; Mayús y toque realiza la otra acción. Mantener y arrastrar como ratón está desactivado por defecto, por lo que un deslizamiento normal desplaza el contenido.
 
@@ -163,7 +165,7 @@ Desde el gestor puedes:
 - **Dividir** un panel en horizontal o en vertical, **ampliar** un panel y **cerrar** sesiones, ventanas o paneles.
 - **Ordenar** sesiones por Recientes (predeterminado), nombre o fecha de creación.
 
-En Android, toca **Añadir etiqueta** junto al nombre de una sesión para describir la tarea sin cambiar el nombre. Busca por nombre o etiqueta. Usa **Editar etiqueta** para cambiar o quitar la etiqueta.
+En Android, toca **Añadir etiqueta** junto al nombre de una sesión para describir la tarea sin cambiar el nombre. Busca por nombre o etiqueta. Usa **Editar etiqueta** para cambiar o quitar la etiqueta. En iOS, toca **Etiqueta**. Ambas apps comparten etiquetas en el mismo servidor y socket de tmux.
 
 Un 🔔 marca cualquier sesión cuyo agente esté esperando entrada, así que puedes ver de un vistazo una ejecución de Claude Code o de Codex en pausa y adjuntarte a ella. Esto complementa las pistas para volver a adjuntarse de más arriba: esa lógica restaura tu última sesión automáticamente al reconectar, mientras que el gestor te da el control manual completo.
 
@@ -194,6 +196,10 @@ Arrastra la barra de desplazamiento para recorrer una conversación larga o toca
 4. Redacta una instrucción, adjunta archivos si hace falta y envía cuando la sesión seleccionada lo permita. Chat y el cuadro de entrada de la terminal comparten el mismo borrador.
 
 Chat instala un pequeño auxiliar en `~/.mobile-ssh` y necesita Python 3.8 o posterior en el servidor. Una conversación puede seguir siendo de solo lectura hasta que el agente en ejecución haya cargado los hooks necesarios.
+
+Si el agente está ocupado, toca **Encolar**. Chat envía en orden hasta 16 peticiones en espera por panel. Cerrar el panel o detener la app las borra.
+
+Cambiar de conversación o perder SSH pausa los envíos. Revisa el chat original y usa **Quitar de la cola** si dudas de la entrega antes de tocar **Reanudar cola**.
 
 ## Alertas de agente
 
@@ -250,3 +256,5 @@ Ambas plataformas abren escritorios mediante VNC sobre SSH. Puedes reutilizar un
 Usa gestos para hacer clic, arrastrar y ampliar, y el teclado en pantalla o físico para escribir. Los controles del portapapeles permiten pegar texto del teléfono en el escritorio, que también puede copiar texto al teléfono.
 
 **Tamaño de pantalla** ofrece medidas predefinidas y personalizadas que se recuerdan por servidor. En iOS cada dimensión debe estar entre 320 y 5120 píxeles. El cambio en vivo conserva las aplicaciones si el servidor lo admite. La alternativa de reiniciar requiere confirmación y solo se ofrece para un escritorio privado creado por la app. No se reinician pantallas compartidas ni escritorios reutilizados para redimensionarlos; cambia la resolución del Mac en Pantallas cuando no admita el ajuste en vivo.
+
+En Android, la memoria disponible limita las resoluciones VNC. Las terminales ocultas pueden descartar imágenes en caché. Vuelve a enviar las que falten.

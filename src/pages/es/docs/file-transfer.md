@@ -26,6 +26,8 @@ La pantalla de transferencia de archivos tiene dos paneles de exploración:
 
 La app recuerda las rutas remotas recientes y el orden por host. Ábrelas desde la cabecera remota en Android o el reloj en iOS. El panel local muestra la carpeta elegida; iOS usa Documentos de la app hasta que elijas otra.
 
+En iOS, toca **Mi teléfono** para elegir carpeta. Introduce una ruta con **Ir a la carpeta…** en el menú remoto. Desliza hacia abajo para actualizar cada panel.
+
 La pantalla de transferencia de archivos sigue el tema claro u oscuro del sistema, así que encaja con el resto de Mobile SSH.
 
 ### Dónde se abre cada sesión
@@ -120,7 +122,7 @@ En Android, un indicador de subida en la cabecera de la terminal muestra el prog
 
 En redes lentas, Android da más tiempo para que empiece la subida de archivos compartidos. Si SSH se está reconectando, la subida espera a que termine la autenticación.
 
-Después de subir mediante la extensión de iOS, las rutas se copian al portapapeles y esperan para insertarse cuando haya un panel conectado a ese servidor. No se insertan en un panel de otro host.
+Cuando termines de compartir en iOS, vuelve a Mobile SSH. La extensión copia las rutas al portapapeles y espera hasta diez minutos a que la terminal elegida se reconecte o vuelva a la sesión antes de insertarlas.
 
 ## Consejos prácticos
 
